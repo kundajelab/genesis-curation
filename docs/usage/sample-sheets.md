@@ -97,13 +97,20 @@ Useful options for every workflow:
 
 Run `genesis sheets build --help` for the full list.
 
+**Genotype is a label.** Every builder keeps mutants, transgenic lines, other accessions or
+cultivars, hybrids and samples whose genotype nobody states, and labels them in the runs-qc
+columns `genotype_class` and `genotype_note` (policy 2026-11-30). The classes are `reference`,
+`wild type, accession not stated`, `mutant / transgenic`, `other accession / cultivar`,
+`not stated`, and `uncertain (title suggests mutant)`: a sample whose own fields give the
+reference genotype while its titles or alias name a mutant, an allele or a transgene, or lack
+the wild-type word other runs of the study carry. `genotype_note` holds the evidence. Curated
+genotype exceptions (`data/exceptions.yaml`, reason `genotype: <class> (...)`) set the label.
+The sheet columns stay as they are; filter on the runs-qc to run a subset.
+
 **Studies processed before.** `data/processed.yaml` lists the studies the Genesis team
 processed before this curation (the metadata sheet's ATAC, TSS and DAP-seq tabs, and the
-former repository DAP-seq sheets), so that the curated sheets hold everything to run. Their
-runs skip the sample rules (genotype, title rules, curated exceptions) and the quality floors
-(ATAC TSS enrichment and organelle share, TSS near-start share, DAP 1M reads); a run with no usable files, an unsupported layout, a control
-or another assay, or reads that barely map is still left out. The runs-qc column
-`processed_earlier` names the study.
+former repository DAP-seq sheets). Their runs follow the same rules and quality floors as
+every other run; the runs-qc column `processed_earlier` names the study.
 
 ## Metadata review with a model (RNA-seq, optional)
 
@@ -120,8 +127,8 @@ genesis sheets build --workflow rna-seq --species Sorghum_bicolor --out sb-rna-r
 ```
 
 - **keep** clears a title-rule reason; **leave** leaves the run out with the reason
-  `metadata review: <class>` (genotype, tissue, assay, qc or other). Treated samples are
-  kept, not left out.
+  `metadata review: <class>` (tissue, assay, qc or other). A genotype leave keeps the run and
+  labels it `mutant / transgenic`. Treated samples are kept, not left out.
 - **uncertain**, a failed call, or an answer whose quotes are not in the metadata keeps the
   rules' decision.
 - Runs left out by any other rule are never sent. `--adjudicate-limit` (default 2000) stops

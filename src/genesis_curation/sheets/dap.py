@@ -7,16 +7,17 @@ applies:
  1. in a sheet given with --skip-runs-in (e.g. a repository sheet);
  2. not in a DAP-seq study ("DAP" there means days after pollination, or is part of a word);
  3. the study is excluded (dap_studies.yaml), or its bait is not a plant TF;
- 4. DNA of another species (the run's taxon), or of another accession or cultivar than the
-    reference genome's (peaks are called against the reference, so its sequence must match);
+ 4. DNA of another species (the run's taxon);
  5. another assay of the study (ChIP-seq, RNA-seq, ...);
  6. a study rule leaves the library out; read 2 uploaded as its own run;
  7. another run of the same library (the sheet uses the largest run);
  8. read files (files.py), libraries under 1M reads;
  9. no control in the study, its control is not usable, or a control nobody uses;
 10. the first 100 reads differ in length (reads trimmed before upload; probes.py).
-Studies the team processed before (data/processed.yaml) skip the genotype check of 4 and the
-1M-read floor of 8: their libraries were run against the reference genome before.
+Genomic DNA of another accession or cultivar than the reference genome's is kept and
+labelled (runs-qc `genotype_class`, as classify.genotype_label); peaks are still called
+against the reference. Studies the team processed before (data/processed.yaml) follow the
+same rules; the runs-qc records them.
 Libraries are paired with controls by pairing.py.
 """
 
@@ -180,6 +181,15 @@ def short(genotype: str) -> str:
     return genotype.split(" (")[0]
 
 
+def genotype_class(genotype: str, reference: str) -> str:
+    """The label of the DNA's genotype, in classify.genotype_label's terms."""
+    if not genotype:
+        return ""
+    if short(genotype) == reference:
+        return "reference"
+    return "not stated" if genotype == "unknown" else "other accession / cultivar"
+
+
 def discover(
     species: Species, archive: Archive, log: Callable[[str], None]
 ) -> tuple[list[Run], set[str]]:
@@ -230,10 +240,7 @@ def build(
             text = own_text(run) + " | " + run.get("study_title", "")
             bait = next((b.reason for b in catalog.bait_exclusions if b.match.search(text)), "")
             other_taxon = bool(run.get("tax_id")) and not species.has_taxon(run["tax_id"])
-            dna = short(genotype(species, rule, run))
             item.processed = processed.label(WORKFLOW, species.folder, run)
-            other_genotype = dna not in (species.reference_genotype, "unknown")
-            other_genotype = other_genotype and not item.processed
             item.reason = next(
                 (
                     reason
@@ -244,7 +251,6 @@ def build(
                         f"DNA of another species ({run.get('scientific_name') or 'taxon '})"
                         if other_taxon
                         else "",
-                        f"genomic DNA of another genotype ({dna})" if other_genotype else "",
                         assay_reason(run, strategies),
                         bait,
                     )
@@ -288,7 +294,7 @@ def build(
     options.timings["pairing_and_probe_seconds"] = round(time.monotonic() - started, 1)
 
     writers.write_sheet(out / f"{WORKFLOW}.tsv", WORKFLOW, rows)
-    qc = runs_qc(candidates.values())
+    qc = runs_qc(candidates.values(), species.reference_genotype)
     writers.write_runs_qc(out / f"{WORKFLOW}.runs-qc.tsv", qc)
     reasons = Counter(
         re.sub(r" \(.*|: .*", "", row["reason_left_out"]) for row in qc if row["reason_left_out"]
@@ -344,7 +350,7 @@ def choose_libraries(
         item.reads = reads
         count = int(item.run.get("read_count") or 0)
         item.fixed = reads.reason or (
-            f"too few reads ({count:,})" if count < MIN_LIBRARY_READS and not item.processed else ""
+            f"too few reads ({count:,})" if count < MIN_LIBRARY_READS else ""
         )
         template = rule.sample_id if study else "{label}"
         item.sample_id = pairing.clean(
@@ -457,7 +463,7 @@ def assemble(species: Species, pairs: Pairs) -> pairing.Assembled:
     )
 
 
-def runs_qc(candidates: Iterable[Candidate]) -> list[dict[str, str]]:
+def runs_qc(candidates: Iterable[Candidate], reference: str) -> list[dict[str, str]]:
     rows = []
     for item in candidates:
         run, unit = item.run, item.unit
@@ -473,6 +479,7 @@ def runs_qc(candidates: Iterable[Candidate]) -> list[dict[str, str]]:
                 "label": unit.label if unit else "",
                 "control": unit.control if unit and unit.role == "treatment" else "",
                 "pairing": unit.pairing if unit else "",
+                "genotype_class": genotype_class(item.genotype, reference),
                 "genotype": item.genotype,
                 "read_count": run.get("read_count", ""),
                 "ena_layout": run.get("library_layout", ""),

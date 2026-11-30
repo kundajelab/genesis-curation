@@ -1,12 +1,7 @@
 # Studies the Genesis team processed before this curation: the ATAC, TSS and DAP-seq tabs of
 # the Genesis metadata sheet, and the DAP-seq sheets that were in the genesis-preprocessing
-# repository. Their runs stay in the curated sheets even when the sample alone would leave
-# them out (another genotype or cultivar, a mutant, a genotype nobody states, a within-study
-# title rule, a curated exception) or a quality floor would (ATAC TSS enrichment or organelle
-# share, TSS near-start share, DAP-seq under 1M reads), so the curated sheets hold everything
-# to run. Problems with the run itself still leave it out: no usable read files, a layout the
-# workflow cannot run, a control or another assay, reads that barely map (ATAC) or too few
-# sampled reads (TSS), DNA of another species or a missing control (DAP).
+# repository. Their runs follow the same rules as every other run (policy 2026-11-30); the
+# runs-qc records the label in `processed_earlier`, and `taxa` extends the species.
 #
 # workflow -> species -> study accession (ENA project, SRA study or GSA CRA, any of them) ->
 # a label: where the study was processed. `taxa` adds taxa of the same species that the

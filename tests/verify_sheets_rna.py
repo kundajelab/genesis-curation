@@ -532,7 +532,12 @@ def check_alias_candidates() -> None:
             items, AT, "rna-seq", archive, settings, lambda _: None, {"SRR2"}
         )
     assert seen == ["SRR2"] and summary["runs"] == 1, (seen, summary)
-    assert items[1].reason == "metadata review: genotype" and not items[0].reason
+    # a genotype leave labels the run and keeps it (genotype is a label, policy 2026-11-30)
+    assert [c.reason for c in items[:2]] == ["", ""], items
+    assert (items[1].genotype_class, items[1].genotype_note) == (
+        "mutant / transgenic",
+        "metadata review: hda19",
+    )
     # decisions recorded by a reviewed build are reused without a provider
     with tempfile.TemporaryDirectory() as tmp:
         qc = Path(tmp) / "runs-qc.tsv"
@@ -551,14 +556,41 @@ def check_alias_candidates() -> None:
     items[2].reason = "sample title suggests a mutant"
     settings = adjudicate.Settings(None, recorded=recorded)
     summary = adjudicate.apply(items, AT, "rna-seq", mock.Mock(), settings, lambda _: None)
-    assert items[0].reason == "metadata review: tissue" and not items[2].reason, items
+    reasons = [c.reason for c in items]
+    assert reasons[0] == "metadata review: tissue" and reasons[2] == "", items
     assert (summary["reused"], summary["unreviewed"]) == (2, 3), summary
     print("PASS alias candidates go to the metadata review, other kept runs do not")
+
+
+def check_genotype_label() -> None:
+    """Genotype labels runs (policy 2026-11-30): no class leaves a run out."""
+    col = classify.SampleClass("reference (Col-0)", "not stated", "leaf")
+    assert classify.genotype_label(col) == ("reference", "")
+    flag = "sample title suggests a mutant: names a mutant or transgene (hda19)"
+    assert classify.genotype_label(col, "", ("", flag)) == (classify.UNCERTAIN, flag)
+    mutant = classify.SampleClass("mutant / transgenic", "", "", genotype_text="hda19-3")
+    assert classify.genotype_label(mutant, "", (flag,)) == ("mutant / transgenic", "hda19-3")
+    curated = "genotype: other accession / cultivar (hybrid Col x C24)"
+    assert classify.genotype_label(col, curated) == ("other accession / cultivar", curated)
+    assert classify.genotype_label(None) == ("", "")
+    data = yaml.safe_load((DATA / "exceptions.yaml").read_text())
+    known = {
+        "mutant / transgenic",
+        "other accession / cultivar",
+        "not stated",
+    }
+    for workflow in data.values():
+        for entries in workflow.values():
+            for entry in entries:
+                if entry["reason"].startswith("genotype: "):
+                    assert classify.genotype_label(col, entry["reason"])[0] in known, entry
+    print("PASS genotype labels runs; curated genotype exceptions name a known class")
 
 
 def main() -> None:
     check_species()
     check_classes()
+    check_genotype_label()
     check_assays()
     check_files()
     check_strand()

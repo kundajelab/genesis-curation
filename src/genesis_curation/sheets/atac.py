@@ -11,14 +11,15 @@ Reasons are checked in this order; the first that applies is recorded:
     workflow needs read 2; layout comes from the served files, as in files.py);
  4. not bulk ATAC: single-cell source, ChIP/DNase/MNase selection, or the titles name a
     control or another assay (classify.ATAC_ASSAY);
- 5. genotype is not the reference; 6. (treated samples are kept and recorded, issue #13);
- 7. a curated exception (data/exceptions.yaml);
- 8. within-study title rules (classify.StudyTitles);
- 9. reads (measure/atac.py, first 200,000 pairs mapped with chromap): not measured, mapped
+ 5. a curated exception (data/exceptions.yaml) other than a genotype;
+ 6. reads (measure/atac.py, first 200,000 pairs mapped with chromap): not measured, mapped
     fraction under 0.05, organelle fraction over 0.95, or TSS enrichment under 1.5 (genomic
     DNA and input controls score 0.97-1.16).
-Runs of studies the team processed before (data/processed.yaml) skip 5, 7 and 8 and the
-organelle and TSS enrichment checks of 9.
+Genotype labels runs and does not leave them out (classify.genotype_label): mutants, other
+accessions and genotypes nobody states are kept, and so are treated samples (issue #13). A
+reference sample whose within-study title rules (classify.StudyTitles), titles or alias
+suggest a mutant is labelled "uncertain (title suggests mutant)". Runs of studies the team
+processed before (data/processed.yaml) follow the same rules; the runs-qc records them.
 """
 
 from __future__ import annotations
@@ -83,6 +84,8 @@ class Candidate:
     reason: str = ""
     metrics: checks.Metrics | None = None
     processed: str = ""  # the processed study's label (data/processed.yaml)
+    genotype_class: str = ""
+    genotype_note: str = ""
 
 
 def exceptions(species: Species) -> dict[str, str]:
@@ -253,22 +256,28 @@ def metadata(
         item.sample = value
         study = run["study_accession"] or accession
         item.sample_id = f"{study}_{classify.tissue_label(value.tissue)}_{run['run_accession']}"
+        exception = curated.get(run["run_accession"], "")
+        study_titles = titles[run["study_accession"]]
+        item.genotype_class, item.genotype_note = classify.genotype_label(
+            value,
+            exception,
+            (
+                study_titles.flag(run),
+                classify.transgene_flag(run, study_titles.wild_type),
+                classify.alias_flag(run, study_titles.wild_type),
+            ),
+        )
         if item.reason:
-            continue
-        if item.processed:
-            item.reason = classify.atac_assay_flag(run, sample.title)
             continue
         item.reason = first_reason(
             classify.atac_assay_flag(run, sample.title),
-            "" if classify.is_reference(value) else f"genotype: {value.genotype}",
-            curated.get(run["run_accession"], ""),
-            titles[run["study_accession"]].flag(run),
+            "" if exception.startswith("genotype: ") else exception,
         )
     return candidates
 
 
-def read_reason(metrics: checks.Metrics | None, earlier: bool = False) -> str:
-    """Why the reads leave a run out; a run processed earlier only needs to map."""
+def read_reason(metrics: checks.Metrics | None) -> str:
+    """Why the reads leave a run out."""
     if metrics is None:
         return "not measured"
     if metrics.failed:
@@ -278,8 +287,6 @@ def read_reason(metrics: checks.Metrics | None, earlier: bool = False) -> str:
     tss = checks.number(metrics.tss_enrichment)
     if mapped is None or mapped < MIN_MAPPED:
         return f"few fragments (mapped fraction {metrics.mapped_fraction})"
-    if earlier:
-        return ""
     if organelle is not None and organelle > MAX_ORGANELLE:
         return f"mostly organelle reads ({metrics.organelle_fraction})"
     if tss is None or tss < MIN_TSS:
@@ -342,7 +349,7 @@ def build(
     for item in candidates:
         item.metrics = found.get(item.run["run_accession"])
     for item in kept:
-        item.reason = read_reason(item.metrics, earlier=bool(item.processed))
+        item.reason = read_reason(item.metrics)
 
     rows, qc = sheet_rows(species, candidates)
     # Runs-qc first: when no run is kept, the sheet is refused but the reasons are written.
@@ -400,6 +407,8 @@ def sheet_rows(
                 "layout": item.reads.layout,
                 "pairs_sampled": str(metrics.pairs) if metrics and metrics.pairs else "NA",
                 **measured,
+                "genotype_class": item.genotype_class,
+                "genotype_note": item.genotype_note,
                 "genotype": value.genotype if value else "",
                 "treatment": value.treatment if value else "",
                 "tissue": value.tissue if value else "",

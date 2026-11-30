@@ -3,14 +3,19 @@
 Reasons are checked in this order; the first that applies is recorded:
  1. not bulk short-read RNA-seq (library source, platform, small-RNA size selection);
  2. the sample's deepest run has under 1M reads;
- 3. genotype is not the reference genotype (treated samples are kept, issue #13);
- 5. the run's titles or library selection name another assay (classify.ASSAYS);
- 6. a curated exception (data/exceptions.yaml);
- 7. read files: paired run served as one file, no files, FASTQ under 1 MB (files.py);
- 8. within-study title rules; 9. a transgene or mutant named in the titles;
-10. a transgene, promoter fusion or lower-case mutant allele named in the sample alias;
-11. duplicate submission of another kept run (same first reads);
-12. strandedness: download failed, too few reads on genes, unclear, or not measured.
+ 3. the run's titles or library selection name another assay (classify.ASSAYS);
+ 4. a curated exception (data/exceptions.yaml) other than a genotype;
+ 5. read files: paired run served as one file, no files, FASTQ under 1 MB (files.py);
+ 6. tissue: cell culture (protoplasts, callus or cultured cells);
+ 7. duplicate submission of another kept run (same first reads);
+ 8. strandedness: download failed, too few reads on genes, unclear, or not measured.
+
+Genotype labels runs and does not leave them out (classify.genotype_label, runs-qc
+`genotype_class` and `genotype_note`): mutants, transgenics, other accessions and genotypes
+nobody states are kept, and so are treated samples (issue #13). A reference sample whose
+within-study title rules, titles (a transgene or mutant) or sample alias (a transgene,
+promoter fusion or lower-case mutant allele) suggest a mutant is labelled
+"uncertain (title suggests mutant)".
 """
 
 from __future__ import annotations
@@ -62,6 +67,8 @@ class Candidate:
     reason: str = ""
     call: strand.StrandCall | None = None
     adjudication: tuple[str, str] | None = None
+    genotype_class: str = ""
+    genotype_note: str = ""
 
 
 TISSUE_LEFT_OUT = "tissue: cell culture (protoplasts, callus or cultured cells)"
@@ -138,22 +145,29 @@ def metadata(species: Species, archive: Archive, log: Callable[[str], None]) -> 
                 f"{study}_{classify.tissue_label(value.tissue)}_{accession}_{run['run_accession']}"
             )
             item.reads = files.resolve(run)
+            exception = curated.get(run["run_accession"], "")
+            study_titles = titles[run["study_accession"]]
+            item.genotype_class, item.genotype_note = classify.genotype_label(
+                value,
+                exception,
+                (
+                    study_titles.flag(run),
+                    classify.transgene_flag(
+                        run,
+                        study_titles.wild_type,
+                        stated[accession] if run["study_accession"] in mixed_studies else "",
+                    ),
+                    classify.alias_flag(run, study_titles.wild_type),
+                ),
+            )
             item.reason = next(
                 (
                     reason
                     for reason in (
                         "sample under 1M reads" if depth < MIN_SAMPLE_READS else "",
-                        "" if classify.is_reference(value) else f"genotype: {value.genotype}",
                         classify.assay_flag(run),
-                        curated.get(run["run_accession"], ""),
+                        "" if exception.startswith("genotype: ") else exception,
                         item.reads.reason,
-                        titles[run["study_accession"]].flag(run),
-                        classify.transgene_flag(
-                            run,
-                            titles[run["study_accession"]].wild_type,
-                            stated[accession] if run["study_accession"] in mixed_studies else "",
-                        ),
-                        classify.alias_flag(run, titles[run["study_accession"]].wild_type),
                         # Protoplasts, callus and cultured cells are not plant tissue (policy
                         # 2026-11-19); checked last, since any other reason is more specific.
                         TISSUE_LEFT_OUT
@@ -302,6 +316,8 @@ def sheet_rows(
                 "reads_sampled": str(call.reads_sampled) if call else "NA",
                 "forward_fraction": call.forward_fraction if call else "NA",
                 "gene_fraction": call.gene_fraction if call else "NA",
+                "genotype_class": item.genotype_class,
+                "genotype_note": item.genotype_note,
                 "genotype": value.genotype if value else "",
                 "treatment": value.treatment if value else "",
                 "tissue": value.tissue if value else "",

@@ -383,6 +383,28 @@ def is_reference(value: SampleClass) -> bool:
     return value.genotype.startswith("reference")
 
 
+UNCERTAIN = "uncertain (title suggests mutant)"
+
+
+def genotype_label(
+    value: SampleClass | None, curated: str = "", flags: Sequence[str] = ()
+) -> tuple[str, str]:
+    """The run's genotype label and the evidence behind it, for the runs-qc columns
+    `genotype_class` and `genotype_note`. Genotype labels runs and does not leave them out
+    (policy 2026-11-30): mutants, transgenics, other accessions and genotypes nobody states
+    are kept and marked. A curated genotype exception ("genotype: mutant / transgenic (...)")
+    sets the label; a reference sample whose titles or alias suggest a mutant or transgene
+    (`flags`: StudyTitles.flag, transgene_flag, alias_flag) is labelled UNCERTAIN."""
+    if curated.startswith("genotype: "):
+        return curated.removeprefix("genotype: ").split(" (")[0], curated
+    if value is None:
+        return "", ""
+    if not is_reference(value):
+        return value.genotype, value.genotype_text
+    flag = next((f for f in flags if f), "")
+    return (UNCERTAIN, flag) if flag else ("reference", "")
+
+
 def titles(run: Run) -> str:
     return f"{run.get('experiment_title', '')} | {run.get('sample_title', '')}"
 

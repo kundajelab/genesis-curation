@@ -1,7 +1,7 @@
 """Studies the Genesis team processed before this curation (`data/processed.yaml`).
 
-Their runs stay in the curated sheets when only the sample would leave them out; see the
-file's header for which reasons still apply.
+Their runs follow the same rules as every other run; the runs-qc records the study's label
+(`processed_earlier`), and an entry's `taxa` count as the species.
 """
 
 from __future__ import annotations

@@ -30,11 +30,13 @@ A library's reason is the first that applies:
     When a library's runs differ in structure, it keeps the runs of the chemistry with the
     most spots and leaves the others out (issue #14: rice SRP438549 has 24-base multiome
     runs and runs whose 16-base barcode read is reverse-complemented, without the spacer);
- 7. genotype is not the reference (shared classifier, with study values from
-    data/scatac.yaml); 8. (treated samples are kept and recorded, issue #13);
- 9. within-study title rules and transgene words (classify.StudyTitles, transgene_flag);
-10. mixed instruments: reads after the first 200,000 come from another instrument family
+ 7. mixed instruments: reads after the first 200,000 come from another instrument family
     (measure/instruments.py), so the workflow's single barcode orientation is wrong for them.
+Genotype labels libraries and does not leave them out (classify.genotype_label, with study
+values from data/scatac.yaml): mutants, other accessions and genotypes nobody states are kept,
+and so are treated samples (issue #13). A reference sample whose within-study title rules
+(classify.StudyTitles), transgene words or alias suggest a mutant is labelled
+"uncertain (title suggests mutant)".
 """
 
 from __future__ import annotations
@@ -96,8 +98,8 @@ CONTROL_WORD = re.compile(r"(?<![a-z])(mock|control|untreated)(?![a-z])", re.I)
 QC_FIELDS = (
     "run", "study", "sample_id", "in_sheet", "reason_left_out", "experiments", "sra_runs",
     "biosample", "spots", "read_lengths", "chemistry", "strategy", "source", "instruments",
-    "genotype", "treatment", "tissue", "genotype_text", "treatment_text", "titles",
-    "submitted_files",
+    "genotype_class", "genotype_note", "genotype", "treatment", "tissue", "genotype_text",
+    "treatment_text", "titles", "submitted_files",
 )  # fmt: skip
 
 
@@ -117,6 +119,8 @@ class Library:
     reason: str = ""
     chemistry: str = ""
     sample: classify.SampleClass | None = None
+    genotype_class: str = ""
+    genotype_note: str = ""
     sample_id: str = ""
     probes: dict[str, instruments.RunInstruments] = field(default_factory=dict)
     dropped: dict[str, str] = field(default_factory=dict)  # run -> why it is left out
@@ -427,13 +431,6 @@ def classify_library(
     return classify.classify_sample(species, sample, lead.run_fields())
 
 
-def title_flag(flag: str) -> str:
-    """StudyTitles' flag, worded as a genotype reason."""
-    if not flag:
-        return ""
-    return f"genotype in titles: {flag.split(': ', 1)[1]}"
-
-
 def sample_ids(libraries: Sequence[Library]) -> None:
     """`<study>_<tissue>[_<time>][_<mock|control>][_rep<N>]` from the titles, with the
     experiment appended where that repeats within the study."""
@@ -499,11 +496,17 @@ def metadata(
             ""
             if library.chemistry
             else next((why for _, why in structures if why), "runs differ in read structure"),
-            "" if classify.is_reference(value) else f"genotype: {value.genotype}",
-            title_flag(study_titles.flag(lead.run_fields())) if study_titles else "",
-            classify.transgene_flag(lead.run_fields(), study_titles.wild_type)
+        )
+        library.genotype_class, library.genotype_note = classify.genotype_label(
+            value,
+            "",
+            (
+                study_titles.flag(lead.run_fields()),
+                classify.transgene_flag(lead.run_fields(), study_titles.wild_type),
+                classify.alias_flag(lead.run_fields(), study_titles.wild_type),
+            )
             if study_titles
-            else "",
+            else (),
         )
         library.reason = next((reason for reason in reasons if reason), "")
     sample_ids(libraries)
@@ -612,6 +615,8 @@ def sheet_rows(
                     "strategy": lead.strategy,
                     "source": lead.source,
                     "instruments": instruments.summary(probe) if probe else "NA",
+                    "genotype_class": library.genotype_class,
+                    "genotype_note": library.genotype_note,
                     "genotype": value.genotype if value else "",
                     "treatment": value.treatment if value else "",
                     "tissue": value.tissue if value else "",

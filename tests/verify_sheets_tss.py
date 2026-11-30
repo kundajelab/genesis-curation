@@ -270,7 +270,7 @@ def check_build() -> None:
             "DRR098888": "cap-less control",
             "DRR221901": "RNA-seq run",
             "SRR10030449": "study is RNA-seq",
-            "DRR095142": "genotype: mutant",
+            "DRR095142": "TSS signal not measured",  # a mutant, kept and labelled
             "SRR7772739": "TSS signal not measured",  # cold-treated, kept on metadata (#13)
             "SRR2102806": "few uniquely mapped",
             "SRR2097904": "no TSS signal",
@@ -279,6 +279,8 @@ def check_build() -> None:
         for accession, reason in expected.items():
             assert reason in reasons[accession], (accession, reasons[accession])
         assert all(reasons[r] for r in qc if r not in sheet.by_run)
+        assert qc["DRR095142"]["genotype_class"] == "mutant / transgenic", qc["DRR095142"]
+        assert qc["SRR10045003"]["genotype_class"] == "reference", qc["SRR10045003"]
         offline = Archive(root / "cache", offline=True)
         tss.build(AT, offline, root / "again", options, log=lambda _: None)
         assert (root / "again" / "tss-seq.tsv").read_text() == (

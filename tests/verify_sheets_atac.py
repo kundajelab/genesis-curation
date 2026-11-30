@@ -282,15 +282,15 @@ def check_build() -> None:
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
         kept = {"CRR145291", "CRR145292", "CRR145293", "SRR5748780", "SRR5748781"}
         kept |= {"SRR5748782", "SRR8742450", "SRR8742451"}
-        # SRP308654 (other Sorghum lines) was processed before, so its runs stay.
+        # Genotype labels runs: SRP308654 (other Sorghum lines) and an unstated genotype stay.
         kept |= {f"SRR138104{n}" for n in (44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59)}
+        kept |= {"SRR37075961"}
         assert set(sheet.by_run) == kept, reasons
         expected = {
             "CRR145290": "low FRiP in a full pipeline run (0.066)",
             "SRR8742452": "not bulk ATAC (title: Input)",
             "SRR27500249": "not bulk ATAC (title: sci-ATAC)",
             "SRR27704580": "not bulk ATAC (library_source GENOMIC SINGLE CELL)",
-            "SRR37075961": "genotype: not stated",
         }
         for accession, reason in expected.items():
             assert reasons[accession] == reason, (accession, reasons[accession])
@@ -301,6 +301,9 @@ def check_build() -> None:
         assert qc["SRR5748780"]["tss_enrichment"] == "2.79"
         assert qc["SRR13810444"]["processed_earlier"] == "SRP308654"
         assert qc["SRR13810444"]["genotype"] == "other accession / cultivar"
+        assert qc["SRR13810444"]["genotype_class"] == "other accession / cultivar"
+        assert qc["SRR37075961"]["genotype_class"] == "not stated"
+        assert qc["SRR5748780"]["genotype_class"] == "reference"
         writers.validate("atac-seq", sheet.rows)
         # A rebuild reads the cache only.
         offline = Archive(root / "cache", offline=True)
@@ -324,7 +327,7 @@ def check_build() -> None:
 
 
 def check_processed() -> None:
-    """Runs of studies the team processed before keep their place unless the run itself fails."""
+    """Studies the team processed before are recorded and follow the same quality floors."""
     earlier = run(study_accession="PRJNA394532", secondary_study_accession="SRP111984")
     assert processed.label("atac-seq", "Arabidopsis_thaliana", earlier) == "GSE101482"
     by_srp = run(study_accession="", secondary_study_accession="SRP308654")
@@ -335,9 +338,8 @@ def check_processed() -> None:
         "R", mapped_fraction="0.5", organelle_fraction="0.97", tss_enrichment="1.2"
     )
     assert atac.read_reason(weak).startswith("mostly organelle")
-    assert atac.read_reason(weak, earlier=True) == ""
     unmapped = checks.Metrics("R", mapped_fraction="0.001")
-    assert atac.read_reason(unmapped, earlier=True).startswith("few fragments")
+    assert atac.read_reason(unmapped).startswith("few fragments")
     rice = species.load("Oryza_sativa")
     indica = run(study_accession="PRJNA695000", tax_id="39946")
     assert tss.other_species(rice, indica) == ""

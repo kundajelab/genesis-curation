@@ -12,15 +12,17 @@ without taxonomy. Reasons are checked in this order; the first that applies is r
  3. no supported method (the run's own text names another assay such as RNA-seq or small RNA,
     or nothing names a TSS method); the method comes from the run's text, then the study title,
     then a CAGE library selection, then a per-study entry in `data/tss.yaml`;
- 4. genotype (sample attributes, alleles and mutants in titles, or a missing wild-type marker
-    that other titles of the study carry); 5. (treated samples are kept, issue #13);
- 6. a per-study exclusion in `data/tss.yaml`; 7. read files (files.py; the method's mates);
- 8. duplicate submission of another kept run (same first reads);
- 9. TSS signal of the first 20,000 reads at the chosen trim: at least 10,000 reads sampled,
+ 4. a per-study exclusion in `data/tss.yaml`; 5. read files (files.py; the method's mates);
+ 6. duplicate submission of another kept run (same first reads);
+ 7. TSS signal of the first 20,000 reads at the chosen trim: at least 10,000 reads sampled,
     at least 20% uniquely mapped, at least 30% of 5' ends within 100 bases of an annotated
     transcript start.
-Runs of studies the team processed before (data/processed.yaml) skip 4 and the 30% check of
-9, and the taxa listed there count as the species.
+Genotype labels runs and does not leave them out (genotype_label): mutants, other accessions
+and genotypes nobody states are kept, and so are treated samples (issue #13). A reference
+sample whose text names an allele or mutant, or lacks the wild-type marker other runs of the
+study carry, is labelled "uncertain (title suggests mutant)". Runs of studies the team
+processed before (data/processed.yaml) follow the same rules; the taxa listed there count as
+the species.
 trim_5p is the trim that puts the offset mode of 5' ends at 0 (-1 for cap-trapping methods,
 whose added G the workflow removes); adapter_3p is the most frequent known 3' adapter in the
 reads (TruSeq when none reaches 1%). See measure/tss.py.
@@ -170,6 +172,8 @@ class Candidate:
     reason: str = ""
     signal: Signal | None = None
     processed: str = ""  # the processed study's label (data/processed.yaml)
+    genotype_class: str = ""
+    genotype_note: str = ""
 
 
 def study_of(run: Run) -> str:
@@ -268,21 +272,22 @@ class StudyTitles:
     def genotype(self, text: str) -> str:
         mutant = classify.MUTANT.search(text)
         if mutant:
-            return f"genotype: mutant ({mutant.group(0)})"
+            return f"text names a mutant ({mutant.group(0)})"
         if self.study_wild_type and not self.wild_type.search(text):
-            return "genotype: no wild-type marker, which other runs of the study have"
+            return "no wild-type marker, which other runs of the study have"
         return ""
 
 
-def genotype_reason(species: Species, value: classify.SampleClass, text: str) -> str:
-    """The sample's genotype class, where a line derived from the reference genotype (such as
-    a cell line) counts as the reference and a genotype nobody states leaves the run out."""
+def genotype_label(
+    species: Species, value: classify.SampleClass, text: str, titles: StudyTitles
+) -> tuple[str, str]:
+    """The run's genotype label and note (classify.genotype_label), where a line derived from
+    the reference genotype (such as a cell line) counts as the reference."""
     line = species.reference_lines
-    if line and line.search(f"{value.genotype_text} | {text}"):
-        return ""
-    if value.genotype in ("mutant / transgenic", "other accession / cultivar", "not stated"):
-        return f"genotype: {value.genotype}"
-    return ""
+    found = line.search(f"{value.genotype_text} | {text}") if line else None
+    if found:
+        return "reference", f"line of the reference genotype ({found.group(0)})"
+    return classify.genotype_label(value, "", (titles.genotype(text),))
 
 
 def overrides(species: Species) -> dict[str, Any]:
@@ -394,12 +399,13 @@ def metadata(
                 f"{item.study}_{classify.tissue_label(value.tissue)}_{run['run_accession']}"
             )
             item.reads = tss_files(run, item.method, entry.get("tss_read"))
+            item.genotype_class, item.genotype_note = genotype_label(
+                species, value, text, titles[item.study]
+            )
             item.reason = next(
                 (
                     reason
                     for reason in (
-                        "" if item.processed else genotype_reason(species, value, text),
-                        "" if item.processed else titles[item.study].genotype(text),
                         entry.get("reason", "")
                         if not entry.get("runs") or run["run_accession"] in entry["runs"]
                         else "",
@@ -490,7 +496,7 @@ def signal_reason(item: Candidate) -> str:
         return f"too few reads sampled ({value.reads_sampled})"
     if value.unique_fraction < MIN_UNIQUE:
         return f"few uniquely mapped reads ({value.unique_fraction:.2f})"
-    if value.near < MIN_NEAR and not item.processed:
+    if value.near < MIN_NEAR:
         return f"no TSS signal (near_TSS_100 {value.near:.3f})"
     return ""
 
@@ -630,6 +636,8 @@ def sheet_rows(
                 "offset_mode": measured.offset_mode if measured else "NA",
                 "first_g": measured.first_g if measured else "NA",
                 "signal_source": measured.source if measured else "",
+                "genotype_class": item.genotype_class,
+                "genotype_note": item.genotype_note,
                 "genotype": value.genotype if value else "",
                 "treatment": value.treatment if value else "",
                 "tissue": value.tissue if value else "",

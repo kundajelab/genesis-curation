@@ -1,6 +1,7 @@
 # Curated per-run decisions that the rules cannot make, each with its evidence. A listed run
 # is left out with `reason` (checked right after the assay flags, so the reason is recorded
-# even when a later rule would also leave the run out).
+# even when a later rule would also leave the run out), except a reason "genotype: <class>
+# (...)", which keeps the run and sets its genotype label (classify.genotype_label).
 rna-seq:
   Arabidopsis_thaliana:
     - study: PRJNA1442195
@@ -193,7 +194,7 @@ rna-seq:
       why: 'aliases rd26ko-1, rd26ko-2, rd26ko-3, rd26ko-4 and 4 more next to wild-type aliases col-1; col-2; col-3. Reviewed with the model and checked against ENA (2026-11-24).'
     - study: PRJNA271927
       runs: [SRR1773569, SRR1773570, SRR1773571, SRR1773572, SRR1773573, SRR1773574, SRR1773575, SRR1773576, SRR1773577, SRR1773578, SRR1773579, SRR1773580, SRR1773581, SRR1773582, SRR1773583, SRR1773584, SRR1773585]
-      reason: "genotype: Col-0/Ped-0 heterograft (BioSample ecotype Col-0/Ped-0)"
+      reason: "genotype: other accession / cultivar (Col-0/Ped-0 heterograft, BioSample ecotype Col-0/Ped-0)"
       why: 'aliases FN_flower, FN_root, FN_rosette, FN_stemLower and 5 more next to wild-type aliases Col-FN-root; Col-FN-shoot; Col-N-root. Reviewed with the model and checked against ENA (2026-11-24).'
     - study: PRJNA289431
       runs: [SRR2097138, SRR2097140, SRR2097143, SRR2097146]
@@ -491,7 +492,7 @@ rna-seq:
       why: 'quoted metadata: "5P sequencing analysis of Col0 (WT) and ctu2 mutant". Model audit of gold v3 (2026-11-24).'
     - study: PRJNA264397
       runs: [SRR1617522, SRR1617523, SRR1617524, SRR1617525, SRR1617526, SRR1617527]
-      reason: "genotype: hybrid Col x C24"
+      reason: "genotype: other accession / cultivar (hybrid Col x C24)"
       why: 'quoted metadata: "Col/C24". Model audit of gold v3 (2026-11-24).'
     - study: PRJNA369327
       runs: [SRR5219248, SRR5219249, SRR5219250, SRR5219251, SRR5219252, SRR5219253]
@@ -587,7 +588,7 @@ rna-seq:
       why: 'quoted metadata: "TAIL-seq libraries were prepared according to Chang et al., 2014 (PMID 24582499).". Model audit of gold v3 (2026-11-24).'
     - study: PRJNA392252
       runs: [SRR5763529, SRR5763530]
-      reason: "genotype: hybrid Col-0 x Ak-1"
+      reason: "genotype: other accession / cultivar (hybrid Col-0 x Ak-1)"
       why: 'quoted metadata: "Col-0×Ak-1 rep1". Model audit of gold v3 (2026-11-24).'
     - study: PRJNA494398
       runs: [SRR7954866, SRR7954867]
@@ -724,7 +725,7 @@ rna-seq:
       why: 'quoted metadata: "WCLOE3". Model audit of gold v4 (2026-11-25).'
     - study: PRJNA358016
       runs: [SRR5120187, SRR5120188, SRR5120189, SRR5120190, SRR5120191, SRR5120192]
-      reason: "genotype: hybrid Col-0 x C24 triploid"
+      reason: "genotype: other accession / cultivar (hybrid Col-0 x C24 triploid)"
       why: 'quoted metadata: "C24/Col-0". Model audit of gold v4 (2026-11-25).'
     - study: PRJNA388005
       runs: [SRR5610318, SRR5610319, SRR5610320, SRR5610321, SRR5610322, SRR5610323]
@@ -851,7 +852,7 @@ rna-seq:
   Sorghum_bicolor:
     - study: PRJNA302593
       runs: [SRR2924917, SRR2924918]
-      reason: "genotype: hybrid BTx623 x Y49"
+      reason: "genotype: other accession / cultivar (hybrid BTx623 x Y49)"
       why: >-
         BioSample cultivar BTx623_Y49 and experiment titles "Sorghum hybrid BTx623*Y49
         endosperm" (reciprocal crosses); the study's BTx623 runs stay. Found by the model

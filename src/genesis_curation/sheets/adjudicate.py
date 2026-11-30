@@ -350,6 +350,8 @@ def recorded_decisions(path: Path) -> dict[str, tuple[str, str, str]]:
 class Reviewed(Protocol):
     reason: str
     adjudication: tuple[str, str] | None
+    genotype_class: str
+    genotype_note: str
 
 
 def decide(item: Reviewed, decision: str, reason: str, kind: str, counts: Counter[str]) -> None:
@@ -359,6 +361,12 @@ def decide(item: Reviewed, decision: str, reason: str, kind: str, counts: Counte
     counts[f"{'leave' if item.reason else 'keep'}->{decision}"] += 1
     if decision == "keep" and item.reason:
         item.reason = ""
+    elif decision == "leave" and kind == "genotype" and hasattr(item, "genotype_class"):
+        # Genotype labels runs and does not leave them out (classify.genotype_label).
+        item.genotype_class, item.genotype_note = (
+            "mutant / transgenic",
+            f"metadata review: {reason}",
+        )
     elif decision == "leave" and not item.reason:
         # Only the class goes in the reason, so scoring classifies it reliably; the model's
         # explanation is in the adjudication column.
