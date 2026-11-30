@@ -80,9 +80,8 @@ genesis sheets build --workflow atac-seq --species Sorghum_bicolor --out sb-atac
 genesis sheets build --workflow tss-seq --species Arabidopsis_thaliana --out at-tss \
     --extra-runs tss-tab.tsv --references REFS --star STAR
 
-# DAP-seq, leaving out studies that a repository sheet already covers
-genesis sheets build --workflow dap-seq --species Arabidopsis_thaliana --out at-dap \
-    --skip-runs-in repository-dap-seq.tsv
+# DAP-seq; --skip-runs-in SHEET leaves out the studies another sheet already covers
+genesis sheets build --workflow dap-seq --species Arabidopsis_thaliana --out at-dap
 
 # scATAC from reads
 genesis sheets build --workflow scatac-reads --species Sorghum_bicolor --out sb-scatac \
@@ -97,6 +96,14 @@ Useful options for every workflow:
 - `--threads N`: threads for read measurement.
 
 Run `genesis sheets build --help` for the full list.
+
+**Studies processed before.** `data/processed.yaml` lists the studies the Genesis team
+processed before this curation (the metadata sheet's ATAC, TSS and DAP-seq tabs, and the
+former repository DAP-seq sheets), so that the curated sheets hold everything to run. Their
+runs skip the sample rules (genotype, title rules, curated exceptions) and the quality floors
+(ATAC TSS enrichment and organelle share, TSS near-start share, DAP 1M reads); a run with no usable files, an unsupported layout, a control
+or another assay, or reads that barely map is still left out. The runs-qc column
+`processed_earlier` names the study.
 
 ## Metadata review with a model (RNA-seq, optional)
 
@@ -203,9 +210,8 @@ genesis sheets campaign --species Sorghum_bicolor --out sb-all --gold-dir gold \
 
 It writes `OUT/<workflow>/` (the build's three files and `score.json`) and `OUT/campaign.json`,
 and exits non-zero if any workflow fails. `--workflows` picks a subset, and `--atac-extra-runs`,
-`--tss-extra-runs`, `--scatac-extra-runs` and `--dap-skip-runs-in` pass through to those builds. With `--gold-dir`, DAP-seq skips the
-studies of the former repository sheets that `gold-fetch` downloads (listed in `gold.yaml`). For a species without gold, such as
-rice, it only builds.
+`--tss-extra-runs`, `--scatac-extra-runs` and `--dap-skip-runs-in` pass through to those builds.
+For a species without gold it only builds.
 
 The app's **Sample sheets** page runs the same campaign as a background job: choose a species
 and workflows, then download each sheet, runs-qc table and score. The app keeps the archive

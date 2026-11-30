@@ -16,7 +16,7 @@ from urllib.error import HTTPError
 
 from helpers import rejects
 
-from genesis_curation.sheets import atac, classify, files, species, writers
+from genesis_curation.sheets import atac, classify, files, processed, species, tss, writers
 from genesis_curation.sheets.archives import Archive, Sample
 from genesis_curation.sheets.measure import atac as checks
 from genesis_curation.sheets.tables import load_runs_qc, load_sheet
@@ -282,13 +282,14 @@ def check_build() -> None:
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
         kept = {"CRR145291", "CRR145292", "CRR145293", "SRR5748780", "SRR5748781"}
         kept |= {"SRR5748782", "SRR8742450", "SRR8742451"}
+        # SRP308654 (other Sorghum lines) was processed before, so its runs stay.
+        kept |= {f"SRR138104{n}" for n in (44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59)}
         assert set(sheet.by_run) == kept, reasons
         expected = {
             "CRR145290": "low FRiP in a full pipeline run (0.066)",
             "SRR8742452": "not bulk ATAC (title: Input)",
             "SRR27500249": "not bulk ATAC (title: sci-ATAC)",
             "SRR27704580": "not bulk ATAC (library_source GENOMIC SINGLE CELL)",
-            "SRR13810444": "genotype: other accession / cultivar",
             "SRR37075961": "genotype: not stated",
         }
         for accession, reason in expected.items():
@@ -298,6 +299,8 @@ def check_build() -> None:
         assert row["sample_id"] == "CRA002789_leaf_CRR145291"
         assert row["reference_genes"] == "Sbicolor_730_v5.1_PtMt.genes.bed"
         assert qc["SRR5748780"]["tss_enrichment"] == "2.79"
+        assert qc["SRR13810444"]["processed_earlier"] == "SRP308654"
+        assert qc["SRR13810444"]["genotype"] == "other accession / cultivar"
         writers.validate("atac-seq", sheet.rows)
         # A rebuild reads the cache only.
         offline = Archive(root / "cache", offline=True)
@@ -320,7 +323,32 @@ def check_build() -> None:
     print("PASS offline Sorghum build: ENA, tab and GSA runs, reused metrics, one reason each")
 
 
+def check_processed() -> None:
+    """Runs of studies the team processed before keep their place unless the run itself fails."""
+    earlier = run(study_accession="PRJNA394532", secondary_study_accession="SRP111984")
+    assert processed.label("atac-seq", "Arabidopsis_thaliana", earlier) == "GSE101482"
+    by_srp = run(study_accession="", secondary_study_accession="SRP308654")
+    assert processed.label("atac-seq", "Sorghum_bicolor", by_srp) == "SRP308654"
+    assert processed.label("atac-seq", "Arabidopsis_thaliana", run()) == ""
+    assert processed.label("dap-seq", "Sorghum_bicolor", run(study_accession="PRJNA1177471"))
+    weak = checks.Metrics(
+        "R", mapped_fraction="0.5", organelle_fraction="0.97", tss_enrichment="1.2"
+    )
+    assert atac.read_reason(weak).startswith("mostly organelle")
+    assert atac.read_reason(weak, earlier=True) == ""
+    unmapped = checks.Metrics("R", mapped_fraction="0.001")
+    assert atac.read_reason(unmapped, earlier=True).startswith("few fragments")
+    rice = species.load("Oryza_sativa")
+    indica = run(study_accession="PRJNA695000", tax_id="39946")
+    assert tss.other_species(rice, indica) == ""
+    assert tss.other_species(rice, run(tax_id="39946")) == "other species (taxon 39946)"
+    item = atac.Candidate(run(tax_id="39946"), "ena")
+    assert atac.other_taxon(rice, item)
+    print("PASS processed studies: listed by any study accession; only run problems leave them out")
+
+
 def main() -> None:
+    check_processed()
     check_assays()
     check_files()
     check_metrics()

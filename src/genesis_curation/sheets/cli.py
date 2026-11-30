@@ -37,7 +37,7 @@ def fetch(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     manifest = yaml.safe_load(args.manifest.read_text())
     base = manifest["base_url"].rstrip("/")
     fetched, kept = [], []
-    for entry in manifest["gold"] + manifest.get("repository_sheets", []):
+    for entry in manifest["gold"]:
         for kind in ("sheet", "runs_qc"):
             if kind not in entry:
                 continue
@@ -249,12 +249,7 @@ def run_campaign(
         if args.gold_dir
         else {}
     )
-    # Without --dap-skip-runs-in, skip the repository DAP sheets fetched with the gold.
-    skip_runs_in = args.dap_skip_runs_in or [
-        args.gold_dir / entry["sheet"]
-        for entry in (gold_entries(args.manifest, "repository_sheets") if args.gold_dir else [])
-        if entry["species"] == args.species and entry["workflow"] == "dap-seq"
-    ]
+    skip_runs_in = args.dap_skip_runs_in
     cache = args.cache or args.out / "cache"
     results: dict[str, Any] = {}
     failed = 0
@@ -453,8 +448,7 @@ def configure(parser: argparse.ArgumentParser) -> None:
         type=Path,
         action="append",
         default=[],
-        help="dap-seq: leave out studies in this sheet; repeatable. Default with --gold-dir: "
-        "the repository sheets listed in the manifest",
+        help="dap-seq: leave out studies in this sheet; repeatable",
     )
     campaign.add_argument(
         "--manifest", type=Path, default=EVALS / "gold.yaml", help="Default: evals/gold.yaml"

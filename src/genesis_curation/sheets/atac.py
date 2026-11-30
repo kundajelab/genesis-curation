@@ -17,6 +17,8 @@ Reasons are checked in this order; the first that applies is recorded:
  9. reads (measure/atac.py, first 200,000 pairs mapped with chromap): not measured, mapped
     fraction under 0.05, organelle fraction over 0.95, or TSS enrichment under 1.5 (genomic
     DNA and input controls score 0.97-1.16).
+Runs of studies the team processed before (data/processed.yaml) skip 5, 7 and 8 and the
+organelle and TSS enrichment checks of 9.
 """
 
 from __future__ import annotations
@@ -33,7 +35,7 @@ from typing import Any
 
 import yaml
 
-from . import classify, files, writers
+from . import classify, files, processed, writers
 from .archives import Archive, Run, Sample
 from .measure import atac as checks
 from .species import DATA, Species
@@ -80,6 +82,7 @@ class Candidate:
     reads: files.ReadFiles = field(default_factory=files.ReadFiles)
     reason: str = ""
     metrics: checks.Metrics | None = None
+    processed: str = ""  # the processed study's label (data/processed.yaml)
 
 
 def exceptions(species: Species) -> dict[str, str]:
@@ -166,9 +169,8 @@ def first_reason(*reasons: str) -> str:
 
 def basic_reason(species: Species, item: Candidate) -> str:
     run = item.run
-    taxon = run.get("tax_id", "")
-    if taxon and not species.has_taxon(taxon):
-        return f"other species (taxon {taxon})"
+    if other_taxon(species, item):
+        return f"other species (taxon {run.get('tax_id', '')})"
     if run.get("instrument_platform") not in classify.SHORT_READ:
         return f"not short-read ({run.get('instrument_platform') or 'platform not stated'})"
     if not run.get("sample_accession"):
@@ -179,12 +181,19 @@ def basic_reason(species: Species, item: Candidate) -> str:
     return "single-end" if item.reads.layout == "single" else ""
 
 
+def other_taxon(species: Species, item: Candidate) -> bool:
+    entry = processed.study(WORKFLOW, species.folder, item.run)
+    taxon = item.run.get("tax_id", "")
+    return bool(taxon) and not species.has_taxon(taxon) and not (entry and taxon in entry.taxa)
+
+
 def metadata(
     species: Species, archive: Archive, extra: Path | None, log: Callable[[str], None]
 ) -> list[Candidate]:
     """Every candidate run with its metadata reason ('' when kept so far)."""
     candidates, gsa_samples = gather(species, archive, extra, log)
     for item in candidates:
+        item.processed = processed.label(WORKFLOW, species.folder, item.run)
         item.reason = basic_reason(species, item)
     wanted = {
         item.run["sample_accession"]
@@ -246,6 +255,9 @@ def metadata(
         item.sample_id = f"{study}_{classify.tissue_label(value.tissue)}_{run['run_accession']}"
         if item.reason:
             continue
+        if item.processed:
+            item.reason = classify.atac_assay_flag(run, sample.title)
+            continue
         item.reason = first_reason(
             classify.atac_assay_flag(run, sample.title),
             "" if classify.is_reference(value) else f"genotype: {value.genotype}",
@@ -255,7 +267,8 @@ def metadata(
     return candidates
 
 
-def read_reason(metrics: checks.Metrics | None) -> str:
+def read_reason(metrics: checks.Metrics | None, earlier: bool = False) -> str:
+    """Why the reads leave a run out; a run processed earlier only needs to map."""
     if metrics is None:
         return "not measured"
     if metrics.failed:
@@ -265,6 +278,8 @@ def read_reason(metrics: checks.Metrics | None) -> str:
     tss = checks.number(metrics.tss_enrichment)
     if mapped is None or mapped < MIN_MAPPED:
         return f"few fragments (mapped fraction {metrics.mapped_fraction})"
+    if earlier:
+        return ""
     if organelle is not None and organelle > MAX_ORGANELLE:
         return f"mostly organelle reads ({metrics.organelle_fraction})"
     if tss is None or tss < MIN_TSS:
@@ -327,7 +342,7 @@ def build(
     for item in candidates:
         item.metrics = found.get(item.run["run_accession"])
     for item in kept:
-        item.reason = read_reason(item.metrics)
+        item.reason = read_reason(item.metrics, earlier=bool(item.processed))
 
     rows, qc = sheet_rows(species, candidates)
     # Runs-qc first: when no run is kept, the sheet is refused but the reasons are written.
@@ -378,6 +393,7 @@ def sheet_rows(
                 "in_sheet": "no" if item.reason else "yes",
                 "reason_left_out": item.reason,
                 "source": item.source,
+                "processed_earlier": item.processed,
                 "sample": run.get("sample_accession", ""),
                 "read_count": run.get("read_count", ""),
                 "ena_layout": run.get("library_layout", ""),

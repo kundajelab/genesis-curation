@@ -336,7 +336,21 @@ def check_tab_runs() -> None:
     print("PASS sheet-tab runs: one accession kind per ENA batch, reasons for unserved runs")
 
 
+def check_tss_read() -> None:
+    base = "ftp.sra.ebi.ac.uk/vol1/fastq/SRR135/062/SRR13552962/SRR13552962"
+    run = {
+        "run_accession": "SRR13552962",
+        "library_layout": "PAIRED",
+        "fastq_ftp": f"{base}_1.fastq.gz;{base}_2.fastq.gz",
+        "fastq_bytes": "5000000;5000000",
+    }
+    assert tss.tss_files(run, "RAMPAGE").read1.endswith("_2.fastq.gz")
+    assert tss.tss_files(run, "RAMPAGE", tss_read=1).read1.endswith("_1.fastq.gz")
+    assert tss.tss_files(run, "nAnT-iCAGE").read1.endswith("_1.fastq.gz")
+
+
 def main() -> None:
+    check_tss_read()
     check_methods()
     check_read_structure()
     check_offsets()

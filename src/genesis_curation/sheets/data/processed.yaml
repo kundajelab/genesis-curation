@@ -1,0 +1,46 @@
+# Studies the Genesis team processed before this curation: the ATAC, TSS and DAP-seq tabs of
+# the Genesis metadata sheet, and the DAP-seq sheets that were in the genesis-preprocessing
+# repository. Their runs stay in the curated sheets even when the sample alone would leave
+# them out (another genotype or cultivar, a mutant, a genotype nobody states, a within-study
+# title rule, a curated exception) or a quality floor would (ATAC TSS enrichment or organelle
+# share, TSS near-start share, DAP-seq under 1M reads), so the curated sheets hold everything
+# to run. Problems with the run itself still leave it out: no usable read files, a layout the
+# workflow cannot run, a control or another assay, reads that barely map (ATAC) or too few
+# sampled reads (TSS), DNA of another species or a missing control (DAP).
+#
+# workflow -> species -> study accession (ENA project, SRA study or GSA CRA, any of them) ->
+# a label: where the study was processed. `taxa` adds taxa of the same species that the
+# species entry leaves out (rice indica, 39946).
+atac-seq:
+  Arabidopsis_thaliana:
+    PRJNA394532: {label: GSE101482}
+    PRJNA527732: {label: GSE128434}
+    PRJNA788402: {label: GSE190753}
+    PRJNA1226525: {label: GSE290177}
+    PRJEB38923: {label: PRJEB38923}
+    CRA002609: {label: PRJCA002620}
+    CRA011485: {label: PRJCA017278}
+  Oryza_sativa:
+    PRJNA394532: {label: GSE101482}
+    PRJNA527732: {label: GSE128434}
+    PRJNA528488: {label: GSE128680}
+    PRJNA883989: {label: GSE214132}
+    PRJNA1294360: {label: GSE303225}
+    PRJNA714935: {label: PRJNA714935}
+    PRJNA751145: {label: PRJNA751145}
+    PRJNA940508: {label: PRJNA940508}
+    SRP308654: {label: SRP308654}
+  Sorghum_bicolor:
+    PRJNA527732: {label: GSE128434}
+    SRP308654: {label: SRP308654}
+tss-seq:
+  Arabidopsis_thaliana:
+    PRJNA562289: {label: GSE136356}
+  Oryza_sativa:
+    PRJNA695000: {label: SRP303369, taxa: [39946]}
+dap-seq:
+  Arabidopsis_thaliana:
+    PRJNA257556: {label: GSE60141}
+    PRJNA1177481: {label: PRJNA1177481}
+  Sorghum_bicolor:
+    PRJNA1177471: {label: PRJNA1177471}

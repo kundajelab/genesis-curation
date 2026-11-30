@@ -19,6 +19,8 @@ without taxonomy. Reasons are checked in this order; the first that applies is r
  9. TSS signal of the first 20,000 reads at the chosen trim: at least 10,000 reads sampled,
     at least 20% uniquely mapped, at least 30% of 5' ends within 100 bases of an annotated
     transcript start.
+Runs of studies the team processed before (data/processed.yaml) skip 4 and the 30% check of
+9, and the taxa listed there count as the species.
 trim_5p is the trim that puts the offset mode of 5' ends at 0 (-1 for cap-trapping methods,
 whose added G the workflow removes); adapter_3p is the most frequent known 3' adapter in the
 reads (TruSeq when none reaches 1%). See measure/tss.py.
@@ -38,7 +40,7 @@ from typing import Any
 
 import yaml
 
-from . import classify, files, writers
+from . import classify, files, processed, writers
 from .archives import RUN_FIELDS, Archive, Run, Sample
 from .measure import duplicates
 from .measure import tss as signal
@@ -167,6 +169,7 @@ class Candidate:
     reads: files.ReadFiles = field(default_factory=files.ReadFiles)
     reason: str = ""
     signal: Signal | None = None
+    processed: str = ""  # the processed study's label (data/processed.yaml)
 
 
 def study_of(run: Run) -> str:
@@ -334,6 +337,9 @@ def tab_runs(
 
 def other_species(species: Species, run: Run) -> str:
     taxon = run.get("tax_id", "")
+    entry = processed.study(WORKFLOW, species.folder, run)
+    if entry and taxon in entry.taxa:
+        return ""
     return f"other species (taxon {taxon})" if taxon and not species.has_taxon(taxon) else ""
 
 
@@ -354,7 +360,9 @@ def metadata(
     table = overrides(species)
     candidates = []
     for run in runs:
-        item = Candidate(run, study_of(run))
+        item = Candidate(
+            run, study_of(run), processed=processed.label(WORKFLOW, species.folder, run)
+        )
         item.reason = (
             absent.get(run["run_accession"], "") or other_species(species, run) or usable(run)
         )
@@ -385,13 +393,13 @@ def metadata(
             item.sample_id = (
                 f"{item.study}_{classify.tissue_label(value.tissue)}_{run['run_accession']}"
             )
-            item.reads = tss_files(run, item.method)
+            item.reads = tss_files(run, item.method, entry.get("tss_read"))
             item.reason = next(
                 (
                     reason
                     for reason in (
-                        genotype_reason(species, value, text),
-                        titles[item.study].genotype(text),
+                        "" if item.processed else genotype_reason(species, value, text),
+                        "" if item.processed else titles[item.study].genotype(text),
                         entry.get("reason", "")
                         if not entry.get("runs") or run["run_accession"] in entry["runs"]
                         else "",
@@ -404,9 +412,9 @@ def metadata(
     return candidates
 
 
-def tss_files(run: Run, method: str) -> files.ReadFiles:
-    """The file whose reads start at the TSS: read 1, RAMPAGE's read 2, both mates for
-    Smar2C2."""
+def tss_files(run: Run, method: str, tss_read: int | None = None) -> files.ReadFiles:
+    """The file whose reads start at the TSS: read 1, RAMPAGE's read 2 (or read 1 where
+    data/tss.yaml says so), both mates for Smar2C2."""
     reads = files.resolve(run)
     if reads.reason:
         return reads
@@ -415,7 +423,7 @@ def tss_files(run: Run, method: str) -> files.ReadFiles:
     if method == "RAMPAGE":
         if reads.read2 == "-":
             return files.ReadFiles(reason="RAMPAGE run without read 2")
-        return files.ReadFiles(reads.read2)
+        return files.ReadFiles(reads.read1 if tss_read == 1 else reads.read2)
     return files.ReadFiles(reads.read1)
 
 
@@ -482,7 +490,7 @@ def signal_reason(item: Candidate) -> str:
         return f"too few reads sampled ({value.reads_sampled})"
     if value.unique_fraction < MIN_UNIQUE:
         return f"few uniquely mapped reads ({value.unique_fraction:.2f})"
-    if value.near < MIN_NEAR:
+    if value.near < MIN_NEAR and not item.processed:
         return f"no TSS signal (near_TSS_100 {value.near:.3f})"
     return ""
 
@@ -601,6 +609,7 @@ def sheet_rows(
                 "sample_id": item.sample_id,
                 "in_sheet": "no" if item.reason else "yes",
                 "reason_left_out": item.reason,
+                "processed_earlier": item.processed,
                 "sample": run.get("sample_accession", ""),
                 "read_count": run.get("read_count", ""),
                 "ena_layout": run.get("library_layout", ""),

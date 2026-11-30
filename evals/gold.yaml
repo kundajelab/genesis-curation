@@ -12,21 +12,21 @@ gold:
   - species: Arabidopsis_thaliana
     workflow: atac-seq
     sheet: Arabidopsis_thaliana/atac-seq-curated.tsv
-    sheet_sha256: 07e8d1c7f3ac9d4b7ce335c34f98108f1100b3c22a849bf07c11267f87d9c637
+    sheet_sha256: d15e2e1e1f536c9943b6357f23d7a583f3475c6777b19bf8c17f831b9b516487
     runs_qc: Arabidopsis_thaliana/atac-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 7bd2985466206eb1d3238745adb554ec0dd042510a2e0e9c000e25ef1cb823fb
+    runs_qc_sha256: 064ecd5045c6f533a92a9de1223ef67e835e1dca6da7534dc301dc9b88df29ad
   - species: Arabidopsis_thaliana
     workflow: dap-seq
     sheet: Arabidopsis_thaliana/dap-seq-curated.tsv
-    sheet_sha256: d5c6805ef78da093bc952139ae1cda80ae3d24caeed88cfa9f5a0bba71df6ded
+    sheet_sha256: 71936e4060555242e16f529e00f8f953e77a8d24bb4c0de45cdb47978168511a
     runs_qc: Arabidopsis_thaliana/dap-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 73f302b0e041bfdbf2c1c6e723d4a07148bb25af2ed7e41f6a295d6506860e1c
+    runs_qc_sha256: 0b69e04c9a2a5ebaf8b45de53fd320897f2ce13c7a1d2d15b898e47c62ca5853
   - species: Arabidopsis_thaliana
     workflow: tss-seq
     sheet: Arabidopsis_thaliana/tss-seq-curated.tsv
-    sheet_sha256: 9bc05b1db1a042d4841a06d1b8d4bd56a8d69f85411a0b170951c24bd9579a31
+    sheet_sha256: 95da5cee6af938058e75cfc8a2c40e0a54005d2e0fdec699b060e2205c04c592
     runs_qc: Arabidopsis_thaliana/tss-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 3c249a1c118a40fb9c040e2d0de1eeb79a80d9ee2ba74f97b2a7783607740962
+    runs_qc_sha256: b205765447588c21f140a82b0ad73f407f142e8615d9c822010965bc4bdcc24f
   - species: Arabidopsis_thaliana
     workflow: scatac-reads
     sheet: Arabidopsis_thaliana/scatac-reads-curated.tsv
@@ -42,15 +42,15 @@ gold:
   - species: Sorghum_bicolor
     workflow: atac-seq
     sheet: Sorghum_bicolor/atac-seq-curated.tsv
-    sheet_sha256: 9377ced437badaf42ef88eae5efde66867fdc21114e5f391a3ff5b5646899041
+    sheet_sha256: c254c6456cb3719922e6d25efd5ccc9a01d586286e699bded4bef58eab2c1adc
     runs_qc: Sorghum_bicolor/atac-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 7e95ac384be1bc581339f6e34d10b2667bb7a07d8804c12ecd3e975b6eb7f08e
+    runs_qc_sha256: 7e684d4cc011f93d776ec10e17349caf60e4b67ecd2643175eae1fc11168132b
   - species: Sorghum_bicolor
     workflow: dap-seq
     sheet: Sorghum_bicolor/dap-seq-curated.tsv
-    sheet_sha256: 67ebd9b28cde4867296d72bd21f8e3d4e5331720d983857e7ac1044310136cc2
+    sheet_sha256: 9d9e464a9e0c6729b40193d42dbc5ae7c73c5fa8638f60576b56fc0de419434c
     runs_qc: Sorghum_bicolor/dap-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 1ccdff93b23aa5e3a5f77fab79937b069ee3a1b62420fe5f4e3a5680cd3a82b0
+    runs_qc_sha256: 2d010f9555670e438afd232e43490d2c1db8bfc1c33e47488d9b64ec0a5e51b1
   - species: Sorghum_bicolor
     workflow: scatac-reads
     sheet: Sorghum_bicolor/scatac-reads-curated.tsv
@@ -72,9 +72,9 @@ gold:
   - species: Oryza_sativa
     workflow: atac-seq
     sheet: Oryza_sativa/atac-seq-curated.tsv
-    sheet_sha256: d610980029e60f35c605475e83c2123eba6cf4db133c8ea79da4eedba9f59f2d
+    sheet_sha256: 921020765ab8a8acff3a8549767557dfd4cf9fc6ad7c3d959c3aaea6368c4016
     runs_qc: Oryza_sativa/atac-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 26b7de9ef24e0cef98569b13ced55c53da8283b919e575a3f94b02cd7a6feca0
+    runs_qc_sha256: 26302575235027c87fb323f3be59b1658c45832c1906c84ffc86719391cd79a5
   - species: Oryza_sativa
     workflow: dap-seq
     sheet: Oryza_sativa/dap-seq-curated.tsv
@@ -84,27 +84,12 @@ gold:
   - species: Oryza_sativa
     workflow: tss-seq
     sheet: Oryza_sativa/tss-seq-curated.tsv
-    sheet_sha256: 50d7f7d0d821c759c9004e8e0e583d7369244837fb61691f28e28a7dc0f3cdaf
+    sheet_sha256: a1553670a5fecc86c2c6a1f20f2347fdb12bb42860848198c82140c2402c53c1
     runs_qc: Oryza_sativa/tss-seq-curated.runs-qc.tsv
-    runs_qc_sha256: b4a7360bad20981bed7e6bf5577cd42d5bad4c8e6df902d565fd01c49d763951
+    runs_qc_sha256: ebbb77f0b0df87b296cb4adfce7f3062eb343b8e1cf04f6aab9c568daa46bb84
   - species: Oryza_sativa
     workflow: scatac-reads
     sheet: Oryza_sativa/scatac-reads-curated.tsv
     sheet_sha256: 72b85fe97eb6f94595561fc05f06d13b578cf13ff58fd2f1d6c4da5c0bcb72ca
     runs_qc: Oryza_sativa/scatac-reads-curated.runs-qc.tsv
     runs_qc_sha256: c93302ca43d5c205ab78f826aa1ef3cec64fae95ceb8af1e3ee8b5a546c6725b
-# DAP-seq sheets that were in the genesis-preprocessing repository. The curated DAP sheets leave
-# their studies out, so `campaign` skips them too (as --dap-skip-runs-in would).
-repository_sheets:
-  - species: Arabidopsis_thaliana
-    workflow: dap-seq
-    sheet: Arabidopsis_thaliana/dap-seq-GSE60141.tsv
-    sheet_sha256: aa559f4b5089353bf2be610478f317eeaaa093411be6ab69990e8299fae9ae74
-  - species: Arabidopsis_thaliana
-    workflow: dap-seq
-    sheet: Arabidopsis_thaliana/dap-seq-PRJNA1177481.tsv
-    sheet_sha256: cf1b974b670eae1bfebf5aafe8a24d9dd37510e753c7cefea79a6462315a1a2e
-  - species: Sorghum_bicolor
-    workflow: dap-seq
-    sheet: Sorghum_bicolor/dap-seq-PRJNA1177471.tsv
-    sheet_sha256: 927362cb13896afe8c2aaf9fdcdca0f13d3cdede6a71568dfdb6c3fa16bf7223

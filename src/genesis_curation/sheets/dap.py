@@ -15,6 +15,8 @@ applies:
  8. read files (files.py), libraries under 1M reads;
  9. no control in the study, its control is not usable, or a control nobody uses;
 10. the first 100 reads differ in length (reads trimmed before upload; probes.py).
+Studies the team processed before (data/processed.yaml) skip the genotype check of 4 and the
+1M-read floor of 8: their libraries were run against the reference genome before.
 Libraries are paired with controls by pairing.py.
 """
 
@@ -31,7 +33,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from ..web.mining_sources import ENA as PORTAL
-from . import files, pairing, probes, writers
+from . import files, pairing, probes, processed, writers
 from .archives import RUN_FIELDS, Archive, Run, parse_tsv
 from .pairing import Library, StudyRule, Unit
 from .species import Species
@@ -87,6 +89,7 @@ class Candidate:
     reads: files.ReadFiles = field(default_factory=files.ReadFiles)
     lengths: str = ""
     note: str = ""
+    processed: str = ""  # the processed study's label (data/processed.yaml)
 
     @property
     def accession(self) -> str:
@@ -228,7 +231,9 @@ def build(
             bait = next((b.reason for b in catalog.bait_exclusions if b.match.search(text)), "")
             other_taxon = bool(run.get("tax_id")) and not species.has_taxon(run["tax_id"])
             dna = short(genotype(species, rule, run))
+            item.processed = processed.label(WORKFLOW, species.folder, run)
             other_genotype = dna not in (species.reference_genotype, "unknown")
+            other_genotype = other_genotype and not item.processed
             item.reason = next(
                 (
                     reason
@@ -339,7 +344,7 @@ def choose_libraries(
         item.reads = reads
         count = int(item.run.get("read_count") or 0)
         item.fixed = reads.reason or (
-            f"too few reads ({count:,})" if count < MIN_LIBRARY_READS else ""
+            f"too few reads ({count:,})" if count < MIN_LIBRARY_READS and not item.processed else ""
         )
         template = rule.sample_id if study else "{label}"
         item.sample_id = pairing.clean(
@@ -463,6 +468,7 @@ def runs_qc(candidates: Iterable[Candidate]) -> list[dict[str, str]]:
                 "sample_id": "" if item.reason else item.sample_id,
                 "in_sheet": "no" if item.reason else "yes",
                 "reason_left_out": item.reason,
+                "processed_earlier": item.processed,
                 "role": unit.role if unit else "",
                 "label": unit.label if unit else "",
                 "control": unit.control if unit and unit.role == "treatment" else "",

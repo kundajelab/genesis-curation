@@ -81,3 +81,10 @@ One row per scored candidate (`genesis sheets score --history evals/HISTORY.md`)
 | 2026-11-26 | Oryza_sativa | atac-seq | 42 ATAC and 4 TSS runs measured; rice gold v2 | 1.0 | 1.0 | 1.0 | 0/0 |
 | 2026-11-26 | Oryza_sativa | tss-seq | 42 ATAC and 4 TSS runs measured; rice gold v2 | 1.0 | 1.0 | 1.0 | 0/0 |
 | 2026-11-27 | Sorghum_bicolor | tss-seq | SRP360924 Smar2C2 sheet replaced by a curated build; Sorghum TSS gold v1 | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-11-30 | Arabidopsis_thaliana | atac-seq | studies the team processed before kept (processed.yaml); gold 2026-11-30 | 1.0 | 1.0 | 1.0 | 2/2 |
+| 2026-11-30 | Sorghum_bicolor | atac-seq | studies the team processed before kept (processed.yaml); gold 2026-11-30 | 1.0 | 1.0 | 1.0 | 3/3 |
+| 2026-11-30 | Oryza_sativa | atac-seq | studies the team processed before kept (processed.yaml); gold 2026-11-30 | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-11-30 | Arabidopsis_thaliana | tss-seq | studies the team processed before kept (processed.yaml); gold 2026-11-30 | 1.0 | 1.0 | 1.0 | 8/8 |
+| 2026-11-30 | Oryza_sativa | tss-seq | studies the team processed before kept (processed.yaml); gold 2026-11-30 | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-11-30 | Arabidopsis_thaliana | dap-seq | studies the team processed before kept (processed.yaml); gold 2026-11-30 | 1.0 | 1.0 | 1.0 | 12/12 |
+| 2026-11-30 | Sorghum_bicolor | dap-seq | studies the team processed before kept (processed.yaml); gold 2026-11-30 | 1.0 | 1.0 | 1.0 | 1/1 |
