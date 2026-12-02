@@ -91,3 +91,8 @@ One row per scored candidate (`genesis sheets score --history evals/HISTORY.md`)
 | 2026-11-30 | Arabidopsis_thaliana | atac-seq | genotype as a label; same quality floors for every study; gold 2026-11-30 | 1.0 | 1.0 | 1.0 | 2/2 |
 | 2026-11-30 | Arabidopsis_thaliana | tss-seq | genotype as a label; same quality floors for every study; gold 2026-11-30 | 1.0 | 1.0 | 1.0 | 8/8 |
 | 2026-11-30 | Arabidopsis_thaliana | scatac-reads | genotype as a label; same quality floors for every study; gold 2026-11-30 | 1.0 | 1.0 | 1.0 | 9/9 |
+| 2026-12-02 | Sorghum_bicolor | rna-seq | genotype as a label; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 4/6 |
+| 2026-12-02 | Sorghum_bicolor | atac-seq | genotype as a label; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 3/3 |
+| 2026-12-02 | Sorghum_bicolor | tss-seq | genotype as a label; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-02 | Sorghum_bicolor | dap-seq | genotype as a label; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 1/1 |
+| 2026-12-02 | Sorghum_bicolor | scatac-reads | genotype as a label; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 3/3 |

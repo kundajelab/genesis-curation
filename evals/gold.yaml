@@ -36,33 +36,33 @@ gold:
   - species: Sorghum_bicolor
     workflow: rna-seq
     sheet: Sorghum_bicolor/rna-seq-curated.tsv
-    sheet_sha256: 8642d5f9b1f9d48dcde7adc149d54269597efd35f4e41e1a301b431329c7d066
+    sheet_sha256: 8cd60e88bfbeb93f3f745b9875c3c62ff01d2be2ddd806b4d9b88abcceb0d34a
     runs_qc: Sorghum_bicolor/rna-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 64d535505cba54903c623b08e06ab4621a946e41c7c93bec0cf9074bf69e6390
+    runs_qc_sha256: 90bd1487e65c630444771f6a66d5e946dd1191bd4bce53e74e963b3219933526
   - species: Sorghum_bicolor
     workflow: atac-seq
     sheet: Sorghum_bicolor/atac-seq-curated.tsv
-    sheet_sha256: c254c6456cb3719922e6d25efd5ccc9a01d586286e699bded4bef58eab2c1adc
+    sheet_sha256: 34bf6b8f96313a1de564512ca4fac3d7306b1708b545e1f5f74e82bb4cab60ac
     runs_qc: Sorghum_bicolor/atac-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 7e684d4cc011f93d776ec10e17349caf60e4b67ecd2643175eae1fc11168132b
+    runs_qc_sha256: 96838ff139a2153b54da982e60dd792f127b98a2ca13c4f93d1c301998078d56
   - species: Sorghum_bicolor
     workflow: dap-seq
     sheet: Sorghum_bicolor/dap-seq-curated.tsv
     sheet_sha256: 9d9e464a9e0c6729b40193d42dbc5ae7c73c5fa8638f60576b56fc0de419434c
     runs_qc: Sorghum_bicolor/dap-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 2d010f9555670e438afd232e43490d2c1db8bfc1c33e47488d9b64ec0a5e51b1
+    runs_qc_sha256: 28e37e8c0f43f932b273f91573e397e113b7948ae64ce3ad323537cef7f07fc6
   - species: Sorghum_bicolor
     workflow: scatac-reads
     sheet: Sorghum_bicolor/scatac-reads-curated.tsv
     sheet_sha256: 9a6c7fcb78e60c1d3bfeca1229e3b687da7a08b832478764f98a506b9bee5489
     runs_qc: Sorghum_bicolor/scatac-reads-curated.runs-qc.tsv
-    runs_qc_sha256: 07b8aacba131a21709126c7ae4484f9941c375d6b5755ef9710c91ad607a1ff8
+    runs_qc_sha256: 6c8aa6491cb2b1e5982a67d0d8e383fd32373897a02bb3003029653b789b56b1
   - species: Sorghum_bicolor
     workflow: tss-seq
     sheet: Sorghum_bicolor/tss-seq-curated.tsv
-    sheet_sha256: e6763fe03946e8e547638dd684954bec393fa255fd98f1228d8bfcacb91bdbcb
+    sheet_sha256: 43f07656c7ac21ce897287f88beee3d8eff09cd886e0d9b7375bd4839a40663f
     runs_qc: Sorghum_bicolor/tss-seq-curated.runs-qc.tsv
-    runs_qc_sha256: a1a8801be7a0b0148fdd32ac71d4b49be5ff73fa6e3079eb685502e9d4b888a6
+    runs_qc_sha256: 84f3b1b0155a0e83effe8ee11a74951375f5747ea9f0356258b40d5170dd29e0
   - species: Oryza_sativa
     workflow: rna-seq
     sheet: Oryza_sativa/rna-seq-curated.tsv
