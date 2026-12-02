@@ -167,6 +167,26 @@ workflow is documented at the top of its module (`rna.py`, `atac.py`, `tss.py`, 
 `scatac.py` under `src/genesis_curation/sheets/`). Read the runs-qc table to check a build; it
 is the record of why each run was or was not kept.
 
+### Low-replicate subset
+
+For a first round that covers many conditions quickly, `low-replicate` writes a subset of a
+sheet with at most three samples for each combination of tissue, genotype and treatment:
+
+```bash
+genesis sheets low-replicate --workflow rna-seq --sheet rna-seq.tsv \
+  --runs-qc rna-seq.runs-qc.tsv --out rna-seq-low-replicate.tsv   # --limit 3 by default
+```
+
+The subset has the sheet's columns and rows in the same order. A sample is a BioSample for
+RNA-seq, bulk ATAC and TSS (all runs of a chosen BioSample stay) and a sheet row for scATAC and
+DAP-seq. Genotype means the specific line: reference samples are one group, and mutants or
+other accessions are grouped by their genotype text. Untreated controls are one group, and
+treatments are grouped by their text. A tissue, genotype or treatment that is not stated, or
+known only from a run title, is matched only within its study. DAP-seq has no tissue or
+treatment: the cap is per TF and genotype, and every control library is kept. When a group has
+more than three samples, the subset takes one per study in turn, deepest first. The rules are
+at the top of `lowrep.py`.
+
 ## Curated decisions
 
 Some decisions cannot be made from archive metadata or reads. They live in data files under

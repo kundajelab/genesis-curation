@@ -1,0 +1,170 @@
+"""Low-replicate subsets of a curated sheet: at most N samples per tissue x genotype x treatment.
+
+A curated sheet is already one species and one modality. Its low-replicate subset keeps, for
+each combination of tissue, genotype and treatment, at most `limit` samples (default 3), so a
+first round of processing covers many conditions without spending most of its time on
+replicates. The subset has the same columns as the sheet; rows keep their order.
+
+What counts as one sample:
+- rna-seq, atac-seq, tss-seq: a BioSample (runs-qc `sample`); every row of a chosen BioSample is
+  kept, since runs of one BioSample are the same library or sequencing of it, not replicates.
+- scatac-reads, dap-seq: a sheet row (one library).
+
+How the group of a sample is decided (runs-qc columns):
+- tissue: the tissue class (leaf, root, ...).
+- genotype: the specific line. Reference-genotype samples form one group. Mutants, transgenics
+  and other accessions are grouped by their genotype text, so the same line in two studies is
+  one group.
+- treatment: untreated controls form one group. A treatment is grouped by its text.
+- A value that is not stated (or a genotype or treatment known only from a run title, which
+  means something only inside its study) is not assumed to match another study's: such a
+  sample is grouped within its study.
+- dap-seq has no tissue or treatment: a group is one TF (the label without its replicate
+  suffix) on one genotype's DNA. Control libraries are all kept.
+
+Which samples are kept in a group with more than `limit`: one from each study in turn, so the
+group spans as many studies as it can, deepest sample (most reads) first.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from collections.abc import Iterable, Sequence
+
+from .tables import Sheet
+
+LIMIT = 3
+
+NOT_STATED = {"", "not stated", "-", "na", "n/a"}
+NOISE = re.compile(r"^(isolate|ecotype|cultivar|genotype|strain)\s*:\s*", re.I)
+EMPTY_PART = {"not applicable", "not collected", "missing", "none", "na", "n/a", "unknown"}
+# Replicate suffixes in DAP-seq labels: "_rep2", " rep1", "-R1", "_col_a", "_colamp_b".
+DAP_REPLICATE = re.compile(
+    r"([_\- .]*(rep|r|replicate)\s*\d+|_col(amp)?_[a-z]\d*|[_\-][a-c])$", re.I
+)
+DAP_PLATE = re.compile(r"_DAPi\w+$")
+
+
+def normalize(text: str) -> str:
+    """Genotype or treatment text in a comparable form: lower case, distinct parts."""
+    parts: dict[str, None] = {}
+    for part in text.split("|"):
+        part = " ".join(NOISE.sub("", part).split()).lower().strip(" ;,.")
+        if part and part not in EMPTY_PART:
+            parts.setdefault(part, None)
+    return " | ".join(parts)
+
+
+def tissue_key(row: dict[str, str]) -> tuple[str, ...]:
+    value = row.get("tissue", "").strip().lower()
+    if value in NOT_STATED:
+        return ("tissue not stated", row.get("study", ""))
+    return (value,)
+
+
+def genotype_key(row: dict[str, str]) -> tuple[str, ...]:
+    label = row.get("genotype_class", "") or row.get("genotype", "")
+    if label == "reference" or row.get("genotype", "").startswith("reference"):
+        return ("reference",)
+    text = normalize(row.get("genotype_text", ""))
+    if label in ("mutant / transgenic", "other accession / cultivar") and text:
+        return (label, text)
+    # Not stated, wild type of an unnamed accession, or a mutant suggested by a title only.
+    return (label or "not stated", row.get("study", ""), text or row.get("genotype_note", ""))
+
+
+def treatment_key(row: dict[str, str]) -> tuple[str, ...]:
+    label = row.get("treatment", "").strip()
+    if label == "control / untreated":
+        return ("control",)
+    raw = row.get("treatment_text", "")
+    text = normalize(raw)
+    if label in ("treated", "other condition") and text and not raw.startswith("title"):
+        return (label, text)
+    return (label or "not stated", row.get("study", ""), text)
+
+
+def dap_key(row: dict[str, str]) -> tuple[str, ...]:
+    label = row.get("label", "") or row.get("sample_id", "")
+    tf = DAP_PLATE.sub("", label)
+    tf = DAP_REPLICATE.sub("", tf).lower()
+    return (row.get("study", ""), row.get("genotype", ""), tf)
+
+
+def depth(rows: Iterable[dict[str, str]]) -> int:
+    total = 0
+    for row in rows:
+        value = row.get("read_count") or row.get("spots") or ""
+        total += int(value) if value.isdigit() else 0
+    return total
+
+
+def pick(units: dict[str, list[dict[str, str]]], limit: int) -> list[str]:
+    """At most `limit` units: one per study in turn, deepest first."""
+    by_study: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    for unit, rows in units.items():
+        by_study[rows[0].get("study", "")].append((depth(rows), unit))
+    queues = [sorted(items, key=lambda item: (-item[0], item[1])) for items in by_study.values()]
+    queues.sort(key=lambda queue: (-queue[0][0], queue[0][1]))
+    chosen: list[str] = []
+    while len(chosen) < limit and any(queues):
+        for queue in queues:
+            if queue and len(chosen) < limit:
+                chosen.append(queue.pop(0)[1])
+    return chosen
+
+
+def unit_of(workflow: str, sample_id: str, qc: dict[str, str]) -> str:
+    if workflow in ("rna-seq", "atac-seq", "tss-seq") and qc.get("sample"):
+        return qc["sample"]
+    return sample_id
+
+
+def group_of(workflow: str, qc: dict[str, str]) -> tuple[str, ...]:
+    if workflow == "dap-seq":
+        return dap_key(qc)
+    return (*tissue_key(qc), "/", *genotype_key(qc), "/", *treatment_key(qc))
+
+
+def subset(
+    workflow: str,
+    sheet: Sequence[dict[str, str]],
+    runs_qc: Sequence[dict[str, str]],
+    limit: int = LIMIT,
+) -> tuple[list[dict[str, str]], dict[str, int]]:
+    """The rows of `sheet` kept in its low-replicate subset, and counts for the log."""
+    qc_by_run = {row["run"]: row for row in runs_qc if row.get("in_sheet") == "yes"}
+    qc_by_sample = {
+        row["sample_id"]: [qc_by_run[run] for run in Sheet.row_runs(row) if run in qc_by_run]
+        for row in sheet
+    }
+    missing = [sample for sample, rows in qc_by_sample.items() if not rows]
+    if missing:
+        raise ValueError(f"{len(missing)} sheet rows have no runs-qc row, e.g. {missing[0]}")
+    groups: dict[tuple[str, ...], dict[str, list[dict[str, str]]]] = defaultdict(dict)
+    unit_rows: dict[str, list[str]] = defaultdict(list)
+    controls: set[str] = set()
+    for row in sheet:
+        qc = qc_by_sample[row["sample_id"]]
+        if workflow == "dap-seq" and qc[0].get("role") == "control":
+            controls.add(row["sample_id"])
+            continue
+        unit = unit_of(workflow, row["sample_id"], qc[0])
+        groups[group_of(workflow, qc[0])].setdefault(unit, []).extend(qc)
+        unit_rows[unit].append(row["sample_id"])
+    keep: set[str] = set()
+    for units in groups.values():
+        for unit in pick(units, limit):
+            keep.update(unit_rows[unit])
+    keep |= controls
+    kept = [row for row in sheet if row["sample_id"] in keep]
+    counts = {
+        "rows": len(sheet),
+        "kept_rows": len(kept),
+        "samples": len(unit_rows),
+        "kept_samples": sum(min(len(units), limit) for units in groups.values()),
+        "groups": len(groups),
+        "groups_over_limit": sum(len(units) > limit for units in groups.values()),
+    }
+    return kept, counts

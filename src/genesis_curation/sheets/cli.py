@@ -15,12 +15,12 @@ from typing import Any
 
 import yaml
 
-from . import adjudicate, atac, dap, rna, scatac, species, tss
+from . import adjudicate, atac, dap, lowrep, rna, scatac, species, tss
 from . import score as scoring
 from .archives import Archive
 from .measure import atac as atac_checks
 from .measure.strand import Tools
-from .tables import FIELDS, load_runs_qc, load_sheet
+from .tables import FIELDS, load_runs_qc, load_sheet, read_tsv
 
 # The repository's evals folder; installed copies (the web image) set GENESIS_SHEETS_EVALS.
 EVALS = Path(
@@ -313,6 +313,18 @@ def run_campaign(
     return report, 1 if failed else 0
 
 
+def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    header = args.sheet.read_text().split("\n", 1)[0]
+    kept, counts = lowrep.subset(
+        args.workflow, read_tsv(args.sheet), read_tsv(args.runs_qc), args.limit
+    )
+    columns = header.split("\t")
+    lines = [header] + ["\t".join(row[name] for name in columns) for row in kept]
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text("\n".join(lines) + "\n")
+    return {"sheet": str(args.out), **counts}, 0
+
+
 def log(message: str) -> None:
     print(message, file=sys.stderr, flush=True)
 
@@ -459,6 +471,17 @@ def configure(parser: argparse.ArgumentParser) -> None:
     campaign.add_argument("--history", type=Path, help="Markdown table to append rows to")
     campaign.add_argument("--label", help="Candidate name for the history rows")
     campaign.set_defaults(curation_handler=run_campaign)
+
+    low = commands.add_parser(
+        "low-replicate",
+        help="Subset of a sheet with at most N samples per tissue x genotype x treatment",
+    )
+    low.add_argument("--workflow", required=True, choices=sorted(BUILDERS))
+    low.add_argument("--sheet", type=Path, required=True, help="The curated sheet (TSV)")
+    low.add_argument("--runs-qc", type=Path, required=True, help="Its runs-qc table (TSV)")
+    low.add_argument("--out", type=Path, required=True, help="The subset sheet to write")
+    low.add_argument("--limit", type=int, default=lowrep.LIMIT, help="Samples per group (3)")
+    low.set_defaults(curation_handler=run_low_replicate)
 
     run = commands.add_parser("score", help="Score a candidate sheet against gold and traps")
     run.add_argument("--workflow", required=True, choices=sorted(FIELDS))
