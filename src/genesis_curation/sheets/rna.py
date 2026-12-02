@@ -82,12 +82,13 @@ def exceptions(species: Species) -> dict[str, str]:
 
 def reused_calls(path: Path) -> dict[str, strand.StrandCall]:
     """Strandedness measured earlier: a TSV with `run` and `strandedness` columns (and
-    optionally reads_sampled, forward_fraction, gene_fraction), such as a runs-qc table."""
+    optionally reads_sampled, forward_fraction, gene_fraction), such as a runs-qc table. A
+    failed download is not a call: the run is measured again."""
     calls = {}
     with path.open(newline="") as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
             value = REUSED.get(row.get("strandedness", ""), row.get("strandedness", ""))
-            if not value or value == "NA":
+            if not value or value == "NA" or value.startswith("download failed"):
                 continue
             reads = row.get("reads_sampled", "")
             calls[row["run"]] = strand.StrandCall(

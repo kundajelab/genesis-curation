@@ -96,3 +96,6 @@ One row per scored candidate (`genesis sheets score --history evals/HISTORY.md`)
 | 2026-12-02 | Sorghum_bicolor | tss-seq | genotype as a label; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 0/0 |
 | 2026-12-02 | Sorghum_bicolor | dap-seq | genotype as a label; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 1/1 |
 | 2026-12-02 | Sorghum_bicolor | scatac-reads | genotype as a label; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 3/3 |
+| 2026-12-02 | Arabidopsis_thaliana | rna-seq | genotype as a label; failed downloads retried; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 19/29 |
+| 2026-12-02 | Arabidopsis_thaliana | dap-seq | genotype as a label; failed downloads retried; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 12/12 |
+| 2026-12-02 | Sorghum_bicolor | rna-seq | genotype as a label; failed downloads retried; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 4/6 |

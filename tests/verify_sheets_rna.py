@@ -587,10 +587,28 @@ def check_genotype_label() -> None:
     print("PASS genotype labels runs; curated genotype exceptions name a known class")
 
 
+def check_reused_calls() -> None:
+    """Earlier calls are reused; a failed download is measured again."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "runs-qc.tsv"
+        path.write_text(
+            "run\tstrandedness\treads_sampled\n"
+            "SRR1\treverse\t200000\n"
+            "SRR2\tdownload failed\t0\n"
+            "SRR3\tunclear\t200000\n"
+            "SRR4\tNA\tNA\n"
+        )
+        calls = rna.reused_calls(path)
+    assert sorted(calls) == ["SRR1", "SRR3"], calls
+    assert calls["SRR3"].strandedness == "strandedness unclear"
+    print("PASS reused strandedness calls skip failed downloads")
+
+
 def main() -> None:
     check_species()
     check_classes()
     check_genotype_label()
+    check_reused_calls()
     check_assays()
     check_files()
     check_strand()

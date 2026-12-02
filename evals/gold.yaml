@@ -6,9 +6,9 @@ gold:
   - species: Arabidopsis_thaliana
     workflow: rna-seq
     sheet: Arabidopsis_thaliana/rna-seq-curated.tsv
-    sheet_sha256: ef148076595df0f0bd387ea1b5a2bf51d387bfbc8618b3bec315d60b81509c1a
+    sheet_sha256: 4d1e5fdc5f46c942cd709090ecfe65ca823f961650b281bd8cca79972299763f
     runs_qc: Arabidopsis_thaliana/rna-seq-curated.runs-qc.tsv
-    runs_qc_sha256: b7b113fd35f34bede2577fd77130f7607e7f8621127646701450a98e2133c8be
+    runs_qc_sha256: 12b12a74839ef3f620add99c185919e8b02cdb4613abfdc421df731b62ece4ce
   - species: Arabidopsis_thaliana
     workflow: atac-seq
     sheet: Arabidopsis_thaliana/atac-seq-curated.tsv
@@ -18,9 +18,9 @@ gold:
   - species: Arabidopsis_thaliana
     workflow: dap-seq
     sheet: Arabidopsis_thaliana/dap-seq-curated.tsv
-    sheet_sha256: 71936e4060555242e16f529e00f8f953e77a8d24bb4c0de45cdb47978168511a
+    sheet_sha256: c295a76ca3a969bb967e1b36187728342a0a87ba5273dc94039dc3e2c70c8579
     runs_qc: Arabidopsis_thaliana/dap-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 0b69e04c9a2a5ebaf8b45de53fd320897f2ce13c7a1d2d15b898e47c62ca5853
+    runs_qc_sha256: 0a7c825592ca5cfd2eed7187efc4d8ee9bb27bfeeb2200751d89fd6f59fa4ee3
   - species: Arabidopsis_thaliana
     workflow: tss-seq
     sheet: Arabidopsis_thaliana/tss-seq-curated.tsv
@@ -36,9 +36,9 @@ gold:
   - species: Sorghum_bicolor
     workflow: rna-seq
     sheet: Sorghum_bicolor/rna-seq-curated.tsv
-    sheet_sha256: 8cd60e88bfbeb93f3f745b9875c3c62ff01d2be2ddd806b4d9b88abcceb0d34a
+    sheet_sha256: 6a35d57088a22659c2348945061fe2cc20f1760338225400dd8c4627f43c83df
     runs_qc: Sorghum_bicolor/rna-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 90bd1487e65c630444771f6a66d5e946dd1191bd4bce53e74e963b3219933526
+    runs_qc_sha256: e25436bc45b08f26ff433f72aea4d0aed5873659eaaeef265d5babd39fd98a20
   - species: Sorghum_bicolor
     workflow: atac-seq
     sheet: Sorghum_bicolor/atac-seq-curated.tsv
