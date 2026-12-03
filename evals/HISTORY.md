@@ -99,3 +99,8 @@ One row per scored candidate (`genesis sheets score --history evals/HISTORY.md`)
 | 2026-12-02 | Arabidopsis_thaliana | rna-seq | genotype as a label; failed downloads retried; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 19/29 |
 | 2026-12-02 | Arabidopsis_thaliana | dap-seq | genotype as a label; failed downloads retried; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 12/12 |
 | 2026-12-02 | Sorghum_bicolor | rna-seq | genotype as a label; failed downloads retried; gold 2026-12-02 | 1.0 | 1.0 | 1.0 | 4/6 |
+| 2026-12-03 | Oryza_sativa | rna-seq | rice rna-seq genotype as a label (2026-12-03) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-03 | Oryza_sativa | atac-seq | rice atac-seq genotype as a label (2026-12-03) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-03 | Oryza_sativa | tss-seq | rice tss-seq genotype as a label (2026-12-03) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-03 | Oryza_sativa | dap-seq | rice dap-seq genotype as a label (2026-12-03) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-03 | Oryza_sativa | scatac-reads | rice scatac-reads genotype as a label (2026-12-03) | 1.0 | 1.0 | 1.0 | 0/0 |

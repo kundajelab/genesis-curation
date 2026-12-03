@@ -546,11 +546,13 @@ def check_alias_candidates() -> None:
             "SRR1\tmetadata review: tissue\tleave\tcallus\n"
             "SRR3\t\tkeep\ttreated wild type\n"
             "SRR4\tgenotype: not stated\t\t\n"
+            "SRR9\tsample title suggests a mutant: OE\tleave\tOE line\n"
         )
         recorded = adjudicate.recorded_decisions(qc)
     assert recorded == {
         "SRR1": ("leave", "callus", "tissue"),
         "SRR3": ("keep", "treated wild type", ""),
+        "SRR9": ("leave", "OE line", "genotype"),
     }, recorded
     items = [rna.Candidate(r, sample=classify.classify_sample(AT, Sample("S"), r)) for r in study]
     items[2].reason = "sample title suggests a mutant"

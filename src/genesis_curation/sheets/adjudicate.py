@@ -311,6 +311,8 @@ def added(total: dict[str, Any], usage: dict[str, Any]) -> dict[str, Any]:
 
 
 TITLE_RULE = "sample title suggests"
+# Reasons of builds before 2026-11-30, when title and alias rules left mutants out.
+GENOTYPE_RULES = (TITLE_RULE, "title suggests", "sample alias suggests")
 
 
 class Samples(Protocol):
@@ -343,6 +345,9 @@ def recorded_decisions(path: Path) -> dict[str, tuple[str, str, str]]:
                 reason = row.get("reason_left_out", "")
                 prefix = "metadata review: "
                 kind = reason.removeprefix(prefix) if reason.startswith(prefix) else ""
+                if row["adjudication"] == "leave" and reason.startswith(GENOTYPE_RULES):
+                    # Confirmed a title or alias rule naming a mutant: a genotype decision.
+                    kind = "genotype"
                 decisions[row["run"]] = (row["adjudication"], row["adjudication_reason"], kind)
     return decisions
 
