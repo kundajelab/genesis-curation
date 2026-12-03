@@ -293,8 +293,8 @@ def build(
     rows = settle(species, by_study, libraries, lengths if options.probe else None, log)
     options.timings["pairing_and_probe_seconds"] = round(time.monotonic() - started, 1)
 
-    writers.write_sheet(out / f"{WORKFLOW}.tsv", WORKFLOW, rows)
     qc = runs_qc(candidates.values(), species.reference_genotype)
+    writers.write_sheet(out / f"{WORKFLOW}.tsv", WORKFLOW, rows, qc)
     writers.write_runs_qc(out / f"{WORKFLOW}.runs-qc.tsv", qc)
     reasons = Counter(
         re.sub(r" \(.*|: .*", "", row["reason_left_out"]) for row in qc if row["reason_left_out"]

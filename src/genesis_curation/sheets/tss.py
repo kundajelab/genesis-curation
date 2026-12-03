@@ -565,7 +565,7 @@ def build(
     rows, qc = sheet_rows(species, candidates)
     writers.write_runs_qc(out / f"{WORKFLOW}.runs-qc.tsv", qc)
     if rows:
-        writers.write_sheet(out / f"{WORKFLOW}.tsv", WORKFLOW, rows)
+        writers.write_sheet(out / f"{WORKFLOW}.tsv", WORKFLOW, rows, qc)
     else:  # the schema wants at least one sample; an empty sheet is only a header
         writers.write_tsv(out / f"{WORKFLOW}.tsv", writers.header(WORKFLOW), [])
     reasons = Counter(re.sub(r" \(.*| of \S+", "", row["reason_left_out"]) for row in qc)

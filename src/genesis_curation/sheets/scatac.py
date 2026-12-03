@@ -551,7 +551,7 @@ def build(
     rows, qc = sheet_rows(species, libraries)
     qc += absent_rows(absent)
     if rows:
-        writers.write_sheet(out / f"{WORKFLOW}.tsv", WORKFLOW, rows)
+        writers.write_sheet(out / f"{WORKFLOW}.tsv", WORKFLOW, rows, qc)
     else:
         log(f"{species.folder}: no library passes; the workflow rejects an empty sheet")
     writers.write_runs_qc(out / f"{WORKFLOW}.runs-qc.tsv", qc)

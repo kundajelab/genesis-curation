@@ -354,7 +354,7 @@ def build(
     rows, qc = sheet_rows(species, candidates)
     # Runs-qc first: when no run is kept, the sheet is refused but the reasons are written.
     writers.write_runs_qc(out / f"{WORKFLOW}.runs-qc.tsv", qc)
-    writers.write_sheet(out / f"{WORKFLOW}.tsv", WORKFLOW, rows)
+    writers.write_sheet(out / f"{WORKFLOW}.tsv", WORKFLOW, rows, qc)
     reasons = Counter(re.sub(r" \(.*|:.*", "", row["reason_left_out"]) for row in qc)
     return {
         "species": species.folder,

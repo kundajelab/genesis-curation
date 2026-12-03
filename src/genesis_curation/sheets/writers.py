@@ -16,6 +16,8 @@ from typing import Any
 
 import jsonschema
 
+from .order import ordered
+
 SCHEMAS = Path(__file__).resolve().parent / "schemas"
 # Runs-qc columns every workflow writes first; measured and classified values follow.
 QC_LEADING = ("run", "study", "sample_id", "in_sheet", "reason_left_out")
@@ -77,14 +79,20 @@ def write_tsv(path: Path, columns: Sequence[str], rows: Sequence[dict[str, str]]
     part.replace(path)
 
 
-def write_sheet(path: Path, workflow: str, rows: Sequence[dict[str, str]]) -> None:
+def write_sheet(
+    path: Path,
+    workflow: str,
+    rows: Sequence[dict[str, str]],
+    runs_qc: Sequence[dict[str, Any]] = (),
+) -> None:
     """Write the sheet, or none when no run is kept (a metadata-only build with nothing to
-    reuse measures no runs, and genesis-preprocessing refuses an empty sheet)."""
+    reuse measures no runs, and genesis-preprocessing refuses an empty sheet). Rows are in
+    the order of `order.ordered`: reliable, good-quality samples first."""
     if not rows:
         path.unlink(missing_ok=True)
         return
     validate(workflow, rows)
-    write_tsv(path, header(workflow), sorted(rows, key=lambda row: row["sample_id"]))
+    write_tsv(path, header(workflow), ordered(workflow, rows, runs_qc))
 
 
 def write_runs_qc(path: Path, rows: Sequence[dict[str, str]]) -> None:

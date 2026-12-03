@@ -9,18 +9,19 @@ import json
 import os
 import sys
 import urllib.request
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-from . import adjudicate, atac, dap, lowrep, rna, scatac, species, tss
+from . import adjudicate, atac, dap, lowrep, order, rna, scatac, species, tss
 from . import score as scoring
 from .archives import Archive
 from .measure import atac as atac_checks
 from .measure.strand import Tools
-from .tables import FIELDS, load_runs_qc, load_sheet, read_tsv
+from .tables import FIELDS, Sheet, load_runs_qc, load_sheet, read_tsv
 
 # The repository's evals folder; installed copies (the web image) set GENESIS_SHEETS_EVALS.
 EVALS = Path(
@@ -325,6 +326,22 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     return {"sheet": str(args.out), **counts}, 0
 
 
+def run_order(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    header = args.sheet.read_text().split("\n", 1)[0].split("\t")
+    rows = read_tsv(args.sheet)
+    qc = read_tsv(args.runs_qc)
+    sorted_rows = order.ordered(args.workflow, rows, qc)
+    out = args.out or args.sheet
+    lines = ["\t".join(header)] + ["\t".join(row[name] for name in header) for row in sorted_rows]
+    out.write_text("\n".join(lines) + "\n")
+    by_run = {row["run"]: row for row in qc}
+    tiers = Counter(
+        order.tier(args.workflow, row, [by_run[r] for r in Sheet.row_runs(row) if r in by_run])
+        for row in sorted_rows
+    )
+    return {"sheet": str(out), "tiers": {str(k): tiers[k] for k in sorted(tiers)}}, 0
+
+
 def log(message: str) -> None:
     print(message, file=sys.stderr, flush=True)
 
@@ -482,6 +499,15 @@ def configure(parser: argparse.ArgumentParser) -> None:
     low.add_argument("--out", type=Path, required=True, help="The subset sheet to write")
     low.add_argument("--limit", type=int, default=lowrep.LIMIT, help="Samples per group (3)")
     low.set_defaults(curation_handler=run_low_replicate)
+
+    reorder = commands.add_parser(
+        "order", help="Rewrite a sheet in build order: reliable, good-quality samples first"
+    )
+    reorder.add_argument("--workflow", required=True, choices=sorted(BUILDERS))
+    reorder.add_argument("--sheet", type=Path, required=True, help="The sheet (TSV)")
+    reorder.add_argument("--runs-qc", type=Path, required=True, help="Its runs-qc table (TSV)")
+    reorder.add_argument("--out", type=Path, help="Default: rewrite --sheet in place")
+    reorder.set_defaults(curation_handler=run_order)
 
     run = commands.add_parser("score", help="Score a candidate sheet against gold and traps")
     run.add_argument("--workflow", required=True, choices=sorted(FIELDS))

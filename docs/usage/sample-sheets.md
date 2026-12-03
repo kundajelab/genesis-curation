@@ -167,6 +167,13 @@ workflow is documented at the top of its module (`rna.py`, `atac.py`, `tss.py`, 
 `scatac.py` under `src/genesis_curation/sheets/`). Read the runs-qc table to check a build; it
 is the record of why each run was or was not kept.
 
+Sheet rows are ordered so that a run stopped part way already has the most reliable data:
+reads served by ENA with no quality warning first, then ENA runs with a weaker signal (low gene
+fraction, TSS enrichment under 2, few 5' ends at TSSs, DAP-seq TF libraries under 3M reads),
+then reads served by GSA, which often fails. Each tier is sorted by `sample_id`. The rules are
+in `order.py`; `genesis sheets order --workflow W --sheet S --runs-qc Q` rewrites an existing
+sheet in this order.
+
 ### Low-replicate subset
 
 For a first round that covers many conditions quickly, `low-replicate` writes a subset of a

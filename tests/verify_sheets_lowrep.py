@@ -1,9 +1,9 @@
 """Low-replicate subsets: grouping by tissue x genotype x treatment, BioSample units, the
-spread across studies, and DAP-seq controls."""
+spread across studies, and DAP-seq controls; and the sheet row order (good samples first)."""
 
 from __future__ import annotations
 
-from genesis_curation.sheets import lowrep
+from genesis_curation.sheets import lowrep, order
 
 
 def qc(run: str, study: str, sample: str, **values: str) -> dict[str, str]:
@@ -86,7 +86,26 @@ def check_dap() -> None:
     print("PASS dap-seq: replicates of one TF capped, controls kept")
 
 
+def check_order() -> None:
+    gsa = "https://download.cncb.ac.cn/gsa3/CRA1/CRR1/CRR1_f1.fq.gz"
+    rows = [
+        {"sample_id": "A_gsa", "read1_url": gsa},
+        {"sample_id": "B_weak", "read1_url": "x/SRR2.fastq.gz"},
+        {"sample_id": "C_good", "read1_url": "x/SRR3.fastq.gz"},
+        {"sample_id": "D_good", "read1_url": "x/SRR4.fastq.gz"},
+    ]
+    qc = [
+        {"run": "SRR2", "tss_enrichment": "1.7", "organelle_fraction": "0.2"},
+        {"run": "SRR3", "tss_enrichment": "3.1", "organelle_fraction": "0.9"},
+        {"run": "SRR4", "tss_enrichment": "2.5", "organelle_fraction": "0.3"},
+    ]
+    names = [row["sample_id"] for row in order.ordered("atac-seq", rows, qc)]
+    assert names == ["D_good", "B_weak", "C_good", "A_gsa"], names
+    print("PASS order: ENA good, then weaker signal, then GSA downloads")
+
+
 def main() -> None:
+    check_order()
     check_groups()
     check_units()
     check_dap()
