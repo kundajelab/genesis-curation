@@ -72,9 +72,9 @@ gold:
   - species: Oryza_sativa
     workflow: atac-seq
     sheet: Oryza_sativa/atac-seq-curated.tsv
-    sheet_sha256: 6e0474010415d1b6fd8406e5d32a761617a92e15cb39de99c594a00a0fa3afe9
+    sheet_sha256: f8feb277e2ceb8334af068c7daece54490b3baea0c9053671b635e815988a24d
     runs_qc: Oryza_sativa/atac-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 14ae3b533989e51d64d2376ded1fe1e44db24c7b762b2f70b40f8c0846fa3144
+    runs_qc_sha256: 4f7f22e40e54417d0835d117232b1134c7b9e7413e79e7ab8c9cd4ee7c825aa1
   - species: Oryza_sativa
     workflow: dap-seq
     sheet: Oryza_sativa/dap-seq-curated.tsv
