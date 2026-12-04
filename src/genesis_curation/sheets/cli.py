@@ -126,7 +126,8 @@ def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
     tools = None
     if not args.no_measure:
         try:
-            tools = atac_checks.Tools.find(args.chromap)
+            # measure.atac maps up to 4 runs in parallel; divide the thread budget across them.
+            tools = atac_checks.Tools.find(args.chromap, max(1, args.threads // 4))
         except ValueError:
             if not args.measure_from:  # without chromap, only runs not reused fail later
                 raise
