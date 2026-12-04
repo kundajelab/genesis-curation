@@ -70,6 +70,17 @@ def check_assays() -> None:
         "capture ATAC)"
     )
     assert classify.atac_assay_flag(run(), "Hi-C library") == "not bulk ATAC (title: Hi-C)"
+    # A run found by its ATAC title: its wrong strategy and selection do not leave it out.
+    chip = run(
+        library_strategy="ChIP-Seq",
+        library_selection="ChIP",
+        experiment_title="GSM1: ATAC-Seq_WT_R1 Arabidopsis thaliana ChIP-Seq",
+    )
+    assert classify.atac_assay_flag(chip) == "not bulk ATAC (selection ChIP)"
+    assert classify.atac_assay_flag(atac.as_labelled(atac.Candidate(chip, atac.TITLED))) == ""
+    assert atac.as_labelled(atac.Candidate(chip, "ena")) is chip
+    for title, word in (("ATAC-Seq_WT_R1", True), ("FANS-ATAC-seq_rep1", True), ("Atacyr1", False)):
+        assert bool(atac.ATAC_TITLE.search(title)) is word, title
 
     def treatment(text: str) -> str:
         sample = Sample("SAMN1", attributes={"treatment": text})
@@ -255,6 +266,8 @@ def fixture_fetch(url: str, data: bytes | None) -> str:
     if url.endswith("/search"):
         assert data is not None
         name = "ena-runs.tsv" if b"tax_eq%284558%29" in data else "ena-tab-runs.tsv"
+        if b"library_strategy%21%3D" in data:  # runs of another strategy titled ATAC
+            name = "ena-titled-runs.tsv"
         return (FIXTURES / name).read_text()
     if "/browser/api/xml/" in url:
         return (FIXTURES / "ena-samples.xml").read_text()
@@ -275,8 +288,10 @@ def check_build() -> None:
             extra_runs=FIXTURES / "tab.tsv",
         )
         summary = atac.build(SB, archive, root / "out", options, log=lambda _: None)
-        assert summary["runs"] == 39, summary
-        assert summary["sources"] == {"ena": 31, "tab": 4, "tab, GSA": 4}, summary
+        # SRR9900001 is ATAC labelled ChIP-Seq; "Atacyr1" (a gene name) is not a candidate.
+        assert summary["runs"] == 40, summary
+        assert summary["sources"] == {"ena": 31, "ena, title": 1, "tab": 4, "tab, GSA": 4}
+        assert "SRR9900002" not in load_runs_qc(root / "out" / "atac-seq.runs-qc.tsv")
         sheet = load_sheet(root / "out" / "atac-seq.tsv", "atac-seq")
         qc = load_runs_qc(root / "out" / "atac-seq.runs-qc.tsv")
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
@@ -284,7 +299,7 @@ def check_build() -> None:
         kept |= {"SRR5748782", "SRR8742450", "SRR8742451"}
         # Genotype labels runs: SRP308654 (other Sorghum lines) and an unstated genotype stay.
         kept |= {f"SRR138104{n}" for n in (44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59)}
-        kept |= {"SRR37075961"}
+        kept |= {"SRR37075961", "SRR9900001"}
         assert set(sheet.by_run) == kept, reasons
         expected = {
             "CRR145290": "low FRiP in a full pipeline run (0.066)",

@@ -577,6 +577,7 @@ def check_genotype_label() -> None:
     assert classify.genotype_label(None) == ("", "")
     data = yaml.safe_load((DATA / "exceptions.yaml").read_text())
     known = {
+        "reference",  # the reference accession, named only outside the run records
         "mutant / transgenic",
         "other accession / cultivar",
         "not stated",

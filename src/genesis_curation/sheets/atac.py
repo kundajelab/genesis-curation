@@ -1,9 +1,11 @@
 """Build a bulk atac-seq sheet for one species, with a reason for every run left out.
 
-Candidates are ENA runs with library strategy ATAC-seq, plus the runs of a metadata-sheet tab
-export (`--extra-runs`, such as the "Bulk ATAC Fable Curated" tab): INSDC runs only the tab
-lists are fetched from ENA, and GSA runs (CRR) take their metadata from the tab and their
-files from the GSA download servers.
+Candidates are ENA runs with library strategy ATAC-seq, ENA runs of another strategy whose
+experiment title names ATAC-seq (submitters label some ATAC libraries ChIP-Seq or OTHER; their
+strategy and selection are ignored, as is the strategy GEO appends to the title), plus the runs
+of a metadata-sheet tab export (`--extra-runs`, such as the "Bulk ATAC Fable Curated" tab):
+INSDC runs only the tab lists are fetched from ENA, and GSA runs (CRR) take their metadata
+from the tab and their files from the GSA download servers.
 
 Reasons are checked in this order; the first that applies is recorded:
  1. another species (the run's taxon); 2. not short reads;
@@ -44,6 +46,10 @@ from .tabs import tab_rows
 
 WORKFLOW = "atac-seq"
 STRATEGY = "ATAC-seq"
+TITLED = "ena, title"  # source of runs found by their experiment title, not their strategy
+# ATAC as a word in an experiment title: "ATAC-seq", "ATACseq", "ATAC_WT"; not gene names
+# such as "Atacyr1" that ENA's `*ATAC*` wildcard also returns.
+ATAC_TITLE = re.compile(r"(?<![a-z0-9])atac(?:-?seq)?(?![a-z])", re.I)
 MIN_MAPPED = 0.05
 MAX_ORGANELLE = 0.95
 MIN_TSS = 1.5
@@ -146,6 +152,16 @@ def gather(
     runs = archive.search_runs(species.tax_query, STRATEGY)
     candidates = {run["run_accession"]: Candidate(run, "ena") for run in runs}
     log(f"{species.folder}: {len(runs)} ENA {STRATEGY} runs")
+    query = f'{species.tax_query} AND library_strategy!="{STRATEGY}" AND experiment_title="*ATAC*"'
+    titled = [
+        run
+        for run in archive.search(query)
+        if run["run_accession"] not in candidates
+        and ATAC_TITLE.search(run.get("experiment_title", ""))
+    ]
+    for run in titled:
+        candidates[run["run_accession"]] = Candidate(run, TITLED)
+    log(f"{species.folder}: {len(titled)} ENA runs of another strategy titled ATAC")
     gsa_samples: dict[str, Sample] = {}
     if extra:
         tab = tab_rows(extra, species)
@@ -164,6 +180,20 @@ def gather(
             f" {len(gsa)} from GSA, {len(missing)} not in ENA"
         )
     return list(candidates.values()), gsa_samples
+
+
+def as_labelled(item: Candidate) -> Run:
+    """The run as the assay flags should see it: a run found by its ATAC title has a wrong
+    strategy, so its selection and the strategy GEO appends to the experiment title
+    ("... Arabidopsis thaliana ChIP-Seq") are dropped."""
+    run = item.run
+    if item.source != TITLED:
+        return run
+    title = run.get("experiment_title", "")
+    strategy = run.get("library_strategy", "")
+    if strategy and title.endswith(" " + strategy):
+        title = title[: -len(strategy) - 1]
+    return {**run, "library_selection": "", "experiment_title": title}
 
 
 def first_reason(*reasons: str) -> str:
@@ -248,15 +278,17 @@ def metadata(
             more_genotype=GENOTYPE_FIELDS,
             more_descriptive=("sample_alias",),
         )
-        if value.genotype == "wild type, accession not stated" and species.reference.search(
-            label(run)
+        exception = curated.get(run["run_accession"], "")
+        # The reference accession is named in the titles, or in a source a curator checked
+        # (a "genotype: reference (...)" exception, such as the paper's methods).
+        if value.genotype == "wild type, accession not stated" and (
+            species.reference.search(label(run)) or exception.startswith("genotype: reference")
         ):
             value = replace(value, genotype=f"reference ({species.reference_genotype})")
         value = titles[run["study_accession"]].record(value, run)
         item.sample = value
         study = run["study_accession"] or accession
         item.sample_id = f"{study}_{classify.tissue_label(value.tissue)}_{run['run_accession']}"
-        exception = curated.get(run["run_accession"], "")
         study_titles = titles[run["study_accession"]]
         item.genotype_class, item.genotype_note = classify.genotype_label(
             value,
@@ -270,7 +302,7 @@ def metadata(
         if item.reason:
             continue
         item.reason = first_reason(
-            classify.atac_assay_flag(run, sample.title),
+            classify.atac_assay_flag(as_labelled(item), sample.title),
             "" if exception.startswith("genotype: ") else exception,
         )
     return candidates
