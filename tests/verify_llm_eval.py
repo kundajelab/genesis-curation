@@ -18,7 +18,7 @@ from genesis_curation.sheets import adjudicate
 from genesis_curation.sheets.archives import Sample
 from genesis_curation.sheets.species import load
 
-QC = "run\tsample_id\tstrandedness\tin_sheet\treason_left_out\n"
+QC = "run\tsample_id\tstrandedness\tin_sheet\treason_left_out\tgenotype_class\n"
 
 
 def write_gold(root: Path) -> None:
@@ -26,11 +26,12 @@ def write_gold(root: Path) -> None:
     folder.mkdir(parents=True)
     (folder / "rna-seq-curated.runs-qc.tsv").write_text(
         QC
-        + "SRR1\tPRJNA100_leaf_S1_SRR1\tunstranded\tyes\t\n"
+        + "SRR1\tPRJNA100_leaf_S1_SRR1\tunstranded\tyes\t\treference\n"
         + "SRR2\tPRJNA100_leaf_S2_SRR2\tunstranded\tno\t"
-        + "sample title suggests a mutant or treatment\n"
-        + "SRR3\tPRJNA100_leaf_S3_SRR3\tunstranded\tno\ttoo few reads on genes\n"
-        + "SRR4\tPRJNA200_root_S4_SRR4\tunstranded\tno\tnot standard RNA-seq (single-cell)\n"
+        + "tissue: cell culture (protoplasts)\tmutant / transgenic\n"
+        + "SRR3\tPRJNA100_leaf_S3_SRR3\tunstranded\tno\ttoo few reads on genes\treference\n"
+        + "SRR4\tPRJNA200_root_S4_SRR4\tunstranded\tno\t"
+        + "not standard RNA-seq (single-cell)\treference\n"
     )
     (folder / "atac-seq-curated.runs-qc.tsv").write_text(
         "run\tstudy\tin_sheet\treason_left_out\nSRR9\tPRJNA300\tyes\t\n"
@@ -42,8 +43,8 @@ def check_cases(gold: Path) -> None:
     by_run = {c["run"]: c for c in cases}
     # read-level reasons are not metadata decisions
     assert set(by_run) == {"SRR1", "SRR2", "SRR4"}, by_run
-    assert by_run["SRR1"]["expected"] == "keep"
-    assert by_run["SRR2"]["expected"] == "leave" and by_run["SRR2"]["reason_class"] == "genotype"
+    assert by_run["SRR1"]["expected"] == "keep" and by_run["SRR1"]["genotype_class"] == "reference"
+    assert by_run["SRR2"]["expected"] == "leave" and by_run["SRR2"]["reason_class"] == "tissue"
     assert by_run["SRR4"]["reason_class"] == "assay"
     triage = {
         (c["study"], c["assay"]): c["expected"]
@@ -66,25 +67,44 @@ def check_cases(gold: Path) -> None:
 def check_verified(root: Path) -> None:
     table = root / "verified.tsv"
     table.write_text(
-        "species\tworkflow\tstudy\trun\tdecision\treason_class\tnote\n"
-        "Arabidopsis_thaliana\trna-seq\tPRJNA1\tSRR1\tkeep\t\t\n"
-        "Arabidopsis_thaliana\trna-seq\tPRJNA1\tSRR2\tleave\ttissue\tprotoplasts\n"
-        "Sorghum_bicolor\trna-seq\tPRJNA2\tSRR3\tkeep\t\t\n"
+        "species\tworkflow\tstudy\trun\tdecision\treason_class\tgenotype_class\tnote\n"
+        "Arabidopsis_thaliana\trna-seq\tPRJNA1\tSRR1\tkeep\t\treference\t\n"
+        "Arabidopsis_thaliana\trna-seq\tPRJNA1\tSRR2\tleave\ttissue\t"
+        "mutant / transgenic\tprotoplasts\n"
+        "Sorghum_bicolor\trna-seq\tPRJNA2\tSRR3\tkeep\t\treference\t\n"
     )
     cases = evaluation.verified_cases(table, "Arabidopsis_thaliana", "rna-seq")
-    assert [(c["run"], c["expected"], c["reason_class"]) for c in cases] == [
-        ("SRR1", "keep", ""),
-        ("SRR2", "leave", "tissue"),
+    assert [(c["run"], c["expected"], c["reason_class"], c["genotype_class"]) for c in cases] == [
+        ("SRR1", "keep", "", "reference"),
+        ("SRR2", "leave", "tissue", "mutant / transgenic"),
     ]
     assert cases[1]["gold_reason"] == "protoplasts"
     assert cases[0]["split"] == evaluation.split_of("PRJNA1")
 
 
 def check_quotes() -> None:
-    keep = {"run": "R", "decision": "keep", "reason_class": "", "reason": "WT", "quotes": ["Col-0"]}
-    assert adjudicate.verified(keep, ["ecotype Col-0 leaf"])["decision"] == "keep"
-    assert adjudicate.verified(keep, ["ecotype Ler"])["decision"] == "uncertain"
-    assert adjudicate.verified({**keep, "quotes": []}, ["x"])["decision"] == "uncertain"
+    keep = {
+        "run": "R",
+        "decision": "keep",
+        "reason_class": "",
+        "genotype_class": "reference",
+        "reason": "WT",
+        "quotes": ["Col-0"],
+    }
+    ok = adjudicate.verified(keep, ["ecotype Col-0 leaf"])
+    assert ok["decision"] == "keep" and ok["genotype_class"] == "reference"
+    bad = adjudicate.verified(keep, ["ecotype Ler"])
+    assert bad["decision"] == "uncertain" and bad["genotype_class"] == "uncertain"
+    empty = adjudicate.verified({**keep, "quotes": []}, ["x"])
+    assert empty["decision"] == "uncertain" and empty["genotype_class"] == "uncertain"
+    # Even when decision is uncertain, an unquoted specific genotype_class is downgraded.
+    uncertain_with_geno = {
+        **keep,
+        "decision": "uncertain",
+        "genotype_class": "mutant / transgenic",
+        "quotes": [],
+    }
+    assert adjudicate.verified(uncertain_with_geno, ["x"])["genotype_class"] == "uncertain"
 
 
 def check_adjudicate_run(gold: Path, root: Path) -> None:
@@ -98,7 +118,7 @@ def check_adjudicate_run(gold: Path, root: Path) -> None:
         "SRR2": {
             "run_accession": "SRR2",
             "sample_accession": "SAMN2",
-            "sample_title": "abc1 mutant leaf",
+            "sample_title": "abc1 mutant leaf protoplasts",
             "study_title": "Leaf study",
         },
     }
@@ -108,15 +128,17 @@ def check_adjudicate_run(gold: Path, root: Path) -> None:
                 "run": "SRR1",
                 "decision": "keep",
                 "reason_class": "",
+                "genotype_class": "reference",
                 "reason": "wild type",
                 "quotes": ["Col-0 leaf"],
             },
             {
                 "run": "SRR2",
                 "decision": "leave",
-                "reason_class": "genotype",
-                "reason": "mutant",
-                "quotes": ["abc1 mutant"],
+                "reason_class": "tissue",
+                "genotype_class": "mutant / transgenic",
+                "reason": "mutant protoplasts",
+                "quotes": ["abc1 mutant leaf protoplasts"],
             },
         ]
     }
@@ -148,7 +170,11 @@ def check_adjudicate_run(gold: Path, root: Path) -> None:
     ):
         results = evaluation.run_adjudicate(state, config, cases, root / "cache")
     metrics = evaluation.adjudicate_metrics(results)
-    assert metrics["agreement"] == 1.0 and metrics["uncertain"] == 0.0, metrics
+    assert (
+        metrics["agreement"] == 1.0
+        and metrics["genotype_agreement"] == 1.0
+        and metrics["uncertain"] == 0.0
+    ), metrics
     # a decision for a run the model was not asked about is ignored; a missing one is uncertain
     decisions, _ = adjudicate.adjudicate_study(
         state / "catalog",
@@ -226,9 +252,9 @@ def check_build_step(root: Path) -> None:
 
     items = [
         Item(run("SRR1", "Col-0 control")),
-        Item(run("SRR2", "abc1 mutant")),
+        Item(run("SRR2", "abc1 mutant protoplasts")),
         Item(run("SRR3", "Col-0 untreated"), "sample title suggests a mutant or treatment: x"),
-        Item(run("SRR4", "Ler-0"), "genotype: Ler-0"),
+        Item(run("SRR4", "Ler-0"), "tissue: cell culture"),
         Item(run("SRR5", "Col-0 drought"), "sample title suggests a mutant or treatment: y"),
     ]
     answer = {
@@ -237,20 +263,23 @@ def check_build_step(root: Path) -> None:
                 "run": "SRR1",
                 "decision": "keep",
                 "reason_class": "",
+                "genotype_class": "reference",
                 "reason": "wt",
                 "quotes": ["Col-0 control"],
             },
             {
                 "run": "SRR2",
                 "decision": "leave",
-                "reason_class": "genotype",
-                "reason": "mutant",
-                "quotes": ["abc1 mutant"],
+                "reason_class": "tissue",
+                "genotype_class": "mutant / transgenic",
+                "reason": "protoplasts",
+                "quotes": ["abc1 mutant protoplasts"],
             },
             {
                 "run": "SRR3",
                 "decision": "keep",
                 "reason_class": "",
+                "genotype_class": "reference",
                 "reason": "control",
                 "quotes": ["Col-0 untreated"],
             },
@@ -258,6 +287,7 @@ def check_build_step(root: Path) -> None:
                 "run": "SRR5",
                 "decision": "uncertain",
                 "reason_class": "",
+                "genotype_class": "uncertain",
                 "reason": "unclear",
                 "quotes": [],
             },
@@ -286,8 +316,8 @@ def check_build_step(root: Path) -> None:
         )
     reasons = {i.run["run_accession"]: i.reason for i in items}
     assert reasons["SRR1"] == "" and reasons["SRR3"] == "", reasons  # kept; title rule undone
-    assert reasons["SRR2"] == "metadata review: genotype"
-    assert reasons["SRR4"] == "genotype: Ler-0" and items[3].adjudication is None  # not sent
+    assert reasons["SRR2"] == "metadata review: tissue"
+    assert reasons["SRR4"] == "tissue: cell culture" and items[3].adjudication is None  # not sent
     assert reasons["SRR5"].startswith("sample title")  # uncertain keeps the rule's decision
     assert stats["runs"] == 4 and stats["outcomes"]["leave->keep"] == 1, stats
     try:
