@@ -14,10 +14,11 @@ tests/.runs/
 .envrc
 .vscode/
 .zed/
-# Assistant settings and agent instructions are local to each contributor.
-.claude/
-AGENTS.md
+# Shared: AGENTS.md and .claude/settings.json. Personal assistant settings stay local.
+.claude/*
+!.claude/settings.json
 CLAUDE.md
+CLAUDE.local.md
 .codex/
 .ruff_cache/
 .DS_Store
