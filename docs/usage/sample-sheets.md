@@ -126,11 +126,15 @@ genesis sheets build --workflow rna-seq --species Sorghum_bicolor --out sb-rna-r
     --adjudicate RUNTIME
 ```
 
-- **keep** clears a title-rule reason; **leave** leaves the run out with the reason
-  `metadata review: <class>` (tissue, assay, qc or other). A genotype leave keeps the run and
-  labels it `mutant / transgenic`. Treated samples are kept, not left out.
+- **keep** keeps the run in the sheet (and clears any legacy title-rule reason); **leave**
+  leaves the run out with `metadata review: <class>` (`assay`, `tissue`, or `other`). All
+  genotypes and treatments are retained, never left out.
+- Independently of keep/leave, the model returns `genotype_class` (`reference`,
+  `mutant / transgenic`, `other accession / cultivar`, `wild type, accession not stated`,
+  `not stated`, or `uncertain`). A verified specific genotype updates `genotype_class` and
+  `genotype_note` (including resolving `uncertain (title suggests mutant)` to `reference`).
 - **uncertain**, a failed call, or an answer whose quotes are not in the metadata keeps the
-  rules' decision.
+  rules' decision and genotype label.
 - Runs left out by any other rule are never sent. `--adjudicate-limit` (default 2000) stops
   the build before it sends more runs than that; `--adjudicate-provider` picks a provider
   other than the runtime's default.
