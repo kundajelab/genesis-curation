@@ -115,6 +115,11 @@ BUILDERS = {
     "dap-seq": dap,
     "atac-seq": atac,
 }
+EXTRA_RUNS_ARGS = {
+    "atac-seq": "atac_extra_runs",
+    "tss-seq": "tss_extra_runs",
+    "scatac-reads": "scatac_extra_runs",
+}
 
 
 def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
@@ -269,7 +274,7 @@ def run_campaign(
             no_probe=args.no_probe,
             strandedness_from=reuse if workflow == "rna-seq" else None,
             measure_from=reuse if workflow in ("tss-seq", "atac-seq") else None,
-            extra_runs=getattr(args, workflow.replace("-seq", "_extra_runs"), None),
+            extra_runs=getattr(args, EXTRA_RUNS_ARGS.get(workflow, ""), None),
             skip_runs_in=skip_runs_in if workflow == "dap-seq" else [],
         )
         log(f"campaign: {args.species} {workflow}")
@@ -466,11 +471,11 @@ def configure(parser: argparse.ArgumentParser) -> None:
     campaign.add_argument("--cache", type=Path, help="Default: OUT/cache")
     campaign.add_argument("--offline", action="store_true", help="Use only cached responses")
     campaign.add_argument("--no-probe", action="store_true", help="Skip read probes")
-    for workflow in ("atac", "tss", "scatac"):
+    for workflow, attr in EXTRA_RUNS_ARGS.items():
         campaign.add_argument(
-            f"--{workflow}-extra-runs",
+            f"--{attr.replace('_', '-')}",
             type=Path,
-            help=f"{workflow}-seq: more candidate runs (TSV, see build --extra-runs)",
+            help=f"{workflow}: more candidate runs (TSV, see build --extra-runs)",
         )
     campaign.add_argument(
         "--dap-skip-runs-in",
