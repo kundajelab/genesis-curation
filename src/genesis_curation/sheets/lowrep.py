@@ -65,12 +65,15 @@ def tissue_key(row: dict[str, str]) -> tuple[str, ...]:
 
 def genotype_key(row: dict[str, str]) -> tuple[str, ...]:
     label = row.get("genotype_class", "") or row.get("genotype", "")
-    if label == "reference" or row.get("genotype", "").startswith("reference"):
+    if label.startswith("reference"):
         return ("reference",)
-    text = normalize(row.get("genotype_text", ""))
+    overridden = bool(
+        row.get("genotype_class") and row.get("genotype") and row["genotype"] != label
+    )
+    text = "" if overridden else normalize(row.get("genotype_text", ""))
     if label in ("mutant / transgenic", "other accession / cultivar") and text:
         return (label, text)
-    # Not stated, wild type of an unnamed accession, or a mutant suggested by a title only.
+    # Not stated, wild type of an unnamed accession, overridden background, or title-only flag.
     return (label or "not stated", row.get("study", ""), text or row.get("genotype_note", ""))
 
 
