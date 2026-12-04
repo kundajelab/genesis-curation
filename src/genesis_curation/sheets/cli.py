@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime
 import hashlib
 import json
@@ -320,25 +321,31 @@ def run_campaign(
     return report, 1 if failed else 0
 
 
+def tsv_header(path: Path) -> list[str]:
+    """Column names from the first TSV row, parsed the same way `read_tsv` does."""
+    with path.open(newline="") as handle:
+        return next(csv.reader(handle, delimiter="\t"), [])
+
+
 def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
-    header = args.sheet.read_text().split("\n", 1)[0]
+    columns = tsv_header(args.sheet)
     kept, counts = lowrep.subset(
         args.workflow, read_tsv(args.sheet), read_tsv(args.runs_qc), args.limit
     )
-    columns = header.split("\t")
-    lines = [header] + ["\t".join(row[name] for name in columns) for row in kept]
+    lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(lines) + "\n")
     return {"sheet": str(args.out), **counts}, 0
 
 
 def run_order(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
-    header = args.sheet.read_text().split("\n", 1)[0].split("\t")
+    header = tsv_header(args.sheet)
     rows = read_tsv(args.sheet)
     qc = read_tsv(args.runs_qc)
     sorted_rows = order.ordered(args.workflow, rows, qc)
     out = args.out or args.sheet
     lines = ["\t".join(header)] + ["\t".join(row[name] for name in header) for row in sorted_rows]
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n")
     by_run = {row["run"]: row for row in qc}
     tiers = Counter(
