@@ -12,9 +12,9 @@ gold:
   - species: Arabidopsis_thaliana
     workflow: atac-seq
     sheet: Arabidopsis_thaliana/atac-seq-curated.tsv
-    sheet_sha256: 9ba1332c1ff582c81c3d97e209bdec70af40377e1354c1a06d8b287919d99525
+    sheet_sha256: 5fc5cd6f620e422287f8303d207b6f9c8a378ce132e96e74b20af1710bc0679a
     runs_qc: Arabidopsis_thaliana/atac-seq-curated.runs-qc.tsv
-    runs_qc_sha256: e0729960159a3febc5e4a47db73262aa4f36da194432c6602d56c55695326e79
+    runs_qc_sha256: d3a1fd8556a240737fe973f10cd13408196b55d6ac41570b100d9153ce76160c
   - species: Arabidopsis_thaliana
     workflow: dap-seq
     sheet: Arabidopsis_thaliana/dap-seq-curated.tsv
@@ -74,7 +74,7 @@ gold:
     sheet: Oryza_sativa/atac-seq-curated.tsv
     sheet_sha256: f8feb277e2ceb8334af068c7daece54490b3baea0c9053671b635e815988a24d
     runs_qc: Oryza_sativa/atac-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 4f7f22e40e54417d0835d117232b1134c7b9e7413e79e7ab8c9cd4ee7c825aa1
+    runs_qc_sha256: 8e7cb6d0b9634553a365677c763106e8cb842ba80d588a193d1dce71c3480253
   - species: Oryza_sativa
     workflow: dap-seq
     sheet: Oryza_sativa/dap-seq-curated.tsv

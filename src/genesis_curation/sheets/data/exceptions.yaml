@@ -858,6 +858,14 @@ rna-seq:
         endosperm" (reciprocal crosses); the study's BTx623 runs stay. Found by the model
         review of 2026-11-19.
 atac-seq:
+  Oryza_sativa:
+    - study: PRJNA988012
+      runs: [SRR32604971, SRR32604972]
+      reason: "genotype: reference (Nipponbare, stated in the paper's methods)"
+      why: >-
+        GEO GSE235900 and the run records say only "WT". The paper (PMID 40167027, PMC12205894),
+        Plant material: "Seeds of Nipponbare (Oryza sativa L. ssp. japonica) were soaked in water
+        ...". Found in a full-text search of the papers behind kept runs (2026-12-04).
   Sorghum_bicolor:
     - study: CRA002789
       runs: [CRR145290]
