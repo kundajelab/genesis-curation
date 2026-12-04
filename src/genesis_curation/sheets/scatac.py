@@ -62,9 +62,10 @@ from .tabs import is_gsa, tab_rows
 WORKFLOW = "scatac-reads"
 # Barcode read length -> (chemistry, whitelist), as workflows/scatac-reads.nf reads them.
 # The whitelist follows the chemistry, not the assay: multiome ATAC barcodes come from Cell
-# Ranger ARC's ATAC list (737K-arc-v1, issue #17), which the workflow cannot download, so it
-# must be in the references folder. Read length cannot tell 10x kits that share a read
-# structure apart (Next GEM from GEM-X); such a kit needs its own chemistry and list.
+# Ranger ARC's ATAC list (737K-arc-v1, issue #17), which the workflow downloads from a
+# versioned Zenodo record when it is missing from the references folder. Read length
+# cannot tell 10x kits that share a read structure apart (Next GEM from GEM-X); such a kit
+# needs its own chemistry and list.
 BARCODES = {
     16: ("10x-atac-v1", "737K-cratac-v1.txt"),
     24: ("10x-multiome-atac", "737K-arc-v1.txt"),
