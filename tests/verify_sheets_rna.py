@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 import tempfile
+from collections import Counter
 from collections.abc import Iterator
 from email.message import Message
 from pathlib import Path
@@ -63,12 +64,27 @@ def check_species() -> None:
 def check_classes() -> None:
     assert genotype(AT, "Col-0") == "reference (Col-0)"
     assert genotype(AT, "Columbia_0") == "reference (Col-0)"
+    assert genotype(AT, "Col0-1") == "reference (Col-0)"
+    assert genotype(AT, "col0-1") == "reference (Col-0)"
     assert genotype(AT, "abi3-1") == "mutant / transgenic"
+    assert genotype(AT, "pif4-101") == "mutant / transgenic"
+    assert genotype(AT, "abi3 x abi5") == "mutant / transgenic"
     assert genotype(AT, "phl1") == "mutant / transgenic"  # bare gene name
     assert genotype(AT, "ProWRKY22:WRKY22wrky22-/- | Col-0") == "mutant / transgenic"
+    assert genotype(AT, "Col0 x Ler") == "other accession / cultivar"
+    assert genotype(SB, "Tx430 x BTx623") == "other accession / cultivar"
     assert genotype(SB, "Tx430") == "other accession / cultivar"  # same shape, a cultivar
     assert genotype(SB, "BTx623") == "reference (BTx623)"
     assert genotype(SB, "BTx623 bmr6") == "mutant / transgenic"
+    # Rice genes carry a capitalised Os prefix; 35S promoter constructs are transgenic.
+    assert classify.MUTANT.search("Nipponbare | 35S:OsNTF2-7")
+    assert classify.MUTANT.search("Osslr1-1") and classify.MUTANT.search("Oself3-1 -/-")
+    assert classify.MUTANT.search("35S:His6-FLAG:OsRPL18-2")
+    assert not classify.MUTANT.search("IR64 x Cultivar 93-11")
+    # Uppercase or non-allele labels in descriptive text must not trigger MUTANT.
+    for title in ("Col-0 Rep1-2", "Col-0 Pb0-3", "Col-0 ENO2-3", "Col-0 flg22-2"):
+        found = classify.classify_sample(AT, Sample("S"), run(sample_title=title))
+        assert found.genotype == "reference (Col-0)", (title, found.genotype)
     # protoplasts, callus and cell lines are cell culture; a bacterial suspension is not
     for tissue, expected in (
         ("root protoplasts", "cell culture"),
@@ -516,7 +532,12 @@ def check_alias_candidates() -> None:
     def answer(*args: object, **_: object) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         pairs = cast(list[tuple[dict[str, str], None]], args[5])
         seen.extend(r["run_accession"] for r, _ in pairs)
-        decision = {"decision": "leave", "reason_class": "genotype", "reason": "hda19"}
+        decision = {
+            "decision": "keep",
+            "reason_class": "",
+            "genotype_class": "mutant / transgenic",
+            "reason": "hda19",
+        }
         return [{"run": r["run_accession"], **decision, "quotes": ["x"]} for r, _ in pairs], {}
 
     with (
@@ -532,35 +553,107 @@ def check_alias_candidates() -> None:
             items, AT, "rna-seq", archive, settings, lambda _: None, {"SRR2"}
         )
     assert seen == ["SRR2"] and summary["runs"] == 1, (seen, summary)
-    # a genotype leave labels the run and keeps it (genotype is a label, policy 2026-11-30)
+    # mutants are kept in the sheet and labeled in genotype_class
     assert [c.reason for c in items[:2]] == ["", ""], items
     assert (items[1].genotype_class, items[1].genotype_note) == (
         "mutant / transgenic",
         "metadata review: hda19",
     )
-    # decisions recorded by a reviewed build are reused without a provider
+
+    # orthogonal decision + genotype_class: accessions, UNCERTAIN resolution, dual-issue exclusion
+    counts: Counter[str] = Counter()
+    accession_item = rna.Candidate(study[0], genotype_class="reference")
+    adjudicate.decide(
+        accession_item, "keep", "cultivar Ler-0", "", counts, "other accession / cultivar"
+    )
+    assert accession_item.reason == ""
+    assert (accession_item.genotype_class, accession_item.genotype_note) == (
+        "other accession / cultivar",
+        "metadata review: cultivar Ler-0",
+    )
+
+    structured_acc = rna.Candidate(
+        study[0], genotype_class="other accession / cultivar", genotype_note="Ler-0"
+    )
+    adjudicate.decide(
+        structured_acc, "keep", "ecotype Ler-0", "", counts, "other accession / cultivar"
+    )
+    assert structured_acc.genotype_note == "Ler-0"  # structured note preserved on agreement
+
+    uncertain_wt = rna.Candidate(
+        study[0], genotype_class=classify.UNCERTAIN, genotype_note="sample title suggests a mutant"
+    )
+    adjudicate.decide(uncertain_wt, "keep", "Col-0 wild type", "", counts, "reference")
+    assert (uncertain_wt.genotype_class, uncertain_wt.genotype_note) == (
+        "reference",
+        "metadata review: Col-0 wild type",
+    )
+
+    # a curated genotype exception (data/exceptions.yaml) wins over the model
+    curated_note = "genotype: reference (Nipponbare, stated in the paper's methods)"
+    curated = rna.Candidate(study[0], genotype_class="reference", genotype_note=curated_note)
+    adjudicate.decide(curated, "keep", "named line", "", counts, "mutant / transgenic")
+    assert (curated.genotype_class, curated.genotype_note) == ("reference", curated_note)
+
+    still_uncertain = rna.Candidate(
+        study[0], genotype_class=classify.UNCERTAIN, genotype_note="sample title suggests a mutant"
+    )
+    adjudicate.decide(still_uncertain, "keep", "opaque code", "", counts, "uncertain")
+    assert (still_uncertain.genotype_class, still_uncertain.genotype_note) == (
+        classify.UNCERTAIN,
+        "sample title suggests a mutant",
+    )
+
+    dual_issue = rna.Candidate(study[0], genotype_class="reference")
+    adjudicate.decide(
+        dual_issue, "leave", "transgenic protoplasts", "tissue", counts, "mutant / transgenic"
+    )
+    assert dual_issue.reason == "metadata review: tissue"
+    assert (dual_issue.genotype_class, dual_issue.genotype_note) == (
+        "mutant / transgenic",
+        "metadata review: transgenic protoplasts",
+    )
+
+    # decisions recorded by reviewed builds (new, transitional, and legacy) reuse cleanly
     with tempfile.TemporaryDirectory() as tmp:
         qc = Path(tmp) / "runs-qc.tsv"
         qc.write_text(
-            "run\treason_left_out\tadjudication\tadjudication_reason\n"
-            "SRR1\tmetadata review: tissue\tleave\tcallus\n"
-            "SRR3\t\tkeep\ttreated wild type\n"
-            "SRR4\tgenotype: not stated\t\t\n"
-            "SRR9\tsample title suggests a mutant: OE\tleave\tOE line\n"
+            "run\treason_left_out\tgenotype_class\tgenotype_note\tadjudication\tadjudication_reason\n"
+            "SRR1\tmetadata review: tissue\tmutant / transgenic\t"
+            "metadata review: callus\tleave\tcallus\n"
+            "SRR2\t\tother accession / cultivar\tmetadata review: Ler-0\tkeep\tLer-0\n"
+            "SRR3\t\treference\t\tkeep\ttreated wild type\n"
+            "SRR4\tgenotype: not stated\t\t\t\t\n"
+            "SRR5\tmetadata review: treatment\treference\t\tleave\tdrought\n"
+            "SRR8\t\tmutant / transgenic\tmetadata review: hda19\tleave\thda19\n"
+            "SRR9\tsample title suggests a mutant: OE\t\t\tleave\tOE line\n"
         )
         recorded = adjudicate.recorded_decisions(qc)
     assert recorded == {
-        "SRR1": ("leave", "callus", "tissue"),
-        "SRR3": ("keep", "treated wild type", ""),
-        "SRR9": ("leave", "OE line", "genotype"),
+        "SRR1": ("leave", "callus", "tissue", "mutant / transgenic"),
+        "SRR2": ("keep", "Ler-0", "", "other accession / cultivar"),
+        "SRR3": ("keep", "treated wild type", "", "reference"),
+        "SRR5": ("leave", "drought", "treatment", ""),
+        "SRR8": ("leave", "hda19", "genotype", "mutant / transgenic"),
+        "SRR9": ("leave", "OE line", "genotype", "mutant / transgenic"),
     }, recorded
     items = [rna.Candidate(r, sample=classify.classify_sample(AT, Sample("S"), r)) for r in study]
-    items[2].reason = "sample title suggests a mutant"
+    items[2].genotype_class = classify.UNCERTAIN
+    items[2].genotype_note = "sample title suggests a mutant"
     settings = adjudicate.Settings(None, recorded=recorded)
     summary = adjudicate.apply(items, AT, "rna-seq", mock.Mock(), settings, lambda _: None)
     reasons = [c.reason for c in items]
-    assert reasons[0] == "metadata review: tissue" and reasons[2] == "", items
-    assert (summary["reused"], summary["unreviewed"]) == (2, 3), summary
+    assert reasons == ["metadata review: tissue", "", "", "", ""], items
+    assert items[0].genotype_class == "mutant / transgenic"
+    assert (items[1].genotype_class, items[1].genotype_note) == (
+        "other accession / cultivar",
+        "metadata review: Ler-0",
+    )
+    assert (items[2].genotype_class, items[2].genotype_note) == (
+        "reference",
+        "metadata review: treated wild type",
+    )
+    assert (summary["reused"], summary["unreviewed"]) == (4, 1), summary
     print("PASS alias candidates go to the metadata review, other kept runs do not")
 
 

@@ -57,6 +57,42 @@ def check_groups() -> None:
     a = qc("SRR1", "A", "S1", treatment="treated", treatment_text="title: 6h")
     b = qc("SRR2", "B", "S2", treatment="treated", treatment_text="title: 6h")
     assert lowrep.group_of("rna-seq", a) != lowrep.group_of("rna-seq", b)
+    # Overridden genotype_class on a reference background must not collapse into reference or Col-0.
+    ref = qc("SRR0", "A", "S0")
+    legacy_ref = qc("SRR9", "A", "S9", genotype_class="")
+    assert lowrep.genotype_key(ref) == ("reference",)
+    assert lowrep.genotype_key(legacy_ref) == ("reference",)
+    mut_a = qc(
+        "SRR1", "A", "S1", genotype_class="mutant / transgenic", genotype_note="metadata review: m1"
+    )
+    mut_b = qc(
+        "SRR2", "B", "S2", genotype_class="mutant / transgenic", genotype_note="metadata review: m2"
+    )
+    acc_a = qc(
+        "SRR3",
+        "A",
+        "S3",
+        genotype_class="other accession / cultivar",
+        genotype_note="genotype: other accession / cultivar (tetraploid Col-0)",
+    )
+    unc_1 = qc(
+        "SRR4",
+        "A",
+        "S4",
+        genotype_class="uncertain (title suggests mutant)",
+        genotype_note="sample title suggests a mutant: hda19",
+    )
+    unc_2 = qc(
+        "SRR5",
+        "A",
+        "S5",
+        genotype_class="uncertain (title suggests mutant)",
+        genotype_note="sample title suggests a mutant: wrky22",
+    )
+    for row in (mut_a, mut_b, acc_a, unc_1, unc_2):
+        assert lowrep.genotype_key(row) != ("reference",), row
+    assert lowrep.genotype_key(mut_a) != lowrep.genotype_key(mut_b)
+    assert lowrep.genotype_key(unc_1) != lowrep.genotype_key(unc_2)
     print("PASS groups: reference and controls shared, unknowns per study, lines by name")
 
 
@@ -69,6 +105,22 @@ def check_units() -> None:
     assert counts["samples"] == 5 and counts["kept_samples"] == 3, counts
     assert {"A_SRR1", "A_SRR2"} <= {row["sample_id"] for row in kept}
     assert len(kept) == 4
+    # A BioSample shared across different conditions (e.g. control + cold) stays isolated per group.
+    shared = [
+        qc("SRR1", "A", "S1", read_count="1000000"),
+        qc("SRR2", "A", "S1", read_count="9000000", treatment="treated", treatment_text="cold"),
+        qc("SRR3", "A", "S2", read_count="5000000"),
+        qc("SRR4", "A", "S3", read_count="5000000"),
+        qc("SRR5", "A", "S4", read_count="5000000"),
+    ]
+    kept, counts = lowrep.subset("rna-seq", sheet_of(shared), shared, limit=3)
+    kept_ids = {row["sample_id"] for row in kept}
+    assert "A_SRR2" in kept_ids and "A_SRR1" not in kept_ids, kept_ids
+    assert counts["samples"] == 5 and counts["kept_samples"] == 4 and len(kept) == 4, counts
+    # When both conditions pick the same shared BioSample, counts stay consistent (no overcount).
+    pair = shared[:2]
+    kept, counts = lowrep.subset("rna-seq", sheet_of(pair), pair, limit=3)
+    assert counts["samples"] == 2 and counts["kept_samples"] == 2 and len(kept) == 2, counts
     print("PASS units: a BioSample's runs are kept together")
 
 

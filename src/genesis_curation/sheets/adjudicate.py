@@ -14,7 +14,7 @@ from __future__ import annotations
 import csv
 import re
 from collections import Counter
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
@@ -25,7 +25,24 @@ from .archives import Run, Sample
 from .species import Species
 
 DECISIONS = ("keep", "leave", "uncertain")
-CLASSES = ("genotype", "treatment", "assay", "tissue", "other")
+CLASSES = ("assay", "tissue", "other")
+GENOTYPE_CLASSES = (
+    "reference",
+    "mutant / transgenic",
+    "other accession / cultivar",
+    "wild type, accession not stated",
+    "not stated",
+    "uncertain",
+)
+SPECIFIC_GENOTYPES = {
+    "reference",
+    "mutant / transgenic",
+    "other accession / cultivar",
+}
+UNSTATED_GENOTYPES = {
+    "wild type, accession not stated",
+    "not stated",
+}
 RUN_KEYS = (
     "experiment_title",
     "sample_title",
@@ -64,62 +81,58 @@ BATCH = 25
 
 CRITERIA = {
     "rna-seq": (
-        "Keep a run only if it is bulk short-read RNA-seq for gene expression of the "
-        "reference genotype {genotype}, from any tissue, organ, developmental stage, time "
-        "point or condition: treated, stressed, infected or otherwise perturbed samples are "
-        "kept (the build records their treatment). Poly(A)-selected, rRNA-depleted "
-        "and 3' tag expression libraries (QuantSeq, 3' RNA-seq, BRB-seq) all count. "
-        "Leave it out if any of these apply: (genotype) a mutant, knockout, knockdown, "
-        "transgenic, overexpression, reporter or edited line, or another accession, "
-        "ecotype, cultivar or hybrid; (assay) not "
-        "expression RNA-seq: single-cell or single-nucleus, small RNA, degradome, IP or "
-        "pull-down, polysome or translatome, poly(A) tail or poly(A) site methods (PAT-seq, "
-        "PAS-seq, 3'READS), 5' end methods, nascent RNA, structure probing, sorted nuclei "
-        "or subcellular fractions; (tissue) protoplasts (including vector or mock-"
-        "transfected protoplast controls), cell culture or callus. The wild-type "
-        "{genotype} control of a mutant experiment is kept. When the metadata does not say "
-        "enough to decide, answer uncertain rather than guess."
+        "Keep a run if it is bulk short-read RNA-seq for gene expression, from any genotype "
+        "(reference {genotype}, mutant, transgenic, other accession, cultivar, hybrid or "
+        "unstated) and any tissue, organ, developmental stage, time point or condition "
+        "(treated, stressed, infected or otherwise perturbed): the build retains all genotypes "
+        "and treatments and records them separately. Poly(A)-selected, rRNA-depleted and 3' tag "
+        "expression libraries (QuantSeq, 3' RNA-seq, BRB-seq) all count. Leave it out only if "
+        "either of these apply: (assay) not expression RNA-seq: single-cell or single-nucleus, "
+        "small RNA, degradome, IP or pull-down, polysome or translatome, poly(A) tail or "
+        "poly(A) site methods (PAT-seq, PAS-seq, 3'READS), 5' end methods, nascent RNA, "
+        "structure probing, sorted nuclei or subcellular fractions; (tissue) protoplasts "
+        "(including vector or mock-transfected protoplast controls), cell culture or callus. "
+        "Classify genotype_class separately against reference genotype {genotype}. When the "
+        "metadata does not say enough to decide, answer uncertain rather than guess."
     ),
     "atac-seq": (
-        "Keep a run only if it is bulk ATAC-seq of the reference genotype {genotype}, from "
-        "any tissue, organ, developmental stage, time point or condition: treated, stressed "
-        "or infected samples are kept (the build records their treatment). Nuclei isolated "
-        "by sorting (FANS) or gradients from wild-type plants "
-        "count. Leave it out if any of these apply: (genotype) a mutant, knockout, "
-        "knockdown, transgenic, overexpression, reporter or edited line, including INTACT "
-        "or other tagged lines used to purify nuclei, or another accession, ecotype, "
-        "cultivar or hybrid; (assay) not bulk ATAC-seq: single-cell or "
-        "single-nucleus ATAC, ChIP-seq, MNase-seq, DNase-seq, input or genomic DNA, "
-        "RNA-seq or another assay in the study; (tissue) protoplasts, cell culture or "
-        "callus. The wild-type {genotype} control of a mutant experiment is kept. When the "
-        "metadata does not say enough to decide, answer uncertain rather than guess."
+        "Keep a run if it is bulk ATAC-seq from any genotype (reference {genotype}, mutant, "
+        "transgenic, INTACT or other tagged line used to purify nuclei, other accession, "
+        "cultivar, hybrid or unstated) and any tissue, organ, developmental stage, time point "
+        "or condition (treated, stressed or infected): the build retains all genotypes and "
+        "treatments and records them separately. Nuclei isolated by sorting (FANS), INTACT or "
+        "gradients count. Leave it out only if either of these apply: (assay) not bulk "
+        "ATAC-seq: single-cell or single-nucleus ATAC, ChIP-seq, MNase-seq, DNase-seq, input "
+        "or genomic DNA, RNA-seq or another assay in the study; (tissue) protoplasts, cell "
+        "culture or callus. Classify genotype_class separately against reference genotype "
+        "{genotype} (INTACT and other tagged lines are mutant / transgenic). When the metadata "
+        "does not say enough to decide, answer uncertain rather than guess."
     ),
     "tss-seq": (
-        "Keep a run only if it maps 5' capped transcription start sites (CAGE, nanoCAGE, "
-        "TSS-seq or oligo-capping, PEAT, STRIPE-seq, RAMPAGE, Smar2C2, csRNA-seq) in the "
-        "reference genotype {genotype}, from any tissue, organ, stage, time point or "
-        "condition: treated, stressed or infected samples are kept (the build records their "
-        "treatment). Leave it out if any of these apply: "
-        "(genotype) a mutant, knockout, knockdown, transgenic, overexpression, reporter or "
-        "edited line, or another accession, ecotype, cultivar or hybrid; "
-        "(assay) not cap-selected TSS mapping: nanoPARE or other methods that also capture "
-        "uncapped 5' ends, NAD-RNA capture, TIF-seq, cap-less or no-enzyme control "
-        "libraries, polysome or subcellular fractions, the small RNA input of csRNA-seq, "
-        "RNA-seq or another assay in the study; (tissue) protoplasts, cell culture or "
-        "callus. The wild-type {genotype} control of a mutant experiment is kept. When the "
-        "metadata does not say enough to decide, answer uncertain rather than guess."
+        "Keep a run if it maps 5' capped transcription start sites (CAGE, nanoCAGE, TSS-seq "
+        "or oligo-capping, PEAT, STRIPE-seq, RAMPAGE, Smar2C2, csRNA-seq) from any genotype "
+        "(reference {genotype}, mutant, transgenic, other accession, cultivar, hybrid or "
+        "unstated) and any tissue, organ, stage, time point or condition (treated, stressed or "
+        "infected): the build retains all genotypes and treatments and records them separately. "
+        "Leave it out only if either of these apply: (assay) not cap-selected TSS mapping: "
+        "nanoPARE or other methods that also capture uncapped 5' ends, 5'GRO-seq or GRO-cap, "
+        "NAD-RNA capture, TIF-seq, cap-less or no-enzyme control libraries, polysome or "
+        "subcellular fractions, the small RNA input of csRNA-seq, RNA-seq or another assay in "
+        "the study; (tissue) protoplasts, cell culture or callus. Classify genotype_class "
+        "separately against reference genotype {genotype}. When the metadata does not say "
+        "enough to decide, answer uncertain rather than guess."
     ),
     "dap-seq": (
-        "Keep a run only if it is a DAP-seq or ampDAP-seq library on {genotype} genomic "
-        "DNA, either with a transcription factor as bait or as the study's control "
-        "library (input DNA, no protein, or HaloTag or GST alone). Leave it out if any of "
-        "these apply: (assay) not DAP-seq: ChIP-seq, RNA-seq, SELEX, MNase or another "
-        "assay in the study; 'DAP' meaning days after pollination; (genotype) the bait is "
-        "not a transcription factor (for example a methyl-CpG reader such as MBD5 or "
-        "MBD6), or the genomic DNA comes from another accession, ecotype, cultivar, "
-        "mutant or another species; (other) the single-partner control of a seq-DAP "
-        "heterodimer experiment. When the metadata does not say enough to decide, answer "
-        "uncertain rather than guess."
+        "Keep a run if it is a DAP-seq or ampDAP-seq library on genomic DNA of this species "
+        "(any genotype, accession, cultivar, mutant or unstated), either with a transcription "
+        "factor as bait or as the study's control library (input DNA, no protein, or HaloTag "
+        "or GST alone). Leave it out only if any of these apply: (assay) not DAP-seq: "
+        "ChIP-seq, RNA-seq, SELEX, MNase or another assay in the study; 'DAP' meaning days "
+        "after pollination or planting; or the bait is not a transcription factor (for example "
+        "a methyl-CpG reader such as MBD5 or MBD6); (other) the single-partner control of a "
+        "seq-DAP heterodimer experiment, or genomic DNA from another species. Classify "
+        "genotype_class separately for the genomic DNA against reference genotype {genotype}. "
+        "When the metadata does not say enough to decide, answer uncertain rather than guess."
     ),
 }
 
@@ -134,10 +147,18 @@ SCHEMA: dict[str, Any] = {
                     "run": {"type": "string"},
                     "decision": {"enum": list(DECISIONS)},
                     "reason_class": {"enum": [*CLASSES, ""]},
+                    "genotype_class": {"enum": list(GENOTYPE_CLASSES)},
                     "reason": {"type": "string"},
                     "quotes": {"type": "array", "items": {"type": "string"}},
                 },
-                "required": ["run", "decision", "reason_class", "reason", "quotes"],
+                "required": [
+                    "run",
+                    "decision",
+                    "reason_class",
+                    "genotype_class",
+                    "reason",
+                    "quotes",
+                ],
                 "additionalProperties": False,
             },
         }
@@ -153,8 +174,13 @@ INSTRUCTION = (
     "quotes are evidence, not a summary: each one is a short verbatim substring copied "
     "character for character from that run's metadata values or from the study text, "
     "such as a sample title or an attribute value; put your own words only in reason. "
-    "A keep needs a quote showing the genotype or condition, or the closest available "
-    "description of the sample. Use reason_class '' for keep."
+    "A keep or a specific genotype_class needs a quote showing the assay, genotype or "
+    "closest available description of the sample. Use reason_class '' for keep and uncertain. "
+    "Classify genotype_class independently of decision: reference (wild-type reference "
+    "genotype), mutant / transgenic (mutant, knockout, knockdown, transgenic, overexpression, "
+    "reporter or edited line, even in another cultivar), other accession / cultivar (wild-type "
+    "line of another accession, ecotype, cultivar, hybrid, near-isogenic line or ploidy variant), "
+    "wild type, accession not stated, not stated, or uncertain."
 )
 
 
@@ -199,10 +225,14 @@ def trimmed(answer: dict[str, Any]) -> dict[str, Any]:
 def verified(decision: dict[str, Any], texts: list[str]) -> dict[str, Any]:
     """The decision, or uncertain when a quote is not in the text it was given."""
     missing = [q for q in decision["quotes"] if not q or not any(q in t for t in texts)]
-    if decision["decision"] != "uncertain" and (missing or not decision["quotes"]):
+    genotype = decision.get("genotype_class", "uncertain")
+    if (decision["decision"] != "uncertain" or genotype != "uncertain") and (
+        missing or not decision["quotes"]
+    ):
         return {
             **decision,
             "decision": "uncertain",
+            "genotype_class": "uncertain",
             "reason": "quote not found in the metadata: " + decision["reason"],
         }
     return decision
@@ -252,6 +282,7 @@ def adjudicate_study(
                     "run": r,
                     "decision": "uncertain",
                     "reason_class": "",
+                    "genotype_class": "uncertain",
                     "reason": "mock",
                     "quotes": [],
                 }
@@ -288,6 +319,7 @@ def adjudicate_study(
                     "run": run_id,
                     "decision": "uncertain",
                     "reason_class": "",
+                    "genotype_class": "uncertain",
                     "reason": failure or "the model returned no decision for this run",
                     "quotes": [],
                 }
@@ -331,24 +363,41 @@ class Settings:
     # "title": every kept run and every run the title rule left out; "alias": only the kept
     # runs `classify.alias_candidates` picks, small enough for a whole species.
     scope: str = "title"
-    # run -> (decision, reason, reason class) recorded by an earlier review; these runs are
-    # not sent again. Without a runtime, the other runs keep the rules' decision.
-    recorded: dict[str, tuple[str, str, str]] = field(default_factory=dict)
+    # run -> (decision, reason, reason class[, genotype class]) recorded by an earlier review;
+    # these runs are not sent again. Without a runtime, the other runs keep the rules' decision.
+    recorded: Mapping[str, tuple[str, str, str] | tuple[str, str, str, str]] = field(
+        default_factory=dict
+    )
 
 
-def recorded_decisions(path: Path) -> dict[str, tuple[str, str, str]]:
+def recorded_decisions(path: Path) -> dict[str, tuple[str, str, str, str]]:
     """Decisions in a runs-qc TSV written by a reviewed build (`adjudication` columns)."""
-    decisions: dict[str, tuple[str, str, str]] = {}
+    decisions: dict[str, tuple[str, str, str, str]] = {}
+    prefix = "metadata review: "
     with path.open(newline="") as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
-            if row.get("adjudication"):
-                reason = row.get("reason_left_out", "")
-                prefix = "metadata review: "
-                kind = reason.removeprefix(prefix) if reason.startswith(prefix) else ""
-                if row["adjudication"] == "leave" and reason.startswith(GENOTYPE_RULES):
-                    # Confirmed a title or alias rule naming a mutant: a genotype decision.
+            adjudication = row.get("adjudication", "")
+            if not adjudication:
+                continue
+            reason = row.get("reason_left_out", "")
+            kind = reason.removeprefix(prefix) if reason.startswith(prefix) else ""
+            genotype_class = row.get("genotype_class", "")
+            genotype_note = row.get("genotype_note", "")
+            genotype = ""
+            if genotype_note.startswith(prefix) and genotype_class in GENOTYPE_CLASSES:
+                genotype = genotype_class
+            elif adjudication == "keep" and genotype_class == "reference":
+                genotype = "reference"
+            if adjudication == "leave":
+                if reason.startswith(GENOTYPE_RULES):
+                    # Pre-2026-11-30 review confirmed a title or alias rule naming a mutant.
                     kind = "genotype"
-                decisions[row["run"]] = (row["adjudication"], row["adjudication_reason"], kind)
+                    genotype = genotype or "mutant / transgenic"
+                elif not kind and genotype_note.startswith(prefix):
+                    # Transitional review kept a genotype leave via genotype_note.
+                    kind = "genotype"
+                    genotype = genotype or "mutant / transgenic"
+            decisions[row["run"]] = (adjudication, row["adjudication_reason"], kind, genotype)
     return decisions
 
 
@@ -359,23 +408,45 @@ class Reviewed(Protocol):
     genotype_note: str
 
 
-def decide(item: Reviewed, decision: str, reason: str, kind: str, counts: Counter[str]) -> None:
-    """Record a decision on a candidate: a keep clears a rule's reason, a leave sets one and
-    an uncertain answer keeps the rules' decision."""
+def decide(
+    item: Reviewed,
+    decision: str,
+    reason: str,
+    kind: str,
+    counts: Counter[str],
+    genotype: str = "",
+) -> None:
+    """Record a decision on a candidate: a keep clears a rule's reason, a leave sets one
+    (for non-genotype, non-treatment exclusions), an uncertain answer keeps the rules'
+    decision, and a verified genotype_class updates the genotype label independently, except
+    one set by a curated genotype exception."""
     item.adjudication = (decision, reason)
     counts[f"{'leave' if item.reason else 'keep'}->{decision}"] += 1
     if decision == "keep" and item.reason:
         item.reason = ""
     elif decision == "leave" and kind == "genotype" and hasattr(item, "genotype_class"):
-        # Genotype labels runs and does not leave them out (classify.genotype_label).
-        item.genotype_class, item.genotype_note = (
-            "mutant / transgenic",
-            f"metadata review: {reason}",
-        )
+        # Legacy genotype leave (before genotype became an orthogonal field): retain the run.
+        if item.reason:
+            item.reason = ""
+        genotype = genotype or "mutant / transgenic"
+    elif decision == "leave" and kind == "treatment":
+        # Legacy treatment leave (before treatments were retained): retain the run.
+        if item.reason:
+            item.reason = ""
     elif decision == "leave" and not item.reason:
         # Only the class goes in the reason, so scoring classifies it reliably; the model's
         # explanation is in the adjudication column.
         item.reason = f"metadata review: {kind or 'other'}"
+    if hasattr(item, "genotype_class") and genotype and genotype != "uncertain":
+        if item.genotype_note.startswith("genotype: "):
+            # A curated genotype exception (data/exceptions.yaml) wins over the model.
+            return
+        if genotype in SPECIFIC_GENOTYPES and item.genotype_class != genotype:
+            item.genotype_class = genotype
+            item.genotype_note = f"metadata review: {reason}"
+        elif genotype in UNSTATED_GENOTYPES and not item.genotype_class:
+            item.genotype_class = genotype
+            item.genotype_note = f"metadata review: {reason}"
 
 
 def eligible(reason: str) -> bool:
@@ -408,7 +479,10 @@ def apply(
     counts: Counter[str] = Counter()
     reused = [c for c in pool if c.run["run_accession"] in settings.recorded]
     for item in reused:
-        decide(item, *settings.recorded[item.run["run_accession"]], counts)
+        entry = settings.recorded[item.run["run_accession"]]
+        decision, reason, kind = entry[:3]
+        genotype = entry[3] if len(entry) > 3 else ""
+        decide(item, decision, reason, kind, counts, genotype)
     pool = [c for c in pool if c.run["run_accession"] not in settings.recorded]
     summary = {"runs": len(pool), "reused": len(reused)}
     if settings.runtime is None or not pool:
@@ -442,7 +516,14 @@ def apply(
             answers = {d["run"]: d for d in decisions}
             for item in batch:
                 answer = answers[item.run["run_accession"]]
-                decide(item, answer["decision"], answer["reason"], answer["reason_class"], counts)
+                decide(
+                    item,
+                    answer["decision"],
+                    answer["reason"],
+                    answer["reason_class"],
+                    counts,
+                    answer.get("genotype_class", ""),
+                )
         if number % 20 == 0:
             log(f"{species.folder}: adjudicated {number}/{len(by_study)} studies")
     return {**summary, "studies": len(by_study), "outcomes": dict(counts), **tokens}

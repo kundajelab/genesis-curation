@@ -22,8 +22,60 @@ def check_taxa() -> None:
     assert rice.ncbi_organism.startswith("(txid4530[Organism:noexp] OR ")
 
 
+def check_atac_threads() -> None:
+    seen: list[tuple[str | None, int]] = []
+
+    def fake_find(chromap: str | None = None, threads: int = 2) -> cli.atac_checks.Tools:
+        seen.append((chromap, threads))
+        return cli.atac_checks.Tools(chromap or "chromap", threads)
+
+    with mock.patch.object(cli.atac_checks.Tools, "find", fake_find):
+        for total, expected in ((16, 4), (8, 2), (2, 1)):
+            args = cli.build_namespace(no_measure=False, chromap="/bin/chromap", threads=total)
+            options = cli.atac_options(args, Path("/tmp/cache"))
+            assert options.tools is not None and options.tools.threads == expected, (total, options)
+    assert seen == [("/bin/chromap", 4), ("/bin/chromap", 2), ("/bin/chromap", 1)], seen
+
+
+def check_tsv_headers() -> None:
+    qc_text = (
+        "run\tstudy\tsample\tsample_id\tin_sheet\tread_count\ttissue\tgenotype\t"
+        "genotype_class\tgenotype_text\tgenotype_note\ttreatment\ttreatment_text\n"
+        "SRR1\tS1\tSAMN1\tS1_SRR1\tyes\t1000000\tleaf\treference (Col-0)\t"
+        "reference\tCol-0\t\tcontrol / untreated\tmock\n"
+    )
+    variants = (
+        b"sample_id\tread1_url\r\nS1_SRR1\tx/SRR1.fastq.gz\r\n",
+        b"sample_id\tread1_url\rS1_SRR1\tx/SRR1.fastq.gz\r",
+        b'"sample_id"\t"read1_url"\r\nS1_SRR1\tx/SRR1.fastq.gz\r\n',
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        qc = root / "runs-qc.tsv"
+        qc.write_text(qc_text)
+        for index, payload in enumerate(variants):
+            sheet = root / f"sheet_{index}.tsv"
+            sheet.write_bytes(payload)
+            low_out = root / f"low_{index}" / "subset.tsv"
+            _, status = cli.run_low_replicate(
+                argparse.Namespace(
+                    workflow="rna-seq", sheet=sheet, runs_qc=qc, out=low_out, limit=3
+                )
+            )
+            assert status == 0
+            assert low_out.read_text() == "sample_id\tread1_url\nS1_SRR1\tx/SRR1.fastq.gz\n"
+            ord_out = root / f"ord_{index}" / "ordered.tsv"
+            _, status = cli.run_order(
+                argparse.Namespace(workflow="rna-seq", sheet=sheet, runs_qc=qc, out=ord_out)
+            )
+            assert status == 0
+            assert ord_out.read_text() == "sample_id\tread1_url\nS1_SRR1\tx/SRR1.fastq.gz\n"
+
+
 def main() -> None:
     check_taxa()
+    check_atac_threads()
+    check_tsv_headers()
     builds: list[argparse.Namespace] = []
     scored: list[str] = []
 
@@ -47,20 +99,38 @@ def main() -> None:
             "  - {species: Sorghum_bicolor, workflow: tss-seq, sheet: t.tsv, runs_qc: t.qc.tsv}\n"
             "  - {species: Oryza_sativa_x, workflow: atac-seq, sheet: a.tsv, runs_qc: a.qc.tsv}\n"
         )
-        args = argparse.Namespace(
-            species="Sorghum_bicolor",
-            out=root / "out",
-            workflows=["rna-seq", "tss-seq", "atac-seq", "dap-seq"],
-            gold_dir=root / "gold",
-            cache=None,
-            offline=True,
-            no_probe=True,
-            atac_extra_runs=root / "extra.tsv",
-            dap_skip_runs_in=[root / "repo.tsv"],
-            manifest=manifest,
-            traps=None,
-            history=None,
-            label="test",
+        parser = argparse.ArgumentParser()
+        cli.configure(parser)
+        args = parser.parse_args(
+            [
+                "campaign",
+                "--species",
+                "Sorghum_bicolor",
+                "--out",
+                str(root / "out"),
+                "--workflows",
+                "rna-seq",
+                "tss-seq",
+                "atac-seq",
+                "dap-seq",
+                "scatac-reads",
+                "--gold-dir",
+                str(root / "gold"),
+                "--offline",
+                "--no-probe",
+                "--atac-extra-runs",
+                str(root / "extra.tsv"),
+                "--scatac-extra-runs",
+                str(root / "scatac-extra.tsv"),
+                "--dap-skip-runs-in",
+                str(root / "repo.tsv"),
+                "--manifest",
+                str(manifest),
+                "--traps",
+                str(root / "missing-traps.yaml"),
+                "--label",
+                "test",
+            ]
         )
         with (
             mock.patch.object(cli, "run_build", fake_build),
@@ -75,6 +145,7 @@ def main() -> None:
         # no Sorghum ATAC gold in this manifest: nothing to reuse
         assert by_workflow["atac-seq"].measure_from is None
         assert by_workflow["atac-seq"].extra_runs == root / "extra.tsv"
+        assert by_workflow["scatac-reads"].extra_runs == root / "scatac-extra.tsv"
         assert by_workflow["dap-seq"].skip_runs_in == [root / "repo.tsv"]
         assert by_workflow["tss-seq"].cache == root / "out" / "cache" / "tss-seq"
         assert scored == ["rna-seq", "tss-seq"], scored

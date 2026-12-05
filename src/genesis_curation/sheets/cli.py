@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime
 import hashlib
 import json
@@ -115,13 +116,19 @@ BUILDERS = {
     "dap-seq": dap,
     "atac-seq": atac,
 }
+EXTRA_RUNS_ARGS = {
+    "atac-seq": "atac_extra_runs",
+    "tss-seq": "tss_extra_runs",
+    "scatac-reads": "scatac_extra_runs",
+}
 
 
 def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
     tools = None
     if not args.no_measure:
         try:
-            tools = atac_checks.Tools.find(args.chromap)
+            # measure.atac maps up to 4 runs in parallel; divide the thread budget across them.
+            tools = atac_checks.Tools.find(args.chromap, max(1, args.threads // 4))
         except ValueError:
             if not args.measure_from:  # without chromap, only runs not reused fail later
                 raise
@@ -269,7 +276,7 @@ def run_campaign(
             no_probe=args.no_probe,
             strandedness_from=reuse if workflow == "rna-seq" else None,
             measure_from=reuse if workflow in ("tss-seq", "atac-seq") else None,
-            extra_runs=getattr(args, workflow.replace("-seq", "_extra_runs"), None),
+            extra_runs=getattr(args, EXTRA_RUNS_ARGS.get(workflow, ""), None),
             skip_runs_in=skip_runs_in if workflow == "dap-seq" else [],
         )
         log(f"campaign: {args.species} {workflow}")
@@ -314,25 +321,31 @@ def run_campaign(
     return report, 1 if failed else 0
 
 
+def tsv_header(path: Path) -> list[str]:
+    """Column names from the first TSV row, parsed the same way `read_tsv` does."""
+    with path.open(newline="") as handle:
+        return next(csv.reader(handle, delimiter="\t"), [])
+
+
 def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
-    header = args.sheet.read_text().split("\n", 1)[0]
+    columns = tsv_header(args.sheet)
     kept, counts = lowrep.subset(
         args.workflow, read_tsv(args.sheet), read_tsv(args.runs_qc), args.limit
     )
-    columns = header.split("\t")
-    lines = [header] + ["\t".join(row[name] for name in columns) for row in kept]
+    lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(lines) + "\n")
     return {"sheet": str(args.out), **counts}, 0
 
 
 def run_order(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
-    header = args.sheet.read_text().split("\n", 1)[0].split("\t")
+    header = tsv_header(args.sheet)
     rows = read_tsv(args.sheet)
     qc = read_tsv(args.runs_qc)
     sorted_rows = order.ordered(args.workflow, rows, qc)
     out = args.out or args.sheet
     lines = ["\t".join(header)] + ["\t".join(row[name] for name in header) for row in sorted_rows]
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n")
     by_run = {row["run"]: row for row in qc}
     tiers = Counter(
@@ -466,11 +479,11 @@ def configure(parser: argparse.ArgumentParser) -> None:
     campaign.add_argument("--cache", type=Path, help="Default: OUT/cache")
     campaign.add_argument("--offline", action="store_true", help="Use only cached responses")
     campaign.add_argument("--no-probe", action="store_true", help="Skip read probes")
-    for workflow in ("atac", "tss", "scatac"):
+    for workflow, attr in EXTRA_RUNS_ARGS.items():
         campaign.add_argument(
-            f"--{workflow}-extra-runs",
+            f"--{attr.replace('_', '-')}",
             type=Path,
-            help=f"{workflow}-seq: more candidate runs (TSV, see build --extra-runs)",
+            help=f"{workflow}: more candidate runs (TSV, see build --extra-runs)",
         )
     campaign.add_argument(
         "--dap-skip-runs-in",

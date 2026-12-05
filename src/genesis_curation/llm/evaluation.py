@@ -6,9 +6,10 @@ Two tasks, each run through the same code the app and the sheet builders use:
   (`web.mining.assess`, with its second evidence round). Gold: a study with a kept run in a
   workflow's gold sheet matches that assay; a study kept for another assay and never
   considered for this one, or whose runs were all left out as another assay, does not.
-- `adjudicate`: the per-run keep or leave-out decision (`sheets.adjudicate`). Gold: kept runs
-  are keep; runs left out for genotype, treatment, assay or tissue reasons are leave. Runs
-  left out for read, file or duplicate reasons are not metadata decisions and are skipped.
+- `adjudicate`: the per-run keep or leave-out decision and genotype label (`sheets.adjudicate`).
+  Gold: kept runs are keep (all genotypes and treatments are retained); runs left out for assay,
+  tissue or other metadata reasons are leave. Runs left out for read, file or duplicate reasons
+  are not metadata decisions and are skipped.
 
 Studies are split by a hash of their accession, so dev and test never share a study:
 `--split dev` holds about 80% of each species' studies and `--split test` the rest. Tune
@@ -46,7 +47,7 @@ ASSAYS = {
     "tss-seq": "TSS",
     "scatac-reads": "scATAC-seq",
 }
-METADATA_CLASSES = {"genotype", "treatment", "assay", "tissue"}
+METADATA_CLASSES = {"assay", "tissue", "other"}
 HISTORY = "LLM-HISTORY.md"
 HEADER = (
     "| date | task | split | model | cases | metrics | cost USD | seconds | label |\n"
@@ -118,6 +119,7 @@ def adjudicate_cases(gold: Path, species: str, workflow: str) -> list[dict[str, 
                 "run": row["run"],
                 "expected": "keep" if not kind else "leave",
                 "reason_class": kind,
+                "genotype_class": row.get("genotype_class", ""),
                 "gold_reason": row["reason_left_out"],
                 "split": split_of(row["study"]),
             }
@@ -127,8 +129,8 @@ def adjudicate_cases(gold: Path, species: str, workflow: str) -> list[dict[str, 
 
 def verified_cases(path: Path, species: str, workflow: str) -> list[dict[str, Any]]:
     """Cases from a hand-verified table (species, workflow, study, run, decision,
-    reason_class, note), such as evals/adjudication-verified.tsv. Runs verified as
-    uncertain record a question the metadata cannot answer and are not scored."""
+    reason_class, [genotype_class,] note), such as evals/adjudication-verified.tsv. Runs
+    verified as uncertain record a question the metadata cannot answer and are not scored."""
     with path.open(newline="") as handle:
         rows = list(csv.DictReader(handle, delimiter="\t"))
     return [
@@ -139,6 +141,7 @@ def verified_cases(path: Path, species: str, workflow: str) -> list[dict[str, An
             "run": row["run"],
             "expected": row["decision"],
             "reason_class": row["reason_class"],
+            "genotype_class": row.get("genotype_class", ""),
             "gold_reason": row["note"],
             "split": split_of(row["study"]),
         }
@@ -284,6 +287,7 @@ def run_adjudicate(
                         **c,
                         "decision": answer["decision"],
                         "predicted_class": answer["reason_class"],
+                        "predicted_genotype": answer["genotype_class"],
                         "reason": answer["reason"],
                         "quotes": answer["quotes"],
                         # the call's usage is counted once, on its first case
@@ -325,7 +329,15 @@ def adjudicate_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
     agree = [r for r in decided if r["decision"] == r["expected"]]
     keeps = [r for r in decided if r["decision"] == "keep"]
     gold_keeps = [r for r in decided if r["expected"] == "keep"]
-    return {
+    # Gold labels starting "uncertain" (including "uncertain (title suggests mutant)") are
+    # not answers a model can match, so they are not scored.
+    labeled = [
+        r
+        for r in results
+        if r.get("genotype_class") and not r["genotype_class"].startswith("uncertain")
+    ]
+    genotyped = [r for r in labeled if r.get("predicted_genotype") not in {"", "uncertain", None}]
+    metrics: dict[str, Any] = {
         "agreement": ratio(len(agree), len(decided)),
         "keep_precision": ratio(sum(r["expected"] == "keep" for r in keeps), len(keeps)),
         "keep_recall": ratio(sum(r["decision"] == "keep" for r in gold_keeps), len(gold_keeps)),
@@ -339,6 +351,14 @@ def adjudicate_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
             for k in sorted({r["reason_class"] for r in decided})
         },
     }
+    if labeled:
+        metrics["genotype_agreement"] = ratio(
+            sum(r["predicted_genotype"] == r["genotype_class"] for r in genotyped),
+            len(genotyped),
+        )
+        # Share of labelled runs the model gave a specific class (it may answer uncertain).
+        metrics["genotype_coverage"] = ratio(len(genotyped), len(labeled))
+    return metrics
 
 
 def append_history(path: Path, row: dict[str, Any]) -> None:
