@@ -104,3 +104,18 @@ One row per scored candidate (`genesis sheets score --history evals/HISTORY.md`)
 | 2026-12-03 | Oryza_sativa | tss-seq | rice tss-seq genotype as a label (2026-12-03) | 1.0 | 1.0 | 1.0 | 0/0 |
 | 2026-12-03 | Oryza_sativa | dap-seq | rice dap-seq genotype as a label (2026-12-03) | 1.0 | 1.0 | 1.0 | 0/0 |
 | 2026-12-03 | Oryza_sativa | scatac-reads | rice scatac-reads genotype as a label (2026-12-03) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-05 | Arabidopsis_thaliana | rna-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 19/29 |
+| 2026-12-05 | Arabidopsis_thaliana | atac-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 2/2 |
+| 2026-12-05 | Arabidopsis_thaliana | tss-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 8/8 |
+| 2026-12-05 | Arabidopsis_thaliana | dap-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 12/12 |
+| 2026-12-05 | Arabidopsis_thaliana | scatac-reads | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 9/9 |
+| 2026-12-05 | Sorghum_bicolor | rna-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 4/6 |
+| 2026-12-05 | Sorghum_bicolor | atac-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 3/3 |
+| 2026-12-05 | Sorghum_bicolor | tss-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-05 | Sorghum_bicolor | dap-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 1/1 |
+| 2026-12-05 | Sorghum_bicolor | scatac-reads | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 3/3 |
+| 2026-12-05 | Oryza_sativa | rna-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-05 | Oryza_sativa | atac-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-05 | Oryza_sativa | tss-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-05 | Oryza_sativa | dap-seq | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-05 | Oryza_sativa | scatac-reads | genotype labels after #20-#25 (2026-12-05) | 1.0 | 1.0 | 1.0 | 0/0 |
