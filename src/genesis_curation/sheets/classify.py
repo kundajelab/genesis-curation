@@ -23,10 +23,20 @@ SHORT_READ = {"ILLUMINA", "DNBSEQ", "BGISEQ", "ELEMENT"}
 EMPTY = {"missing", "not applicable", "n/a", "na", "-", "not collected", "not provided"}
 L, R = r"(?<![a-z0-9])(", r")(?![a-z0-9])"
 
+# Replicate, batch, control, reference and treatment prefixes that look like mutant alleles
+# (rep1-2, ck1-0, flg22-2, col0-1).
+ALLELE_EXCLUSIONS = (
+    r"rep|flg|ck|np|set|run|day|exp|br|bio|tech|lane|plate|batch|sample|block|"
+    r"time|pgp|pp|col|s|r|t"
+)
+# A mutant allele in lower case (abi3-1, pif4-101, pad4-1 in bon123pad4-1, gsnor1-3).
+# Upper case is a protein, element, cultivar or treatment (ENO2-1, Pb0-1, Col0-1, Rep1-2).
+ALLELE = rf"(?!(?:{ALLELE_EXCLUSIONS})\d)[a-z]{{2,6}}\d{{1,3}}-\d{{1,3}}"
+ALLELE_CROSS = rf"(?!(?:{ALLELE_EXCLUSIONS})\d)[a-z]{{2,6}}\d{{1,3}}\s*[xX]\s*[a-z]"
 MUTANT = re.compile(
     r"mutant|knock[- ]?(out|down)|\bko\b|overexpress|\boe\b|\b\w+[- ]ox\b|crispr|cas9|\brnai\b|"
     r"amirna|t-dna|transgen|\bsalk[_ ]|\bsail[_ ]|\bgk[-_]\d|\bwisc|\bflag[_ ]\d|"
-    r"\b[a-z]{2,6}\d{1,3}-\d{1,3}\b|\b[a-z]{2,6}\d{1,3}\s*x\s*[a-z]|"  # alleles: abi3-1, pif4-101
+    rf"\b(?-i:{ALLELE})\b|\b(?-i:{ALLELE_CROSS})|"  # alleles: abi3-1, pif4-101, abi3 x abi5
     r"complement|reporter|gfp|gus\b|::|\bline\s*\d|\w-/-|"  # wrky22-/-: homozygous mutant
     r"\bp[a-z0-9]{2,8}:[a-z]|\bntf\d?\b|\bintact\b",  # promoter fusions: p35S:NTF2, pCMZ:NTF
     re.I,
@@ -185,10 +195,7 @@ ACCESSION_ALIAS = re.compile(r"^(sam[nde][a-z]?\d|gsm\d|[sed]rs\d|e-[a-z]+-\d+:?
 # A mutant allele as aliases write it, in lower case (pad4-1 in bon123pad4-1, gsnor1-3, ga1-13).
 # Upper case is a protein, element or treatment (ENO2-1 protein, Pb0-1 lead, MAC5-1), and
 # replicate, batch, control and treatment tokens look the same (rep1-2, ck1-0, flg22-2).
-ALIAS_ALLELE = re.compile(
-    r"(?<![a-zA-Z])((?!(rep|flg|ck|np|set|run|day|exp|br|bio|tech|lane|plate|batch|sample|block|"
-    r"time|pgp|pp|col|s|r|t)\d)[a-z]{2,6}\d{1,3}-\d{1,3})(?![a-zA-Z0-9])"
-)
+ALIAS_ALLELE = re.compile(rf"(?<![a-zA-Z])({ALLELE})(?![a-zA-Z0-9])")
 # Within-study title rules (from the ATAC curation): markers other titles of the study use.
 TITLE_WILD_TYPE = r"(?<![a-z])(wt|wild[- ]?type|wildtype)(?![a-z])"
 TITLE_MUTANT = re.compile(

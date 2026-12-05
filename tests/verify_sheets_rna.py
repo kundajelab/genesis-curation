@@ -64,12 +64,22 @@ def check_species() -> None:
 def check_classes() -> None:
     assert genotype(AT, "Col-0") == "reference (Col-0)"
     assert genotype(AT, "Columbia_0") == "reference (Col-0)"
+    assert genotype(AT, "Col0-1") == "reference (Col-0)"
+    assert genotype(AT, "col0-1") == "reference (Col-0)"
     assert genotype(AT, "abi3-1") == "mutant / transgenic"
+    assert genotype(AT, "pif4-101") == "mutant / transgenic"
+    assert genotype(AT, "abi3 x abi5") == "mutant / transgenic"
     assert genotype(AT, "phl1") == "mutant / transgenic"  # bare gene name
     assert genotype(AT, "ProWRKY22:WRKY22wrky22-/- | Col-0") == "mutant / transgenic"
+    assert genotype(AT, "Col0 x Ler") == "other accession / cultivar"
+    assert genotype(SB, "Tx430 x BTx623") == "other accession / cultivar"
     assert genotype(SB, "Tx430") == "other accession / cultivar"  # same shape, a cultivar
     assert genotype(SB, "BTx623") == "reference (BTx623)"
     assert genotype(SB, "BTx623 bmr6") == "mutant / transgenic"
+    # Uppercase or non-allele labels in descriptive text must not trigger MUTANT.
+    for title in ("Col-0 Rep1-2", "Col-0 Pb0-3", "Col-0 ENO2-3", "Col-0 flg22-2"):
+        found = classify.classify_sample(AT, Sample("S"), run(sample_title=title))
+        assert found.genotype == "reference (Col-0)", (title, found.genotype)
     # protoplasts, callus and cell lines are cell culture; a bacterial suspension is not
     for tissue, expected in (
         ("root protoplasts", "cell culture"),
