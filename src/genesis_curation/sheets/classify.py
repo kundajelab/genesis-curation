@@ -33,10 +33,14 @@ ALLELE_EXCLUSIONS = (
 # Upper case is a protein, element, cultivar or treatment (ENO2-1, Pb0-1, Col0-1, Rep1-2).
 ALLELE = rf"(?!(?:{ALLELE_EXCLUSIONS})\d)[a-z]{{2,6}}\d{{1,3}}-\d{{1,3}}"
 ALLELE_CROSS = rf"(?!(?:{ALLELE_EXCLUSIONS})\d)[a-z]{{2,6}}\d{{1,3}}\s*[xX]\s*[a-z]"
+# A rice allele or transgene written with the capitalised Os gene prefix (OsNTF2-7,
+# OsRPL18-2, Osslr1-1, Oself3-1).
+OS_ALLELE = r"Os[A-Za-z]{2,6}\d{1,3}-\d{1,3}"
 MUTANT = re.compile(
     r"mutant|knock[- ]?(out|down)|\bko\b|overexpress|\boe\b|\b\w+[- ]ox\b|crispr|cas9|\brnai\b|"
     r"amirna|t-dna|transgen|\bsalk[_ ]|\bsail[_ ]|\bgk[-_]\d|\bwisc|\bflag[_ ]\d|"
     rf"\b(?-i:{ALLELE})\b|\b(?-i:{ALLELE_CROSS})|"  # alleles: abi3-1, pif4-101, abi3 x abi5
+    rf"\b(?-i:{OS_ALLELE})\b|\b35s:|"  # rice OsNTF2-7; 35S promoter constructs
     r"complement|reporter|gfp|gus\b|::|\bline\s*\d|\w-/-|"  # wrky22-/-: homozygous mutant
     r"\bp[a-z0-9]{2,8}:[a-z]|\bntf\d?\b|\bintact\b",  # promoter fusions: p35S:NTF2, pCMZ:NTF
     re.I,

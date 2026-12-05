@@ -329,7 +329,13 @@ def adjudicate_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
     agree = [r for r in decided if r["decision"] == r["expected"]]
     keeps = [r for r in decided if r["decision"] == "keep"]
     gold_keeps = [r for r in decided if r["expected"] == "keep"]
-    labeled = [r for r in results if r.get("genotype_class") and r["genotype_class"] != "uncertain"]
+    # Gold labels starting "uncertain" (including "uncertain (title suggests mutant)") are
+    # not answers a model can match, so they are not scored.
+    labeled = [
+        r
+        for r in results
+        if r.get("genotype_class") and not r["genotype_class"].startswith("uncertain")
+    ]
     genotyped = [r for r in labeled if r.get("predicted_genotype") not in {"", "uncertain", None}]
     metrics: dict[str, Any] = {
         "agreement": ratio(len(agree), len(decided)),
@@ -350,6 +356,8 @@ def adjudicate_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
             sum(r["predicted_genotype"] == r["genotype_class"] for r in genotyped),
             len(genotyped),
         )
+        # Share of labelled runs the model gave a specific class (it may answer uncertain).
+        metrics["genotype_coverage"] = ratio(len(genotyped), len(labeled))
     return metrics
 
 

@@ -132,7 +132,9 @@ genesis sheets build --workflow rna-seq --species Sorghum_bicolor --out sb-rna-r
 - Independently of keep/leave, the model returns `genotype_class` (`reference`,
   `mutant / transgenic`, `other accession / cultivar`, `wild type, accession not stated`,
   `not stated`, or `uncertain`). A verified specific genotype updates `genotype_class` and
-  `genotype_note` (including resolving `uncertain (title suggests mutant)` to `reference`).
+  `genotype_note` (including resolving `uncertain (title suggests mutant)` to `reference`);
+  the note reads `metadata review: <reason>`. A curated genotype exception wins over the
+  model.
 - **uncertain**, a failed call, or an answer whose quotes are not in the metadata keeps the
   rules' decision and genotype label.
 - Runs left out by any other rule are never sent. `--adjudicate-limit` (default 2000) stops

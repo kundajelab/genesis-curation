@@ -418,7 +418,8 @@ def decide(
 ) -> None:
     """Record a decision on a candidate: a keep clears a rule's reason, a leave sets one
     (for non-genotype, non-treatment exclusions), an uncertain answer keeps the rules'
-    decision, and a verified genotype_class updates the genotype label independently."""
+    decision, and a verified genotype_class updates the genotype label independently, except
+    one set by a curated genotype exception."""
     item.adjudication = (decision, reason)
     counts[f"{'leave' if item.reason else 'keep'}->{decision}"] += 1
     if decision == "keep" and item.reason:
@@ -437,9 +438,12 @@ def decide(
         # explanation is in the adjudication column.
         item.reason = f"metadata review: {kind or 'other'}"
     if hasattr(item, "genotype_class") and genotype and genotype != "uncertain":
+        if item.genotype_note.startswith("genotype: "):
+            # A curated genotype exception (data/exceptions.yaml) wins over the model.
+            return
         if genotype in SPECIFIC_GENOTYPES and item.genotype_class != genotype:
             item.genotype_class = genotype
-            item.genotype_note = "" if genotype == "reference" else f"metadata review: {reason}"
+            item.genotype_note = f"metadata review: {reason}"
         elif genotype in UNSTATED_GENOTYPES and not item.genotype_class:
             item.genotype_class = genotype
             item.genotype_note = f"metadata review: {reason}"

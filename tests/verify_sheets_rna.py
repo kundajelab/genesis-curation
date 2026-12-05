@@ -76,6 +76,11 @@ def check_classes() -> None:
     assert genotype(SB, "Tx430") == "other accession / cultivar"  # same shape, a cultivar
     assert genotype(SB, "BTx623") == "reference (BTx623)"
     assert genotype(SB, "BTx623 bmr6") == "mutant / transgenic"
+    # Rice genes carry a capitalised Os prefix; 35S promoter constructs are transgenic.
+    assert classify.MUTANT.search("Nipponbare | 35S:OsNTF2-7")
+    assert classify.MUTANT.search("Osslr1-1") and classify.MUTANT.search("Oself3-1 -/-")
+    assert classify.MUTANT.search("35S:His6-FLAG:OsRPL18-2")
+    assert not classify.MUTANT.search("IR64 x Cultivar 93-11")
     # Uppercase or non-allele labels in descriptive text must not trigger MUTANT.
     for title in ("Col-0 Rep1-2", "Col-0 Pb0-3", "Col-0 ENO2-3", "Col-0 flg22-2"):
         found = classify.classify_sample(AT, Sample("S"), run(sample_title=title))
@@ -579,7 +584,16 @@ def check_alias_candidates() -> None:
         study[0], genotype_class=classify.UNCERTAIN, genotype_note="sample title suggests a mutant"
     )
     adjudicate.decide(uncertain_wt, "keep", "Col-0 wild type", "", counts, "reference")
-    assert (uncertain_wt.genotype_class, uncertain_wt.genotype_note) == ("reference", "")
+    assert (uncertain_wt.genotype_class, uncertain_wt.genotype_note) == (
+        "reference",
+        "metadata review: Col-0 wild type",
+    )
+
+    # a curated genotype exception (data/exceptions.yaml) wins over the model
+    curated_note = "genotype: reference (Nipponbare, stated in the paper's methods)"
+    curated = rna.Candidate(study[0], genotype_class="reference", genotype_note=curated_note)
+    adjudicate.decide(curated, "keep", "named line", "", counts, "mutant / transgenic")
+    assert (curated.genotype_class, curated.genotype_note) == ("reference", curated_note)
 
     still_uncertain = rna.Candidate(
         study[0], genotype_class=classify.UNCERTAIN, genotype_note="sample title suggests a mutant"
@@ -635,7 +649,10 @@ def check_alias_candidates() -> None:
         "other accession / cultivar",
         "metadata review: Ler-0",
     )
-    assert (items[2].genotype_class, items[2].genotype_note) == ("reference", "")
+    assert (items[2].genotype_class, items[2].genotype_note) == (
+        "reference",
+        "metadata review: treated wild type",
+    )
     assert (summary["reused"], summary["unreviewed"]) == (4, 1), summary
     print("PASS alias candidates go to the metadata review, other kept runs do not")
 

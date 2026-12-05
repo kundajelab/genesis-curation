@@ -175,6 +175,21 @@ def check_adjudicate_run(gold: Path, root: Path) -> None:
         and metrics["genotype_agreement"] == 1.0
         and metrics["uncertain"] == 0.0
     ), metrics
+    # gold labels starting "uncertain" are not scored; coverage counts specific answers
+    scored = evaluation.adjudicate_metrics(
+        [
+            {"decision": "keep", "expected": "keep", "reason_class": "", **g}
+            for g in (
+                {"genotype_class": "reference", "predicted_genotype": "reference"},
+                {"genotype_class": "mutant / transgenic", "predicted_genotype": "uncertain"},
+                {
+                    "genotype_class": "uncertain (title suggests mutant)",
+                    "predicted_genotype": "reference",
+                },
+            )
+        ]
+    )
+    assert scored["genotype_agreement"] == 1.0 and scored["genotype_coverage"] == 0.5, scored
     # a decision for a run the model was not asked about is ignored; a missing one is uncertain
     decisions, _ = adjudicate.adjudicate_study(
         state / "catalog",
