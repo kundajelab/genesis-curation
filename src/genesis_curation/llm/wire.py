@@ -111,7 +111,16 @@ def response(protocol: str, raw: str) -> str:
         if value.get("stop_reason") == "refusal":
             refusal = "Refused"
     incoming, outgoing = usage.get("input_tokens"), usage.get("output_tokens")
-    total = incoming + outgoing if type(incoming) is int and type(outgoing) is int else None
+    if protocol == "anthropic-messages" and type(incoming) is int and incoming >= 0:
+        for key in ("cache_creation_input_tokens", "cache_read_input_tokens"):
+            cached = usage.get(key)
+            if type(cached) is int and cached >= 0:
+                incoming += cached
+    total = (
+        incoming + outgoing
+        if type(incoming) is int and incoming >= 0 and type(outgoing) is int and outgoing >= 0
+        else None
+    )
     return canonical(
         {
             "model": value.get("model"),

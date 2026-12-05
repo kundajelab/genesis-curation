@@ -26,10 +26,10 @@ def reported_cost(usage: dict[str, Any], prices: Mapping[str, float]) -> float |
         ("prompt_tokens",),
     )
     outputs = ("output_tokens", "completion_tokens")
-    output = next((usage[k] for k in outputs if isinstance(usage.get(k), int)), None)
+    output = next((usage[k] for k in outputs if type(usage.get(k)) is int and usage[k] >= 0), None)
     for group in names:
-        if isinstance(usage.get(group[0]), int):
-            tokens = sum(usage.get(k) or 0 for k in group)
+        if type(usage.get(group[0])) is int and usage[group[0]] >= 0:
+            tokens = sum(usage[k] for k in group if type(usage.get(k)) is int and usage[k] >= 0)
             break
     else:
         return None
@@ -67,12 +67,11 @@ def settle(
         value = load(policy)
         for item in reversed(value.get("reservations", [])):
             if item.get("request_hash") == request and "settled_usd" not in item:
-                if amount < item["reserved_usd"]:
-                    value["reserved_usd"] = max(
-                        0.0, value["reserved_usd"] - item["reserved_usd"] + amount
-                    )
-                    item["settled_usd"] = amount
-                    write(policy, value)
+                value["reserved_usd"] = max(
+                    0.0, value["reserved_usd"] - item["reserved_usd"] + amount
+                )
+                item["settled_usd"] = amount
+                write(policy, value)
                 return
 
 

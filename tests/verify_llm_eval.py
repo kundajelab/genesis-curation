@@ -12,7 +12,7 @@ from unittest import mock
 
 from verify_ai import configuration
 
-from genesis_curation.llm import evaluation, providers, spending
+from genesis_curation.llm import evaluation, providers, spending, wire
 from genesis_curation.registry import store
 from genesis_curation.sheets import adjudicate
 from genesis_curation.sheets.archives import Sample
@@ -319,11 +319,85 @@ def check_fit() -> None:
     assert providers.fit(value, spec) == {"reason": "abcde", "quotes": ["wxy", "ab"], "n": 4}
 
 
+def check_wire_usage() -> None:
+    def anthropic(usage: dict[str, object]) -> dict[str, object]:
+        raw = json.dumps(
+            {
+                "model": "claude-test",
+                "stop_reason": "end_turn",
+                "content": [{"type": "text", "text": '{"ok":true}'}],
+                "usage": usage,
+            }
+        )
+        return json.loads(wire.response("anthropic-messages", raw))["usage"]
+
+    assert anthropic(
+        {
+            "input_tokens": 100,
+            "cache_creation_input_tokens": 400,
+            "cache_read_input_tokens": 1500,
+            "output_tokens": 50,
+        }
+    ) == {"prompt_tokens": 2000, "completion_tokens": 50, "total_tokens": 2050}
+    assert anthropic({"input_tokens": 0, "cache_read_input_tokens": 1200, "output_tokens": 30}) == {
+        "prompt_tokens": 1200,
+        "completion_tokens": 30,
+        "total_tokens": 1230,
+    }
+    assert anthropic({"input_tokens": 100, "output_tokens": 50}) == {
+        "prompt_tokens": 100,
+        "completion_tokens": 50,
+        "total_tokens": 150,
+    }
+    assert anthropic(
+        {
+            "input_tokens": 100,
+            "cache_creation_input_tokens": -5,
+            "cache_read_input_tokens": True,
+            "output_tokens": 50,
+        }
+    ) == {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150}
+    openai_raw = json.dumps(
+        {
+            "model": "gpt-test",
+            "status": "completed",
+            "output": [
+                {"type": "message", "content": [{"type": "output_text", "text": '{"ok":true}'}]}
+            ],
+            "usage": {
+                "input_tokens": 1000,
+                "input_tokens_details": {"cached_tokens": 600},
+                "output_tokens": 50,
+            },
+        }
+    )
+    assert json.loads(wire.response("openai-responses", openai_raw))["usage"] == {
+        "prompt_tokens": 1000,
+        "completion_tokens": 50,
+        "total_tokens": 1050,
+    }
+
+
 def check_settle(root: Path) -> None:
     prices = {"input_per_million": 4, "output_per_million": 20}
     assert spending.reported_cost({"input_tokens": 1000, "output_tokens": 100}, prices) == 0.006
     assert spending.reported_cost({"prompt_tokens": 1000, "completion_tokens": 0}, prices) == 0.004
     assert spending.reported_cost({}, prices) is None
+    assert spending.reported_cost({"input_tokens": True, "output_tokens": 100}, prices) is None
+    assert spending.reported_cost({"input_tokens": 1000, "output_tokens": False}, prices) is None
+    assert spending.reported_cost({"input_tokens": -1, "output_tokens": 100}, prices) is None
+    assert (
+        spending.reported_cost(
+            {"input_tokens": 1000, "cache_read_input_tokens": True, "output_tokens": 100}, prices
+        )
+        == 0.006
+    )
+    assert (
+        spending.reported_cost(
+            {"input_tokens": 1000, "cache_read_input_tokens": -500, "output_tokens": 100}, prices
+        )
+        == 0.006
+    )
     directory = root / "ledger" / "catalog"
     directory.mkdir(parents=True)
     policy = directory.parent / "spending.json"
@@ -340,6 +414,57 @@ def check_settle(root: Path) -> None:
     assert value["reservations"][0]["settled_usd"] == 0.008
     spending.settle(directory, config, payload, usage)  # already settled: no change
     assert json.loads(policy.read_text())["reserved_usd"] == value["reserved_usd"]
+    # Normalized Anthropic wire usage settles cached + uncached prompt tokens.
+    cached_payload = {
+        "model": "m",
+        "messages": [{"role": "user", "content": "x"}],
+        "max_tokens": 100,
+    }
+    spending.reserve(directory, config, cached_payload)
+    normalized = json.loads(
+        wire.response(
+            "anthropic-messages",
+            json.dumps(
+                {
+                    "model": "m",
+                    "stop_reason": "end_turn",
+                    "content": [{"type": "text", "text": "{}"}],
+                    "usage": {
+                        "input_tokens": 1000,
+                        "cache_creation_input_tokens": 500,
+                        "cache_read_input_tokens": 1500,
+                        "output_tokens": 100,
+                    },
+                }
+            ),
+        )
+    )
+    spending.settle(directory, config, cached_payload, normalized["usage"])
+    value = json.loads(policy.read_text())
+    assert abs(value["reservations"][1]["settled_usd"] - 0.014) < 1e-9, value
+    assert abs(value["reserved_usd"] - 0.022) < 1e-9, value
+    # Equal cost (e.g. zero pricing) still records settled_usd.
+    free_config = {**config, "pricing": {"input_per_million": 0, "output_per_million": 0}}
+    free_payload = {
+        "model": "m",
+        "messages": [{"role": "user", "content": "free"}],
+        "max_tokens": 10,
+    }
+    spending.reserve(directory, free_config, free_payload)
+    spending.settle(
+        directory, free_config, free_payload, {"prompt_tokens": 10, "completion_tokens": 5}
+    )
+    value = json.loads(policy.read_text())
+    assert value["reservations"][2]["settled_usd"] == 0.0, value
+    # Reported cost above reservation still settles and raises reserved_usd.
+    small_payload = {"model": "m", "messages": [{"role": "user", "content": "s"}], "max_tokens": 10}
+    spending.reserve(directory, config, small_payload)
+    spending.settle(
+        directory, config, small_payload, {"prompt_tokens": 100_000, "completion_tokens": 10_000}
+    )
+    value = json.loads(policy.read_text())
+    assert abs(value["reservations"][3]["settled_usd"] - 0.6) < 1e-9, value
+    assert abs(value["reserved_usd"] - 0.622) < 1e-9, value
 
 
 def main() -> None:
@@ -352,6 +477,7 @@ def main() -> None:
         check_verified(root)
         check_adjudicate_run(gold, root)
         check_report(gold, root)
+        check_wire_usage()
         check_settle(root)
         check_fit()
         check_build_step(root)
