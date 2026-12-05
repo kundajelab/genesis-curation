@@ -65,12 +65,15 @@ def tissue_key(row: dict[str, str]) -> tuple[str, ...]:
 
 def genotype_key(row: dict[str, str]) -> tuple[str, ...]:
     label = row.get("genotype_class", "") or row.get("genotype", "")
-    if label == "reference" or row.get("genotype", "").startswith("reference"):
+    if label.startswith("reference"):
         return ("reference",)
-    text = normalize(row.get("genotype_text", ""))
+    overridden = bool(
+        row.get("genotype_class") and row.get("genotype") and row["genotype"] != label
+    )
+    text = "" if overridden else normalize(row.get("genotype_text", ""))
     if label in ("mutant / transgenic", "other accession / cultivar") and text:
         return (label, text)
-    # Not stated, wild type of an unnamed accession, or a mutant suggested by a title only.
+    # Not stated, wild type of an unnamed accession, overridden background, or title-only flag.
     return (label or "not stated", row.get("study", ""), text or row.get("genotype_note", ""))
 
 
@@ -143,27 +146,31 @@ def subset(
     if missing:
         raise ValueError(f"{len(missing)} sheet rows have no runs-qc row, e.g. {missing[0]}")
     groups: dict[tuple[str, ...], dict[str, list[dict[str, str]]]] = defaultdict(dict)
-    unit_rows: dict[str, list[str]] = defaultdict(list)
+    group_unit_rows: dict[tuple[tuple[str, ...], str], list[str]] = defaultdict(list)
     controls: set[str] = set()
     for row in sheet:
         qc = qc_by_sample[row["sample_id"]]
         if workflow == "dap-seq" and qc[0].get("role") == "control":
             controls.add(row["sample_id"])
             continue
+        group = group_of(workflow, qc[0])
         unit = unit_of(workflow, row["sample_id"], qc[0])
-        groups[group_of(workflow, qc[0])].setdefault(unit, []).extend(qc)
-        unit_rows[unit].append(row["sample_id"])
+        groups[group].setdefault(unit, []).extend(qc)
+        group_unit_rows[(group, unit)].append(row["sample_id"])
     keep: set[str] = set()
-    for units in groups.values():
-        for unit in pick(units, limit):
-            keep.update(unit_rows[unit])
+    kept_units = 0
+    for group, units in groups.items():
+        chosen = pick(units, limit)
+        kept_units += len(chosen)
+        for unit in chosen:
+            keep.update(group_unit_rows[(group, unit)])
     keep |= controls
     kept = [row for row in sheet if row["sample_id"] in keep]
     counts = {
         "rows": len(sheet),
         "kept_rows": len(kept),
-        "samples": len(unit_rows),
-        "kept_samples": sum(min(len(units), limit) for units in groups.values()),
+        "samples": len(group_unit_rows),
+        "kept_samples": kept_units,
         "groups": len(groups),
         "groups_over_limit": sum(len(units) > limit for units in groups.values()),
     }
