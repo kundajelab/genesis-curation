@@ -349,6 +349,11 @@ def check_tss_read() -> None:
     assert tss.tss_files(run, "RAMPAGE").read1.endswith("_2.fastq.gz")
     assert tss.tss_files(run, "RAMPAGE", tss_read=1).read1.endswith("_1.fastq.gz")
     assert tss.tss_files(run, "nAnT-iCAGE").read1.endswith("_1.fastq.gz")
+    # Uppercase/excluded labels must not trigger MUTANT in tss.StudyTitles.genotype().
+    titles = tss.StudyTitles(AT, ["Col-0 Rep1-2", "Col0-1", "Col-0 Pb0-3", "Col-0 ENO2-3"])
+    for text in ("Col0-1", "Col-0 Rep1-2", "Col-0 Pb0-3", "Col-0 ENO2-3"):
+        assert titles.genotype(text) == "", (text, titles.genotype(text))
+    assert "abi3-1" in titles.genotype("Col-0 abi3-1 leaf")
 
 
 def main() -> None:
