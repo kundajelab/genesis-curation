@@ -177,8 +177,27 @@ def main() -> None:
             state["reviews"]["assay"]["action"] = "reject"
             catalog.save(db, state, "decision", "tester", {"reason": "Synthetic invalidation"})
         reject(lambda: qc.export(root, fresh), "stale")
-        empty = qc.start(root, qc.PROFILE, "tester")
-        assert not qc.analyse(root, empty)["counts"].get("pass")
+        reject(lambda: qc.start(root, qc.PROFILE, "tester"), "threshold")
+        # Explicit trivial threshold enables outlier-only filtering while keeping unmeasured rows
+        # not_evaluated and allowing curators to retain flagged outliers.
+        outlier_only = {**copy.deepcopy(qc.PROFILE), "thresholds": {"q30_fraction": {"min": 0}}}
+        trivial = qc.start(root, outlier_only, "tester")
+        trivial_result = qc.analyse(root, trivial)
+        assert trivial_result["counts"]["pass"] > 0, trivial_result
+        trivial_rows = {r["name"]: r for r in qc.page(root, trivial, limit=100)["items"]}
+        assert trivial_rows["missing_0"]["status"] == "not_evaluated"
+        flagged_trivial = trivial_rows["varied_24"]
+        assert flagged_trivial["status"] == "needs_review"
+        qc.decide(
+            root,
+            trivial,
+            {
+                "targets": {flagged_trivial["subject"]: flagged_trivial["review_version"]},
+                "action": "retain",
+                "reason": "Retain outlier under trivial threshold",
+            },
+            "tester",
+        )
         reject(lambda: qc.export(root, "missing"), "Unknown")
         reject(lambda: qc.analyse(root, "missing"), "Unknown")
     print(

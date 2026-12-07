@@ -90,6 +90,8 @@ def profile(value: object) -> dict[str, Any]:
     limits = result["thresholds"]
     if not isinstance(limits, dict) or set(limits) - METRICS:
         raise ValueError("Unknown quality metric")
+    if not limits:
+        raise ValueError("Configure at least one quality threshold")
     for key, rule in limits.items():
         if not isinstance(rule, dict) or not rule or set(rule) - {"min", "max"}:
             raise ValueError("Threshold requires min and/or max")
@@ -427,7 +429,7 @@ def analyse(root: Path, key: str, cancel: threading.Event | None = None) -> dict
             "excluded"
             if eligible["status"] == "excluded" or quality == "fail"
             else "needs_review"
-            if statistical == "flagged"
+            if statistical == "flagged" and eligible["status"] == quality == "pass"
             else "pass"
             if eligible["status"] == quality == "pass"
             and (not policy["outliers"]["enabled"] or statistical == "pass")
