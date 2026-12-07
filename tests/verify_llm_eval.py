@@ -167,6 +167,7 @@ def check_adjudicate_run(gold: Path, root: Path) -> None:
         mock.patch.object(evaluation.Archive, "runs", fake_runs),
         mock.patch.object(evaluation.Archive, "samples", fake_samples),
         mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch("genesis_curation.web.paper_glossary.fetch_paper", return_value=None),
     ):
         results = evaluation.run_adjudicate(state, config, cases, root / "cache")
     metrics = evaluation.adjudicate_metrics(results)
@@ -238,6 +239,7 @@ def check_report(gold: Path, root: Path) -> None:
         mock.patch.object(evaluation.Archive, "runs", lambda self, a, f=None: fake),
         mock.patch.object(evaluation.Archive, "samples", lambda self, a: {}),
         mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch("genesis_curation.web.paper_glossary.fetch_paper", return_value=None),
     ):
         report, status = evaluation.evaluate(args)
     assert status == 0 and report["provider_mode"] == "mock"
@@ -320,7 +322,10 @@ def check_build_step(root: Path) -> None:
         def samples(self, accessions: Iterable[str]) -> dict[str, Sample]:
             return {a: Sample(a) for a in accessions}
 
-    with mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")):
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch("genesis_curation.web.paper_glossary.fetch_paper", return_value=None),
+    ):
         stats = adjudicate.apply(
             items,
             load("Arabidopsis_thaliana"),
