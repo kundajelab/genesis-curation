@@ -15,8 +15,6 @@ def request(
     if secret:
         headers["Authorization"] = "Bearer " + secret
     if protocol == "openai-chat":
-        if config.get("chat_template_kwargs"):
-            payload = {**payload, "chat_template_kwargs": config["chat_template_kwargs"]}
         return "/chat/completions", headers, payload
     if payload.get("stream") or payload.get("tools"):
         raise ValueError(

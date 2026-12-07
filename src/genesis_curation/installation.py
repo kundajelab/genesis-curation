@@ -31,17 +31,16 @@ def configure(parser: argparse.ArgumentParser) -> None:
     )
     clean.add_argument("--apply", action="store_true")
     provider = commands.add_parser(
-        "provider", help="Add or update a model provider (the key is prompted for)"
+        "provider",
+        help="Add or update the Claude Opus 5.5 API provider (the key is prompted for)",
     )
     provider.add_argument("id")
-    provider.add_argument("--model", required=True)
     provider.add_argument(
-        "--protocol",
-        choices=("anthropic-messages", "openai-chat", "openai-responses"),
-        required=True,
+        "--model",
+        default=providers.SUPPORTED_MODEL,
+        help="Claude Opus 5.5 model ID or one of its dated snapshots",
     )
-    provider.add_argument("--endpoint")
-    provider.add_argument("--local", action="store_true")
+    provider.add_argument("--endpoint", default="https://api.anthropic.com/v1")
     provider.add_argument("--key-env")
     provider.add_argument("--default", action="store_true")
     provider.add_argument("--context", type=int, default=32768)
@@ -82,7 +81,6 @@ def initialize(root: Path, username: str, password: str) -> None:
         "evidence",
         "exports",
         "skills",
-        "models",
         "cache",
         "logs",
         "tmp",
@@ -181,34 +179,24 @@ def execute(args: argparse.Namespace) -> tuple[Any, int]:
             return {"applied": args.apply, "paths": [str(p) for p in paths], "bytes": size}, 0
     if not re.fullmatch(r"[a-z][a-z0-9-]{0,63}", args.id):
         raise ValueError("Use a simple provider ID")
-    endpoint = args.endpoint or (
-        "https://api.anthropic.com/v1" if args.protocol == "anthropic-messages" else None
-    )
-    if endpoint is None:
-        raise ValueError("Specify --endpoint")
-    key = None
-    secret = ""
+    endpoint = args.endpoint
+    secret = os.environ.get(args.key_env, "") if args.key_env else getpass.getpass("API key: ")
+    if not secret or any(c in secret for c in "\r\n\x00"):
+        raise ValueError("Invalid key")
     path = root / "config/secrets" / (args.id + ".key")
-    if args.key_env or not args.local:
-        secret = os.environ.get(args.key_env, "") if args.key_env else getpass.getpass("API key: ")
-        if not secret or any(c in secret for c in "\r\n\x00"):
-            raise ValueError("Invalid key")
-        path = root / "config/secrets" / (args.id + ".key")
-        key = {"file": str(path)}
+    key = {"file": str(path)}
     item = {
         "id": args.id,
         "mode": "live",
         "endpoint": endpoint,
         "model": args.model,
-        "protocol": args.protocol,
+        "protocol": "anthropic-messages",
         "model_revision": args.model,
         "serving_revision": None,
-        "external": not args.local,
+        "external": True,
         "credential": key,
         "allowed_tasks": ["probe", "metadata", "diagnose", "ask"],
-        "allowed_classifications": ["public"]
-        if not args.local
-        else ["public", "internal", "local-only"],
+        "allowed_classifications": ["public"],
         "context_chars": args.context * 4,
         "context_window_tokens": args.context,
         "max_input_tokens": args.context,
@@ -219,9 +207,7 @@ def execute(args: argparse.Namespace) -> tuple[Any, int]:
         "format_repair": False,
         "capabilities": {"json_schema": True, "tools": False, "streaming": False},
         "mock_response": None,
-        "token_counter": args.protocol
-        if args.protocol in {"anthropic-messages", "openai-responses"}
-        else "conservative",
+        "token_counter": "anthropic-messages",
     }
     if args.effort:
         item["effort"] = args.effort
@@ -238,12 +224,12 @@ def execute(args: argparse.Namespace) -> tuple[Any, int]:
     from .llm.security import endpoint as validate_endpoint
 
     check(value, schema("providers-v1"))
-    validate_endpoint(endpoint, external=not args.local)
-    if key is not None:
-        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
-        with os.fdopen(descriptor, "w") as output:
-            output.write(secret + "\n")
-        path.chmod(0o600)
+    providers.supported(item)
+    validate_endpoint(endpoint, external=True)
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(descriptor, "w") as output:
+        output.write(secret + "\n")
+    path.chmod(0o600)
     private_json(config, value)
     return {
         "provider": args.id,

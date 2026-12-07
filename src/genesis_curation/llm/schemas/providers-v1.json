@@ -170,15 +170,6 @@
               "anthropic-messages"
             ]
           },
-          "chat_template_kwargs": {
-            "type": "object",
-            "properties": {
-              "enable_thinking": {
-                "type": "boolean"
-              }
-            },
-            "additionalProperties": false
-          },
           "context_window_tokens": {
             "type": "integer",
             "minimum": 1024
@@ -189,7 +180,6 @@
           },
           "token_counter": {
             "enum": [
-              "llama",
               "openai-responses",
               "anthropic-messages",
               "conservative"

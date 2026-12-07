@@ -125,15 +125,15 @@ directory. This script retrieves public metadata, never FASTQ/BAM files:
 uv run --frozen --extra web python examples/curation/rna_pilot.py collect --root /private/rna-pilot
 uv run --frozen --extra web python examples/curation/rna_pilot.py ingest --root /private/rna-pilot
 uv run --frozen --extra web python examples/curation/rna_pilot.py curate --root /private/rna-pilot \
-  --providers /private/providers.json --provider LOCAL_PROVIDER_ID
+  --providers /private/providers.json --provider PROVIDER_ID
 uv run --frozen --extra web python examples/curation/rna_pilot.py report --root /private/rna-pilot
 ```
 
 The selected manifest targets 10 records for each of 17 species plus 30 records with
 non-poly(A)/unknown selection. This is a deterministic convenience sample, not an
 expert-labelled or random accuracy set. Retrieval failures remain recorded. Annotation
-is checkpointed and uses the configured local model; the pilot command refuses hosted
-providers. Live accuracy and larger-corpus throughput need separate evaluation.
+is checkpointed and uses the configured Claude Opus 5.5 API provider, the only supported
+model. Live accuracy and larger-corpus throughput need separate evaluation.
 
 `tests/verify_rna_scale.py` exercises 15,000 synthetic rows, compact selection submission,
 pagination and restart recovery. `tests/verify_qc.py` checks measured-QC safety, while

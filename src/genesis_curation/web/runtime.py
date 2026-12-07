@@ -179,35 +179,14 @@ def jobs(root: Path) -> list[dict[str, Any]]:
 
 
 def job(root: Path, key: str) -> dict[str, Any]:
-    wait_reason = ""
     with connection(root) as db:
         row = db.execute("SELECT * FROM jobs WHERE id=?", (key,)).fetchone()
-        if (
-            row
-            and row["status"] == "QUEUED"
-            and db.execute(
-                "SELECT 1 FROM sqlite_master WHERE name='model_manager_state'"
-            ).fetchone()
-        ):
-            manager = db.execute("SELECT body FROM model_manager_state WHERE id=1").fetchone()
-            if manager:
-                value = loads(manager[0])
-                provider = loads(row["payload"]).get("provider")
-                if time.time() - value.get("heartbeat", 0) >= 30:
-                    wait_reason = "Waiting for the model controller to reconnect."
-                elif value.get("maintenance"):
-                    wait_reason = "Waiting for model activation to finish."
-                elif provider in value.get("managed_providers", []) and provider != value.get(
-                    "active_provider"
-                ):
-                    wait_reason = f"Waiting for {provider}. Activate this model in Models & skills."
     if not row:
         raise ValueError("Unknown job")
     from . import activity
 
     return {
         **dict(row),
-        "wait_reason": wait_reason,
         "progress": activity.read(root, key) if row["status"] == "RUNNING" else {},
         "payload": loads(row["payload"]),
         "result": loads(row["result"]) if row["result"] else None,
@@ -217,34 +196,11 @@ def job(root: Path, key: str) -> dict[str, Any]:
 def claim(root: Path) -> dict[str, Any] | None:
     with connection(root) as db:
         db.execute("BEGIN IMMEDIATE")
-        condition = "1"
-        parameters: list[str] = []
-        if db.execute("SELECT 1 FROM sqlite_master WHERE name='model_manager_state'").fetchone():
-            if db.execute(
-                "SELECT 1 FROM model_manager_leases WHERE expires>?", (time.time(),)
-            ).fetchone():
-                return None
-            manager = db.execute("SELECT body FROM model_manager_state WHERE id=1").fetchone()
-            if manager:
-                status = loads(manager[0])
-                if status.get("maintenance") or time.time() - status.get("heartbeat", 0) >= 30:
-                    return None
-                managed = status.get("managed_providers", [])
-                if managed:
-                    markers = ",".join("?" for _ in managed)
-                    condition = (
-                        f"(COALESCE(json_extract(payload,'$.provider'),'') NOT IN ({markers}) "
-                        "OR json_extract(payload,'$.provider')=?) "
-                        "AND NOT (kind='mining' AND json_extract(payload,'$.provider') IS NULL)"
-                    )
-                    parameters = [*managed, status["active_provider"]]
         row = db.execute(
-            "SELECT * FROM jobs WHERE status='QUEUED' AND cancel=0 AND "
-            + condition
-            + " ORDER BY CASE WHEN kind IN ('propose','chat','probe') "
+            "SELECT * FROM jobs WHERE status='QUEUED' AND cancel=0 "
+            "ORDER BY CASE WHEN kind IN ('propose','chat','probe') "
             "OR json_extract(payload,'$.field') IS NOT NULL THEN 0 "
-            "WHEN json_extract(payload,'$.interactive')=1 THEN 1 ELSE 2 END,updated LIMIT 1",
-            parameters,
+            "WHEN json_extract(payload,'$.interactive')=1 THEN 1 ELSE 2 END,updated LIMIT 1"
         ).fetchone()
         if not row:
             return None

@@ -295,12 +295,7 @@ def main() -> None:
             with patch.object(budget, "request", return_value={"input_tokens": 25}) as counted:
                 tokens, used = budget.count(native, table.payload(native, {"unique": protocol}))
                 assert tokens >= 25 and used == method and counted.call_count == 1
-        local = {**config, "mode": "live", "token_counter": "llama"}
-        with patch.object(
-            budget, "request", return_value={"default_generation_settings": {"n_ctx": 8192}}
-        ):
-            assert budget.context(local) == 8192
-        print("PASS native provider counters and actual local context ceiling")
+        print("PASS native provider counters")
 
         # An unavailable service does not multiply attempts across every row.
         isolated = copy.deepcopy(config)

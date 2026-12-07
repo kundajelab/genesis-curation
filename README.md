@@ -85,7 +85,7 @@ ChIP-seq, WGBS, MPRA and genomes.
 | [Curation workflow](docs/usage/workflow.md) | Discover, curate, review and export from the CLI or GUI |
 | [Skills](docs/usage/skills.md) | What each skill does, how one is chosen, custom skills |
 | [RNA curation and measured QC](docs/usage/rna-curation.md) | RNA evidence rules and importing QC measurements |
-| [Deployment](docs/usage/deployment.md) | Docker, model providers, budget, web search, local models |
+| [Deployment](docs/usage/deployment.md) | Docker, the model provider, budget, web search |
 | [Development guide](docs/development-handoff.md) | Native setup, runtime layout, cleanup |
 | [Evaluation](evals/README.md) | Gold sheets, traps, [gold corrections](evals/gold-corrections.md) and score history |
 | [Lessons](LESSONS.md) | Past curation mistakes, their causes and the traps that catch them |

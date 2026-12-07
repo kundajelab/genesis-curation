@@ -48,7 +48,7 @@ CHANGE = {
     "required": ["rows", "field", "value", "status", "evidence", "rationale", "confidence"],
     "additionalProperties": False,
 }
-# llama.cpp compiles anyOf branches independently; repeat the complete object contract.
+# Grammar compilers check anyOf branches independently; repeat the complete object contract.
 CHANGE = {
     "anyOf": [
         {

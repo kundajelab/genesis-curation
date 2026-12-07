@@ -10,7 +10,7 @@ genesis
 ├── web         run the web server and the job worker
 ├── curation    discover, curate, review and export (the GUI's operations)
 ├── metadata    import or export metadata tables directly
-├── ai          list and check model providers; manage local models
+├── ai          list and check model providers
 ├── sheets      build and score genesis-preprocessing sample sheets
 └── eval        score the LLM steps against the curated gold sheets
 ```
@@ -26,7 +26,7 @@ configuration and exports. It lives outside the Git checkout. Create one with
 | Group | `--root` | Needs a model provider |
 | --- | --- | --- |
 | `sheets` | not used | No |
-| `workspace`, `ai local-model serve` | the runtime | No |
+| `workspace` | the runtime | No |
 | `curation` | the runtime (default `$GENESIS_RUNTIME`) | Only for discovery planning and curation |
 | `web`, `metadata` | the runtime's `state/` directory | `web` uses the runtime's provider configuration |
 | `eval llm` | the runtime | Yes; `--dry-run` counts cases without one |
@@ -54,14 +54,15 @@ runtime's provider, within its budget. See [evaluation](../../evals/README.md#ll
 ```sh
 export GENESIS_RUNTIME="$PWD/../runtime/development"
 genesis workspace --root "$GENESIS_RUNTIME" init --username curator
-genesis workspace --root "$GENESIS_RUNTIME" provider claude \
-    --protocol anthropic-messages --model YOUR_MODEL_ID --default \
+genesis workspace --root "$GENESIS_RUNTIME" provider claude --default \
     --input-price INPUT_USD_PER_MTOK --output-price OUTPUT_USD_PER_MTOK
 genesis workspace --root "$GENESIS_RUNTIME" budget --limit-usd 5
 genesis workspace --root "$GENESIS_RUNTIME" doctor
 ```
 
-`provider` prompts for the API key and stores it with private permissions in the runtime.
+`provider` configures Claude Opus 5.5 (`claude-opus-5-5`) through the Anthropic API, the only
+supported model; other hosted and locally hosted models are not supported, for performance
+reasons. It prompts for the API key and stores it with private permissions in the runtime.
 `clean` previews removal of cache and temporary files, and `clean --apply` removes them.
 
 ## Curate from the CLI

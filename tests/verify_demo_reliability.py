@@ -3,19 +3,16 @@
 from __future__ import annotations
 
 import contextlib
-import json
 import os
 import tempfile
-import threading
 import zipfile
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
 
 from verify_study_web import reject
 
 from genesis_curation.contracts.records import canonical, dump, loads
-from genesis_curation.llm import progress, providers
+from genesis_curation.llm import progress
 from genesis_curation.llm.security import check
 from genesis_curation.registry import store
 from genesis_curation.web import (
@@ -29,68 +26,6 @@ from genesis_curation.web import (
     workbook,
     workspace,
 )
-
-
-def streaming() -> None:
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self, format: str, *args: object) -> None:
-            pass
-
-        def do_POST(self) -> None:
-            body = loads(self.rfile.read(int(self.headers["Content-Length"])).decode())
-            assert body["stream"] is True
-            self.send_response(200)
-            self.send_header("Content-Type", "text/event-stream")
-            self.end_headers()
-            for value in ['{"ok":', '"葉"}']:
-                chunk = canonical(
-                    {
-                        "model": "fixture",
-                        "choices": [
-                            {"index": 0, "delta": {"content": value}, "finish_reason": None}
-                        ],
-                    }
-                )
-                raw = ("data: " + chunk + "\n\n").encode()
-                for byte in raw:
-                    self.wfile.write(bytes([byte]))
-                self.wfile.flush()
-            final = canonical(
-                {
-                    "model": "fixture",
-                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}],
-                    "usage": {"completion_tokens": 7},
-                }
-            )
-            self.wfile.write(("data: " + final + "\n\ndata: [DONE]\n\n").encode())
-
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    received: list[dict[str, object]] = []
-    token = progress.listener.set(received.append)
-    try:
-        code, raw = providers.post(
-            {
-                "endpoint": f"http://127.0.0.1:{server.server_port}",
-                "external": False,
-                "timeout_seconds": 5,
-                "capabilities": {"streaming": True},
-                "model": "fixture",
-            },
-            {"model": "fixture", "stream": False},
-            "",
-        )
-        assert code == 200
-        assert json.loads(loads(raw)["choices"][0]["message"]["content"]) == {"ok": "葉"}
-        assert received[-1]["output_characters"] == len('{"ok":"葉"}')
-        assert all("content" not in item for item in received)
-    finally:
-        progress.listener.reset(token)
-        server.shutdown()
-        server.server_close()
-        thread.join()
-    print("PASS real streaming transport: split UTF-8, usage, live counts, no partial annotations")
 
 
 def expansion() -> None:
@@ -363,7 +298,6 @@ def main() -> None:
             "PASS heartbeat, shared-volume fail-closed, cache-only eviction, "
             "strict abstention schema"
         )
-    streaming()
     expansion()
 
 

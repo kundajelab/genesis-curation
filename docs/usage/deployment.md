@@ -34,22 +34,23 @@ For a native setup, see the [development guide](../development-handoff.md).
 
 ## Your API provider
 
-After `init`, configure a model your account can use. These commands ask for the model ID and
-the prices per million tokens, then prompt privately for the key:
+Genesis supports one model, Claude Opus 5.5 (`claude-opus-5-5`), through the Anthropic API.
+Other hosted models and locally hosted models are not supported, for performance reasons;
+the app refuses a live provider configured with anything else. To test, use the API.
+
+After `init`, configure the provider. These commands ask for the prices per million tokens,
+then prompt privately for the key:
 
 ```sh
-read -r -p "Model ID: " GENESIS_MODEL
 read -r -p "Input USD per million tokens: " GENESIS_INPUT_PRICE
 read -r -p "Output USD per million tokens: " GENESIS_OUTPUT_PRICE
-deploy/web/manage.sh cli workspace --root "$GENESIS_RUNTIME" provider api \
-  --protocol anthropic-messages --model "$GENESIS_MODEL" --default \
+deploy/web/manage.sh cli workspace --root "$GENESIS_RUNTIME" provider api --default \
   --input-price "$GENESIS_INPUT_PRICE" --output-price "$GENESIS_OUTPUT_PRICE"
 deploy/web/manage.sh cli workspace --root "$GENESIS_RUNTIME" budget --limit-usd 5
 ```
 
-This example uses the Anthropic API. For an OpenAI-compatible service, use
-`--protocol openai-chat --endpoint YOUR_BASE_URL`. The endpoint is the API base (usually ending
-in `/v1`), not `/chat/completions`. `workspace provider --help` lists every protocol.
+`--model` accepts a dated Opus 5.5 snapshot, and `--endpoint` an HTTPS gateway that serves the
+Anthropic Messages API.
 
 Keys are stored under the runtime's `config/secrets/` with private permissions. Do not put
 them in command arguments, tracked files or the browser. Setting up a provider does not send a
@@ -57,7 +58,7 @@ request to it.
 
 The budget reserves a conservative estimate before each request, including retries. It is not
 a billing report, and prices must match your account. Your provider's account limit is the
-final spending control. Records imported as local-only are never sent to a hosted provider.
+final spending control. Records imported as local-only are never sent to a model.
 
 `manage.sh doctor` checks the installation, and `manage.sh cli curation skills` lists the
 built-in skills. Neither makes a model request. After changing the provider configuration,
@@ -76,38 +77,3 @@ Archive and literature search work without extra services. Web search needs a
 Follow the SearXNG documentation for configuration and permissions; engine availability
 varies. When web search is missing or fails, the app records partial coverage. Do not expose
 the search endpoint publicly.
-
-## Local models
-
-Register an OpenAI-compatible local server you already run:
-
-```sh
-uv run genesis workspace --root "$GENESIS_RUNTIME" provider local \
-  --protocol openai-chat --model YOUR_SERVED_ALIAS \
-  --endpoint http://127.0.0.1:19091/v1 --local --default
-```
-
-The app can also manage a llama.cpp server for you:
-
-1. Copy `deploy/web/model-runtime.example.json` to `config/model-runtime.json` in your
-   runtime.
-2. Fill in a pinned Docker image digest, the weight file name, its SHA-256 and the served
-   alias. Set context, CPU, memory and GPU options for your hardware.
-3. Put your licensed GGUF weights in `models/`.
-4. Run the controller under your own service manager:
-
-```sh
-uv run genesis ai local-model serve --root "$GENESIS_RUNTIME"
-```
-
-The controller verifies weight hashes, names its container after the runtime and reports
-readiness to the GUI. GPU mode needs a working NVIDIA container runtime on the host; the app
-does not install drivers. `genesis ai local-model --help` lists the download options, and
-downloads happen only on request. A configured model is not necessarily ready, so check
-provider readiness before starting curation.
-
-Stopping the controller does not delete the weights or its container. When you retire the
-service, stop that specific container; never use a host-wide prune.
-
-The local-model lifecycle has synthetic tests only. Local weights and GPU inference have not
-been tested in an acceptance run.

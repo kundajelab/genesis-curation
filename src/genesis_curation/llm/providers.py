@@ -1,4 +1,4 @@
-"""Explicit OpenAI-compatible inference with bounded, auditable failure handling."""
+"""Explicit model inference with bounded, auditable failure handling."""
 
 from __future__ import annotations
 
@@ -69,11 +69,33 @@ def configurations(path: Path) -> list[dict[str, Any]]:
     }:
         raise ValueError("Default provider is not configured")
     for config in configs:
+        supported(config)
         if config["external"] and "local-only" in config["allowed_classifications"]:
             raise ValueError("External provider cannot allow local-only data")
         if config["endpoint"] is not None or config["mode"] == "live":
             endpoint(config["endpoint"] or "", external=config["external"])
     return configs
+
+
+SUPPORTED_MODEL = "claude-opus-5-5"
+
+
+def supported(config: dict[str, Any]) -> None:
+    """Live inference runs only on Claude Opus 5.5 through the Anthropic API.
+
+    Weaker hosted models and locally hosted models are not supported, for performance
+    reasons. Mock and disabled providers are unaffected."""
+    if config["mode"] != "live":
+        return
+    if not (
+        config["external"]
+        and config.get("protocol") == "anthropic-messages"
+        and model_matches(config["model"], SUPPORTED_MODEL)
+    ):
+        raise ValueError(
+            f"Provider {config['id']!r}: only {SUPPORTED_MODEL} through the Anthropic API is "
+            "supported, for performance reasons; other and locally hosted models are not"
+        )
 
 
 def default_id(path: Path) -> str | None:
@@ -114,15 +136,6 @@ def admission(directory: Path, config: dict[str, Any]) -> Iterator[None]:
 
 def post(config: dict[str, Any], payload: dict[str, Any], secret: str) -> tuple[int, str]:
     deadline = time.monotonic() + config["timeout_seconds"]
-    live_stream = (
-        progress.listener.get() is not None
-        and not config["external"]
-        and config.get("capabilities", {}).get("streaming", False)
-        and config.get("protocol", "openai-chat") == "openai-chat"
-        and not payload.get("stream")
-    )
-    if live_stream:
-        payload = {**payload, "stream": True, "stream_options": {"include_usage": True}}
     progress.report(phase="Waiting for model", output_characters=0)
     suffix, headers, payload = wire.request(config, payload, secret)
     request = Request(
@@ -134,34 +147,7 @@ def post(config: dict[str, Any], payload: dict[str, Any], secret: str) -> tuple[
     opener = build_opener(NoRedirect(), ProxyHandler({}))
     try:
         with opener.open(request, timeout=config["timeout_seconds"]) as response:
-            if live_stream:
-                parts: list[bytes] = []
-                pending = b""
-                received = characters = 0
-                while True:
-                    if time.monotonic() > deadline:
-                        raise TimeoutError("Provider response deadline exceeded")
-                    chunk = response.read1(65536)
-                    if not chunk:
-                        break
-                    received += len(chunk)
-                    if received > 8 * MAX_RESPONSE:
-                        raise ValueError("Streaming transport exceeds 8 MiB")
-                    parts.append(chunk)
-                    pending += chunk
-                    while b"\n" in pending:
-                        line, pending = pending.split(b"\n", 1)
-                        if line.startswith(b"data:") and line[5:].strip() != b"[DONE]":
-                            item = loads(line[5:].decode())
-                            for choice in item.get("choices", []):
-                                characters += len(choice.get("delta", {}).get("content") or "")
-                            progress.report(
-                                phase="Generating suggestions", output_characters=characters
-                            )
-                raw = b"".join(parts)
-                raw = normalize_probe(raw.decode(), "streaming").encode()
-            else:
-                raw = read_response(response, deadline)
+            raw = read_response(response, deadline)
             status = response.status
     except HTTPError as error:
         with error:
