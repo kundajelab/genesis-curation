@@ -175,11 +175,33 @@ def provider_checks(directory: Path) -> None:
         assert inference(directory, config)["data"]["retry_count"] == 1
         FakeHandler.responses = [(200, wire("bad json"), 0), (200, wire(), 0)]
         assert inference(directory, config)["data"]["retry_count"] == 1
+        repaired_messages = FakeHandler.requests[-1]["messages"]
+        assert [m["role"] for m in repaired_messages] == ["system", "user", "assistant", "user"]
+        assert repaired_messages[2] == {"role": "assistant", "content": "bad json"}
+        # Empty content has no original answer to repair and must not trigger a retry.
+        FakeHandler.responses = [(200, wire(""), 0), (200, wire(), 0)]
+        rejects(lambda: inference(directory, config), "Invalid")
+        assert len(FakeHandler.responses) == 1
+        # Dated snapshot model IDs are accepted for unpinned aliases, including during repair.
+        for snap in ("test-model-20250929", "test-model-2025-04-14"):
+            FakeHandler.responses = [(200, wire().replace("test-model", snap), 0)]
+            assert inference(directory, config)["data"]["response"] == {"ok": True}
+        FakeHandler.responses = [
+            (200, wire("bad json").replace("test-model", "test-model-20250929"), 0),
+            (200, wire().replace("test-model", "test-model-20250929"), 0),
+        ]
+        assert inference(directory, config)["data"]["retry_count"] == 1
+        # A pinned snapshot model ID still requires an exact match.
+        pinned = {**config, "model": "test-model-20250929"}
+        FakeHandler.responses = [(200, wire().replace("test-model", "test-model-20251001"), 0)]
+        rejects(lambda: inference(directory, pinned), "Invalid")
         for raw in (
             wire(finish="length"),
             wire(refusal="No"),
             wire('{"ok":1}'),
             wire().replace("test-model", "wrong-model"),
+            wire().replace("test-model", "test-model-mini"),
+            wire().replace("test-model", "test-model-2"),
             '{"model":"test-model","choices":[1]}',
             '{"model":"test-model","choices":[{"finish_reason":"stop","message":[]}]}',
             wire().replace(
@@ -187,9 +209,13 @@ def provider_checks(directory: Path) -> None:
                 '"usage":"bad"',
             ),
             "{}",
+            "<html>bad gateway</html>",
+            '{"model":"test-model"',
+            "[]",
+            "null",
         ):
             FakeHandler.responses = [(200, raw, 0)] * 2
-            rejects(lambda: inference(directory, config))
+            rejects(lambda: inference(directory, config), "Invalid")
         FakeHandler.responses = [(400, '{"error":"unsupported schema"}', 0)]
         rejects(lambda: inference(directory, config), "HTTP 400")
         assert len(FakeHandler.responses) == 0
