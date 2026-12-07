@@ -23,7 +23,8 @@ genesis curation import metadata.csv --namespace my-import --id-column run_acces
 - `intake` adds one study by accession.
 - `import` loads your own table. Imported values stay labelled as externally supplied.
   `--classification` controls whether the records may be sent to a hosted model: `public`
-  allows it, while `local-only` (the default) keeps them to local models. Choose it by your
+  allows it, while `local-only` (the default) keeps them from being sent to any model, since
+  locally hosted models are not supported. Choose it by your
   data policy.
 
 ## 2. Curate

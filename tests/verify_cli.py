@@ -186,6 +186,8 @@ def main() -> None:
             mode="live",
             external=True,
             endpoint="https://api.anthropic.com/v1",
+            model="claude-opus-5-5",
+            protocol="anthropic-messages",
             allowed_classifications=["public"],
         )
         private_json(

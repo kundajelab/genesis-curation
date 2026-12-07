@@ -221,8 +221,8 @@ def main() -> None:
         if not args.providers or not args.provider:
             parser.error("curate requires --providers and --provider")
         config = providers.select(args.providers, args.provider)
-        if config["external"] or config["mode"] != "live":
-            raise ValueError("This pilot requires an explicitly configured live local provider")
+        if config["mode"] != "live":
+            raise ValueError("This pilot requires an explicitly configured live provider")
         for key in load(root / "pilot-intake.json")["studies"]:
             task = {
                 "id": "pilot-checkpoint",

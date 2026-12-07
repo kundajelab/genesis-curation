@@ -12,15 +12,12 @@ from . import wire
 from .security import credential, endpoint
 
 _COUNTS: dict[str, tuple[int, str]] = {}
-_CONTEXTS: dict[str, tuple[float, int]] = {}
 
 
 def request(config: dict[str, Any], path: str, body: dict[str, Any] | None) -> dict[str, Any]:
     from .providers import NoRedirect, read_response
 
     base = endpoint(config["endpoint"], external=config["external"])
-    if config.get("token_counter") == "llama" and base.endswith("/v1"):
-        base = base[:-3]
     secret = credential(config["credential"])
     headers = {"Content-Type": "application/json"}
     if config.get("token_counter") == "anthropic-messages":
@@ -39,20 +36,7 @@ def request(config: dict[str, Any], path: str, body: dict[str, Any] | None) -> d
 
 
 def context(config: dict[str, Any]) -> int:
-    configured = config["context_window_tokens"]
-    if config.get("token_counter") != "llama" or config["mode"] != "live":
-        return configured
-    key = fingerprint(config)
-    cached = _CONTEXTS.get(key)
-    if cached and time.monotonic() - cached[0] < 30:
-        return min(configured, cached[1])
-    # Never assume the configured window fits a local server whose capacity is unknown.
-    props = request(config, "/props", None)
-    actual = props.get("default_generation_settings", {}).get("n_ctx")
-    if type(actual) is not int or actual <= 0:
-        raise ValueError("Local server did not report its effective context window")
-    _CONTEXTS[key] = (time.monotonic(), actual)
-    return min(configured, actual)
+    return config["context_window_tokens"]
 
 
 def count(config: dict[str, Any], payload: dict[str, Any]) -> tuple[int, str]:
@@ -64,29 +48,7 @@ def count(config: dict[str, Any], payload: dict[str, Any]) -> tuple[int, str]:
     result = (conservative, "conservative-utf8")
     method = config.get("token_counter", "conservative")
     try:
-        if config["mode"] == "live" and method == "llama":
-            template = request(
-                config,
-                "/apply-template",
-                {
-                    "messages": payload["messages"],
-                    "chat_template_kwargs": config.get("chat_template_kwargs", {}),
-                },
-            )
-            tokens = request(
-                config,
-                "/tokenize",
-                {
-                    "content": template["prompt"],
-                    "add_special": False,
-                },
-            )["tokens"]
-            if not isinstance(tokens, list) or not all(type(t) is int for t in tokens):
-                raise ValueError("Invalid tokenizer output")
-            # Grammar is not prompt text in llama.cpp. The request already contains
-            # schema text in messages when grammar support is disabled.
-            result = (len(tokens), "llama-template")
-        elif config["mode"] == "live" and method in {"openai-responses", "anthropic-messages"}:
+        if config["mode"] == "live" and method in {"openai-responses", "anthropic-messages"}:
             _, _, body = wire.request(config, payload, "")
             if method == "openai-responses":
                 body = {k: v for k, v in body.items() if k not in {"store", "max_output_tokens"}}

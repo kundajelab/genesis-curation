@@ -32,16 +32,15 @@ computer.
 ## Model provider and budget
 
 ```sh
-uv run genesis workspace --root "$GENESIS_RUNTIME" provider claude \
-  --protocol anthropic-messages --model YOUR_MODEL_ID --default \
+uv run genesis workspace --root "$GENESIS_RUNTIME" provider claude --default \
   --input-price YOUR_INPUT_PRICE --output-price YOUR_OUTPUT_PRICE
 uv run genesis workspace --root "$GENESIS_RUNTIME" budget --limit-usd 5
 ```
 
 `provider` prompts for your API key and stores it with mode 0600 under `config/secrets/` in the
 runtime. Never put a key in a tracked file. Prices are USD per million tokens for your account.
-OpenAI-compatible chat and responses endpoints are also supported
-(`genesis workspace --root DIR provider --help`).
+The only supported model is Claude Opus 5.5 (`claude-opus-5-5`) through the Anthropic API.
+Other hosted models and locally hosted models are not supported, for performance reasons.
 
 The budget is optional. Before each request, including retries, the app reserves a
 conservative cost estimate against the limit. It is not a billing report and does not refund
@@ -55,7 +54,6 @@ limits are the only control.
 | `config/` | Provider configuration and secrets |
 | `state/` | Database and job ledger |
 | `evidence/`, `exports/`, `skills/` | Durable artifacts, exports and custom skills |
-| `models/` | Optional local model weights |
 | `cache/`, `tmp/`, `logs/` | Local working files |
 
 Back up the whole runtime with the services stopped. Never publish it as a Git repository.
@@ -65,7 +63,7 @@ uv run genesis workspace --root "$GENESIS_RUNTIME" clean          # preview
 uv run genesis workspace --root "$GENESIS_RUNTIME" clean --apply  # remove
 ```
 
-Cleanup removes only cache and temporary files; it keeps evidence, state, keys and weights.
+Cleanup removes only cache and temporary files; it keeps evidence, state and keys.
 It refuses to run while a worker holds the runtime lock.
 
 ## Checks

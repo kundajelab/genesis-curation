@@ -26,7 +26,7 @@ def main() -> None:
     groups = (
         ("web", web_cli, "Run the web server and the job worker"),
         ("metadata", metadata_cli, "Import or export metadata tables directly"),
-        ("ai", ai_cli, "List and check model providers; manage local models"),
+        ("ai", ai_cli, "List and check model providers"),
         ("curation", curation_cli, "Discover, curate, review and export (the GUI's operations)"),
         ("workspace", installation, "Create and maintain a runtime: account, providers, budget"),
         ("sheets", sheets_cli, "Build and score genesis-preprocessing sample sheets"),

@@ -51,7 +51,7 @@ const fs=require('node:fs');
  }
  assert.equal(await page.getByRole('button',{name:'Sign off study',exact:true}).isDisabled(),true);
  await page.getByRole('button',{name:'Record summary · original → prepared values'}).click();await page.locator('.summary-table tbody tr').first().waitFor();await page.getByText('Change history',{exact:true}).click();await page.waitForFunction(()=>[...document.querySelectorAll('details[open] pre')].some(e=>e.textContent.startsWith('[')));
- await page.getByRole('navigation').getByText('Tools',{exact:true}).click();await page.getByRole('button',{name:'Models & skills',exact:true}).click();await page.getByRole('heading',{name:'Local models',exact:true}).waitFor();
+ await page.getByRole('navigation').getByText('Tools',{exact:true}).click();await page.getByRole('button',{name:'Models & skills',exact:true}).click();await page.getByRole('heading',{name:'Models',exact:true}).waitFor();
  await page.evaluate(()=>window.scrollTo(0,900));
  await measured('Discover warm',async()=>{await nav('Discover').click();await page.locator('.inventory-counts strong').first().waitFor();});
  assert.deepEqual(await page.evaluate(()=>({scrollY,focused:document.activeElement===document.querySelector('main h1')})),{scrollY:0,focused:true});

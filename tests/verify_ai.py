@@ -263,9 +263,54 @@ def provider_checks(directory: Path) -> None:
     print("PASS provider fake HTTP, budgets, retries, refusal, redaction, cache, cancellation")
 
 
+def supported_models(directory: Path) -> None:
+    """Live inference runs only on Claude Opus 5.5 through the Anthropic API."""
+    opus = {
+        **configuration("live"),
+        "id": "opus",
+        "endpoint": "https://api.anthropic.com/v1",
+        "model": "claude-opus-5-5",
+        "protocol": "anthropic-messages",
+        "external": True,
+        "allowed_classifications": ["public"],
+    }
+    refused = {
+        "weaker hosted model": {**opus, "model": "gemini-3.5-flash-lite"},
+        "other Claude model": {**opus, "model": "claude-sonnet-4-5"},
+        "OpenAI-compatible protocol": {**opus, "protocol": "openai-chat"},
+        "locally hosted model": {
+            **opus,
+            "endpoint": "http://127.0.0.1:19091/v1",
+            "model": "gemma-4-12b",
+            "external": False,
+            "protocol": "openai-chat",
+        },
+        "local endpoint posing as Opus": {
+            **opus,
+            "endpoint": "http://127.0.0.1:19091/v1",
+            "external": False,
+        },
+    }
+    path = directory / "providers.json"
+
+    def write(*items: dict[str, Any]) -> None:
+        path.write_text(canonical({"schema_version": 1, "providers": list(items)}))
+
+    for name, item in refused.items():
+        write(item)
+        rejects(lambda: providers.configurations(path), "performance reasons")
+        print("PASS refuses", name)
+    snapshot = {**opus, "id": "snapshot", "model": "claude-opus-5-5-20261101"}
+    write(opus, snapshot, configuration(), {**configuration("disabled"), "id": "off"})
+    assert [c["id"] for c in providers.configurations(path)] == ["opus", "snapshot", "test", "off"]
+    print("PASS accepts Opus 5.5, a dated snapshot, and mock and disabled providers")
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as folder:
         provider_checks(Path(folder))
+    with tempfile.TemporaryDirectory() as folder:
+        supported_models(Path(folder))
 
 
 if __name__ == "__main__":
