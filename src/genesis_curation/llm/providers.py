@@ -493,8 +493,13 @@ def invoke(
                         # Refusal and truncation do not authorize retries to evade a refusal.
                         if probe_kind:
                             raise ValueError("Capability probe failed") from None
-                        wire = loads(safe)
-                        candidates = wire.get("choices")
+                        try:
+                            parsed = loads(safe)
+                        except ValueError:
+                            parsed = None
+                        if not isinstance(parsed, dict):
+                            raise ValueError(attempts[-1]["error"]) from None
+                        candidates = parsed.get("choices")
                         choice = (
                             candidates[0]
                             if isinstance(candidates, list)
@@ -505,7 +510,7 @@ def invoke(
                         if (
                             config["format_repair"]
                             and not repaired
-                            and model_matches(wire.get("model"), config["model"])
+                            and model_matches(parsed.get("model"), config["model"])
                             and isinstance(choice.get("message"), dict)
                             and choice.get("finish_reason") == "stop"
                             and not choice.get("message", {}).get("refusal")
