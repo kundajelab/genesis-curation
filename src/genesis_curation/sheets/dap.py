@@ -275,17 +275,31 @@ def build(
             item.note = "; ".join(n for n in (rule.note, unit.note) if n)
     for study, items in by_study.items():
         rule = catalog.rule(study)
+        if not rule.external_controls or all(c.unit is None or c.unit.reason for c in items):
+            continue
         for label, accession in rule.external_controls.items():
-            if label in external or not any(c.unit for c in items):
+            if accession in external:
                 continue
             own = candidates.get(accession)
             if own and own.unit and own.unit.role == "control" and not own.reason:
                 continue  # a control of its own study, used from there
-            found = filereport(archive, accession)
-            if not found:
-                raise ValueError(f"{study}: external control run {accession} not in ENA")
-            unit = Unit(found[0], label, "control")
-            external[label] = Candidate(found[0], unit=unit, genotype=rule.genotype)
+            if own is not None:
+                run = own.run
+            else:
+                found = filereport(archive, accession)
+                if not found:
+                    raise ValueError(f"{study}: external control run {accession} not in ENA")
+                run = found[0]
+            unit = Unit(run, label, "control")
+            item = Candidate(
+                run,
+                unit=unit,
+                genotype=genotype(species, rule, run),
+                processed=processed.label(WORKFLOW, species.folder, run),
+                note=f"external control for {study}",
+            )
+            external[accession] = item
+            candidates[accession] = item
     libraries = choose_libraries(by_study, external)
     lengths = probes.LengthCache(
         options.cache / "read-lengths.json", options.fetch_reads, offline=archive.offline
@@ -340,9 +354,13 @@ def choose_libraries(
                 )
             else:
                 chosen[(study, unit.label)] = item
-    for label, item in external.items():
-        chosen[("", label)] = item
-    for (study, label), item in chosen.items():
+    external_labels = Counter(item.unit.label for item in external.values() if item.unit)
+    for accession, item in external.items():
+        chosen[("", accession)] = item
+    for (study, _key), item in chosen.items():
+        unit = item.unit
+        assert unit is not None
+        label = unit.label
         rule = catalog.rule(study)
         reads = files.resolve(item.run)
         if rule.read1_only and reads.read2 != "-" and not reads.reason:
@@ -352,7 +370,10 @@ def choose_libraries(
         item.fixed = reads.reason or (
             f"too few reads ({count:,})" if count < MIN_LIBRARY_READS else ""
         )
-        template = rule.sample_id if study else "{label}"
+        if study:
+            template = rule.sample_id
+        else:
+            template = "{label}" if external_labels[label] == 1 else "{label}_{run}"
         item.sample_id = pairing.clean(
             template.format(
                 study=study, label=label, genotype=short(item.genotype), run=item.accession
