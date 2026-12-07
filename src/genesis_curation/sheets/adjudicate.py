@@ -222,6 +222,24 @@ def trimmed(answer: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def evidence_texts(
+    run_fields: Mapping[str, str], study_text: str, extra_quotes: Sequence[str] = ()
+) -> list[str]:
+    """Verbatim strings a run's quotes may match: field values, 'field: value' pairs (with or
+    without the 'attribute: ' prefix), study text, and verified paper-glossary quotes."""
+    texts: list[str] = []
+    for key, value in run_fields.items():
+        if not value:
+            continue
+        texts.append(value)
+        texts.append(f"{key}: {value}")
+        if key.startswith("attribute: "):
+            texts.append(f"{key.removeprefix('attribute: ')}: {value}")
+    texts.append(study_text)
+    texts.extend(extra_quotes)
+    return texts
+
+
 def verified(decision: dict[str, Any], texts: list[str]) -> dict[str, Any]:
     """The decision, or uncertain when a quote is not in the text it was given."""
     missing = [q for q in decision["quotes"] if not q or not any(q in t for t in texts)]
@@ -336,7 +354,7 @@ def adjudicate_study(
                 }
             )
             continue
-        decisions.append(verified(trimmed(answer), [*text.values(), study_text, *extra_quotes]))
+        decisions.append(verified(trimmed(answer), evidence_texts(text, study_text, extra_quotes)))
     return decisions, usage
 
 

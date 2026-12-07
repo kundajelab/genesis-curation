@@ -105,6 +105,20 @@ def check_quotes() -> None:
         "quotes": [],
     }
     assert adjudicate.verified(uncertain_with_geno, ["x"])["genotype_class"] == "uncertain"
+    # Models quoting 'field: value' from the JSON run object pass; mismatched pairs still fail.
+    ev = adjudicate.evidence_texts(
+        {"library_strategy": "RNA-Seq", "attribute: cultivar": "NIP"}, "study"
+    )
+    kv_ok = adjudicate.verified(
+        {
+            **keep,
+            "quotes": ["library_strategy: RNA-Seq", "attribute: cultivar: NIP", "cultivar: NIP"],
+        },
+        ev,
+    )
+    assert kv_ok["decision"] == "keep" and kv_ok["genotype_class"] == "reference"
+    kv_bad = adjudicate.verified({**keep, "quotes": ["cultivar: Col-0"]}, ev)
+    assert kv_bad["decision"] == "uncertain" and kv_bad["genotype_class"] == "uncertain"
 
 
 def check_adjudicate_run(gold: Path, root: Path) -> None:
