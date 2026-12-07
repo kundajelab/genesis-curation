@@ -22,6 +22,18 @@ AT = species.load("Arabidopsis_thaliana")
 OS = species.load("Oryza_sativa")
 
 
+def check_replicate_group() -> None:
+    # Runs of one replicate sequenced twice share a group (PRJNA550273); other labels do not.
+    group = pairing.replicate_group
+    assert group("PRJ1", "GST-MSD1_75bp_rep1") == group("PRJ1", "GST-MSD1_100bp_rep1")
+    assert group("PRJ1", "GST-MSD1_100bp_rep1") == "PRJ1_GST_MSD1_rep1"
+    assert group("PRJ1", "GST-MSD1_75bp_rep1") != group("PRJ1", "GST-MSD1_75bp_rep2")
+    assert group("PRJ1", "HSFA1b") != group("PRJ1", "HSFA1b_37")  # 37 C is a condition
+    assert group("PRJ1", "PLT3_DAP_IM_rep2") != group("PRJ1", "PLT3_DAP_SAM_rep2")
+    assert group("PRJ1", "awn1_L001") == group("PRJ1", "awn1_L002") != group("PRJ1", "awn1_input")
+    print("PASS replicate_group joins re-sequenced runs of one replicate only")
+
+
 def check_wording() -> None:
     for text in ("HY5 DAP-seq", "WRKY1 DAP-1", "DAPseq_GUS", "LFY ampDAP-seq", "seq-DAP-seq"):
         assert dap.names_dap(text), text
@@ -343,6 +355,7 @@ def check_external_controls() -> None:
 
 
 def main() -> None:
+    check_replicate_group()
     check_wording()
     check_controls()
     check_pairing()

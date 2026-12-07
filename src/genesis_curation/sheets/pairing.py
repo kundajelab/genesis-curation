@@ -238,6 +238,19 @@ def replicate(label: str) -> str:
     return (found.group(1) or found.group(2)) if found else ""
 
 
+# Sequencing details that tell repeated runs of one library apart (75bp and 100bp runs of a
+# replicate, lanes), not the protein, condition or replicate.
+SEQUENCING = re.compile(r"(?<![a-z0-9])(\d+ ?(bp|nt|cycles?)|lane ?\d+|l00\d)(?![a-z0-9])", re.I)
+
+
+def replicate_group(study: str, label: str) -> str:
+    """`<study>_<label>` with read lengths and lanes removed: runs that share it are one
+    replicate sequenced more than once (PRJNA550273's `GST-MSD1_75bp_rep1` and
+    `GST-MSD1_100bp_rep1`). Every other run is a group of its own."""
+    words = [w for w in re.split(r"[-_. ]+", SEQUENCING.sub(" ", label)) if w]
+    return f"{study}_{'_'.join(words)}" if words else study
+
+
 @dataclass
 class Unit:
     """One run of a study and what the study's rules made of it."""

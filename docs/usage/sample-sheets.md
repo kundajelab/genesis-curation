@@ -107,6 +107,11 @@ the wild-type word other runs of the study carry. `genotype_note` holds the evid
 genotype exceptions (`data/exceptions.yaml`, reason `genotype: <class> (...)`) set the label.
 The sheet columns stay as they are; filter on the runs-qc to run a subset.
 
+**DAP-seq replicate groups.** The DAP-seq runs-qc column `replicate_group` is
+`<study>_<label>` with read lengths and lanes removed. Runs that share it are one replicate
+sequenced more than once, such as PRJNA550273's 75 bp and 100 bp runs of each replicate; every
+other kept run is a group of its own. The sheet still has one row per run.
+
 **Studies processed before.** `data/processed.yaml` lists the studies the Genesis team
 processed before this curation (the metadata sheet's ATAC, TSS and DAP-seq tabs, and the
 former repository DAP-seq sheets). Their runs follow the same rules and quality floors as

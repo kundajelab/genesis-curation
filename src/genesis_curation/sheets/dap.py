@@ -500,6 +500,11 @@ def runs_qc(candidates: Iterable[Candidate], reference: str) -> list[dict[str, s
                 "label": unit.label if unit else "",
                 "control": unit.control if unit and unit.role == "treatment" else "",
                 "pairing": unit.pairing if unit else "",
+                "replicate_group": (
+                    pairing.replicate_group(run["study_accession"], unit.label)
+                    if unit and not item.reason
+                    else ""
+                ),
                 "genotype_class": genotype_class(item.genotype, reference),
                 "genotype": item.genotype,
                 "read_count": run.get("read_count", ""),
