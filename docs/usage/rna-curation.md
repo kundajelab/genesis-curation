@@ -77,9 +77,16 @@ explicit non-RNA/genomic source or single-cell protocol is outside this bulk coh
 missing bulk/selection evidence is **Not evaluated**, not excluded by inference.
 
 Thresholds start empty because the slides do not supply numerical Q30, rRNA or
-junction thresholds. Enter scientific criteria as fractions. An empty threshold set,
-a missing required measurement or an unknown protocol cannot produce a QC pass.
-Policy content is versioned; a new evaluation creates a new snapshot.
+junction thresholds. Enter scientific criteria as fractions (0–1); starting an
+evaluation requires at least one configured threshold so empty profiles cannot
+silently produce an evaluation where no record can pass. A missing required
+measurement or an unknown protocol remains **Not evaluated** and cannot produce a
+QC pass. If you intentionally want outlier-only filtering with no hard cutoff, set
+a trivial bound on a measured metric—for example `{"q30_fraction": {"min": 0}}`
+(or `max: 1`): every record with a `q30_fraction` measurement passes the threshold
+check, records missing that measurement still remain **Not evaluated**, and the
+`min: 0` choice is recorded explicitly in the exported analysis profile. Policy
+content is versioned; a new evaluation creates a new snapshot.
 
 Outlier checks use 1.5 × IQR and at least 20 comparable observations. Cohorts share
 species, assay, selection, preparation/protocol, source, platform, strandedness,
