@@ -159,15 +159,27 @@ def locate(source: dict[str, Any], locator: str) -> str:
             raise ValueError("Evidence span outside source")
         return text[int(match[1]) : int(match[2])]
     if locator.startswith("line:"):
-        line = int(locator[5:])
-        if not 1 <= line <= len(text.splitlines()):
+        match = re.fullmatch(r"line:(\d+)", locator)
+        lines = text.splitlines()
+        if not match or not 1 <= int(match[1]) <= len(lines):
             raise ValueError("Evidence line outside source")
-        return text.splitlines()[line - 1]
+        return lines[int(match[1]) - 1]
     if locator.startswith("/"):
-        value = json.loads(text)
-        for key in locator[1:].split("/"):
-            key = key.replace("~1", "/").replace("~0", "~")
-            value = value[int(key)] if isinstance(value, list) else value[key]
+        try:
+            value = json.loads(text)
+            for key in locator[1:].split("/"):
+                key = key.replace("~1", "/").replace("~0", "~")
+                if isinstance(value, list):
+                    idx = int(key)
+                    if idx < 0:
+                        raise IndexError(idx)
+                    value = value[idx]
+                elif isinstance(value, dict):
+                    value = value[key]
+                else:
+                    raise TypeError("cannot index non-container")
+        except (json.JSONDecodeError, KeyError, IndexError, TypeError, ValueError) as error:
+            raise ValueError("Evidence pointer outside source") from error
         return value if isinstance(value, str) else canonical(value)
     raise ValueError("Field evidence needs an exact JSON pointer or line:N")
 
@@ -215,7 +227,7 @@ def extract(bundle: dict[str, Any], metadata: dict[str, Any]) -> list[dict[str, 
                         name, value = name.strip().replace(" ", "_"), value.strip()
                     if name == "relation":
                         relation = re.fullmatch(
-                            r"(BioSample|SRA):\s+https://(?:www\.)?ncbi\.nlm\.nih\.gov/"
+                            r"(BioSample|SRA):\s+https?://(?:www\.)?ncbi\.nlm\.nih\.gov/"
                             r"(?:biosample/|sra\?term=)(SAM[NED]\d+|[SED]RX\d+)",
                             value,
                         )

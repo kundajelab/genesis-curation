@@ -113,9 +113,14 @@ def geo_row(text: str, accession: str) -> dict[str, str]:
             key, value = value.split(":", 1)
             key = key.strip().lower().replace(" ", "_")
         key, value = names.get(key, key), value.strip()
-        # Preserve duplicate attributes instead of overwriting contradictory observations.
+        # Preserve all distinct duplicate attributes instead of overwriting earlier values.
         if key in row and row[key] != value:
-            row["additional_" + key] = value
+            extra_key = "additional_" + key
+            if extra_key in row:
+                if value not in row[extra_key].split("; "):
+                    row[extra_key] = row[extra_key] + "; " + value
+            else:
+                row[extra_key] = value
         else:
             row[key] = value
     return row

@@ -8,11 +8,14 @@ from typing import Any
 from unittest.mock import patch
 
 from genesis_curation.contracts.records import canonical, fingerprint
+from genesis_curation.curation import harmonize
 from genesis_curation.llm import providers
 from genesis_curation.web import (
+    campaigns,
     catalog,
     constraints,
     intake,
+    mining,
     papers,
     preparation,
     research_search,
@@ -20,6 +23,7 @@ from genesis_curation.web import (
     studies,
     taxonomy,
     workflow,
+    workspace,
 )
 
 
@@ -320,6 +324,126 @@ def main() -> None:
                 assert "Study context needs explicit sample attribution" in str(error)
             else:
                 raise AssertionError(f"Expected verify_scope to reject {bad_citation}")
+
+        # Point-12 edge cases:
+        # 1. papers.enrich skips partially reviewed records upfront without network calls
+        rev_ids = catalog.import_rows(
+            root / "catalog",
+            canonical([{"id": "SRR9010", "organism": "Sorghum bicolor", "assay": "RNA-seq"}]),
+            "rev.json",
+            "synthetic",
+            "id",
+            "public",
+            "tester",
+        )
+        rev_state = catalog.get(root / "catalog", rev_ids[0])
+        catalog.decide(
+            root / "catalog",
+            rev_ids[0],
+            rev_state["version"],
+            "organism",
+            "approve",
+            "Checked",
+            "tester",
+        )
+        rev_key = studies.link(
+            root / "catalog", rev_ids, "PRJNA777099", "tester", accession="PRJNA777099"
+        )
+        with patch.object(intake, "fetch", side_effect=AssertionError("should not fetch")):
+            rev_res = papers.enrich(root, studies.get(root / "catalog", rev_key), "tester")
+        assert rev_res["status"] == "not-needed" and rev_res["skipped_reviewed"] == 1, rev_res
+
+        # 2. intake.geo_row preserves 3+ distinct duplicate values instead of overwriting
+        geo_text = (
+            "!Sample_relation = BioSample: http://www.ncbi.nlm.nih.gov/biosample/SAMN111\n"
+            "!Sample_relation = SRA: http://www.ncbi.nlm.nih.gov/sra?term=SRX222\n"
+            "!Sample_relation = Reanalyzed by: GSE999999\n"
+        )
+        parsed = intake.geo_row(geo_text, "GSM1")
+        assert "SAMN111" in parsed["relations"]
+        assert "SRX222" in parsed["additional_relations"]
+        assert "GSE999999" in parsed["additional_relations"]
+
+        # 3. harmonize parses http:// !Sample_relation and raises ValueError on invalid pointers
+        src_geo = harmonize.source_record(geo_text, "geo:GSM1", "text/plain")
+        extracted = {
+            f["field"]: f["value"]
+            for f in harmonize.extract({"data": {"sources": [src_geo]}}, {})
+            if f["status"] == "known"
+        }
+        assert extracted["biosample_accession"] == "SAMN111", extracted
+        assert extracted["experiment_accession"] == "SRX222", extracted
+        src_json = harmonize.source_record(
+            '{"items": ["a"], "name": "x"}', "row.json", "application/json"
+        )
+        for bad_loc in ("/missing", "/items/99", "/items/-1", "/items/abc", "/name/sub", "line:x"):
+            try:
+                harmonize.locate(src_json, bad_loc)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(f"Expected ValueError for locator {bad_loc}")
+
+        # 4. mining.assess tracks round-1 truncation accurately when extra text is appended
+        mining_run: dict[str, Any] = {
+            "species": ["Sorghum bicolor"],
+            "plan": {"terms": []},
+            "candidates": [],
+            "usage": {},
+            "ledger": [],
+        }
+        cand: dict[str, Any] = {
+            "id": "c1",
+            "accession": "PRJNA888001",
+            "aliases": ["PRJNA888001"],
+            "relations": [],
+            "query": {"assay": "RNA-seq", "species": "Sorghum bicolor"},
+            "title": "Long study",
+            "species": "Sorghum bicolor",
+            "status": "investigating",
+            "assessment_round": 1,
+            "evidence": [],
+        }
+        long_inspect = {
+            "accession": "PRJNA888001",
+            "aliases": ["PRJNA888001"],
+            "relations": [],
+            "title": "Long study",
+            "species": "Sorghum bicolor",
+            "text": "A" * 12000,
+            "sources": [],
+            "ledger": [],
+        }
+        extra_invest = {"text": "B" * 10000, "ledger": []}
+        mock_cfg = {
+            **config,
+            "mode": "mock",
+            "mock_response": {
+                "decision": "match",
+                "reason": "matched",
+                "quotes": ["A" * 20],
+            },
+        }
+        with (
+            patch.object(mining.sources, "inspect", return_value=long_inspect),
+            patch.object(mining.sources, "investigate", return_value=extra_invest),
+        ):
+            mining.assess(root, mining_run, cand, mock_cfg, None)
+        assert cand["evidence_truncated"] is True and cand["status"] == "uncertain", cand
+
+        # 5. campaigns._create with empty selection binds 0 SQL parameters cleanly
+        with patch.object(
+            workspace,
+            "selection",
+            return_value={"ids": [], "records": 0, "studies": 0, "scope_token": "tok"},
+        ):
+            created = campaigns._create(
+                root,
+                config,
+                {"mode": "curate", "goal": "test empty selection"},
+                "tester",
+            )
+        assert created["mode"] == "curate"
     print("PASS RNA workflow: exact sample binding, constraints, checkpoints, enrichment, taxonomy")
 
 

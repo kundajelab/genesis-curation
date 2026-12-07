@@ -62,30 +62,37 @@ def enrich(
     root: Path, study: dict[str, Any], actor: str, cancel: threading.Event | None = None
 ) -> dict[str, Any]:
     rows = study["records"]
-    needs = [
-        r
-        for r in rows
-        if any(
+    unresolved_fields = {
+        "tissue",
+        "genotype",
+        "treatment",
+        "developmental_stage",
+        "library_selection",
+        "library_source",
+        "library_preparation",
+        "strandedness",
+        "age",
+        "age_unit",
+    }
+
+    def has_unresolved(row: dict[str, Any]) -> bool:
+        return any(
             f["status"] in {"unknown", "conflicting"}
-            and f["field"]
-            in {
-                "tissue",
-                "genotype",
-                "treatment",
-                "developmental_stage",
-                "library_selection",
-                "library_source",
-                "library_preparation",
-                "strandedness",
-                "age",
-                "age_unit",
-            }
-            and f["field"] not in r["reviews"]
-            for f in r["fields"]
+            and f["field"] in unresolved_fields
+            and f["field"] not in row["reviews"]
+            for f in row["fields"]
         )
-    ]
+
+    # New evidence must not silently wipe existing human reviews (`catalog.attach` clears reviews).
+    needs = [r for r in rows if not r["reviews"] and has_unresolved(r)]
+    skipped_reviewed = sum(1 for r in rows if r["reviews"] and has_unresolved(r))
     if not needs:
-        return {"status": "not-needed", "documents": [], "changed": []}
+        return {
+            "status": "not-needed",
+            "documents": [],
+            "changed": [],
+            "skipped_reviewed": skipped_reviewed,
+        }
     accession = study.get("accession") or ""
     texts = [s["data"]["snapshot"] for r in rows for s in r["sources"]]
     ledger: list[dict[str, Any]] = []
@@ -215,4 +222,5 @@ def enrich(
         "documents": ledger,
         "changed": sorted(changed),
         "unresolved": len(needs),
+        "skipped_reviewed": skipped_reviewed,
     }
