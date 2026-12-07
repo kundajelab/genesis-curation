@@ -154,6 +154,34 @@ def check_pmids_and_originating() -> None:
     )
     assert paper_glossary.is_originating_jats(ET.fromstring(citing_xml), ["PRJNA999001"]) == ""
 
+    # Methods deposit-sentence fallback accepts first-party deposit in Materials & Methods
+    methods_deposit = (
+        '<article><body><sec sec-type="materials|methods"><title>Materials and methods</title>'
+        "<p>Total RNA was extracted. The RNA-seq reads were deposited in the NCBI Sequence Read "
+        "Archive under BioProject accession PRJNA1173527.</p></sec></body></article>"
+    )
+    decl_m = paper_glossary.is_originating_jats(ET.fromstring(methods_deposit), ["PRJNA1173527"])
+    assert "PRJNA1173527" in decl_m and "deposited" in decl_m, decl_m
+
+    # Methods fallback rejects reuse cues, bibliographic citations, and meta-analysis lists
+    for bad_methods in (
+        '<article><body><sec sec-type="methods"><title>Methods</title>'
+        "<p>Reads for PRJNA1173527 were downloaded and re-analyzed from SRA.</p>"
+        "</sec></body></article>",
+        '<article><body><sec sec-type="methods"><title>Methods</title>'
+        "<p>Reads for PRJNA1173527, previously deposited by Smith et al. (2024), were used.</p>"
+        "</sec></body></article>",
+        '<article><body><sec sec-type="methods"><title>Methods</title>'
+        '<p>Data deposited under PRJNA1173527 <xref ref-type="bibr">[12]</xref> were compared.</p>'
+        "</sec></body></article>",
+        '<article><body><sec sec-type="methods"><title>Methods</title>'
+        "<p>Reads deposited under PRJNA1173527, PRJNA222222, and PRJNA333333 were combined.</p>"
+        "</sec></body></article>",
+    ):
+        assert (
+            paper_glossary.is_originating_jats(ET.fromstring(bad_methods), ["PRJNA1173527"]) == ""
+        ), bad_methods
+
 
 def check_codes_and_slicing() -> None:
     tokens = paper_glossary.extract_code_tokens(
@@ -239,6 +267,7 @@ def check_fetch_paper(root: Path) -> None:
         {
             "resultList": {
                 "result": [
+                    {"pmid": "10101010", "pmcid": "PMC1010101", "isOpenAccess": "N"},
                     {"pmid": "11111111", "pmcid": "PMC1111111"},
                     {"pmid": "22222222", "pmcid": "PMC2222222"},
                 ]
