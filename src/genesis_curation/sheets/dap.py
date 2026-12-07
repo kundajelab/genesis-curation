@@ -276,7 +276,7 @@ def build(
     for study, items in by_study.items():
         rule = catalog.rule(study)
         for label, accession in rule.external_controls.items():
-            if label in external or not any(c.unit for c in items):
+            if accession in external or not any(c.unit for c in items):
                 continue
             own = candidates.get(accession)
             if own and own.unit and own.unit.role == "control" and not own.reason:
@@ -285,7 +285,7 @@ def build(
             if not found:
                 raise ValueError(f"{study}: external control run {accession} not in ENA")
             unit = Unit(found[0], label, "control")
-            external[label] = Candidate(found[0], unit=unit, genotype=rule.genotype)
+            external[accession] = Candidate(found[0], unit=unit, genotype=rule.genotype)
     libraries = choose_libraries(by_study, external)
     lengths = probes.LengthCache(
         options.cache / "read-lengths.json", options.fetch_reads, offline=archive.offline
@@ -340,9 +340,13 @@ def choose_libraries(
                 )
             else:
                 chosen[(study, unit.label)] = item
-    for label, item in external.items():
-        chosen[("", label)] = item
-    for (study, label), item in chosen.items():
+    external_labels = Counter(item.unit.label for item in external.values() if item.unit)
+    for accession, item in external.items():
+        chosen[("", accession)] = item
+    for (study, _key), item in chosen.items():
+        unit = item.unit
+        assert unit is not None
+        label = unit.label
         rule = catalog.rule(study)
         reads = files.resolve(item.run)
         if rule.read1_only and reads.read2 != "-" and not reads.reason:
@@ -352,7 +356,10 @@ def choose_libraries(
         item.fixed = reads.reason or (
             f"too few reads ({count:,})" if count < MIN_LIBRARY_READS else ""
         )
-        template = rule.sample_id if study else "{label}"
+        if study:
+            template = rule.sample_id
+        else:
+            template = "{label}" if external_labels[label] == 1 else "{label}_{run}"
         item.sample_id = pairing.clean(
             template.format(
                 study=study, label=label, genotype=short(item.genotype), run=item.accession
