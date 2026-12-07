@@ -6,7 +6,9 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import sys
 import tempfile
+import zlib
 from collections import Counter
 from collections.abc import Iterator
 from email.message import Message
@@ -356,6 +358,24 @@ def check_strand() -> None:
             header + "forward_fraction\tgene_fraction\nSRR1\treverse\t20000\t1\t9\t0.1\t0.5\n"
         )
         assert strand.load_calls(store)["SRR1"].reverse_reads == 9
+
+        # Multi-member / BGZF .gff3.gz must not truncate after the first gzip member.
+        gff = Path(tmp) / "genes.gff3.gz"
+        gff.write_bytes(
+            gzip.compress(b"chr1\t.\tgene\t1\t10\n") + gzip.compress(b"chr2\t.\tgene\t1\t10\n")
+        )
+        fake_gffread = Path(tmp) / "fake_gffread.py"
+        fake_gffread.write_text(
+            f"#!{sys.executable}\n"
+            "import pathlib, sys\n"
+            "pathlib.Path(sys.argv[sys.argv.index('-o') + 1]).write_text("
+            "pathlib.Path(sys.argv[1]).read_text())\n"
+        )
+        fake_gffread.chmod(0o755)
+        gtf_dir = Path(tmp) / "gtf"
+        gtf_dir.mkdir()
+        gtf = strand.annotation_gtf(gff, strand.Tools("star", "fc", str(fake_gffread)), gtf_dir)
+        assert gtf.read_text().splitlines() == ["chr1\t.\tgene\t1\t10", "chr2\t.\tgene\t1\t10"]
     rejects(
         lambda: strand.Tools.find(star="/missing/STAR", featurecounts="/x", gffread="/x"), "STAR"
     )
@@ -378,6 +398,17 @@ def check_duplicates() -> None:
             "SRR2",
             "SRR3",
         }
+    # Multi-member / BGZF FASTQ prefixes must read across gzip members (and survive truncation).
+    m1 = gzip.compress(b"@r1\nAAAA\n+\nIIII\n@r2\nCCCC\n+\nIIII\n")
+    m2 = gzip.compress(b"@r3\nGGGG\n+\nIIII\n@r4\nTTTT\n+\nIIII\n")
+    assert duplicates.first_sequences(m1 + m2) == ["AAAA", "CCCC", "GGGG", "TTTT"]
+    assert duplicates.first_sequences(m1 + b"\x1f\x8b") == ["AAAA", "CCCC"]
+    try:
+        duplicates.first_sequences(b"not gzip")
+    except zlib.error:
+        pass
+    else:
+        raise AssertionError("expected zlib.error on non-gzip input")
     print("PASS duplicate submissions by equal read counts and first reads")
 
 
