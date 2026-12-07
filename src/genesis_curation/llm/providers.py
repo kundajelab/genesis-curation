@@ -507,15 +507,22 @@ def invoke(
                             and isinstance(candidates[0], dict)
                             else {}
                         )
+                        message = choice.get("message")
+                        failed_content = (
+                            message.get("content") if isinstance(message, dict) else None
+                        )
                         if (
                             config["format_repair"]
                             and not repaired
                             and model_matches(parsed.get("model"), config["model"])
-                            and isinstance(choice.get("message"), dict)
+                            and isinstance(message, dict)
                             and choice.get("finish_reason") == "stop"
-                            and not choice.get("message", {}).get("refusal")
+                            and not message.get("refusal")
+                            and isinstance(failed_content, str)
+                            and failed_content.strip()
                         ):
                             repaired = True
+                            messages.append({"role": "assistant", "content": failed_content})
                             messages.append(
                                 {
                                     "role": "user",
