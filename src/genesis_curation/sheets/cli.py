@@ -209,6 +209,7 @@ def adjudication_settings(args: argparse.Namespace) -> adjudicate.Settings | Non
         args.adjudicate_limit,
         getattr(args, "adjudicate_scope", "title"),
         adjudicate.recorded_decisions(recorded) if recorded else {},
+        papers=not getattr(args, "no_papers", False),
     )
 
 
@@ -225,6 +226,7 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "adjudicate_limit": 2000,
         "adjudicate_scope": "title",
         "adjudication_from": None,
+        "no_papers": False,
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
@@ -440,6 +442,11 @@ def configure(parser: argparse.ArgumentParser) -> None:
         metavar="RUNS_QC",
         help="Reuse the decisions a reviewed build recorded in its runs-qc TSV; other runs go "
         "to the model only with --adjudicate",
+    )
+    review.add_argument(
+        "--no-papers",
+        action="store_true",
+        help="Disable originating-paper lookup for runs left unresolved by archive metadata",
     )
     build.add_argument(
         "--extra-runs",

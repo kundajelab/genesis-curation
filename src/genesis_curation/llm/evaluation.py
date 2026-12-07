@@ -243,7 +243,12 @@ def run_triage(
 
 
 def run_adjudicate(
-    state: Path, config: dict[str, Any], cases: list[dict[str, Any]], cache: Path
+    state: Path,
+    config: dict[str, Any],
+    cases: list[dict[str, Any]],
+    cache: Path,
+    *,
+    papers: bool = True,
 ) -> list[dict[str, Any]]:
     from ..web import mining_sources
 
@@ -257,9 +262,12 @@ def run_adjudicate(
         records = {r["run_accession"]: r for r in archive.runs(c["run"] for c in group)}
         samples = archive.samples(r["sample_accession"] for r in records.values())
         study_text = {"accession": study, "title": "", "text": ""}
+        study_aliases: list[str] = []
         try:
             inspected = mining_sources.inspect(state, study)
             study_text["text"] = inspected["text"]
+            study_aliases.extend(inspected.get("aliases") or [])
+            study_aliases.extend(inspected.get("relations") or [])
         except ValueError, OSError:
             pass
         found = [c for c in group if c["run"] in records]
@@ -268,32 +276,42 @@ def run_adjudicate(
             for c in group
             if c["run"] not in records
         ]
-        for start in range(0, len(found), adjudication.BATCH):
-            batch = found[start : start + adjudication.BATCH]
-            pairs = [
-                (records[c["run"]], samples.get(records[c["run"]]["sample_accession"]))
-                for c in batch
-            ]
-            if not study_text["title"]:
-                study_text["title"] = pairs[0][0].get("study_title", "")
-            decisions, usage = adjudication.adjudicate_study(
-                state / "catalog", config, species, workflow, study_text, pairs
+        if not found:
+            continue
+        pairs = [
+            (records[c["run"]], samples.get(records[c["run"]]["sample_accession"])) for c in found
+        ]
+        study_text["title"] = pairs[0][0].get("study_title", "")
+        secondary = pairs[0][0].get("secondary_study_accession", "")
+        if secondary:
+            study_aliases.append(secondary)
+        decisions, usage, paper_stats = adjudication.adjudicate_with_escalation(
+            state,
+            config,
+            species,
+            workflow,
+            study_text,
+            pairs,
+            papers=papers,
+            study_aliases=study_aliases,
+        )
+        answers = {d["run"]: d for d in decisions}
+        escalated = paper_stats["escalated_runs"]
+        for number, c in enumerate(found):
+            answer = answers[c["run"]]
+            results.append(
+                {
+                    **c,
+                    "decision": answer["decision"],
+                    "predicted_class": answer["reason_class"],
+                    "predicted_genotype": answer["genotype_class"],
+                    "paper_escalated": c["run"] in escalated,
+                    "reason": answer["reason"],
+                    "quotes": answer["quotes"],
+                    # the study's usage is counted once, on its first case
+                    "usage": usage if number == 0 else {},
+                }
             )
-            answers = {d["run"]: d for d in decisions}
-            for number, c in enumerate(batch):
-                answer = answers[c["run"]]
-                results.append(
-                    {
-                        **c,
-                        "decision": answer["decision"],
-                        "predicted_class": answer["reason_class"],
-                        "predicted_genotype": answer["genotype_class"],
-                        "reason": answer["reason"],
-                        "quotes": answer["quotes"],
-                        # the call's usage is counted once, on its first case
-                        "usage": usage if number == 0 else {},
-                    }
-                )
     return results
 
 
@@ -414,7 +432,13 @@ def evaluate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         results = run_triage(state, config, chosen)
         metrics = triage_metrics(results)
     else:
-        results = run_adjudicate(state, config, chosen, args.cache or state / "sheets-cache")
+        results = run_adjudicate(
+            state,
+            config,
+            chosen,
+            args.cache or state / "sheets-cache",
+            papers=not getattr(args, "no_papers", False),
+        )
         metrics = adjudicate_metrics(results)
     seconds = time.monotonic() - started
     spent = sum(cost(r["usage"], config) for r in results if r.get("usage"))
@@ -471,4 +495,9 @@ def configure(parser: argparse.ArgumentParser) -> None:
     llm.add_argument("--label", help="Note for the history row")
     llm.add_argument(
         "--dry-run", action="store_true", help="Count the cases; call no model or archive"
+    )
+    llm.add_argument(
+        "--no-papers",
+        action="store_true",
+        help="Disable originating-paper escalation during adjudicate evaluation",
     )

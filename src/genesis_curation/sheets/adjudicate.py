@@ -14,7 +14,7 @@ from __future__ import annotations
 import csv
 import re
 from collections import Counter
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
@@ -246,9 +246,12 @@ def adjudicate_study(
     study: dict[str, str],
     runs: list[tuple[Run, Sample | None]],
     *,
+    glossary: dict[str, Any] | None = None,
     cache: bool = True,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Decisions for the runs of one study (at most BATCH), and the call's usage."""
+    from ..web import paper_glossary
+
     if workflow not in CRITERIA:
         raise ValueError(f"No adjudication criteria for {workflow}")
     if not runs or len(runs) > BATCH:
@@ -260,6 +263,12 @@ def adjudicate_study(
         "text": study.get("text", "")[:MAX_STUDY],
     }
     study_text = study_fields["title"] + "\n" + study_fields["text"]
+    compact = (
+        paper_glossary.compact_glossary(glossary)
+        if glossary and paper_glossary.has_signal(glossary)
+        else None
+    )
+    extra_quotes = paper_glossary.glossary_quotes(glossary) if compact else []
     answers: dict[str, dict[str, Any]] = {}
     usage: dict[str, Any] = {}
     failure = ""
@@ -268,7 +277,7 @@ def adjudicate_study(
         missing = {r: t for r, t in items.items() if r not in answers}
         if not missing:
             break
-        data = {
+        data: dict[str, Any] = {
             "species": species.scientific_name,
             "reference_genotype": species.reference_genotype,
             "workflow": workflow,
@@ -276,6 +285,8 @@ def adjudicate_study(
             "study": study_fields,
             "runs": missing,
         }
+        if compact is not None:
+            data["paper_glossary"] = compact
         mock = {
             "decisions": [
                 {
@@ -325,8 +336,116 @@ def adjudicate_study(
                 }
             )
             continue
-        decisions.append(verified(trimmed(answer), [*text.values(), study_text]))
+        decisions.append(verified(trimmed(answer), [*text.values(), study_text, *extra_quotes]))
     return decisions, usage
+
+
+UNRESOLVED_GENOTYPES = {"", "uncertain", "not stated", "wild type, accession not stated"}
+
+
+def needs_escalation(answer: dict[str, Any]) -> bool:
+    """True when archive-only adjudication left a run's decision or genotype unresolved."""
+    return (
+        answer["decision"] == "uncertain"
+        or answer.get("genotype_class", "uncertain") in UNRESOLVED_GENOTYPES
+    )
+
+
+def study_labels(runs: Sequence[tuple[Run, Sample | None]]) -> list[str]:
+    """Distinct sample aliases, titles, and key attributes for paper-glossary lookup."""
+    labels: dict[str, None] = {}
+    for run, sample in runs:
+        for value in run_text(run, sample).values():
+            if value:
+                labels.setdefault(value[:200], None)
+    return list(labels)
+
+
+def adjudicate_with_escalation(
+    state: Path,
+    config: dict[str, Any],
+    species: Species,
+    workflow: str,
+    study: dict[str, str],
+    pairs: Sequence[tuple[Run, Sample | None]],
+    *,
+    papers: bool = True,
+    study_aliases: Sequence[str] = (),
+    cache: bool = True,
+) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
+    """Run archive-only adjudication in BATCH-sized chunks, and when `papers` is enabled and
+    any run remains unresolved, fetch the originating paper once, extract a quote-verified
+    study glossary, and re-adjudicate only the unresolved runs."""
+    from ..web import paper_glossary
+
+    answers: dict[str, dict[str, Any]] = {}
+    usage: dict[str, Any] = {}
+    stats: dict[str, Any] = {
+        "papers_checked": 0,
+        "papers_found": 0,
+        "glossary_resolved": 0,
+        "escalated_runs": set(),
+    }
+    for start in range(0, len(pairs), BATCH):
+        batch = list(pairs[start : start + BATCH])
+        batch_decisions, batch_usage = adjudicate_study(
+            state / "catalog", config, species, workflow, study, batch, cache=cache
+        )
+        usage = added(usage, batch_usage)
+        for item in batch_decisions:
+            answers[item["run"]] = item
+    unresolved = [pair for pair in pairs if needs_escalation(answers[pair[0]["run_accession"]])]
+    if papers and unresolved:
+        stats["papers_checked"] = 1
+        glossary, glossary_usage = paper_glossary.for_study(
+            state,
+            config,
+            species_name=species.scientific_name,
+            reference_genotype=species.reference_genotype,
+            study_accession=study.get("accession", ""),
+            study_title=study.get("title", ""),
+            study_text=study.get("text", ""),
+            sample_labels=study_labels(pairs),
+            aliases=study_aliases,
+            cache=cache,
+        )
+        if glossary_usage:
+            usage = added(usage, glossary_usage)
+        if glossary is not None:
+            stats["papers_found"] = 1
+        if glossary is not None and paper_glossary.has_signal(glossary):
+            for start in range(0, len(unresolved), BATCH):
+                batch = list(unresolved[start : start + BATCH])
+                retry_decisions, retry_usage = adjudicate_study(
+                    state / "catalog",
+                    config,
+                    species,
+                    workflow,
+                    study,
+                    batch,
+                    glossary=glossary,
+                    cache=cache,
+                )
+                usage = added(usage, retry_usage)
+                for new in retry_decisions:
+                    run_id = new["run"]
+                    stats["escalated_runs"].add(run_id)
+                    old = answers[run_id]
+                    if new["decision"] != "uncertain" or old["decision"] == "uncertain":
+                        if (
+                            old.get("genotype_class", "uncertain") not in UNRESOLVED_GENOTYPES
+                            and new.get("genotype_class", "uncertain") in UNRESOLVED_GENOTYPES
+                        ):
+                            new = {**new, "genotype_class": old["genotype_class"]}
+                        answers[run_id] = new
+                    elif (
+                        new.get("genotype_class", "uncertain") not in UNRESOLVED_GENOTYPES
+                        and old.get("genotype_class", "uncertain") in UNRESOLVED_GENOTYPES
+                    ):
+                        answers[run_id] = {**old, "genotype_class": new["genotype_class"]}
+                    if not needs_escalation(answers[run_id]):
+                        stats["glossary_resolved"] += 1
+    return [answers[r["run_accession"]] for r, _ in pairs], usage, stats
 
 
 def added(total: dict[str, Any], usage: dict[str, Any]) -> dict[str, Any]:
@@ -368,6 +487,8 @@ class Settings:
     recorded: Mapping[str, tuple[str, str, str] | tuple[str, str, str, str]] = field(
         default_factory=dict
     )
+    # Escalate unresolved studies to originating-paper JATS XML glossary extraction.
+    papers: bool = True
 
 
 def recorded_decisions(path: Path) -> dict[str, tuple[str, str, str, str]]:
@@ -499,31 +620,52 @@ def apply(
     for item in pool:
         by_study.setdefault(item.run["study_accession"], []).append(item)
     tokens = {"prompt_tokens": 0, "completion_tokens": 0}
+    paper_totals = {"papers_checked": 0, "papers_found": 0, "glossary_resolved": 0}
     for number, (study, group) in enumerate(sorted(by_study.items()), 1):
         text = {"accession": study, "title": group[0].run.get("study_title", ""), "text": ""}
+        study_aliases: list[str] = []
+        secondary = group[0].run.get("secondary_study_accession", "")
+        if secondary:
+            study_aliases.append(secondary)
         try:
-            text["text"] = mining_sources.inspect(state, study)["text"]
+            inspected = mining_sources.inspect(state, study)
+            text["text"] = inspected["text"]
+            study_aliases.extend(inspected.get("aliases") or [])
+            study_aliases.extend(inspected.get("relations") or [])
         except ValueError, OSError:
             pass
-        for start in range(0, len(group), BATCH):
-            batch = group[start : start + BATCH]
-            pairs = [(c.run, samples.get(c.run["sample_accession"])) for c in batch]
-            decisions, usage = adjudicate_study(
-                state / "catalog", config, species, workflow, text, pairs
+        pairs = [(c.run, samples.get(c.run["sample_accession"])) for c in group]
+        decisions, usage, paper_stats = adjudicate_with_escalation(
+            state,
+            config,
+            species,
+            workflow,
+            text,
+            pairs,
+            papers=settings.papers,
+            study_aliases=study_aliases,
+        )
+        for key in tokens:
+            tokens[key] += usage.get(key) or 0
+        for key in paper_totals:
+            paper_totals[key] += paper_stats[key]
+        answers = {d["run"]: d for d in decisions}
+        for item in group:
+            answer = answers[item.run["run_accession"]]
+            decide(
+                item,
+                answer["decision"],
+                answer["reason"],
+                answer["reason_class"],
+                counts,
+                answer.get("genotype_class", ""),
             )
-            for key in tokens:
-                tokens[key] += usage.get(key) or 0
-            answers = {d["run"]: d for d in decisions}
-            for item in batch:
-                answer = answers[item.run["run_accession"]]
-                decide(
-                    item,
-                    answer["decision"],
-                    answer["reason"],
-                    answer["reason_class"],
-                    counts,
-                    answer.get("genotype_class", ""),
-                )
         if number % 20 == 0:
             log(f"{species.folder}: adjudicated {number}/{len(by_study)} studies")
-    return {**summary, "studies": len(by_study), "outcomes": dict(counts), **tokens}
+    return {
+        **summary,
+        "studies": len(by_study),
+        "outcomes": dict(counts),
+        **tokens,
+        **(paper_totals if settings.papers else {}),
+    }
