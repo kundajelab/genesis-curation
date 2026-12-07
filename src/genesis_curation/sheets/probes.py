@@ -61,9 +61,27 @@ def http_range(url: str, size: int) -> bytes:
         return response.read(size)
 
 
+def decompress_gzip(raw: bytes) -> bytes:
+    """Decompress a (possibly truncated) single- or multi-member gzip byte prefix."""
+    out = bytearray()
+    rest = raw
+    while rest:
+        inflate = zlib.decompressobj(31)
+        try:
+            out += inflate.decompress(rest)
+        except zlib.error:
+            if out:
+                break  # truncated trailing member or header after valid earlier member(s)
+            raise
+        if not inflate.eof or not inflate.unused_data or len(inflate.unused_data) >= len(rest):
+            break
+        rest = inflate.unused_data
+    return bytes(out)
+
+
 def read_lengths(raw: bytes, reads: int = PROBE_READS) -> list[int]:
     """Lengths of the first complete reads of a (possibly truncated) gzipped FASTQ."""
-    text = zlib.decompressobj(31).decompress(raw).decode(errors="replace")
+    text = decompress_gzip(raw).decode(errors="replace")
     lines = text.split("\n")
     complete = (len(lines) - 1) // 4  # the last line may be cut short
     return [len(lines[4 * i + 1].rstrip("\r")) for i in range(min(reads, complete))]

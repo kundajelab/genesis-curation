@@ -154,6 +154,13 @@ def check_probe() -> None:
     assert probes.read_lengths(raw[: len(raw) // 2]) == [100] * len(
         probes.read_lengths(raw[: len(raw) // 2])
     )
+    # Multi-member / BGZF gzip FASTQ prefixes read across members and survive truncated tails.
+    m1, m2 = fastq([100] * 10), fastq([80] * 10)
+    assert probes.read_lengths(m1 + m2) == [100] * 10 + [80] * 10
+    partial = probes.read_lengths(m1 + m2[: len(m2) // 2])
+    assert partial[:10] == [100] * 10 and all(n == 80 for n in partial[10:])
+    assert probes.read_lengths(m1 + b"\x1f\x8b") == [100] * 10
+    assert probes.probe("u", lambda url, size: b"not gzip").error.startswith("error")
     assert probes.probe("u", lambda url, size: raw).uniform
     trimmed = probes.probe("u", lambda url, size: fastq([100, 98, 75] * 40))
     assert trimmed.problem.startswith("reads trimmed before upload (first 100 reads have 3 lengths")

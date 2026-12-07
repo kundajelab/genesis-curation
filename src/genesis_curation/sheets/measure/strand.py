@@ -12,6 +12,7 @@ an interrupted measurement resumes where it stopped.
 from __future__ import annotations
 
 import csv
+import gzip
 import os
 import shutil
 import subprocess
@@ -195,9 +196,9 @@ def annotation_gtf(annotation: Path, tools: Tools, work: Path) -> Path:
     gtf = work / (annotation.name.removesuffix(".gz") + ".gtf")
     if not gtf.exists():
         plain = work / "annotation.gff3"
-        with plain.open("wb") as out:
-            data = annotation.read_bytes()
-            out.write(zlib.decompress(data, 31) if annotation.suffix == ".gz" else data)
+        opener = gzip.open if annotation.suffix == ".gz" else open
+        with opener(annotation, "rb") as source, plain.open("wb") as out:
+            shutil.copyfileobj(source, out)
         subprocess.run(
             [tools.gffread, str(plain), "-T", "-o", str(gtf) + ".part"],
             check=True,

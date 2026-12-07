@@ -16,6 +16,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from ..probes import decompress_gzip
+
 FIRST_BYTES = 65_536
 FIRST_READS = 50
 
@@ -30,7 +32,7 @@ def http_head(url: str) -> bytes:
 
 
 def first_sequences(raw: bytes) -> list[str]:
-    text = zlib.decompressobj(31).decompress(raw).decode(errors="replace")
+    text = decompress_gzip(raw).decode(errors="replace")
     lines = text.split("\n")
     return [lines[i] for i in range(1, min(len(lines) - 1, 4 * FIRST_READS), 4)]
 
