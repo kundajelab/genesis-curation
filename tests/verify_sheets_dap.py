@@ -7,14 +7,15 @@ from __future__ import annotations
 import gzip
 import tempfile
 from pathlib import Path
+from unittest import mock
 from urllib.parse import parse_qs, urlparse
 
 from helpers import rejects
 
-from genesis_curation.sheets import dap, pairing, probes, species
+from genesis_curation.sheets import dap, lowrep, pairing, probes, species
 from genesis_curation.sheets.archives import Archive
-from genesis_curation.sheets.pairing import Library, StudyRule
-from genesis_curation.sheets.tables import load_runs_qc, load_sheet
+from genesis_curation.sheets.pairing import Catalog, Library, StudyRule
+from genesis_curation.sheets.tables import load_runs_qc, load_sheet, read_tsv
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "sheets-dap"
 AT = species.load("Arabidopsis_thaliana")
@@ -229,6 +230,118 @@ def check_build() -> None:
     print("PASS end-to-end build from recorded ENA responses")
 
 
+def check_external_controls() -> None:
+    """Two studies sharing an external_controls label for different runs both keep their control
+    with distinct sample_ids, and every kept external control appears in runs-qc so lowrep works
+    (both newly fetched controls and controls borrowed from a --skip-runs-in study)."""
+    header = "\t".join(dap.FIELDS)
+
+    def tsv(rows: list[dict[str, str]]) -> str:
+        lines = [header]
+        for r in rows:
+            lines.append("\t".join(r.get(field, "") for field in dap.FIELDS))
+        return "\n".join(lines) + "\n"
+
+    def ena_row(accession: str, study: str, title: str) -> dict[str, str]:
+        return {
+            "run_accession": accession,
+            "study_accession": study,
+            "sample_accession": "S" + accession,
+            "experiment_accession": "E" + accession,
+            "tax_id": "3702",
+            "scientific_name": "Arabidopsis thaliana",
+            "study_title": f"DAP-seq study {study}",
+            "experiment_title": f"NextSeq 500 sequencing: {title}",
+            "sample_title": title,
+            "library_strategy": "OTHER",
+            "library_layout": "SINGLE",
+            "read_count": "5000000",
+            "fastq_ftp": f"ftp.sra.ebi.ac.uk/vol1/fastq/{accession}/{accession}.fastq.gz",
+            "fastq_bytes": "50000000",
+        }
+
+    records = {
+        "PRJNA901": [ena_row("SRR9101", "PRJNA901", "MYB1_DAP")],
+        "PRJNA902": [ena_row("SRR9201", "PRJNA902", "MYB2_DAP")],
+        "PRJNA903": [ena_row("SRR9301", "PRJNA903", "shared_ctrl")],
+        "PRJNA904": [ena_row("SRR9401", "PRJNA904", "WRKY1_DAP")],
+        "SRR9001": [ena_row("SRR9001", "PRJNA801", "input_ctrl_1")],
+        "SRR9002": [ena_row("SRR9002", "PRJNA802", "input_ctrl_2")],
+    }
+    search_tsv = tsv(records["PRJNA901"] + records["PRJNA902"] + records["PRJNA904"])
+
+    def fetch(url: str, data: bytes | None) -> str:
+        if "/filereport" in url:
+            accession = parse_qs(urlparse(url).query)["accession"][0]
+            return tsv(records.get(accession, []))
+        return search_tsv
+
+    cat = Catalog(
+        studies={
+            "PRJNA901": StudyRule.parse(
+                "PRJNA901",
+                {
+                    "species": "Arabidopsis_thaliana",
+                    "genotype": "Col-0",
+                    "external_controls": {"input": "SRR9001"},
+                    "pairs": [{"match": ".", "control": "input"}],
+                },
+            ),
+            "PRJNA902": StudyRule.parse(
+                "PRJNA902",
+                {
+                    "species": "Arabidopsis_thaliana",
+                    "genotype": "Col-0",
+                    "external_controls": {"input": "SRR9002"},
+                    "pairs": [{"match": ".", "control": "input"}],
+                },
+            ),
+            "PRJNA903": StudyRule.parse(
+                "PRJNA903", {"species": "Arabidopsis_thaliana", "genotype": "Col-0"}
+            ),
+            "PRJNA904": StudyRule.parse(
+                "PRJNA904",
+                {
+                    "species": "Arabidopsis_thaliana",
+                    "genotype": "Col-0",
+                    "external_controls": {"shared_ctrl": "SRR9301"},
+                    "pairs": [{"match": ".", "control": "shared_ctrl"}],
+                },
+            ),
+        },
+        bait_exclusions=(),
+    )
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        repo = root / "dap-seq-REPO.tsv"
+        repo.write_text(
+            "sample_id\tread1_url\n"
+            "shared_ctrl\thttps://ftp.sra.ebi.ac.uk/vol1/fastq/SRR9301/SRR9301.fastq.gz\n"
+        )
+        archive = Archive(root / "cache", fetcher=fetch)
+        options = dap.Options(root / "cache", probe=False, skip_runs_in=[repo])
+        with mock.patch.object(pairing, "catalog", return_value=cat):
+            dap.build(AT, archive, root, options, log=lambda _: None)
+
+        sheet = load_sheet(root / "dap-seq.tsv", "dap-seq")
+        qc = load_runs_qc(root / "dap-seq.runs-qc.tsv")
+        assert sheet.fields("SRR9101")["control"] == "SRR9001"
+        assert sheet.fields("SRR9201")["control"] == "SRR9002"
+        assert sheet.fields("SRR9401")["control"] == "SRR9301"
+        by_run = {run: row["sample_id"] for run, row in sheet.by_run.items()}
+        assert by_run["SRR9001"] == "input_SRR9001"
+        assert by_run["SRR9002"] == "input_SRR9002"
+        assert by_run["SRR9301"] == "shared_ctrl"
+        for ctrl in ("SRR9001", "SRR9002", "SRR9301"):
+            assert qc[ctrl]["in_sheet"] == "yes" and qc[ctrl]["role"] == "control", qc[ctrl]
+        kept, counts = lowrep.subset(
+            "dap-seq", read_tsv(root / "dap-seq.tsv"), read_tsv(root / "dap-seq.runs-qc.tsv")
+        )
+        assert len(kept) == 6 and counts["kept_rows"] == 6, counts
+    print("PASS external_controls: colliding labels stay separate and appear in runs-qc for lowrep")
+
+
 def main() -> None:
     check_wording()
     check_controls()
@@ -236,6 +349,7 @@ def main() -> None:
     check_assemble()
     check_probe()
     check_build()
+    check_external_controls()
 
 
 if __name__ == "__main__":
