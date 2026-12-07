@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import fcntl
+import re
 import threading
 import time
 import uuid
@@ -205,11 +206,27 @@ def fit(value: object, specification: dict[str, Any]) -> object:
     return walk(value, specification)
 
 
+SNAPSHOT_SUFFIX = re.compile(r"-(?:\d{8}|\d{4}-\d{2}-\d{2})$")
+
+
+def model_matches(returned: object, expected: str) -> bool:
+    """True when `returned` equals `expected` or is a dated snapshot of an unpinned `expected`
+    (e.g. `claude-sonnet-4-5-20250929` for `claude-sonnet-4-5`, `gpt-4o-2024-08-06` for `gpt-4o`).
+    """
+    if not isinstance(returned, str):
+        return False
+    if returned == expected:
+        return True
+    if SNAPSHOT_SUFFIX.search(expected) or not returned.startswith(expected):
+        return False
+    return bool(SNAPSHOT_SUFFIX.fullmatch(returned[len(expected) :]))
+
+
 def parse_response(
     raw: str, model: str, specification: dict[str, Any]
 ) -> tuple[Any, dict[str, Any]]:
     wire = loads(raw)
-    if wire.get("model") != model:
+    if not model_matches(wire.get("model"), model):
         raise ValueError("Endpoint returned a different model identifier")
     choices = wire.get("choices")
     if not isinstance(choices, list) or len(choices) != 1:
@@ -488,7 +505,7 @@ def invoke(
                         if (
                             config["format_repair"]
                             and not repaired
-                            and wire.get("model") == config["model"]
+                            and model_matches(wire.get("model"), config["model"])
                             and isinstance(choice.get("message"), dict)
                             and choice.get("finish_reason") == "stop"
                             and not choice.get("message", {}).get("refusal")
