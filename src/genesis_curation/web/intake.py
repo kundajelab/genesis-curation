@@ -23,7 +23,13 @@ HOSTS = {"www.ncbi.nlm.nih.gov", "eutils.ncbi.nlm.nih.gov", "www.ebi.ac.uk", "ng
 ACCESSION = re.compile(r"(?:GSE|GSM|[SED]RP|[SED]RS|[SED]RR|[SED]RX|PRJ[EDN][AB])\d{3,12}")
 
 
-def fetch(root: Path, url: str, cancellation: threading.Event | None = None) -> dict[str, Any]:
+def fetch(
+    root: Path,
+    url: str,
+    cancellation: threading.Event | None = None,
+    *,
+    max_bytes: int = harmonize.MAX_SOURCE,
+) -> dict[str, Any]:
     progress.report(phase="Retrieving sources", source=urlsplit(url).hostname or "")
     parsed = urlsplit(url)
     if parsed.scheme != "https" or parsed.hostname not in HOSTS or parsed.username or parsed.port:
@@ -49,10 +55,12 @@ def fetch(root: Path, url: str, cancellation: threading.Event | None = None) -> 
             with build_opener(providers.NoRedirect()).open(
                 Request(url, headers={"User-Agent": "Genesis-curation/1"}), timeout=25
             ) as response:
-                raw = response.read(harmonize.MAX_SOURCE + 1)
-            if len(raw) > harmonize.MAX_SOURCE:
+                raw = response.read(max_bytes + 1)
+            if len(raw) > max_bytes:
+                limit_mib = max(1, max_bytes // (1024**2))
                 raise ValueError(
-                    "Metadata source exceeds 2 MiB; provide a selected text/table excerpt"
+                    f"Metadata source exceeds {limit_mib} MiB; "
+                    "provide a selected text/table excerpt"
                 )
             result = {"url": url, "text": raw.decode("utf-8"), "retrieved_at": now()}
             dump(cache, result)
