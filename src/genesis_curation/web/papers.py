@@ -10,7 +10,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from ..contracts.records import canonical, fingerprint
-from . import catalog, intake, mining_documents, mining_sources
+from . import catalog, intake, mining_documents, mining_sources, paper_glossary
 
 
 def aliases(rows: list[dict[str, Any]]) -> dict[str, set[str]]:
@@ -21,7 +21,9 @@ def aliases(rows: list[dict[str, Any]]) -> dict[str, set[str]]:
         values = set(mining_sources.ACCESSIONS.findall(canonical(raw)))
         for key in ("sample_name", "sample_title", "library_name", "alias"):
             label = str(raw.get(key, "")).strip()
-            if 5 <= len(label) <= 120 and re.search(r"\d|[_-]", label):
+            if (5 <= len(label) <= 120 and re.search(r"\d|[_-]", label)) or (
+                2 <= len(label) <= 120 and label in paper_glossary.extract_code_tokens([label])
+            ):
                 values.add(label)
         for source in row["sources"]:
             if row.get("source_scopes", {}).get(source["version"]) != "study_context":
@@ -144,26 +146,18 @@ def enrich(
                     "https://www.ebi.ac.uk/europepmc/webservices/rest/" + pmc + "/fullTextXML"
                 )
                 try:
-                    raw = intake.fetch(root, full_url, cancel)
+                    raw = intake.fetch(
+                        root, full_url, cancel, max_bytes=paper_glossary.MAX_PAPER_BYTES
+                    )
                     tree = ET.fromstring(raw["text"])
-                    declared = [
-                        s
-                        for s in tree.iter("sec")
-                        if re.search(
-                            r"data availab|data access|data deposit", s.findtext("title", ""), re.I
-                        )
-                        and accession in " ".join(s.itertext())
-                        and re.search(
-                            r"deposit|generat|available|accession", " ".join(s.itertext()), re.I
-                        )
-                    ]
-                    if not declared:
+                    declaration = paper_glossary.is_originating_jats(tree, [accession])
+                    if not declaration:
                         continue
-                    text = "\n".join(" ".join(p.itertext()).strip() for p in tree.iter("p"))
+                    text = paper_glossary.jats_plain_text(tree)
                     entry.update(
                         relationship="explicit-data-availability",
                         url=full_url,
-                        declaration=" ".join(declared[0].itertext()),
+                        declaration=declaration,
                     )
                     docs.append({**raw, "text": text})
                 except (ValueError, OSError, ET.ParseError) as error:
@@ -217,7 +211,7 @@ def enrich(
             if catalog.get(root / "catalog", state["id"])["version"] != state["version"]:
                 changed.add(state["id"])
     return {
-        "status": "retrieved" if docs else "unavailable",
+        "status": "retrieved" if (docs or changed) else "unavailable",
         "documents": ledger,
         "changed": sorted(changed),
         "unresolved": len(needs),
