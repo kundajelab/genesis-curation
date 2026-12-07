@@ -20,7 +20,7 @@ gold:
     sheet: Arabidopsis_thaliana/dap-seq-curated.tsv
     sheet_sha256: 2faf31450be938f3b6f3ec1ad6a2f6e4f694eb16eb05b1f43ef6907b2e8b5c58
     runs_qc: Arabidopsis_thaliana/dap-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 0a7c825592ca5cfd2eed7187efc4d8ee9bb27bfeeb2200751d89fd6f59fa4ee3
+    runs_qc_sha256: 0bd1a4bd8d13996e12e2bafb9062dceef8b23a1e0d1734003be6144c459c07bd
   - species: Arabidopsis_thaliana
     workflow: tss-seq
     sheet: Arabidopsis_thaliana/tss-seq-curated.tsv
@@ -50,7 +50,7 @@ gold:
     sheet: Sorghum_bicolor/dap-seq-curated.tsv
     sheet_sha256: d49be70ea3489d10e6d42c1a3f295d4b613d99249e3e7fa0e1e19790714ec992
     runs_qc: Sorghum_bicolor/dap-seq-curated.runs-qc.tsv
-    runs_qc_sha256: 28e37e8c0f43f932b273f91573e397e113b7948ae64ce3ad323537cef7f07fc6
+    runs_qc_sha256: 4b5454000b400f3e34fc1d620d9c90656961d958fdc66b277b7b0a08fa498a8c
   - species: Sorghum_bicolor
     workflow: scatac-reads
     sheet: Sorghum_bicolor/scatac-reads-curated.tsv
@@ -80,7 +80,7 @@ gold:
     sheet: Oryza_sativa/dap-seq-curated.tsv
     sheet_sha256: 5afbe0e3d9eb3957a69da3470db5e553db68f1d1705e4289806a16f5000ace82
     runs_qc: Oryza_sativa/dap-seq-curated.runs-qc.tsv
-    runs_qc_sha256: b07d3a2f151614e9659e93af603d9f901b9dfbe80747e4872791201d9a4f4caf
+    runs_qc_sha256: 07610f1c14047668fbfa666f6bbb69db65b9e3a7efb0b33712f2fb2e9b9dfa0b
   - species: Oryza_sativa
     workflow: tss-seq
     sheet: Oryza_sativa/tss-seq-curated.tsv
