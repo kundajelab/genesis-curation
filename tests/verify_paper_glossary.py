@@ -1,0 +1,691 @@
+"""Offline verification of originating-paper retrieval, JATS XML slicing, quote-verified
+study glossary extraction, disk caching, and escalation-only adjudication."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import xml.etree.ElementTree as ET
+from collections.abc import Iterable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+from unittest import mock
+
+from verify_ai import configuration
+
+from genesis_curation.llm import evaluation, providers
+from genesis_curation.registry import store
+from genesis_curation.sheets import adjudicate, cli
+from genesis_curation.sheets.archives import Sample
+from genesis_curation.sheets.species import load
+from genesis_curation.web import intake, paper_glossary
+
+JATS_ARTICLE = """<article>
+  <front>
+    <article-meta>
+      <title-group>
+        <article-title>Drought recovery transcriptome of Sorghum bicolor lines</article-title>
+      </title-group>
+      <abstract>
+        <p>All plants were grown in the BTx623 background under greenhouse conditions.
+        We profiled control (CK), drought treatment (DT), and drought recovery (DTR) leaves.</p>
+      </abstract>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="intro">
+      <title>Introduction</title>
+      <p>Introductory paragraph one with general background.</p>
+      <p>Introductory paragraph two without sample codes.</p>
+      <p>Introductory paragraph three discussing drought physiology.</p>
+      <p>Introductory paragraph four with unrelated text.</p>
+    </sec>
+    <sec sec-type="results">
+      <title>Results</title>
+      <p>Results paragraph before context window.</p>
+      <p>Results lead-in one.</p>
+      <p>Results lead-in two.</p>
+      <p>Line X0 is a CRISPR knockout of SbDREB1 generated in BTx623.</p>
+      <p>Results follow-up one.</p>
+      <p>Results follow-up two.</p>
+      <p>Distant results paragraph outside the two-paragraph window.</p>
+      <table-wrap id="T1">
+        <label>Table 1</label>
+        <caption><p>Summary of sequenced libraries and sample codes.</p></caption>
+        <table>
+          <thead>
+            <tr><th>Code</th><th>Genotype</th><th>Treatment</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CK</td><td>BTx623 wild type</td><td>well-watered control</td></tr>
+            <tr><td>DT</td><td>BTx623 wild type</td><td>10-day drought stress</td></tr>
+            <tr><td>DTR</td><td>BTx623 wild type</td><td>48 h re-watering recovery</td></tr>
+          </tbody>
+        </table>
+        <table-wrap-foot><p>Three biological replicates per condition.</p></table-wrap-foot>
+      </table-wrap>
+      <fig id="F1">
+        <label>Figure 1</label>
+        <caption><p>Phenotypes of X0 and PAW100 plants under DT stress.</p></caption>
+      </fig>
+    </sec>
+    <sec sec-type="materials|methods">
+      <title>Materials and Methods</title>
+      <p>Seeds of Sorghum bicolor BTx623 and transgenic line PAW100 were sown in soil.</p>
+      <p>Total RNA was extracted from fourth leaves for stranded polyA RNA-seq.</p>
+    </sec>
+  </body>
+  <back>
+    <notes notes-type="data-availability">
+      <title><bold>Data Availability</bold></title>
+      <p>Raw RNA-seq reads generated in this study were deposited at NCBI under PRJNA999001.</p>
+    </notes>
+  </back>
+</article>"""
+
+PUBMED_XML = """<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation>
+      <Article>
+        <ArticleTitle>Abstract-only Arabidopsis line study</ArticleTitle>
+        <Abstract>
+          <AbstractText Label="METHODS">CAS denotes a cas1 mutant in Col-0.</AbstractText>
+        </Abstract>
+      </Article>
+    </MedlineCitation>
+    <PubmedData>
+      <ArticleIdList>
+        <ArticleId IdType="pubmed">38000001</ArticleId>
+      </ArticleIdList>
+    </PubmedData>
+  </PubmedArticle>
+</PubmedArticleSet>"""
+
+PUBMED_WITH_PMC_XML = """<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation>
+      <Article>
+        <ArticleTitle>Linked PMC study</ArticleTitle>
+        <Abstract><AbstractText>Short abstract.</AbstractText></Abstract>
+      </Article>
+    </MedlineCitation>
+    <PubmedData>
+      <ArticleIdList>
+        <ArticleId IdType="pubmed">38000002</ArticleId>
+        <ArticleId IdType="pmc">PMC9999999</ArticleId>
+      </ArticleIdList>
+    </PubmedData>
+  </PubmedArticle>
+</PubmedArticleSet>"""
+
+
+def check_pmids_and_originating() -> None:
+    geo = "!Series_title = Example\n!Series_pubmed_id = 38000001\n"
+    ena = (
+        "<STUDY><STUDY_LINKS><STUDY_LINK><XREF_LINK>"
+        "<DB>PUBMED</DB><ID>38000002</ID>"
+        "</XREF_LINK></STUDY_LINK></STUDY_LINKS></STUDY>"
+    )
+    url_text = "See https://pubmed.ncbi.nlm.nih.gov/38000003/ for details."
+    assert paper_glossary.extract_pmids(geo, ena, url_text) == [
+        "38000001",
+        "38000002",
+        "38000003",
+    ]
+
+    # <notes notes-type="data-availability"> with nested <title><bold>Data Availability</bold>
+    tree = ET.fromstring(JATS_ARTICLE)
+    decl = paper_glossary.is_originating_jats(tree, ["PRJNA999001"])
+    assert "PRJNA999001" in decl and "deposited" in decl, decl
+    assert paper_glossary.is_originating_jats(tree, ["PRJNA000000"]) == ""
+
+    # <sec sec-type="data-availability"> and <sec><title><bold>Data Availability</bold></title>
+    sec_xml = (
+        "<article><back><sec><title><bold>Data Availability Statement</bold></title>"
+        "<p>Sequencing data are available in GEO under GSE777777.</p></sec></back></article>"
+    )
+    assert "GSE777777" in paper_glossary.is_originating_jats(ET.fromstring(sec_xml), ["GSE777777"])
+
+    # Reject a citing paper mentioning the accession only in Discussion without data availability
+    citing_xml = (
+        "<article><body><sec><title>Discussion</title>"
+        "<p>We compared our data with PRJNA999001 deposited previously.</p></sec></body></article>"
+    )
+    assert paper_glossary.is_originating_jats(ET.fromstring(citing_xml), ["PRJNA999001"]) == ""
+
+    # Methods deposit-sentence fallback accepts first-party deposit in Materials & Methods
+    methods_deposit = (
+        '<article><body><sec sec-type="materials|methods"><title>Materials and methods</title>'
+        "<p>Total RNA was extracted. The RNA-seq reads were deposited in the NCBI Sequence Read "
+        "Archive under BioProject accession PRJNA1173527.</p></sec></body></article>"
+    )
+    decl_m = paper_glossary.is_originating_jats(ET.fromstring(methods_deposit), ["PRJNA1173527"])
+    assert "PRJNA1173527" in decl_m and "deposited" in decl_m, decl_m
+
+    # Methods fallback rejects reuse cues, bibliographic citations, and meta-analysis lists
+    for bad_methods in (
+        '<article><body><sec sec-type="methods"><title>Methods</title>'
+        "<p>Reads for PRJNA1173527 were downloaded and re-analyzed from SRA.</p>"
+        "</sec></body></article>",
+        '<article><body><sec sec-type="methods"><title>Methods</title>'
+        "<p>Reads for PRJNA1173527, previously deposited by Smith et al. (2024), were used.</p>"
+        "</sec></body></article>",
+        '<article><body><sec sec-type="methods"><title>Methods</title>'
+        '<p>Data deposited under PRJNA1173527 <xref ref-type="bibr">[12]</xref> were compared.</p>'
+        "</sec></body></article>",
+        '<article><body><sec sec-type="methods"><title>Methods</title>'
+        "<p>Reads deposited under PRJNA1173527, PRJNA222222, and PRJNA333333 were combined.</p>"
+        "</sec></body></article>",
+    ):
+        assert (
+            paper_glossary.is_originating_jats(ET.fromstring(bad_methods), ["PRJNA1173527"]) == ""
+        ), bad_methods
+
+
+def check_codes_and_slicing() -> None:
+    tokens = paper_glossary.extract_code_tokens(
+        [
+            "CK_rep1",
+            "DT-2",
+            "DTR_R3",
+            "X0 leaf",
+            "CAS_seedling",
+            "PAW100",
+            "HCBP_bio1",
+            "SRR123456",
+            "SAMN987654",
+            "WT leaf control",
+        ]
+    )
+    for expected in ("CK", "DT", "DTR", "X0", "CAS", "PAW100", "HCBP"):
+        assert expected in tokens, (expected, tokens)
+    for excluded in ("rep1", "R3", "bio1", "SRR123456", "SAMN987654", "WT", "leaf", "control"):
+        assert excluded not in tokens, (excluded, tokens)
+
+    # Full-text JATS slicing
+    sliced = paper_glossary.slice_jats(JATS_ARTICLE, ["CK_rep1", "DT_rep1", "X0_rep1", "PAW100"])
+    assert sliced["source_kind"] == "full_text"
+    text = sliced["text"]
+    assert "[title]" in text and "Drought recovery transcriptome" in text
+    assert "[abstract]" in text and "BTx623" in text
+    assert "[table:Table 1]" in text and "CK | BTx623 wild type | well-watered control" in text
+    assert "[fig:Figure 1]" in text and "PAW100" in text
+    assert "[methods:p1]" in text and "transgenic line PAW100" in text
+    # +-2 paragraph window around X0 hit included, distant paragraphs excluded
+    assert "Line X0 is a CRISPR knockout of SbDREB1" in text
+    assert "Results lead-in one." in text and "Results follow-up two." in text
+    assert "Distant results paragraph outside the two-paragraph window." not in text
+    assert "Introductory paragraph one" not in text
+
+    # Budget cap respected
+    capped = paper_glossary.slice_jats(JATS_ARTICLE, ["CK", "X0"], max_chars=500)
+    assert len(capped["text"]) <= 500, len(capped["text"])
+
+    # PubMed abstract-only slicing
+    ab_sliced = paper_glossary.slice_jats(PUBMED_XML, ["CAS"])
+    assert ab_sliced["source_kind"] == "abstract"
+    assert "CAS denotes a cas1 mutant in Col-0." in ab_sliced["text"]
+
+
+def check_fetch_paper(root: Path) -> None:
+    state = root / "fetch-state"
+
+    # 1. Archive-linked PMID -> PMC full text
+    def fake_fetch_pmc(
+        _state: Path, url: str, cancel: object = None, *, max_bytes: int = 0
+    ) -> dict[str, Any]:
+        if "efetch.fcgi" in url and "38000002" in url:
+            return {"url": url, "text": PUBMED_WITH_PMC_XML}
+        if "PMC9999999/fullTextXML" in url:
+            assert max_bytes == paper_glossary.MAX_PAPER_BYTES
+            return {"url": url, "text": JATS_ARTICLE}
+        raise ValueError("unexpected url: " + url)
+
+    with mock.patch.object(intake, "fetch", side_effect=fake_fetch_pmc):
+        paper = paper_glossary.fetch_paper(
+            state, "PRJNA999001", study_text="!Series_pubmed_id = 38000002"
+        )
+    assert paper is not None
+    assert paper["source_kind"] == "full_text" and paper["pmcid"] == "PMC9999999"
+    assert paper["relationship"] == "archive-linked"
+
+    # 2. Archive-linked PMID with no PMC ID -> PubMed abstract fallback
+    with mock.patch.object(
+        intake,
+        "fetch",
+        side_effect=lambda _s, url, _c=None, **_k: {"url": url, "text": PUBMED_XML},
+    ):
+        paper = paper_glossary.fetch_paper(
+            state, "PRJNA888888", study_text="!Series_pubmed_id = 38000001"
+        )
+    assert paper is not None and paper["source_kind"] == "abstract" and paper["pmid"] == "38000001"
+
+    # 3. Europe PMC search: rejects citing paper without data availability, accepts originating
+    citing_xml = "<article><body><p>We reused PRJNA999001.</p></body></article>"
+    search_json = json.dumps(
+        {
+            "resultList": {
+                "result": [
+                    {"pmid": "10101010", "pmcid": "PMC1010101", "isOpenAccess": "N"},
+                    {"pmid": "11111111", "pmcid": "PMC1111111"},
+                    {"pmid": "22222222", "pmcid": "PMC2222222"},
+                ]
+            }
+        }
+    )
+
+    def fake_search(
+        _state: Path, url: str, cancel: object = None, *, max_bytes: int = 0
+    ) -> dict[str, Any]:
+        if "rest/search" in url:
+            return {"url": url, "text": search_json}
+        if "PMC1111111/fullTextXML" in url:
+            return {"url": url, "text": citing_xml}
+        if "PMC2222222/fullTextXML" in url:
+            return {"url": url, "text": JATS_ARTICLE}
+        raise ValueError("unexpected url: " + url)
+
+    with mock.patch.object(intake, "fetch", side_effect=fake_search):
+        paper = paper_glossary.fetch_paper(state, "PRJNA999001", study_text="")
+    assert paper is not None
+    assert paper["pmcid"] == "PMC2222222"
+    assert paper["relationship"] == "explicit-data-availability"
+
+
+def check_verify_and_cache(root: Path) -> None:
+    paper_text = (
+        "[abstract] All plants were grown in the BTx623 background.\n"
+        "[table:Table 1] CK | BTx623 wild type | well-watered control\n"
+        "[body:p4] Line X0 is a CRISPR knockout of SbDREB1 generated in BTx623."
+    )
+    raw = {
+        "study_defaults": {
+            "genotype": "BTx623",
+            "genotype_class": "reference",
+            "treatment": "",
+            "quotes": [
+                "All plants were grown in the BTx623 background.",
+                "fabricated quote not in text",
+            ],
+        },
+        "entries": [
+            {
+                "code": "X0",
+                "field": "genotype",
+                "meaning": "CRISPR knockout of SbDREB1 in BTx623",
+                "genotype_class": "mutant / transgenic",
+                "locator": "body:p4",
+                "quote": "Line X0 is a CRISPR knockout of SbDREB1 generated in BTx623.",
+            },
+            {
+                "code": "FAKE",
+                "field": "genotype",
+                "meaning": "hallucinated mutant",
+                "genotype_class": "mutant / transgenic",
+                "locator": "body:p99",
+                "quote": "FAKE is a hallucinated mutant not in the paper.",
+            },
+        ],
+    }
+    verified = paper_glossary.verify_glossary(raw, paper_text)
+    assert verified["study_defaults"]["genotype"] == "BTx623"
+    assert verified["study_defaults"]["quotes"] == [
+        "All plants were grown in the BTx623 background."
+    ]
+    assert [e["code"] for e in verified["entries"]] == ["X0"], verified
+    assert paper_glossary.has_signal(verified)
+
+    # Study defaults with only fabricated quotes are cleared
+    cleared = paper_glossary.verify_glossary(
+        {
+            "study_defaults": {
+                "genotype": "Col-0",
+                "genotype_class": "reference",
+                "treatment": "",
+                "quotes": ["not in paper"],
+            },
+            "entries": [],
+        },
+        paper_text,
+    )
+    assert not paper_glossary.has_signal(cleared)
+
+    # Disk caching in for_study(): second call hits disk cache with zero provider calls
+    state = root / "cache-state"
+    store.initialize(state / "catalog")
+    config = {**configuration(), "mock_response": raw}
+    fake_paper = {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2222222/fullTextXML",
+        "pmid": "22222222",
+        "pmcid": "PMC2222222",
+        "source_kind": "full_text",
+        "relationship": "explicit-data-availability",
+        "xml": JATS_ARTICLE,
+    }
+    with (
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=fake_paper),
+        mock.patch.object(providers, "invoke", wraps=providers.invoke) as invoke_spy,
+    ):
+        first, usage1 = paper_glossary.for_study(
+            state,
+            config,
+            species_name="Sorghum bicolor",
+            reference_genotype="BTx623",
+            study_accession="PRJNA999001",
+            study_title="Drought recovery",
+            study_text="",
+            sample_labels=["CK_rep1", "X0_rep1"],
+        )
+        second, usage2 = paper_glossary.for_study(
+            state,
+            config,
+            species_name="Sorghum bicolor",
+            reference_genotype="BTx623",
+            study_accession="PRJNA999001",
+            study_title="Drought recovery",
+            study_text="",
+            sample_labels=["X0_rep1", "CK_rep1"],  # same set, different order -> same cache key
+        )
+    assert invoke_spy.call_count == 1, f"expected 1 provider call, got {invoke_spy.call_count}"
+    assert first is not None and second == first
+    assert usage1 and usage2 == {}
+    assert list((state / "paper-glossaries").glob("PRJNA999001_*.json"))
+
+
+def check_escalation_and_cli(root: Path) -> None:
+    @dataclass
+    class Item:
+        run: dict[str, str]
+        reason: str = ""
+        adjudication: tuple[str, str] | None = None
+        genotype_class: str = ""
+        genotype_note: str = ""
+
+    class FakeArchive:
+        def samples(self, accessions: Iterable[str]) -> dict[str, Sample]:
+            return {a: Sample(a) for a in accessions}
+
+    runtime = root / "esc-runtime"
+    (runtime / "config").mkdir(parents=True)
+    config = configuration()
+    (runtime / "config" / "providers.json").write_text(
+        json.dumps({"schema_version": 1, "providers": [config], "default_provider": "test"})
+    )
+    store.initialize(runtime / "state" / "catalog")
+    sorghum = load("Sorghum_bicolor")
+
+    # Study A: fully resolved in Pass 1 -> never calls fetch_paper
+    items_a = [
+        Item(
+            {
+                "run_accession": "SRR10",
+                "sample_accession": "SAMN10",
+                "study_accession": "PRJNA10",
+                "study_title": "BTx623 leaf",
+                "sample_title": "BTx623 wild type leaf",
+            }
+        )
+    ]
+
+    def pass1_resolved(*args: object, **kwargs: object) -> dict[str, Any]:
+        return {
+            "data": {
+                "response": {
+                    "decisions": [
+                        {
+                            "run": "SRR10",
+                            "decision": "keep",
+                            "reason_class": "",
+                            "genotype_class": "reference",
+                            "reason": "BTx623 wild type",
+                            "quotes": ["BTx623 wild type leaf"],
+                        }
+                    ]
+                },
+                "usage": {"prompt_tokens": 100, "completion_tokens": 20},
+            }
+        }
+
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper") as fetch_mock,
+        mock.patch.object(providers, "invoke", side_effect=pass1_resolved),
+    ):
+        stats_a = adjudicate.apply(
+            items_a,
+            sorghum,
+            "rna-seq",
+            FakeArchive(),
+            adjudicate.Settings(runtime),
+            log=lambda _: None,
+        )
+    assert fetch_mock.call_count == 0
+    assert stats_a["papers_checked"] == 0 and stats_a["papers_found"] == 0
+
+    # Study B: SRR20 resolved in Pass 1, SRR21 opaque code X0 unresolved -> escalates once,
+    # re-adjudicates ONLY SRR21 with paper_glossary, and accepts verified paper quote
+    items_b = [
+        Item(
+            {
+                "run_accession": "SRR20",
+                "sample_accession": "SAMN20",
+                "study_accession": "PRJNA999001",
+                "study_title": "Drought study",
+                "sample_title": "BTx623 leaf control",
+            }
+        ),
+        Item(
+            {
+                "run_accession": "SRR21",
+                "sample_accession": "SAMN21",
+                "study_accession": "PRJNA999001",
+                "study_title": "Drought study",
+                "sample_title": "X0 leaf",
+            }
+        ),
+    ]
+    fake_paper = {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2222222/fullTextXML",
+        "pmid": "22222222",
+        "pmcid": "PMC2222222",
+        "source_kind": "full_text",
+        "relationship": "explicit-data-availability",
+        "xml": JATS_ARTICLE,
+    }
+    invocations: list[dict[str, Any]] = []
+
+    def staged_invoke(*args: object, **kwargs: object) -> dict[str, Any]:
+        data = kwargs["data"]
+        assert isinstance(data, dict)
+        invocations.append(data)
+        if "paper_passages" in data:
+            return {
+                "data": {
+                    "response": {
+                        "study_defaults": {
+                            "genotype": "BTx623",
+                            "genotype_class": "reference",
+                            "treatment": "",
+                            "quotes": ["All plants were grown in the BTx623 background"],
+                        },
+                        "entries": [
+                            {
+                                "code": "X0",
+                                "field": "genotype",
+                                "meaning": "CRISPR knockout of SbDREB1 in BTx623",
+                                "genotype_class": "mutant / transgenic",
+                                "locator": "body:p4",
+                                "quote": (
+                                    "Line X0 is a CRISPR knockout of SbDREB1 generated in BTx623."
+                                ),
+                            }
+                        ],
+                    },
+                    "usage": {"prompt_tokens": 500, "completion_tokens": 80},
+                }
+            }
+        if "paper_glossary" in data:
+            assert list(data["runs"]) == ["SRR21"], (
+                f"expected only unresolved run, got {data['runs']}"
+            )
+            return {
+                "data": {
+                    "response": {
+                        "decisions": [
+                            {
+                                "run": "SRR21",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "mutant / transgenic",
+                                "reason": "X0 is CRISPR knockout per paper glossary",
+                                "quotes": [
+                                    "Line X0 is a CRISPR knockout of SbDREB1 generated in BTx623."
+                                ],
+                            }
+                        ]
+                    },
+                    "usage": {"prompt_tokens": 200, "completion_tokens": 40},
+                }
+            }
+        return {
+            "data": {
+                "response": {
+                    "decisions": [
+                        {
+                            "run": "SRR20",
+                            "decision": "keep",
+                            "reason_class": "",
+                            "genotype_class": "reference",
+                            "reason": "BTx623 control",
+                            "quotes": ["BTx623 leaf control"],
+                        },
+                        {
+                            "run": "SRR21",
+                            "decision": "keep",
+                            "reason_class": "",
+                            "genotype_class": "uncertain",
+                            "reason": "opaque code X0",
+                            "quotes": ["X0 leaf"],
+                        },
+                    ]
+                },
+                "usage": {"prompt_tokens": 150, "completion_tokens": 30},
+            }
+        }
+
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=fake_paper) as fetch_mock,
+        mock.patch.object(providers, "invoke", side_effect=staged_invoke),
+    ):
+        stats_b = adjudicate.apply(
+            items_b,
+            sorghum,
+            "rna-seq",
+            FakeArchive(),
+            adjudicate.Settings(runtime),
+            log=lambda _: None,
+        )
+    assert fetch_mock.call_count == 1
+    assert len(invocations) == 3  # Pass 1 + glossary + Pass 2 (SRR21 only)
+    assert items_b[1].genotype_class == "mutant / transgenic", items_b[1]
+    assert stats_b["papers_checked"] == 1
+    assert stats_b["papers_found"] == 1
+    assert stats_b["glossary_resolved"] == 1
+    assert stats_b["prompt_tokens"] == 850 and stats_b["completion_tokens"] == 150
+
+    # --no-papers / papers=False skips escalation completely
+    items_off = [
+        Item(
+            {
+                "run_accession": "SRR21",
+                "sample_accession": "SAMN21",
+                "study_accession": "PRJNA999001",
+                "study_title": "Drought study",
+                "sample_title": "X0 leaf",
+            }
+        )
+    ]
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper") as fetch_off,
+        mock.patch.object(providers, "invoke", side_effect=staged_invoke),
+    ):
+        stats_off = adjudicate.apply(
+            items_off,
+            sorghum,
+            "rna-seq",
+            FakeArchive(),
+            adjudicate.Settings(runtime, papers=False),
+            log=lambda _: None,
+        )
+    assert fetch_off.call_count == 0
+    assert "papers_checked" not in stats_off
+
+    # CLI flags default to papers=True and opt out with --no-papers
+    ns_default = cli.build_namespace(workflow="rna-seq", adjudicate=True, runtime=runtime)
+    assert adjudicate.Settings(runtime).papers is True
+    settings_default = cli.adjudication_settings(ns_default)
+    assert settings_default is not None and settings_default.papers is True
+    ns_off = cli.build_namespace(
+        workflow="rna-seq", adjudicate=True, runtime=runtime, no_papers=True
+    )
+    settings_off = cli.adjudication_settings(ns_off)
+    assert settings_off is not None and settings_off.papers is False
+
+    # evaluation.run_adjudicate logs paper_escalated and respects papers=False
+    eval_cases = [
+        {
+            "species": "Sorghum_bicolor",
+            "workflow": "rna-seq",
+            "study": "PRJNA999001",
+            "run": "SRR21",
+            "expected": "keep",
+            "reason_class": "",
+            "genotype_class": "mutant / transgenic",
+        }
+    ]
+    fake_run = {
+        "run_accession": "SRR21",
+        "sample_accession": "SAMN21",
+        "study_accession": "PRJNA999001",
+        "study_title": "Drought study",
+        "sample_title": "X0 leaf",
+    }
+    eval_state = root / "eval-state"
+    store.initialize(eval_state / "catalog")
+    with (
+        mock.patch.object(evaluation.Archive, "runs", lambda self, a, f=None: [fake_run]),
+        mock.patch.object(
+            evaluation.Archive, "samples", lambda self, a: {"SAMN21": Sample("SAMN21")}
+        ),
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=fake_paper),
+        mock.patch.object(providers, "invoke", side_effect=staged_invoke),
+    ):
+        res_on = evaluation.run_adjudicate(
+            eval_state, config, eval_cases, root / "cache", papers=True
+        )
+        res_off = evaluation.run_adjudicate(
+            eval_state, config, eval_cases, root / "cache", papers=False
+        )
+    assert res_on[0]["paper_escalated"] is True
+    assert res_on[0]["predicted_genotype"] == "mutant / transgenic"
+    assert res_off[0]["paper_escalated"] is False
+    assert res_off[0]["predicted_genotype"] == "uncertain"
+
+
+def main() -> None:
+    with tempfile.TemporaryDirectory(prefix="paper-glossary-") as tmp:
+        root = Path(tmp)
+        check_pmids_and_originating()
+        check_codes_and_slicing()
+        check_fetch_paper(root)
+        check_verify_and_cache(root)
+        check_escalation_and_cli(root)
+    print("paper glossary: ok")
+
+
+if __name__ == "__main__":
+    main()

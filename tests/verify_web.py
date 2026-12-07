@@ -16,7 +16,7 @@ from verify_ai import FakeHandler, configuration, inference, server
 
 from genesis_curation.contracts.records import canonical, fingerprint, loads
 from genesis_curation.curation import harmonize
-from genesis_curation.llm import wire
+from genesis_curation.llm import providers, wire
 from genesis_curation.registry import store
 from genesis_curation.web import catalog, inbox, runtime, skills, worker
 from genesis_curation.web.api import create_app
@@ -206,6 +206,36 @@ async def http_checks(root: Path, config: Path) -> None:
         "/api/prepare", {"subjects": [key], "provider": "test", "skill": "none"}, auth
     )
     assert status == 200 and skipped["id"] is None and skipped["skipped"] == [key]
+    local_id = catalog.import_rows(
+        root / "catalog",
+        canonical([{"id": "local-only-sample", "organism": "Arabidopsis thaliana"}]),
+        "local.json",
+        "local",
+        "id",
+        "local-only",
+        "curator",
+    )[0]
+    local_state = catalog.get(root / "catalog", local_id)
+    ext_cfg = {
+        **configuration("mock"),
+        "external": True,
+        "allowed_classifications": ["public", "local-only"],
+    }
+    with patch.object(providers, "select", return_value=ext_cfg):
+        status, _, body = await request(
+            "/api/jobs",
+            {
+                "kind": "propose",
+                "payload": {
+                    "subject": local_id,
+                    "version": local_state["version"],
+                    "provider": "test",
+                    "skill": "none",
+                },
+            },
+            auth,
+        )
+    assert status == 400 and "not authorized" in body["error"], (status, body)
     assert (await request("/api/logout", {}, auth))[0] == 200
     assert (await request("/api/session", headers=auth))[0] == 401
     print("PASS HTTP authentication, secure cookies, origin/CSRF, upload budget and logout")

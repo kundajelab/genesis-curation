@@ -386,9 +386,11 @@ def assess(
     ]
     candidate["related_candidates"] = overlaps
     text = result["text"][:16000]
+    truncated = len(result["text"]) > 16000
     if candidate.get("assessment_round", 0):
         extra = sources.investigate(root, candidate["accession"], result, cancel)
         candidate.setdefault("investigation", []).extend(extra["ledger"])
+        truncated = len(result["text"]) > 8000 or len(extra["text"]) > 16000
         text = text[:8000] + "\n" + extra["text"][:16000]
         candidate["evidence"].extend(extra["ledger"])
     response: dict[str, Any] = invoke(
@@ -451,7 +453,7 @@ def assess(
         status=status,
         reason=response["reason"],
         quotes=response["quotes"],
-        evidence_truncated=len(result["text"]) > len(text),
+        evidence_truncated=truncated,
     )
     if overlaps and status == "accepted":
         candidate.update(

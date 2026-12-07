@@ -12,7 +12,7 @@ from ..contracts.records import fingerprint
 from ..curation import harmonize
 from ..llm import providers
 from ..llm.security import redact
-from . import catalog, skills, studies
+from . import catalog, paper_glossary, skills, studies
 
 
 def select_evidence(
@@ -102,6 +102,16 @@ def restore_quote_whitespace(
 
 def verify_scope(state: dict[str, Any], fields: list[dict[str, Any]]) -> None:
     own = set(re.findall(r"\b(?:GSM|[SED]R[RSX])\d+\b", str(state["original"])))
+    raw = state.get("original") or {}
+    own_codes = set(
+        paper_glossary.extract_code_tokens(
+            [
+                str(raw.get(k, ""))
+                for k in ("sample_name", "sample_title", "library_name", "alias", "title")
+                if raw.get(k)
+            ]
+        )
+    )
     for field in fields:
         for citation in field["evidence"]:
             quote = citation["quote"]
@@ -109,7 +119,15 @@ def verify_scope(state: dict[str, Any], fields: list[dict[str, Any]]) -> None:
             if cited and own and not cited.intersection(own):
                 raise ValueError("Citation describes a different sample")
             if state.get("source_scopes", {}).get(citation["source_version"]) == "study_context":
-                if field["status"] == "known" and not (cited & own):
+                glossary_match = citation.get("locator", "").startswith("glossary:") and any(
+                    re.search(
+                        r"(?<![A-Za-z0-9])" + re.escape(code) + r"(?![A-Za-z0-9])",
+                        quote,
+                        0 if len(code) <= 2 else re.I,
+                    )
+                    for code in own_codes
+                )
+                if field["status"] == "known" and not (cited & own) and not glossary_match:
                     raise ValueError(
                         "Study context needs explicit sample attribution or human review"
                     )

@@ -8,11 +8,14 @@ from typing import Any
 from unittest.mock import patch
 
 from genesis_curation.contracts.records import canonical, fingerprint
+from genesis_curation.curation import harmonize
 from genesis_curation.llm import providers
 from genesis_curation.web import (
+    campaigns,
     catalog,
     constraints,
     intake,
+    mining,
     papers,
     preparation,
     research_search,
@@ -20,6 +23,7 @@ from genesis_curation.web import (
     studies,
     taxonomy,
     workflow,
+    workspace,
 )
 
 
@@ -157,6 +161,289 @@ def main() -> None:
             )
         assert resolved["Sorghum bicolor"]["id"] == "NCBITaxon:4558"
         assert catalog.get(root / "catalog", one["id"])["taxonomy"]["status"] == "verified"
+
+        # Short sample codes (CK, X0), JATS tables + <notes notes-type="data-availability">,
+        # GEO-supplementary-only status == "retrieved", and verified glossary: scope grounding.
+        code_ids = catalog.import_rows(
+            root / "catalog",
+            canonical(
+                [
+                    {
+                        "id": "SRR9001",
+                        "run_accession": "SRR9001",
+                        "sample_name": "CK",
+                        "organism": "Sorghum bicolor",
+                        "assay": "RNA-seq",
+                    },
+                    {
+                        "id": "SRR9002",
+                        "run_accession": "SRR9002",
+                        "sample_name": "X0",
+                        "organism": "Sorghum bicolor",
+                        "assay": "RNA-seq",
+                    },
+                ]
+            ),
+            "codes.json",
+            "synthetic",
+            "id",
+            "public",
+            "tester",
+        )
+        code_key = studies.link(
+            root / "catalog", code_ids, "PRJNA777001", "tester", accession="PRJNA777001"
+        )
+        code_study = studies.get(root / "catalog", code_key)
+        code_aliases = papers.aliases(code_study["records"])
+        assert "CK" in code_aliases and "X0" in code_aliases, code_aliases
+
+        jats = (
+            "<article><body><table-wrap><label>Table 1</label><table>"
+            "<tr><th>Code</th><th>Genotype</th></tr>"
+            "<tr><td>CK</td><td>BTx623 wild type</td></tr>"
+            "<tr><td>X0</td><td>SbDREB1 knockout mutant</td></tr>"
+            "</table></table-wrap></body>"
+            '<back><notes notes-type="data-availability">'
+            "<title><bold>Data Availability</bold></title>"
+            "<p>Reads were deposited under PRJNA777001.</p></notes></back></article>"
+        )
+
+        def fake_enrich_fetch(
+            _root: Path, url: str, _cancel: object = None, **_kwargs: object
+        ) -> dict[str, Any]:
+            if "ena/browser/api/xml" in url:
+                return {"url": url, "text": "<STUDY/>"}
+            if "europepmc/webservices/rest/search" in url:
+                return {
+                    "url": url,
+                    "text": '{"resultList":{"result":[{"pmid":"1","pmcid":"PMC777001"}]}}',
+                }
+            if "PMC777001/fullTextXML" in url:
+                return {"url": url, "text": jats}
+            raise ValueError("unexpected url: " + url)
+
+        with patch.object(intake, "fetch", side_effect=fake_enrich_fetch):
+            enriched = papers.enrich(root, code_study, "tester")
+        assert enriched["status"] == "retrieved" and len(enriched["changed"]) == 2, enriched
+
+        # GEO study where no paper is found but GEO supplementary metadata attaches evidence
+        geo_ids = catalog.import_rows(
+            root / "catalog",
+            canonical(
+                [
+                    {
+                        "id": "SRR9003",
+                        "run_accession": "SRR9003",
+                        "sample_name": "PAW100",
+                        "organism": "Sorghum bicolor",
+                        "assay": "RNA-seq",
+                    }
+                ]
+            ),
+            "geo.json",
+            "synthetic",
+            "id",
+            "public",
+            "tester",
+        )
+        geo_key = studies.link(
+            root / "catalog", geo_ids, "GSE777002", "tester", accession="GSE777002"
+        )
+        geo_study = studies.get(root / "catalog", geo_key)
+
+        def fake_gather(
+            _root: Path, _cand: object, needs: list[dict[str, Any]], actor: str, _cancel: object
+        ) -> list[dict[str, Any]]:
+            intake.attach(
+                root / "catalog",
+                needs[0]["id"],
+                "PAW100: overexpression line",
+                "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE777nnn/GSE777002/suppl/meta.tsv",
+                "sample",
+                actor,
+            )
+            return [{"status": "attached"}]
+
+        with (
+            patch.object(intake, "fetch", side_effect=ValueError("no paper")),
+            patch.object(papers.mining_documents, "gather", side_effect=fake_gather),
+        ):
+            geo_res = papers.enrich(root, geo_study, "tester")
+        assert geo_res["status"] == "retrieved" and geo_res["changed"] == [geo_ids[0]], geo_res
+
+        # verify_scope allows study_context only when locator is glossary: & quote has own code
+        code_record = catalog.get(root / "catalog", code_ids[1])
+        intake.attach(
+            root / "catalog",
+            code_record["id"],
+            "X0: SbDREB1 knockout mutant; CK: BTx623 wild type",
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC777001/fullTextXML",
+            "study_context",
+            "tester",
+        )
+        code_record = catalog.get(root / "catalog", code_ids[1])
+        study_ver = [
+            s["version"]
+            for s in code_record["sources"]
+            if code_record["source_scopes"].get(s["version"]) == "study_context"
+        ][0]
+        preparation.verify_scope(
+            code_record,
+            [
+                {
+                    "field": "genotype",
+                    "status": "known",
+                    "evidence": [
+                        {
+                            "source_version": study_ver,
+                            "locator": "glossary:body:p4",
+                            "quote": "X0: SbDREB1 knockout mutant",
+                        }
+                    ],
+                }
+            ],
+        )
+        for bad_citation in (
+            {
+                "source_version": study_ver,
+                "locator": "body:p4",  # not glossary:
+                "quote": "X0: SbDREB1 knockout mutant",
+            },
+            {
+                "source_version": study_ver,
+                "locator": "glossary:table:1",
+                "quote": "CK: BTx623 wild type",  # does not match this sample's code (X0)
+            },
+        ):
+            try:
+                preparation.verify_scope(
+                    code_record,
+                    [{"field": "genotype", "status": "known", "evidence": [bad_citation]}],
+                )
+            except ValueError as error:
+                assert "Study context needs explicit sample attribution" in str(error)
+            else:
+                raise AssertionError(f"Expected verify_scope to reject {bad_citation}")
+
+        # Point-12 edge cases:
+        # 1. papers.enrich skips partially reviewed records upfront without network calls
+        rev_ids = catalog.import_rows(
+            root / "catalog",
+            canonical([{"id": "SRR9010", "organism": "Sorghum bicolor", "assay": "RNA-seq"}]),
+            "rev.json",
+            "synthetic",
+            "id",
+            "public",
+            "tester",
+        )
+        rev_state = catalog.get(root / "catalog", rev_ids[0])
+        catalog.decide(
+            root / "catalog",
+            rev_ids[0],
+            rev_state["version"],
+            "organism",
+            "approve",
+            "Checked",
+            "tester",
+        )
+        rev_key = studies.link(
+            root / "catalog", rev_ids, "PRJNA777099", "tester", accession="PRJNA777099"
+        )
+        with patch.object(intake, "fetch", side_effect=AssertionError("should not fetch")):
+            rev_res = papers.enrich(root, studies.get(root / "catalog", rev_key), "tester")
+        assert rev_res["status"] == "not-needed" and rev_res["skipped_reviewed"] == 1, rev_res
+
+        # 2. intake.geo_row preserves 3+ distinct duplicate values instead of overwriting
+        geo_text = (
+            "!Sample_relation = BioSample: http://www.ncbi.nlm.nih.gov/biosample/SAMN111\n"
+            "!Sample_relation = SRA: http://www.ncbi.nlm.nih.gov/sra?term=SRX222\n"
+            "!Sample_relation = Reanalyzed by: GSE999999\n"
+        )
+        parsed = intake.geo_row(geo_text, "GSM1")
+        assert "SAMN111" in parsed["relations"]
+        assert "SRX222" in parsed["additional_relations"]
+        assert "GSE999999" in parsed["additional_relations"]
+
+        # 3. harmonize parses http:// !Sample_relation and raises ValueError on invalid pointers
+        src_geo = harmonize.source_record(geo_text, "geo:GSM1", "text/plain")
+        extracted = {
+            f["field"]: f["value"]
+            for f in harmonize.extract({"data": {"sources": [src_geo]}}, {})
+            if f["status"] == "known"
+        }
+        assert extracted["biosample_accession"] == "SAMN111", extracted
+        assert extracted["experiment_accession"] == "SRX222", extracted
+        src_json = harmonize.source_record(
+            '{"items": ["a"], "name": "x"}', "row.json", "application/json"
+        )
+        for bad_loc in ("/missing", "/items/99", "/items/-1", "/items/abc", "/name/sub", "line:x"):
+            try:
+                harmonize.locate(src_json, bad_loc)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(f"Expected ValueError for locator {bad_loc}")
+
+        # 4. mining.assess tracks round-1 truncation accurately when extra text is appended
+        mining_run: dict[str, Any] = {
+            "species": ["Sorghum bicolor"],
+            "plan": {"terms": []},
+            "candidates": [],
+            "usage": {},
+            "ledger": [],
+        }
+        cand: dict[str, Any] = {
+            "id": "c1",
+            "accession": "PRJNA888001",
+            "aliases": ["PRJNA888001"],
+            "relations": [],
+            "query": {"assay": "RNA-seq", "species": "Sorghum bicolor"},
+            "title": "Long study",
+            "species": "Sorghum bicolor",
+            "status": "investigating",
+            "assessment_round": 1,
+            "evidence": [],
+        }
+        long_inspect = {
+            "accession": "PRJNA888001",
+            "aliases": ["PRJNA888001"],
+            "relations": [],
+            "title": "Long study",
+            "species": "Sorghum bicolor",
+            "text": "A" * 12000,
+            "sources": [],
+            "ledger": [],
+        }
+        extra_invest = {"text": "B" * 10000, "ledger": []}
+        mock_cfg = {
+            **config,
+            "mode": "mock",
+            "mock_response": {
+                "decision": "match",
+                "reason": "matched",
+                "quotes": ["A" * 20],
+            },
+        }
+        with (
+            patch.object(mining.sources, "inspect", return_value=long_inspect),
+            patch.object(mining.sources, "investigate", return_value=extra_invest),
+        ):
+            mining.assess(root, mining_run, cand, mock_cfg, None)
+        assert cand["evidence_truncated"] is True and cand["status"] == "uncertain", cand
+
+        # 5. campaigns._create with empty selection binds 0 SQL parameters cleanly
+        with patch.object(
+            workspace,
+            "selection",
+            return_value={"ids": [], "records": 0, "studies": 0, "scope_token": "tok"},
+        ):
+            created = campaigns._create(
+                root,
+                config,
+                {"mode": "curate", "goal": "test empty selection"},
+                "tester",
+            )
+        assert created["mode"] == "curate"
     print("PASS RNA workflow: exact sample binding, constraints, checkpoints, enrichment, taxonomy")
 
 

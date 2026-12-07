@@ -151,8 +151,15 @@ genesis sheets build --workflow rna-seq --species Sorghum_bicolor --out sb-rna-r
   treated wild type, so they get the review rather than a rule. This scope is small enough
   for a whole species: about 900 A. thaliana runs, where the default `title` scope sends every
   kept run.
+- By default, if archive-only adjudication leaves any run in a study `uncertain` or with an
+  unresolved `genotype_class` (`uncertain`, `not stated`, or `wild type, accession not stated`),
+  the build fetches the originating paper (PubMed / Europe PMC JATS XML), extracts one
+  quote-verified study glossary (cached under `RUNTIME/state/paper-glossaries/`), and
+  re-adjudicates only those unresolved runs. Pass `--no-papers` to disable paper lookup and
+  adjudicate strictly from archive metadata.
 - The runs-qc table gains `adjudication` and `adjudication_reason` columns, and `build.json`
-  gains an `adjudication` block with counts of changed decisions and tokens used.
+  gains an `adjudication` block with counts of changed decisions, paper escalations, and tokens
+  used.
 - `--adjudication-from RUNS_QC` reapplies the decisions recorded in an earlier build's
   runs-qc table (its `adjudication` columns) to the same runs, with no model call. With
   `--adjudicate`, only runs that table does not cover are sent. Use it to rebuild a sheet after

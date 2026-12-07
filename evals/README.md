@@ -72,7 +72,9 @@ kept in the file as a record and not scored. Score adjudication against the set 
 Studies are split by a hash of the accession: about 80% go to `dev`, the rest to `test`.
 Tune prompts on dev and score test only at milestones. `--dry-run` counts the cases without
 calling anything. Responses are cached in the runtime by request hash, so rerunning the same
-cases costs nothing. Every run writes `report.json` and `cases.jsonl` (one line per case,
-with the model's decision, reason and quotes); `--history` appends a row to
-`LLM-HISTORY.md`. A decision whose quotes are not in the metadata it was given counts as
-uncertain.
+cases costs nothing. For `adjudicate`, originating-paper glossary escalation is enabled by default
+on unresolved studies (matching `genesis sheets build --adjudicate`); pass `--no-papers` to compare
+against archive-only adjudication. Every run writes `report.json` and `cases.jsonl` (one line per
+case, with the model's decision, `paper_escalated` flag, reason and quotes); `--history` appends a
+row to `LLM-HISTORY.md`. A decision whose quotes are not in the metadata or verified paper glossary
+it was given counts as uncertain.

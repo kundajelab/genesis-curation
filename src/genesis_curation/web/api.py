@@ -370,7 +370,9 @@ def create_app(
             state = catalog.get(registry, payload["subject"])
             catalog.expect(state, payload["version"])
             config = providers.select(config_path, payload["provider"])
-            if state["classification"] not in config["allowed_classifications"]:
+            if state["classification"] not in config["allowed_classifications"] or (
+                state["classification"] == "local-only" and config.get("external")
+            ):
                 raise ValueError("Provider is not authorized for this data classification")
         if "provider" in payload:
             payload["provider_hash"] = fingerprint(

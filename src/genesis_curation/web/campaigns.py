@@ -114,11 +114,14 @@ def _create(root: Path, config: dict[str, Any], body: dict[str, Any], actor: str
                 if selection
                 else "1"
             )
+            params: tuple[str, ...] = (
+                (canonical(selection), canonical(selection)) if selection else ()
+            )
             for r in db.execute(
                 "SELECT entity,min(id) AS representative FROM workspace_rows WHERE "
                 + clause
                 + " GROUP BY entity",
-                (canonical(selection), canonical(selection)),
+                params,
             ).fetchall():
                 db.execute(
                     "INSERT INTO workspace_items VALUES(?,?,?,?)",
