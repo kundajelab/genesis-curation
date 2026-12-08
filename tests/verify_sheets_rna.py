@@ -78,7 +78,6 @@ def check_classes() -> None:
     assert genotype(SB, "Tx430") == "other accession / cultivar"  # same shape, a cultivar
     assert genotype(SB, "BTx623") == "reference (BTx623)"
     assert genotype(SB, "BTx623 bmr6") == "mutant / transgenic"
-    # Rice genes carry a capitalised Os prefix; 35S promoter constructs are transgenic.
     assert classify.MUTANT.search("Nipponbare | 35S:OsNTF2-7")
     assert classify.MUTANT.search("Osslr1-1") and classify.MUTANT.search("Oself3-1 -/-")
     assert classify.MUTANT.search("35S:His6-FLAG:OsRPL18-2")
@@ -620,7 +619,6 @@ def check_alias_candidates() -> None:
         "metadata review: Col-0 wild type",
     )
 
-    # a curated genotype exception (data/exceptions.yaml) wins over the model
     curated_note = "genotype: reference (Nipponbare, stated in the paper's methods)"
     curated = rna.Candidate(study[0], genotype_class="reference", genotype_note=curated_note)
     adjudicate.decide(curated, "keep", "named line", "", counts, "mutant / transgenic")
