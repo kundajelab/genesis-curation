@@ -81,19 +81,16 @@ SUPPORTED_MODEL = "claude-opus-5-5"
 
 
 def supported(config: dict[str, Any]) -> None:
-    """Live inference runs only on Claude Opus 5.5 through the Anthropic API.
+    """Live inference runs only on Claude Opus 5.5, through the Anthropic API or an
+    OpenAI-compatible API.
 
     Weaker hosted models and locally hosted models are not supported, for performance
     reasons. Mock and disabled providers are unaffected."""
     if config["mode"] != "live":
         return
-    if not (
-        config["external"]
-        and config.get("protocol") == "anthropic-messages"
-        and model_matches(config["model"], SUPPORTED_MODEL)
-    ):
+    if not (config["external"] and model_matches(config["model"], SUPPORTED_MODEL)):
         raise ValueError(
-            f"Provider {config['id']!r}: only {SUPPORTED_MODEL} through the Anthropic API is "
+            f"Provider {config['id']!r}: only {SUPPORTED_MODEL} through a hosted API is "
             "supported, for performance reasons; other and locally hosted models are not"
         )
 

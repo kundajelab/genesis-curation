@@ -34,7 +34,8 @@ For a native setup, see the [development guide](../development-handoff.md).
 
 ## Your API provider
 
-Genesis supports one model, Claude Opus 5.5 (`claude-opus-5-5`), through the Anthropic API.
+Genesis supports one model, Claude Opus 5.5 (`claude-opus-5-5`), through the Anthropic API or
+an OpenAI-compatible API.
 Other hosted models and locally hosted models are not supported, for performance reasons;
 the app refuses a live provider configured with anything else. To test, use the API.
 
@@ -49,8 +50,9 @@ deploy/web/manage.sh cli workspace --root "$GENESIS_RUNTIME" provider api --defa
 deploy/web/manage.sh cli workspace --root "$GENESIS_RUNTIME" budget --limit-usd 5
 ```
 
-`--model` accepts a dated Opus 5.5 snapshot, and `--endpoint` an HTTPS gateway that serves the
-Anthropic Messages API.
+`--model` accepts a dated Opus 5.5 snapshot. For an OpenAI-compatible service that serves Opus
+5.5, add `--protocol openai-chat` (or `openai-responses`) and `--endpoint YOUR_BASE_URL`; the
+endpoint is the API base (usually ending in `/v1`), not `/chat/completions`.
 
 Keys are stored under the runtime's `config/secrets/` with private permissions. Do not put
 them in command arguments, tracked files or the browser. Setting up a provider does not send a

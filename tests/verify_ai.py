@@ -264,7 +264,7 @@ def provider_checks(directory: Path) -> None:
 
 
 def supported_models(directory: Path) -> None:
-    """Live inference runs only on Claude Opus 5.5 through the Anthropic API."""
+    """Live inference runs only on Claude Opus 5.5 through a hosted API."""
     opus = {
         **configuration("live"),
         "id": "opus",
@@ -277,7 +277,6 @@ def supported_models(directory: Path) -> None:
     refused = {
         "weaker hosted model": {**opus, "model": "gemini-3.5-flash-lite"},
         "other Claude model": {**opus, "model": "claude-sonnet-4-5"},
-        "OpenAI-compatible protocol": {**opus, "protocol": "openai-chat"},
         "locally hosted model": {
             **opus,
             "endpoint": "http://127.0.0.1:19091/v1",
@@ -301,9 +300,24 @@ def supported_models(directory: Path) -> None:
         rejects(lambda: providers.configurations(path), "performance reasons")
         print("PASS refuses", name)
     snapshot = {**opus, "id": "snapshot", "model": "claude-opus-5-5-20261101"}
-    write(opus, snapshot, configuration(), {**configuration("disabled"), "id": "off"})
-    assert [c["id"] for c in providers.configurations(path)] == ["opus", "snapshot", "test", "off"]
-    print("PASS accepts Opus 5.5, a dated snapshot, and mock and disabled providers")
+    chat = {
+        **opus,
+        "id": "chat",
+        "protocol": "openai-chat",
+        "endpoint": "https://gateway.example/v1",
+    }
+    responses = {**chat, "id": "responses", "protocol": "openai-responses"}
+    disabled = {**configuration("disabled"), "id": "off"}
+    write(opus, snapshot, chat, responses, configuration(), disabled)
+    assert [c["id"] for c in providers.configurations(path)] == [
+        "opus",
+        "snapshot",
+        "chat",
+        "responses",
+        "test",
+        "off",
+    ]
+    print("PASS accepts Opus 5.5 over the Anthropic or OpenAI-compatible APIs, a snapshot, mock")
 
 
 def main() -> None:

@@ -9,11 +9,6 @@ from typing import Any
 from . import providers
 
 
-def inference_options(parser: argparse.ArgumentParser, *, required: bool = False) -> None:
-    parser.add_argument("--config", type=Path, required=required)
-    parser.add_argument("--provider", required=required)
-
-
 def configure(parser: argparse.ArgumentParser) -> None:
     commands = parser.add_subparsers(dest="ai_family", required=True)
     provider = commands.add_parser("providers").add_subparsers(dest="operation", required=True)

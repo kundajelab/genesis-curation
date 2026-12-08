@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from functools import lru_cache
 from importlib.resources import files
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 from jsonschema import Draft202012Validator, validators
 from jsonschema.protocols import Validator
@@ -21,7 +21,6 @@ from jsonschema.protocols import Validator
 VERSION = "genesis-curation/1"
 MAX_DOCUMENT = 32 * 1024 * 1024
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z")
-Result = Literal["PASS", "WARN", "ERROR", "NOT_EVALUATED", "NOT_APPLICABLE"]
 
 
 def now() -> str:

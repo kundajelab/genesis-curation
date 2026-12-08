@@ -39,7 +39,8 @@ uv run genesis workspace --root "$GENESIS_RUNTIME" budget --limit-usd 5
 
 `provider` prompts for your API key and stores it with mode 0600 under `config/secrets/` in the
 runtime. Never put a key in a tracked file. Prices are USD per million tokens for your account.
-The only supported model is Claude Opus 5.5 (`claude-opus-5-5`) through the Anthropic API.
+The only supported model is Claude Opus 5.5 (`claude-opus-5-5`), through the Anthropic API
+or an OpenAI-compatible API (`--protocol openai-chat` or `openai-responses` with `--endpoint`).
 Other hosted models and locally hosted models are not supported, for performance reasons.
 
 The budget is optional. Before each request, including retries, the app reserves a
