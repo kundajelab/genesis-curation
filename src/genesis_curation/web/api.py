@@ -399,9 +399,3 @@ def create_app(
         return FileResponse(candidate)
 
     return app
-
-
-def harmonize_fields() -> set[str]:
-    from ..curation.harmonize import FIELDS
-
-    return FIELDS

@@ -32,7 +32,7 @@ def configure(parser: argparse.ArgumentParser) -> None:
     clean.add_argument("--apply", action="store_true")
     provider = commands.add_parser(
         "provider",
-        help="Add or update the Claude Opus 5.5 API provider (the key is prompted for)",
+        help="Add or update a Claude Opus 5.5 API provider (the key is prompted for)",
     )
     provider.add_argument("id")
     provider.add_argument(
@@ -40,7 +40,14 @@ def configure(parser: argparse.ArgumentParser) -> None:
         default=providers.SUPPORTED_MODEL,
         help="Claude Opus 5.5 model ID or one of its dated snapshots",
     )
-    provider.add_argument("--endpoint", default="https://api.anthropic.com/v1")
+    provider.add_argument(
+        "--protocol",
+        choices=("anthropic-messages", "openai-chat", "openai-responses"),
+        default="anthropic-messages",
+    )
+    provider.add_argument(
+        "--endpoint", help="API base URL; required for the OpenAI-compatible protocols"
+    )
     provider.add_argument("--key-env")
     provider.add_argument("--default", action="store_true")
     provider.add_argument("--context", type=int, default=32768)
@@ -179,7 +186,11 @@ def execute(args: argparse.Namespace) -> tuple[Any, int]:
             return {"applied": args.apply, "paths": [str(p) for p in paths], "bytes": size}, 0
     if not re.fullmatch(r"[a-z][a-z0-9-]{0,63}", args.id):
         raise ValueError("Use a simple provider ID")
-    endpoint = args.endpoint
+    endpoint = args.endpoint or (
+        "https://api.anthropic.com/v1" if args.protocol == "anthropic-messages" else None
+    )
+    if endpoint is None:
+        raise ValueError("Specify --endpoint")
     secret = os.environ.get(args.key_env, "") if args.key_env else getpass.getpass("API key: ")
     if not secret or any(c in secret for c in "\r\n\x00"):
         raise ValueError("Invalid key")
@@ -190,7 +201,7 @@ def execute(args: argparse.Namespace) -> tuple[Any, int]:
         "mode": "live",
         "endpoint": endpoint,
         "model": args.model,
-        "protocol": "anthropic-messages",
+        "protocol": args.protocol,
         "model_revision": args.model,
         "serving_revision": None,
         "external": True,
@@ -207,7 +218,9 @@ def execute(args: argparse.Namespace) -> tuple[Any, int]:
         "format_repair": False,
         "capabilities": {"json_schema": True, "tools": False, "streaming": False},
         "mock_response": None,
-        "token_counter": "anthropic-messages",
+        "token_counter": args.protocol
+        if args.protocol in {"anthropic-messages", "openai-responses"}
+        else "conservative",
     }
     if args.effort:
         item["effort"] = args.effort

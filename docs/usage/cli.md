@@ -60,8 +60,8 @@ genesis workspace --root "$GENESIS_RUNTIME" budget --limit-usd 5
 genesis workspace --root "$GENESIS_RUNTIME" doctor
 ```
 
-`provider` configures Claude Opus 5.5 (`claude-opus-5-5`) through the Anthropic API, the only
-supported model; other hosted and locally hosted models are not supported, for performance
+`provider` configures Claude Opus 5.5 (`claude-opus-5-5`), the only supported model, through
+the Anthropic API or an OpenAI-compatible API; other hosted and locally hosted models are not supported, for performance
 reasons. It prompts for the API key and stores it with private permissions in the runtime.
 `clean` previews removal of cache and temporary files, and `clean --apply` removes them.
 
