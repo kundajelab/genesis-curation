@@ -190,7 +190,6 @@ def check_adjudicate_run(gold: Path, root: Path) -> None:
         and metrics["genotype_agreement"] == 1.0
         and metrics["uncertain"] == 0.0
     ), metrics
-    # gold labels starting "uncertain" are not scored; coverage counts specific answers
     scored = evaluation.adjudicate_metrics(
         [
             {"decision": "keep", "expected": "keep", "reason_class": "", **g}
