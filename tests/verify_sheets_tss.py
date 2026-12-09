@@ -211,6 +211,35 @@ def check_measure() -> None:
             jobs, root / "work", root, root / "genes.gff3", tools, sample=sample, log=lambda _: None
         )
         assert calls == ["SRR2"], calls
+        # A group with 0 written reads (failed download or Smar2C2 lacking SMART primer)
+        # must skip STAR cleanly instead of passing a 0-byte FASTQ.
+        fail_star = root / "FAIL_STAR"
+        fail_star.write_text(f"#!{sys.executable}\nimport sys; sys.exit('STAR must not run')\n")
+        fail_star.chmod(0o755)
+        no_primer_tools = signal.Tools(str(fail_star), 1)
+
+        def sample_empty(run: str, url: str, target: Path, reads: int) -> int:
+            if run == "SRR_FAIL":
+                return 0
+            target.write_bytes(b"@r1\n" + b"ACGT" * 20 + b"\n+\n" + b"I" * 80 + b"\n")
+            return 1
+
+        empty_found = signal.measure(
+            [
+                signal.Job("SRR_FAIL", ("u1",)),
+                signal.Job("SRR_NOPRIMER", ("u2",), smart=True, local=True),
+            ],
+            root / "empty-work",
+            root,
+            root / "genes.gff3",
+            no_primer_tools,
+            sample=sample_empty,
+            log=lambda _: None,
+        )
+        assert empty_found["SRR_FAIL"].profile.reads == 0
+        assert empty_found["SRR_NOPRIMER"].profile.reads == 1
+        assert empty_found["SRR_NOPRIMER"].sweep[0].reads == 0
+        assert empty_found["SRR_NOPRIMER"].sweep[0].unique == 0
     # Smar2C2 maps only the reads with the primer, so they are the unique fraction's base.
     smart = signal.Measurement(
         signal.Profile("SRR3", 1000, smart_rate=0.1), {0: signal.TrimStats(0, 90, 50, 20, 40, 0)}
@@ -349,6 +378,55 @@ def check_tss_read() -> None:
     assert tss.tss_files(run, "RAMPAGE").read1.endswith("_2.fastq.gz")
     assert tss.tss_files(run, "RAMPAGE", tss_read=1).read1.endswith("_1.fastq.gz")
     assert tss.tss_files(run, "nAnT-iCAGE").read1.endswith("_1.fastq.gz")
+    # PRJNA-keyed overrides in data/tss.yaml must apply to tss_read and reason in metadata(),
+    # and respect `runs` scoping consistently with method_of().
+    from unittest import mock
+
+    from genesis_curation.sheets.archives import Sample
+
+    rampage_base = {
+        **run,
+        "study_accession": "PRJNA999",
+        "secondary_study_accession": "SRP999",
+        "sample_accession": "SAMN999",
+        "library_source": "TRANSCRIPTOMIC",
+        "library_selection": "cDNA",
+        "instrument_platform": "ILLUMINA",
+        "sample_title": "Col-0 leaf RAMPAGE",
+        "experiment_title": "",
+        "library_name": "",
+        "study_title": "",
+    }
+    r_in = {
+        **rampage_base,
+        "run_accession": "SRR9991",
+        "fastq_ftp": "ftp.sra.ebi.ac.uk/SRR9991_1.fastq.gz;ftp.sra.ebi.ac.uk/SRR9991_2.fastq.gz",
+    }
+    r_out = {
+        **rampage_base,
+        "run_accession": "SRR9992",
+        "fastq_ftp": "ftp.sra.ebi.ac.uk/SRR9992_1.fastq.gz;ftp.sra.ebi.ac.uk/SRR9992_2.fastq.gz",
+    }
+
+    override_table = {
+        "PRJNA999": {"tss_read": 1, "reason": "excluded by PRJNA override", "runs": ["SRR9991"]}
+    }
+    with (
+        tempfile.TemporaryDirectory() as tmp,
+        mock.patch.object(tss, "discover", return_value=[r_in, r_out]),
+        mock.patch.object(tss, "overrides", return_value=override_table),
+        mock.patch.object(
+            Archive,
+            "samples",
+            return_value={"SAMN999": Sample("SAMN999", attributes={"ecotype": "Col-0"})},
+        ),
+    ):
+        archive = Archive(Path(tmp) / "cache", offline=True)
+        cands = {c.run["run_accession"]: c for c in tss.metadata(AT, archive, lambda _: None)}
+    assert cands["SRR9991"].reads.read1.endswith("_1.fastq.gz"), cands["SRR9991"].reads
+    assert cands["SRR9991"].reason == "excluded by PRJNA override", cands["SRR9991"].reason
+    assert cands["SRR9992"].reads.read1.endswith("_2.fastq.gz"), cands["SRR9992"].reads
+    assert cands["SRR9992"].reason == "", cands["SRR9992"].reason
     # Uppercase/excluded labels must not trigger MUTANT in tss.StudyTitles.genotype().
     titles = tss.StudyTitles(AT, ["Col-0 Rep1-2", "Col0-1", "Col-0 Pb0-3", "Col-0 ENO2-3"])
     for text in ("Col0-1", "Col-0 Rep1-2", "Col-0 Pb0-3", "Col-0 ENO2-3"):
