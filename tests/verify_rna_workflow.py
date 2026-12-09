@@ -444,6 +444,97 @@ def main() -> None:
                 "tester",
             )
         assert created["mode"] == "curate"
+
+        # Speedup verification:
+        # 1. intake.import_accession batches ENA sample XML fetches (SAMN1,SAMN2 in one request)
+        ena_urls: list[str] = []
+        ena_runs = canonical(
+            [
+                {
+                    "run_accession": "SRR81001",
+                    "experiment_accession": "SRX81001",
+                    "sample_accession": "SAMN81001",
+                    "study_accession": "PRJNA81000",
+                    "scientific_name": "Arabidopsis thaliana",
+                    "library_strategy": "ATAC-seq",
+                },
+                {
+                    "run_accession": "SRR81002",
+                    "experiment_accession": "SRX81002",
+                    "sample_accession": "SAMN81002",
+                    "study_accession": "PRJNA81000",
+                    "scientific_name": "Arabidopsis thaliana",
+                    "library_strategy": "ATAC-seq",
+                },
+            ]
+        )
+        batch_sample_xml = (
+            "<SAMPLE_SET>"
+            '<SAMPLE accession="SRS81001"><IDENTIFIERS><PRIMARY_ID>SRS81001</PRIMARY_ID>'
+            '<EXTERNAL_ID namespace="BioSample">SAMN81001</EXTERNAL_ID></IDENTIFIERS>'
+            "<SAMPLE_ATTRIBUTES><SAMPLE_ATTRIBUTE><TAG>tissue</TAG><VALUE>leaf</VALUE>"
+            "</SAMPLE_ATTRIBUTE></SAMPLE_ATTRIBUTES></SAMPLE>"
+            '<SAMPLE accession="SRS81002"><IDENTIFIERS><PRIMARY_ID>SRS81002</PRIMARY_ID>'
+            '<EXTERNAL_ID namespace="BioSample">SAMN81002</EXTERNAL_ID></IDENTIFIERS>'
+            "<SAMPLE_ATTRIBUTES><SAMPLE_ATTRIBUTE><TAG>tissue</TAG><VALUE>root</VALUE>"
+            "</SAMPLE_ATTRIBUTE></SAMPLE_ATTRIBUTES></SAMPLE>"
+            "</SAMPLE_SET>"
+        )
+
+        def fake_ena_batch(
+            _root: Path, url: str, _cancel: object = None, **_kw: object
+        ) -> dict[str, Any]:
+            ena_urls.append(url)
+            if "filereport" in url:
+                return {"url": url, "text": ena_runs}
+            if "SAMN81001,SAMN81002" in url:
+                return {"url": url, "text": batch_sample_xml}
+            raise ValueError("unexpected url: " + url)
+
+        with patch.object(intake, "fetch", side_effect=fake_ena_batch):
+            imported_key = intake.import_accession(root, "PRJNA81000", "tester")
+        imported_study = studies.get(root / "catalog", imported_key)
+        assert len(imported_study["records"]) == 2
+        tissues = {
+            r["name"]: next(f["value"] for f in r["fields"] if f["field"] == "tissue")
+            for r in imported_study["records"]
+        }
+        assert tissues == {"SRR81001": "leaf", "SRR81002": "root"}, tissues
+        assert any("SAMN81001,SAMN81002" in u for u in ena_urls), ena_urls
+        assert not any(u.endswith("/SAMN81001") or u.endswith("/SAMN81002") for u in ena_urls)
+
+        # 2. catalog.examples() reuses a single SQLite connection (no nested catalog.get)
+        with patch.object(catalog, "get", side_effect=AssertionError("nested get")):
+            assert isinstance(catalog.examples(root / "catalog", one), list)
+
+        # 3. studies.approve() syncs projections once per record rather than once per field
+        sign_ids = catalog.import_rows(
+            root / "catalog",
+            canonical(
+                [
+                    {
+                        "id": "SRR82001",
+                        "organism": "Arabidopsis thaliana",
+                        "tissue": "leaf",
+                        "assay": "RNA-seq",
+                        "genotype": "Col-0",
+                    }
+                ]
+            ),
+            "sign.json",
+            "synthetic",
+            "id",
+            "public",
+            "tester",
+        )
+        sign_key = studies.link(
+            root / "catalog", sign_ids, "PRJNA82000", "tester", accession="PRJNA82000"
+        )
+        studies.preparation(root / "catalog", sign_key, {"status": "COMPLETED"})
+        sign_version = studies.get(root / "catalog", sign_key)["version"]
+        with patch.object(catalog, "sync_projections", wraps=catalog.sync_projections) as sync_spy:
+            studies.approve(root / "catalog", sign_key, sign_version, "tester")
+        assert sync_spy.call_count == 1, f"expected 1 sync per record, got {sync_spy.call_count}"
     print("PASS RNA workflow: exact sample binding, constraints, checkpoints, enrichment, taxonomy")
 
 

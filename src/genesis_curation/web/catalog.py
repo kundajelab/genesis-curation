@@ -61,18 +61,33 @@ def listing(root: Path) -> list[dict[str, Any]]:
     ]
 
 
+def sync_projections(
+    db: sqlite3.Connection, state: dict[str, Any], previous_state: dict[str, Any] | None
+) -> None:
+    """Update derived tables (results, QC invalidation, workspace projection) for `state`."""
+    from . import qc, results, workspace
+
+    results.project(db, state)
+    if previous_state and qc.signature(previous_state) != qc.signature(state):
+        qc.invalidate(db, state["id"])
+    workspace.sync(db, state)
+
+
 def save(
     db: sqlite3.Connection,
     state: dict[str, Any],
     operation: str,
     actor: str,
     payload: dict[str, Any],
+    *,
+    sync: bool = True,
 ) -> dict[str, Any]:
     previous = db.execute(
         "SELECT body FROM curation_subjects WHERE id=?", (state["id"],)
     ).fetchone()
+    previous_state = loads(previous[0]) if previous else None
     before = (
-        {f["field"]: f["value"] for f in loads(previous[0]).get("fields", [])} if previous else {}
+        {f["field"]: f["value"] for f in previous_state.get("fields", [])} if previous_state else {}
     )
     changes = [
         {
@@ -108,16 +123,8 @@ def save(
     db.execute(
         "INSERT INTO curation_events(subject,version) VALUES(?,?)", (state["id"], event["version"])
     )
-    from . import results
-
-    results.project(db, state)
-    from . import qc
-
-    if previous and qc.signature(loads(previous[0])) != qc.signature(state):
-        qc.invalidate(db, state["id"])
-    from . import workspace
-
-    workspace.sync(db, state)
+    if sync:
+        sync_projections(db, state, previous_state)
     return state
 
 
@@ -373,25 +380,30 @@ def examples(root: Path, state: dict[str, Any]) -> list[dict[str, Any]]:
         k: state["metadata"].get(k) or state["original"].get(k)
         for k in ("organism", "tissue", "assay")
     }
+    result = []
+    subjects: dict[str, dict[str, Any]] = {}
     with contextlib.closing(store.connect(root)) as db:
         rows = db.execute(
-            "SELECT body FROM records WHERE kind='curation_event' ORDER BY created DESC"
+            "SELECT body FROM records WHERE kind='curation_event' "
+            "AND json_extract(body, '$.data.operation')='example' ORDER BY created DESC"
         ).fetchall()
-    result = []
-    for row in rows:
-        item = loads(row[0])
-        data = item["data"]
-        if data["operation"] == "example" and data["payload"]["context"] == context:
-            if (
+        for row in rows:
+            item = loads(row[0])
+            data = item["data"]
+            if data["payload"]["context"] == context and (
                 harmonize.CLASSIFICATIONS[data["payload"]["classification"]]
                 <= harmonize.CLASSIFICATIONS[state["classification"]]
             ):
-                current = get(root, data["subject"])
+                subject = data["subject"]
+                current = subjects.get(subject)
+                if current is None:
+                    current = read(db, subject)
+                    subjects[subject] = current
                 decision = data["payload"]["decision"]
                 if current["reviews"].get(decision["field"]["field"]) == decision:
                     result.append({"version": item["version"], **data["payload"]})
-        if len(result) == 5:
-            break
+            if len(result) == 5:
+                break
     return result
 
 

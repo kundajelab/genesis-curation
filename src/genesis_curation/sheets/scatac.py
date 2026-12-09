@@ -295,9 +295,12 @@ def discover(
     for experiment in tab_experiments(archive, list(tab), found):
         found.setdefault(experiment.accession, experiment)
     studies = sorted({e.study for e in found.values() if species.has_taxon(e.taxon) and ten_x(e)})
-    for study in studies:
-        for experiment in sra_experiments(archive, sra_search(archive, f"{study}[Accession]")):
-            if experiment.study == study:
+    for start in range(0, len(studies), 50):
+        batch = studies[start : start + 50]
+        wanted_studies = set(batch)
+        term = " OR ".join(f"{study}[Accession]" for study in batch)
+        for experiment in sra_experiments(archive, sra_search(archive, term)):
+            if experiment.study in wanted_studies:
                 found.setdefault(experiment.accession, experiment)
     chosen = candidates(species, found.values(), set(tab))
     served = set(found) | {run.accession for e in found.values() for run in e.runs}

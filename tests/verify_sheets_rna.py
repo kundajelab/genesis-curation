@@ -512,9 +512,13 @@ def check_archive_retries() -> None:
         )
 
     with tempfile.TemporaryDirectory() as tmp:
-        found = Archive(Path(tmp), fetcher=unknown_sample).samples(["SAMN1", "SAMN2", "SAMN3"])
+        arch = Archive(Path(tmp), fetcher=unknown_sample)
+        found = arch.samples(["SAMN1", "SAMN2", "SAMN3"])
         assert not found["SAMN1"].missing and not found["SAMN3"].missing, found
         assert found["SAMN2"].missing, found
+        # Repeated samples() calls use the in-memory cache without re-reading samples.jsonl.
+        with mock.patch.object(Path, "read_text", side_effect=AssertionError("re-read disk")):
+            assert arch.samples(["SAMN1", "SAMN2", "SAMN3"]) == found
     print("PASS a sample ENA does not know is recorded missing without failing its batch")
 
 
