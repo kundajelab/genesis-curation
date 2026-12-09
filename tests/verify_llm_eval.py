@@ -530,6 +530,123 @@ def check_settle(root: Path) -> None:
     assert abs(value["reserved_usd"] - 0.622) < 1e-9, value
 
 
+def check_prompt_caching(root: Path) -> None:
+    payload = {
+        "model": "claude-opus-5-5",
+        "max_tokens": 200,
+        "messages": [
+            {"role": "system", "content": "sys"},
+            {"role": "user", "content": providers.user_content('{"runs":{}}', '{"study":{}}')},
+        ],
+    }
+    _, _, anth = wire.request({"protocol": "anthropic-messages"}, payload, "k")
+    assert anth["system"][0]["cache_control"] == {"type": "ephemeral"}
+    assert anth["messages"][0]["content"] == [
+        {"type": "text", "text": '{"study":{}}', "cache_control": {"type": "ephemeral"}},
+        {"type": "text", "text": '{"runs":{}}'},
+    ]
+    for proto in ("openai-chat", "openai-responses"):
+        _, _, body = wire.request({"protocol": proto}, payload, "k")
+        key = "messages" if proto == "openai-chat" else "input"
+        user = next(m for m in body[key] if m["role"] == "user")
+        assert user["content"] == '{"study":{}}\n{"runs":{}}', (proto, user)
+        assert "cache_control" not in json.dumps(body)
+
+    # Changing cached_prefix produces a distinct inference-cache key.
+    cat = root / "cache-prefix" / "catalog"
+    store.initialize(cat)
+    cfg = {**configuration(), "mock_response": {"ok": True}}
+    spec = {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"]}
+    inv1 = providers.invoke(
+        cat,
+        cfg,
+        task="metadata",
+        data={"runs": {}},
+        classification="public",
+        source_hashes=["0" * 64],
+        specification=spec,
+        cache=True,
+        cached_prefix={"study": "A"},
+    )
+    inv2 = providers.invoke(
+        cat,
+        cfg,
+        task="metadata",
+        data={"runs": {}},
+        classification="public",
+        source_hashes=["0" * 64],
+        specification=spec,
+        cache=True,
+        cached_prefix={"study": "B"},
+    )
+    assert inv1["data"]["request_hash"] != inv2["data"]["request_hash"]
+
+    # Multi-batch adjudication (>25 runs) reuses identical system instruction and study prefix.
+    seen: list[tuple[str, object, object]] = []
+
+    def spy_invoke(*args: object, **kwargs: object) -> dict[str, object]:
+        data = kwargs["data"]
+        assert isinstance(data, dict)
+        seen.append((str(kwargs.get("instruction", "")), kwargs.get("cached_prefix"), data["runs"]))
+        runs = data["runs"]
+        assert isinstance(runs, dict)
+        return {
+            "data": {
+                "response": {
+                    "decisions": [
+                        {
+                            "run": r,
+                            "decision": "keep",
+                            "reason_class": "",
+                            "genotype_class": "reference",
+                            "reason": "wt",
+                            "quotes": ["Col-0 leaf"],
+                        }
+                        for r in runs
+                    ]
+                },
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            }
+        }
+
+    pairs = [
+        (
+            {
+                "run_accession": f"SRR{i}",
+                "sample_accession": f"SAMN{i}",
+                "sample_title": "Col-0 leaf",
+                "study_title": "Big study",
+            },
+            Sample(f"SAMN{i}"),
+        )
+        for i in range(adjudicate.BATCH + 1)
+    ]
+    with mock.patch.object(providers, "invoke", side_effect=spy_invoke):
+        decisions, _, _ = adjudicate.adjudicate_with_escalation(
+            root / "cache-prefix",
+            cfg,
+            load("Arabidopsis_thaliana"),
+            "rna-seq",
+            {"accession": "PRJNA1", "title": "Big study", "text": "Shared study description"},
+            pairs,
+            papers=False,
+        )
+    assert len(decisions) == adjudicate.BATCH + 1 and len(seen) == 2
+    assert seen[0][0] == seen[1][0] and "Arabidopsis thaliana" in seen[0][0]
+    assert (
+        seen[0][1]
+        == seen[1][1]
+        == {
+            "study": {
+                "accession": "PRJNA1",
+                "title": "Big study",
+                "text": "Shared study description",
+            }
+        }
+    )
+    assert seen[0][2] != seen[1][2]
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -544,6 +661,7 @@ def main() -> None:
         check_settle(root)
         check_fit()
         check_build_step(root)
+        check_prompt_caching(root)
     print("llm eval: ok")
 
 
