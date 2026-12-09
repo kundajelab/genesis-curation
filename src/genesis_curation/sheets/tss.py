@@ -229,13 +229,19 @@ def usable(run: Run) -> str:
     return ""
 
 
+def override_for(run: Run, table: dict[str, Any]) -> dict[str, Any]:
+    """Study override entry matching `run` by secondary or primary accession, scoped by `runs`."""
+    entry = table.get(study_of(run)) or table.get(run.get("study_accession", "")) or {}
+    if entry.get("runs") and run["run_accession"] not in entry["runs"]:
+        return {}
+    return entry
+
+
 def method_of(run: Run, species: Species, overrides: dict[str, Any]) -> tuple[str, str, str]:
     """(method, where it came from, reason the run is not a supported TSS library)."""
     text = run_text(run, species)
     study_title = run.get("study_title", "")
-    entry = overrides.get(study_of(run)) or overrides.get(run.get("study_accession", "")) or {}
-    if entry.get("runs") and run["run_accession"] not in entry["runs"]:
-        entry = {}
+    entry = override_for(run, overrides)
     if reason := unsupported(text):
         return "", "", reason
     if CAP_LESS.search(text):
@@ -392,7 +398,7 @@ def metadata(
         for item in items:
             run = item.run
             value = treated[item.study].record(classify.classify_sample(species, sample, run), run)
-            entry = table.get(item.study) or {}
+            entry = override_for(run, table)
             text = run_text(run, species)
             item.sample = value
             item.sample_id = (
@@ -403,16 +409,7 @@ def metadata(
                 species, value, text, titles[item.study]
             )
             item.reason = next(
-                (
-                    reason
-                    for reason in (
-                        entry.get("reason", "")
-                        if not entry.get("runs") or run["run_accession"] in entry["runs"]
-                        else "",
-                        item.reads.reason,
-                    )
-                    if reason
-                ),
+                (reason for reason in (entry.get("reason", ""), item.reads.reason) if reason),
                 "",
             )
     return candidates
