@@ -433,7 +433,11 @@ def measure(
                                 records = smart_reads(records)
                             trims = (0,) if local else TRIMS
                             written[job.run] = write_sweep_reads(job.run, records, trims, out)
-                    stats = sam_stats(map_batch(combined, index, tools, folder, local), starts)
+                    stats = (
+                        sam_stats(map_batch(combined, index, tools, folder, local), starts)
+                        if combined.stat().st_size
+                        else {}
+                    )
                     for path in folder.iterdir():
                         if path.is_file():
                             path.unlink()
