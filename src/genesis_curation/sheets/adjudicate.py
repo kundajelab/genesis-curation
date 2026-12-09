@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
-from ..contracts.records import fingerprint
+from ..contracts.records import canonical, fingerprint
 from ..llm import providers
 from .archives import Run, Sample
 from .species import Species
@@ -290,19 +290,23 @@ def adjudicate_study(
     answers: dict[str, dict[str, Any]] = {}
     usage: dict[str, Any] = {}
     failure = ""
+    task_context = canonical(
+        {
+            "species": species.scientific_name,
+            "reference_genotype": species.reference_genotype,
+            "workflow": workflow,
+            "criteria": CRITERIA[workflow].format(genotype=species.reference_genotype),
+        }
+    )
+    system_instruction = INSTRUCTION + "\n" + task_context
+    study_prefix = {"study": study_fields}
+    study_hash = fingerprint(study_prefix)
     # A model occasionally answers for only some runs; ask once more for the rest.
     for _ in range(2):
         missing = {r: t for r, t in items.items() if r not in answers}
         if not missing:
             break
-        data: dict[str, Any] = {
-            "species": species.scientific_name,
-            "reference_genotype": species.reference_genotype,
-            "workflow": workflow,
-            "criteria": CRITERIA[workflow].format(genotype=species.reference_genotype),
-            "study": study_fields,
-            "runs": missing,
-        }
+        data: dict[str, Any] = {"runs": missing}
         if compact is not None:
             data["paper_glossary"] = compact
         mock = {
@@ -325,11 +329,12 @@ def adjudicate_study(
                 task="metadata",
                 data=data,
                 classification="public",
-                source_hashes=[fingerprint(data)],
+                source_hashes=[study_hash, fingerprint(data)],
                 specification=schema_for(list(missing)),
                 mock=mock,
                 cache=cache,
-                instruction=INSTRUCTION,
+                instruction=system_instruction,
+                cached_prefix=study_prefix,
             )
         except providers.InferenceFailure as error:
             usage = added(usage, error.invocation["data"]["usage"])
