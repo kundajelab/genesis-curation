@@ -251,9 +251,11 @@ def eutils_fetch(url: str, data: bytes | None) -> str:
                 u for u, p in UIDS.items() if p.findtext("SAMPLE/SAMPLE_NAME/TAXON_ID") == "3702"
             ]
         elif term.endswith("[Accession]"):
-            study = term.removesuffix("[Accession]")
+            wanted_studies = {part.removesuffix("[Accession]") for part in term.split(" OR ")}
             ids = [
-                u for u, p in UIDS.items() if p.findtext("STUDY/IDENTIFIERS/PRIMARY_ID") == study
+                u
+                for u, p in UIDS.items()
+                if p.findtext("STUDY/IDENTIFIERS/PRIMARY_ID") in wanted_studies
             ]
         else:
             raise AssertionError(term)
