@@ -597,9 +597,13 @@ def sheet_rows(
                     ),
                 }
             )
-        for run in library.all_runs:
+        for run in library.all_runs or [SraRun(lead.accession, 0)]:
             probe = library.probes.get(run.accession)
-            reason = library.reason or library.dropped.get(run.accession, "")
+            reason = (
+                library.reason
+                or library.dropped.get(run.accession, "")
+                or ("" if library.all_runs else "no runs in SRA")
+            )
             qc.append(
                 {
                     "run": run.accession,
