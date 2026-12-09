@@ -8,6 +8,8 @@ read sequences (the first 64 KB of read 1). The earliest accession of a group (b
 from __future__ import annotations
 
 import json
+import os
+import threading
 import time
 import zlib
 from collections import defaultdict
@@ -58,13 +60,19 @@ def find(
     fetch: Callable[[str], bytes] = http_head,
     workers: int = 8,
     attempts: int = 3,
+    *,
+    offline: bool = False,
 ) -> dict[str, str]:
     """run -> the run it duplicates, for runs whose first reads equal a lower accession's
     in a group of equal read counts. First reads are cached in `cache/first-reads.json`."""
     groups = candidate_groups(read_counts)
     store = cache / "first-reads.json"
     known: dict[str, list[str]] = json.loads(store.read_text()) if store.exists() else {}
-    todo = [run for group in groups for run in group if run not in known and read1.get(run)]
+    todo = (
+        []
+        if offline
+        else [run for group in groups for run in group if run not in known and read1.get(run)]
+    )
 
     def head(run: str) -> list[str]:
         for attempt in range(attempts):
@@ -80,7 +88,12 @@ def find(
                 if sequences:
                     known[run] = sequences
         store.parent.mkdir(parents=True, exist_ok=True)
-        store.write_text(json.dumps(known, sort_keys=True))
+        part = store.with_name(f"{store.name}.{os.getpid()}.{threading.get_ident()}.part")
+        try:
+            part.write_text(json.dumps(known, sort_keys=True))
+            part.replace(store)
+        finally:
+            part.unlink(missing_ok=True)
     duplicates: dict[str, str] = {}
     for group in groups:
         by_reads: dict[tuple[str, ...], list[str]] = defaultdict(list)

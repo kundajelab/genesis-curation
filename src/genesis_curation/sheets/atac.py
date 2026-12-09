@@ -173,7 +173,7 @@ def gather(
             found = list(pool.map(lambda run: gsa_run(tab[run], run, archive), gsa))
         for run, (record, sample) in zip(gsa, found, strict=True):
             candidates[run] = Candidate(record, "tab, GSA")
-            gsa_samples[sample.accession] = sample
+            gsa_samples[run] = sample
         missing = [run for run in insdc if run not in candidates]
         log(
             f"{species.folder}: {len(tab)} tab runs; {len(insdc) - len(missing)} more from ENA,"
@@ -233,14 +233,18 @@ def metadata(
         for item in candidates
         if item.run.get("sample_accession") and item.source != "tab, GSA"
     }
-    samples = archive.samples(wanted) | gsa_samples
-    log(f"{species.folder}: attributes of {len(samples)} samples")
-    sample_titles = {
-        item.run["run_accession"]: samples.get(
-            item.run.get("sample_accession", ""), Sample("")
-        ).title
-        for item in candidates
-    }
+    samples = archive.samples(wanted)
+    log(f"{species.folder}: attributes of {len(samples) + len(gsa_samples)} samples")
+
+    def sample_for(run: Run) -> Sample:
+        accession = run.get("sample_accession", "")
+        return (
+            gsa_samples.get(run["run_accession"])
+            or samples.get(accession)
+            or Sample(accession, missing=True)
+        )
+
+    sample_titles = {item.run["run_accession"]: sample_for(item.run).title for item in candidates}
     by_study: dict[str, list[Run]] = defaultdict(list)
     for item in candidates:
         by_study[item.run["study_accession"]].append(item.run)
@@ -269,7 +273,7 @@ def metadata(
     for item in candidates:
         run = item.run
         accession = run.get("sample_accession", "")
-        sample = samples.get(accession) or Sample(accession, missing=True)
+        sample = sample_for(run)
         value = classify.classify_sample(
             species,
             sample,

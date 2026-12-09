@@ -211,6 +211,7 @@ def build(
             {c.run["run_accession"]: c.run["read_count"] for c in kept},
             {c.run["run_accession"]: c.reads.read1 for c in kept},
             options.cache,
+            offline=archive.offline,
         )
         for item in kept:
             if item.run["run_accession"] in found:

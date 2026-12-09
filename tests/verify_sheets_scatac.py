@@ -174,6 +174,12 @@ def check_reasons() -> None:
     # issue #13: treated libraries are kept; their treatment is recorded, not a reason
     assert not libraries["SRX2"].reason, libraries["SRX2"].reason
     assert libraries["SRX0"].sample_id == "SRP1_root_control_rep1", libraries["SRX0"].sample_id
+    # A library with no SRA runs must still appear in runs-qc.tsv with its exclusion reason.
+    runless = scatac.metadata(AT, [experiment("SRX_EMPTY")], scatac.Decisions())
+    sheet_out, qc_out = scatac.sheet_rows(AT, runless)
+    assert sheet_out == [] and len(qc_out) == 1, (sheet_out, qc_out)
+    assert qc_out[0]["run"] == "SRX_EMPTY" and qc_out[0]["in_sheet"] == "no"
+    assert "no runs in SRA" in qc_out[0]["reason_left_out"], qc_out[0]
     print("PASS reasons: not ATAC, single-cell hints, mixed pools, within-study titles")
 
 

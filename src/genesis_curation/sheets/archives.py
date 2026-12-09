@@ -13,6 +13,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import threading
 import time
@@ -204,9 +205,12 @@ class Archive:
         if not keep:
             return text
         path.parent.mkdir(parents=True, exist_ok=True)
-        part = path.with_suffix(".part")
-        part.write_text(json.dumps({"url": url, "form": form, "text": text}))
-        part.replace(path)
+        part = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.part")
+        try:
+            part.write_text(json.dumps({"url": url, "form": form, "text": text}))
+            part.replace(path)
+        finally:
+            part.unlink(missing_ok=True)
         return text
 
     def search_runs(

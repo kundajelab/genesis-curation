@@ -153,6 +153,40 @@ def check_files() -> None:
         flaky = Archive(Path(tmp), fetcher=busy, sleep=lambda _: None)
         assert flaky.gsa_files("CRA2", "CRR2") == []
         assert "CRR2" not in json.loads((Path(tmp) / "gsa.json").read_text())  # asked again
+
+        # GSA rows sharing a BioSample (or with empty biosample) must not overwrite each other.
+        tab_path = Path(tmp) / "gsa-shared.tsv"
+        tab_path.write_text(
+            "species\trun_accessions\tstudy_accession\tbiosample\tlibrary_strategy\t"
+            "library_source\tlibrary_layout\tinstrument\tsample_title\tsample_attributes\n"
+            "Arabidopsis thaliana\tCRR1001\tCRA1\tSAMC1\tATAC-seq\tGENOMIC\tPAIRED\tIllumina\t"
+            "Leaf WT\ttissue=leaf;genotype=Col-0\n"
+            "Arabidopsis thaliana\tCRR1002\tCRA1\tSAMC1\tATAC-seq\tGENOMIC\tPAIRED\tIllumina\t"
+            "Root mutant\ttissue=root;genotype=abc1-1 mutant\n"
+            "Arabidopsis thaliana\tCRR1003\tCRA1\t\tATAC-seq\tGENOMIC\tPAIRED\tIllumina\t"
+            "Shoot\ttissue=shoot;genotype=Col-0\n"
+            "Arabidopsis thaliana\tCRR1004\tCRA1\t\tATAC-seq\tGENOMIC\tPAIRED\tIllumina\t"
+            "Flower\ttissue=flower;genotype=Ler\n"
+        )
+        from unittest import mock
+
+        gsa_archive = Archive(Path(tmp) / "gsa-arch", fetcher=lambda _u, _d: "")
+        with (
+            mock.patch.object(gsa_archive, "search_runs", return_value=[]),
+            mock.patch.object(gsa_archive, "search", return_value=[]),
+            mock.patch.object(gsa_archive, "samples", return_value={}),
+            mock.patch.object(gsa_archive, "gsa_files", return_value=[]),
+        ):
+            by_run = {
+                c.run["run_accession"]: c
+                for c in atac.metadata(AT, gsa_archive, tab_path, lambda _: None)
+            }
+        assert by_run["CRR1001"].sample is not None and by_run["CRR1001"].sample.tissue == "leaf"
+        assert by_run["CRR1001"].genotype_class == "reference"
+        assert by_run["CRR1002"].sample is not None and by_run["CRR1002"].sample.tissue == "root"
+        assert by_run["CRR1002"].genotype_class == "mutant / transgenic"
+        assert by_run["CRR1003"].sample is not None and by_run["CRR1003"].sample.tissue == "shoot"
+        assert by_run["CRR1004"].sample is not None and by_run["CRR1004"].sample.tissue == "flower"
     print("PASS GSA mates (_f1/_r2) and download-server listings; PE only")
 
 

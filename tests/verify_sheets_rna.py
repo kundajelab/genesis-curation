@@ -390,13 +390,42 @@ def check_duplicates() -> None:
     counts = {"SRR1": "12345678", "SRR2": "12345678", "SRR3": "12345678", "SRR4": "2000000"}
     assert duplicates.candidate_groups(counts) == [["SRR1", "SRR2", "SRR3"]]
     with tempfile.TemporaryDirectory() as tmp:
-        found = duplicates.find(counts, {r: r for r in counts}, Path(tmp), fetch=head)
+        cache = Path(tmp)
+        # Offline mode must never invoke fetch on uncached runs.
+        assert (
+            duplicates.find(
+                counts,
+                {r: r for r in counts},
+                cache,
+                fetch=lambda _u: (_ for _ in ()).throw(AssertionError("offline fetch")),
+                offline=True,
+            )
+            == {}
+        )
+        found = duplicates.find(counts, {r: r for r in counts}, cache, fetch=head)
         assert found == {"SRR3": "SRR1"}, found
-        assert set(json.loads((Path(tmp) / "first-reads.json").read_text())) == {
+        assert set(json.loads((cache / "first-reads.json").read_text())) == {
             "SRR1",
             "SRR2",
             "SRR3",
         }
+        assert not list(cache.glob("*.part"))
+        # Offline mode reuses cached first-reads.json without fetching.
+        assert duplicates.find(
+            counts,
+            {r: r for r in counts},
+            cache,
+            fetch=lambda _u: (_ for _ in ()).throw(AssertionError("offline fetch")),
+            offline=True,
+        ) == {"SRR3": "SRR1"}
+        # Concurrent Archive.request() writes to the same URL must not collide on .part files.
+        from concurrent.futures import ThreadPoolExecutor
+
+        arch = Archive(cache / "concurrent", fetcher=lambda _u, _d: "ok")
+        with ThreadPoolExecutor(8) as pool:
+            results = list(pool.map(lambda _: arch.request("https://example.test/same"), range(16)))
+        assert results == ["ok"] * 16
+        assert not list((cache / "concurrent").rglob("*.part"))
     # Multi-member / BGZF FASTQ prefixes must read across gzip members (and survive truncation).
     m1 = gzip.compress(b"@r1\nAAAA\n+\nIIII\n@r2\nCCCC\n+\nIIII\n")
     m2 = gzip.compress(b"@r3\nGGGG\n+\nIIII\n@r4\nTTTT\n+\nIIII\n")
