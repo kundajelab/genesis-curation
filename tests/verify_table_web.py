@@ -121,6 +121,13 @@ def main() -> None:
         unicode_payload = table.payload(actual, {"text": "根🌿"})
         count, method = budget.count(actual, unicode_payload)
         assert count >= len(canonical(unicode_payload).encode()) and method == "conservative-utf8"
+        # Stable curation guidance is placed in an ephemeral-cached user prefix block.
+        full_payload = table.payload(actual, compiled["data"])
+        user_blocks = full_payload["messages"][1]["content"]
+        assert isinstance(user_blocks, list) and len(user_blocks) == 2
+        assert user_blocks[0]["cache_control"] == {"type": "ephemeral"}
+        assert '"skills":' in user_blocks[0]["text"] and '"table":' not in user_blocks[0]["text"]
+        assert '"table":' in user_blocks[1]["text"] and "cache_control" not in user_blocks[1]
         print("PASS whole-table planning, input/output splitting, Unicode and shared evidence")
 
         current = studies.get(registry, key)
