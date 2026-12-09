@@ -506,6 +506,8 @@ def approve(root: Path, key: str, version: str, actor: str) -> dict[str, Any]:
             raise ValueError("Resolve or acknowledge every outstanding task before signing")
         exported = []
         for state in rows:
+            before_state = loads(canonical(state))
+            dirty = False
             accepted: dict[str, Any] = {}
             decisions = state["reviews"]
             for field in state["fields"]:
@@ -527,7 +529,8 @@ def approve(root: Path, key: str, version: str, actor: str) -> dict[str, Any]:
                     }
                     state["reviews"][name] = decision
                     state["metadata"][name] = field["value"]
-                    catalog.save(db, state, "decision", actor, decision)
+                    catalog.save(db, state, "decision", actor, decision, sync=False)
+                    dirty = True
                     accepted[name] = field
             context = {
                 name: accepted.get(name, {}).get("value")
@@ -541,7 +544,10 @@ def approve(root: Path, key: str, version: str, actor: str) -> dict[str, Any]:
                             "classification": state["classification"],
                             "decision": decision,
                         }
-                        catalog.save(db, state, "example", actor, payload)
+                        catalog.save(db, state, "example", actor, payload, sync=False)
+                        dirty = True
+            if dirty:
+                catalog.sync_projections(db, state, before_state)
             exported.append(
                 {
                     "id": state["id"],
