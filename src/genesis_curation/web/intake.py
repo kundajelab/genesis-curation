@@ -275,10 +275,42 @@ def import_accession(
                 )
             )
         ledger.append({"url": url, "status": "retrieved"})
+        states = {sid: catalog.get(registry, sid) for sid in ids}
+        sample_xmls: dict[str, str] = {}
+        unique_samples = list(
+            dict.fromkeys(
+                s
+                for st in states.values()
+                if re.fullmatch(
+                    r"(?:[SED]RS|SAM[END][A-Z]?)\d+",
+                    s := str(st["original"].get("sample_accession", "")),
+                )
+            )
+        )
+        for start in range(0, len(unique_samples), 80):
+            batch = unique_samples[start : start + 80]
+            if len(batch) < 2:
+                continue
+            batch_url = "https://www.ebi.ac.uk/ena/browser/api/xml/" + ",".join(batch)
+            try:
+                batch_raw = fetch(root, batch_url, cancellation)
+                batch_tree = ET.fromstring(batch_raw["text"])
+            except ValueError, OSError, ET.ParseError:
+                continue
+            for node in batch_tree.findall(".//SAMPLE"):
+                xml_str = ET.tostring(node, encoding="unicode")
+                keys = {
+                    node.attrib.get("accession", ""),
+                    node.findtext(".//IDENTIFIERS/PRIMARY_ID", ""),
+                    *(n.text or "" for n in node.findall(".//IDENTIFIERS/EXTERNAL_ID")),
+                }
+                for key in keys:
+                    if key:
+                        sample_xmls[key] = xml_str
         for sid in ids:
             if cancellation and cancellation.is_set():
                 raise ValueError("Import interrupted; retry reuses cached metadata")
-            state = catalog.get(registry, sid)
+            state = states[sid]
             attach(registry, sid, canonical(state["original"]), source["url"], "sample", actor)
             if "rna" in str(state["original"].get("library_strategy", "")).casefold():
                 experiment = str(state["original"].get("experiment_accession", ""))
@@ -314,7 +346,10 @@ def import_accession(
                 continue
             sample_url = "https://www.ebi.ac.uk/ena/browser/api/xml/" + sample
             try:
-                raw = fetch(root, sample_url, cancellation)
+                if sample in sample_xmls:
+                    raw = {"text": sample_xmls[sample], "url": sample_url}
+                else:
+                    raw = fetch(root, sample_url, cancellation)
                 attach(registry, sid, raw["text"], raw["url"], "sample", actor)
                 tree = ET.fromstring(raw["text"])
                 attributes = [
