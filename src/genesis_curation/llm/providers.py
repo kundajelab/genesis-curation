@@ -304,6 +304,16 @@ def normalize_probe(raw: str, kind: str | None) -> str:
     return raw
 
 
+def user_content(text: str, prefix: str | None = None) -> str | list[dict[str, Any]]:
+    """Format user message content, marking an optional shared prefix for prompt caching."""
+    if prefix is None:
+        return text
+    return [
+        {"type": "text", "text": prefix, "cache_control": {"type": "ephemeral"}},
+        {"type": "text", "text": text},
+    ]
+
+
 def invoke(
     directory: Path,
     config: dict[str, Any],
@@ -319,6 +329,7 @@ def invoke(
     cache: bool = False,
     probe_kind: str | None = None,
     instruction: str = "",
+    cached_prefix: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Persist every attempted invocation; failures retain sanitized responses, never secrets."""
     check({"schema_version": 1, "providers": [config]}, schema("providers-v1"))
@@ -335,18 +346,19 @@ def invoke(
     usage = {key: None for key in ("prompt_tokens", "completion_tokens", "total_tokens", "cost")}
     status = "FAILED"
     # The cache fingerprint includes source versions, model/config and all prompt/schema versions.
-    key = fingerprint(
-        {
-            "config": config,
-            "data": data,
-            "task": task,
-            "schema": specification,
-            "prompt": [PROMPT_VERSION, fingerprint(system)],
-            "sources": source_hashes,
-            "classification": classification,
-            "probe_kind": probe_kind,
-        }
-    )
+    key_body: dict[str, Any] = {
+        "config": config,
+        "data": data,
+        "task": task,
+        "schema": specification,
+        "prompt": [PROMPT_VERSION, fingerprint(system)],
+        "sources": source_hashes,
+        "classification": classification,
+        "probe_kind": probe_kind,
+    }
+    if cached_prefix is not None:
+        key_body["prefix_hash"] = fingerprint(cached_prefix)
+    key = fingerprint(key_body)
     cache_path = directory / "inference-cache" / (key + ".json")
     try:
         if (
@@ -372,12 +384,22 @@ def invoke(
             return cached
         if config["mode"] == "live":
             secret = credential(config["credential"])
+        sanitized_prefix = (
+            redact(canonical(cached_prefix), (secret,)) if cached_prefix is not None else None
+        )
         sanitized = redact(canonical(data), (secret,))
         if not config.get("context_window_tokens") and (
-            len(sanitized) + len(system) + len(canonical(specification)) > config["context_chars"]
+            len(sanitized_prefix or "")
+            + len(sanitized)
+            + len(system)
+            + len(canonical(specification))
+            > config["context_chars"]
         ):
             raise ValueError("Input exceeds configured context character budget")
-        messages = [{"role": "system", "content": system}, {"role": "user", "content": sanitized}]
+        messages: list[dict[str, Any]] = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user_content(sanitized, sanitized_prefix)},
+        ]
         payload: dict[str, Any] = {
             "model": config["model"],
             "messages": messages,

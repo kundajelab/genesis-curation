@@ -7,6 +7,16 @@ from typing import Any
 from ..contracts.records import canonical, loads
 
 
+def _flatten_content(content: object) -> object:
+    if isinstance(content, list):
+        return "\n".join(
+            block["text"]
+            for block in content
+            if isinstance(block, dict) and isinstance(block.get("text"), str)
+        )
+    return content
+
+
 def request(
     config: dict[str, Any], payload: dict[str, Any], secret: str
 ) -> tuple[str, dict[str, str], dict[str, Any]]:
@@ -15,6 +25,13 @@ def request(
     if secret:
         headers["Authorization"] = "Bearer " + secret
     if protocol == "openai-chat":
+        if any(isinstance(m.get("content"), list) for m in payload["messages"]):
+            payload = {
+                **payload,
+                "messages": [
+                    {**m, "content": _flatten_content(m["content"])} for m in payload["messages"]
+                ],
+            }
         return "/chat/completions", headers, payload
     if payload.get("stream") or payload.get("tools"):
         raise ValueError(
@@ -28,7 +45,7 @@ def request(
         body = {
             "model": payload["model"],
             "instructions": system,
-            "input": content,
+            "input": [{**m, "content": _flatten_content(m["content"])} for m in content],
             "max_output_tokens": payload["max_tokens"],
             "store": False,
         }
