@@ -244,13 +244,33 @@ def compile_table(
     }
 
 
+CACHED_KEYS = ("skills", "reviewed_examples", "feedback", "evidence_index_policy", "rules")
+
+
+def split_prompt(data: dict[str, Any]) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    """Separate stable curation guidance (cached across studies, batches and follow-ups)
+    from batch-specific table rows and evidence."""
+    prefix = {key: data[key] for key in CACHED_KEYS if key in data}
+    if not prefix:
+        return None, data
+    rest = {key: value for key, value in data.items() if key not in prefix}
+    return prefix, rest
+
+
 def payload(config: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
-    messages = [
+    prefix, rest = split_prompt(data)
+    messages: list[dict[str, Any]] = [
         {
             "role": "system",
             "content": providers.SYSTEM + ("\n" + data["rules"] if data.get("rules") else ""),
         },
-        {"role": "user", "content": redact(canonical(data))},
+        {
+            "role": "user",
+            "content": providers.user_content(
+                redact(canonical(rest)),
+                redact(canonical(prefix)) if prefix is not None else None,
+            ),
+        },
     ]
     value: dict[str, Any] = {
         "model": config["model"],
@@ -657,11 +677,12 @@ def step(
             total=len(ids),
             output_characters=0,
         )
+        prefix, batch_data = split_prompt(compiled["data"])
         invocation = providers.invoke(
             registry,
             actual,
             task="metadata",
-            data=compiled["data"],
+            data=batch_data,
             classification=classification,
             source_hashes=sorted(
                 {s["version"] for state in same[: len(selected)] for s in state["sources"]}
@@ -670,6 +691,7 @@ def step(
             mock=mock,
             cancellation=cancellation,
             instruction=compiled["data"]["rules"],
+            cached_prefix=prefix,
         )
         progress.report(phase="Validating suggestions")
         proposed, bad = validate_rows(compiled, invocation["data"]["response"])
