@@ -164,6 +164,8 @@ class Archive:
         self.sleep = sleep
         self.requests = 0
         self.lock = threading.Lock()
+        self._samples: dict[str, Sample] | None = None
+        self._samples_stat: tuple[int, int] | None = None
 
     def cache_path(self, url: str, form: dict[str, str] | None = None) -> Path:
         key = hashlib.sha256(json.dumps([url, form], sort_keys=True).encode()).hexdigest()
@@ -298,12 +300,18 @@ class Archive:
         """Sample titles and attributes, from `samples.jsonl` or ENA in batches of 80.
         Accessions ENA does not return are recorded as missing and not asked again."""
         store = self.cache / "samples.jsonl"
-        known: dict[str, Sample] = {}
-        if store.exists():
-            for line in store.read_text().splitlines():
-                if line.strip():
-                    sample = Sample.from_json(json.loads(line))
-                    known[sample.accession] = sample
+        stat = store.stat() if store.exists() else None
+        disk_sig = (stat.st_size, stat.st_mtime_ns) if stat is not None else None
+        if self._samples is None or self._samples_stat != disk_sig:
+            known: dict[str, Sample] = {}
+            if store.exists():
+                for line in store.read_text().splitlines():
+                    if line.strip():
+                        sample = Sample.from_json(json.loads(line))
+                        known[sample.accession] = sample
+            self._samples = known
+            self._samples_stat = disk_sig
+        known = self._samples
         wanted = sorted({a for a in accessions if a})
         todo = [a for a in wanted if a not in known]
         if todo:
@@ -317,6 +325,8 @@ class Archive:
                         sample = found.get(accession, Sample(accession, missing=True))
                         known[accession] = sample
                         handle.write(json.dumps(sample.to_json()) + "\n")
+            new_stat = store.stat()
+            self._samples_stat = (new_stat.st_size, new_stat.st_mtime_ns)
         return {a: known[a] for a in wanted}
 
     def sample_batch(self, batch: list[str]) -> dict[str, Sample]:
