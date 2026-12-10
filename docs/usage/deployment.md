@@ -60,7 +60,9 @@ request to it.
 
 The budget reserves a conservative estimate before each request, including retries. It is not
 a billing report, and prices must match your account. Your provider's account limit is the
-final spending control. Records imported as local-only are never sent to a model.
+final spending control. Prompt-cache writes are counted at 1.25 times the input price, and
+cache reads at the input price unless you set `--cache-read-price` to your account's
+discounted rate. Records imported as local-only are never sent to a model.
 
 `manage.sh doctor` checks the installation, and `manage.sh cli curation skills` lists the
 built-in skills. Neither makes a model request. After changing the provider configuration,

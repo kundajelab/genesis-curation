@@ -204,6 +204,10 @@
               "output_per_million": {
                 "type": "number",
                 "minimum": 0
+              },
+              "cache_read_per_million": {
+                "type": "number",
+                "minimum": 0
               }
             },
             "required": [

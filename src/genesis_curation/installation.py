@@ -59,6 +59,11 @@ def configure(parser: argparse.ArgumentParser) -> None:
     )
     provider.add_argument("--input-price", type=float)
     provider.add_argument("--output-price", type=float)
+    provider.add_argument(
+        "--cache-read-price",
+        type=float,
+        help="USD per million prompt-cache read tokens (default: the input price)",
+    )
     budget = commands.add_parser("budget", help="Set the model spending limit")
     budget.add_argument("--limit-usd", type=float, required=True)
 
@@ -229,6 +234,8 @@ def execute(args: argparse.Namespace) -> tuple[Any, int]:
             "input_per_million": args.input_price,
             "output_per_million": args.output_price,
         }
+        if args.cache_read_price is not None:
+            item["pricing"]["cache_read_per_million"] = args.cache_read_price
     value = load(config)
     value["providers"] = [p for p in value["providers"] if p["id"] != args.id] + [item]
     if args.default:
