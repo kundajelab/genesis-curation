@@ -13,7 +13,14 @@ from urllib.parse import parse_qs
 from helpers import rejects
 
 from genesis_curation.sheets import scatac, species
-from genesis_curation.sheets.archives import Archive, Sample, SraExperiment, SraRun, parse_sra
+from genesis_curation.sheets.archives import (
+    Archive,
+    Sample,
+    SraExperiment,
+    SraRun,
+    parse_sra,
+    parse_sra_run,
+)
 from genesis_curation.sheets.measure import instruments
 from genesis_curation.sheets.tables import load_runs_qc, load_sheet
 
@@ -106,6 +113,19 @@ def check_parse() -> None:
     assert not scatac.mixed_pool(AT, found["SRX33315188"])
     unloaded = found["SRX32782395"]
     assert unloaded.runs[0].spots == 0 and len(unloaded.runs[0].files) == 3
+    # File names are sorted, so runs-qc lists the same files whatever order SRA returns.
+    run = ET.fromstring(
+        '<RUN accession="SRR1"><SRAFiles>'
+        '<SRAFile supertype="Original" filename="x_R2_001.fastq.gz"/>'
+        '<SRAFile supertype="Original" filename="x_I1_001.fastq.gz"/>'
+        '<SRAFile supertype="Original" filename="x_R1_001.fastq.gz"/>'
+        "</SRAFiles></RUN>"
+    )
+    assert parse_sra_run(run).files == (
+        "x_I1_001.fastq.gz",
+        "x_R1_001.fastq.gz",
+        "x_R2_001.fastq.gz",
+    )
     rejects(lambda: parse_sra("<eSearchResult/>"), "not an sra experiment package set")
     print("PASS SRA efetch packages: runs, reads, BioSample, BAM and pooled samples")
 

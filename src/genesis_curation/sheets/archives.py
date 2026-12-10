@@ -415,7 +415,7 @@ def parse_sra_run(node: ET.Element) -> SraRun:
         spots=int(spots) if spots and spots.isdigit() else 0,
         reads=tuple(float(read.get("average") or 0) for read in reads),
         public=node.get("is_public", "true") == "true",
-        files=tuple(f.get("filename") or "" for f in original),
+        files=tuple(sorted(f.get("filename") or "" for f in original)),
         bam=any(
             (f.get("filename") or "").lower().endswith(".bam")
             or "bam" in (f.get("semantic_name") or "").lower()
