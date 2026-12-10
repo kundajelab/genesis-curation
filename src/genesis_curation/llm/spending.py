@@ -2,9 +2,11 @@
 
 Each request reserves its worst case (request bytes as input tokens, plus max_tokens) before
 it is sent. When the provider answers and reports token usage, the reservation is settled to
-that usage at configured prices, billing every input token (cached or not) at the full input
-price. Failed or interrupted requests keep their worst-case reservation, since they may still
-be billed. This is an estimated ceiling at configured prices, not an account billing balance.
+that usage at configured prices. Prompt-cache writes are billed at 1.25 times the input price
+(the five-minute cache), and cache reads at `cache_read_per_million` when configured, else at
+the full input price. Failed or interrupted requests keep their worst-case reservation, since
+they may still be billed. This is an estimated ceiling at configured prices, not an account
+billing balance.
 """
 
 from __future__ import annotations
@@ -18,25 +20,34 @@ from typing import Any
 
 from ..contracts.records import canonical, fingerprint, load, now
 
+CACHE_WRITE = 1.25
+
 
 def reported_cost(usage: dict[str, Any], prices: Mapping[str, float]) -> float | None:
-    """Cost of one response from its reported usage (Anthropic or OpenAI field names)."""
-    names = (
-        ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"),
-        ("prompt_tokens",),
-    )
+    """Cost of one response from its reported usage: Anthropic field names, where
+    `input_tokens` excludes cached tokens, or normalized ones, where `prompt_tokens`
+    includes them."""
+
+    def count(key: str) -> int | None:
+        value = usage.get(key)
+        return value if type(value) is int and value >= 0 else None
+
     outputs = ("output_tokens", "completion_tokens")
-    output = next((usage[k] for k in outputs if type(usage.get(k)) is int and usage[k] >= 0), None)
-    for group in names:
-        if type(usage.get(group[0])) is int and usage[group[0]] >= 0:
-            tokens = sum(usage[k] for k in group if type(usage.get(k)) is int and usage[k] >= 0)
-            break
-    else:
-        return None
+    output = next((n for k in outputs if (n := count(k)) is not None), None)
+    written = count("cache_creation_input_tokens") or 0
+    read = count("cache_read_input_tokens") or 0
+    if (uncached := count("input_tokens")) is None:
+        if (prompt := count("prompt_tokens")) is None:
+            return None
+        uncached = max(0, prompt - written - read)
     if output is None:
         return None
+    price = prices["input_per_million"]
     return (
-        tokens * prices["input_per_million"] + output * prices["output_per_million"]
+        uncached * price
+        + written * price * CACHE_WRITE
+        + read * prices.get("cache_read_per_million", price)
+        + output * prices["output_per_million"]
     ) / 1_000_000
 
 

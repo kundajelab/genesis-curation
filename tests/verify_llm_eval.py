@@ -8,6 +8,7 @@ import json
 import tempfile
 from collections.abc import Iterable
 from pathlib import Path
+from typing import Any
 from unittest import mock
 
 from verify_ai import configuration
@@ -401,11 +402,18 @@ def check_wire_usage() -> None:
             "cache_read_input_tokens": 1500,
             "output_tokens": 50,
         }
-    ) == {"prompt_tokens": 2000, "completion_tokens": 50, "total_tokens": 2050}
+    ) == {
+        "prompt_tokens": 2000,
+        "completion_tokens": 50,
+        "total_tokens": 2050,
+        "cache_creation_input_tokens": 400,
+        "cache_read_input_tokens": 1500,
+    }
     assert anthropic({"input_tokens": 0, "cache_read_input_tokens": 1200, "output_tokens": 30}) == {
         "prompt_tokens": 1200,
         "completion_tokens": 30,
         "total_tokens": 1230,
+        "cache_read_input_tokens": 1200,
     }
     assert anthropic({"input_tokens": 100, "output_tokens": 50}) == {
         "prompt_tokens": 100,
@@ -461,6 +469,31 @@ def check_settle(root: Path) -> None:
         )
         == 0.006
     )
+
+    # Cache writes cost 1.25x the input price; reads cost the input price unless configured.
+    def cost(usage: dict[str, Any], rates: dict[str, Any]) -> float:
+        value = spending.reported_cost(usage, rates)
+        assert value is not None
+        return value
+
+    cached = {
+        "input_tokens": 100,
+        "cache_creation_input_tokens": 400,
+        "cache_read_input_tokens": 1500,
+        "output_tokens": 50,
+    }
+    expected = (100 * 4 + 400 * 4 * 1.25 + 1500 * 4 + 50 * 20) / 1_000_000
+    assert abs(cost(cached, prices) - expected) < 1e-12
+    discounted = {**prices, "cache_read_per_million": 0.2}
+    expected = (100 * 4 + 400 * 4 * 1.25 + 1500 * 0.2 + 50 * 20) / 1_000_000
+    assert abs(cost(cached, discounted) - expected) < 1e-12
+    normalized = {
+        "prompt_tokens": 2000,
+        "completion_tokens": 50,
+        "cache_creation_input_tokens": 400,
+        "cache_read_input_tokens": 1500,
+    }
+    assert abs(cost(normalized, discounted) - expected) < 1e-12
     directory = root / "ledger" / "catalog"
     directory.mkdir(parents=True)
     policy = directory.parent / "spending.json"
@@ -477,7 +510,7 @@ def check_settle(root: Path) -> None:
     assert value["reservations"][0]["settled_usd"] == 0.008
     spending.settle(directory, config, payload, usage)  # already settled: no change
     assert json.loads(policy.read_text())["reserved_usd"] == value["reserved_usd"]
-    # Normalized Anthropic wire usage settles cached + uncached prompt tokens.
+    # Normalized Anthropic wire usage keeps the cache counts, so the write premium is billed.
     cached_payload = {
         "model": "m",
         "messages": [{"role": "user", "content": "x"}],
@@ -504,8 +537,8 @@ def check_settle(root: Path) -> None:
     )
     spending.settle(directory, config, cached_payload, normalized["usage"])
     value = json.loads(policy.read_text())
-    assert abs(value["reservations"][1]["settled_usd"] - 0.014) < 1e-9, value
-    assert abs(value["reserved_usd"] - 0.022) < 1e-9, value
+    assert abs(value["reservations"][1]["settled_usd"] - 0.0145) < 1e-9, value
+    assert abs(value["reserved_usd"] - 0.0225) < 1e-9, value
     # Equal cost (e.g. zero pricing) still records settled_usd.
     free_config = {**config, "pricing": {"input_per_million": 0, "output_per_million": 0}}
     free_payload = {
@@ -527,7 +560,7 @@ def check_settle(root: Path) -> None:
     )
     value = json.loads(policy.read_text())
     assert abs(value["reservations"][3]["settled_usd"] - 0.6) < 1e-9, value
-    assert abs(value["reserved_usd"] - 0.622) < 1e-9, value
+    assert abs(value["reserved_usd"] - 0.6225) < 1e-9, value
 
 
 def check_prompt_caching(root: Path) -> None:
