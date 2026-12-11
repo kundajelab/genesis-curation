@@ -8,7 +8,9 @@ replicates. The subset has the same columns as the sheet; rows keep their order.
 What counts as one sample:
 - rna-seq, atac-seq, tss-seq: a BioSample (runs-qc `sample`); every row of a chosen BioSample is
   kept, since runs of one BioSample are the same library or sequencing of it, not replicates.
-- scatac-reads, dap-seq: a sheet row (one library).
+- scatac-reads: a sheet row (one library).
+- dap-seq: an experiment (runs-qc `merge_group`: one TF in one study, replicates and re-sequenced
+  runs together), so a cap never splits an experiment; a row where the runs-qc has none.
 
 How the group of a sample is decided (runs-qc columns):
 - tissue: the tissue class (leaf, root, ...).
@@ -121,6 +123,8 @@ def pick(units: dict[str, list[dict[str, str]]], limit: int) -> list[str]:
 def unit_of(workflow: str, sample_id: str, qc: dict[str, str]) -> str:
     if workflow in ("rna-seq", "atac-seq", "tss-seq") and qc.get("sample"):
         return qc["sample"]
+    if workflow == "dap-seq" and qc.get("merge_group"):
+        return qc["merge_group"]
     return sample_id
 
 
