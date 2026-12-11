@@ -49,6 +49,7 @@ TAG = re.compile(r"^(p|pix|pixh)?(halo|halotag|gst|gfp|egfp|gus|sbp|mbp|pix)$|^\
 REPLICATE = re.compile(
     r"(?<![a-z])(?:rep(?:licate|eat)?|r|bio)[-_ ]?(\d+)(?![0-9])|[-_ ](\d)$", re.I
 )
+REPLICATE_WORDS = frozenset({"rep", "replicate", "repeat", "bio"})
 NOT_NAMES = re.compile(
     r"^(rep(licate|eat)?|r|bio|lib|v)\d*[a-z]?$|^\d+([a-z]{0,6})?$|^[a-z]$|"
     r"^(gs[em]|[sed]r[rxsp]|sam[nde]a?|prj[a-z]+)\d+$",
@@ -248,6 +249,21 @@ def replicate_group(study: str, label: str) -> str:
     replicate sequenced more than once (PRJNA550273's `GST-MSD1_75bp_rep1` and
     `GST-MSD1_100bp_rep1`). Every other run is a group of its own."""
     words = [w for w in re.split(r"[-_. ]+", SEQUENCING.sub(" ", label)) if w]
+    return f"{study}_{'_'.join(words)}" if words else study
+
+
+def merge_group(study: str, label: str) -> str:
+    """`<study>_<label>` with read lengths, lanes and replicate numbers removed: one experiment
+    (a TF in a study) whose runs are merged before peak calling, so PRJNA550273's six
+    `GST-MSD1_<75|100>bp_rep<1-3>` runs share `PRJNA550273_GST_MSD1`."""
+    words = [
+        w
+        for w in re.split(r"[-_.,;: ]+", SEQUENCING.sub(" ", label))
+        if w
+        and not REPLICATE.fullmatch(w)
+        and not (w.isdigit() and len(w) == 1)
+        and w.lower() not in REPLICATE_WORDS
+    ]
     return f"{study}_{'_'.join(words)}" if words else study
 
 

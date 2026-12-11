@@ -112,6 +112,13 @@ The sheet columns stay as they are; filter on the runs-qc to run a subset.
 sequenced more than once, such as PRJNA550273's 75 bp and 100 bp runs of each replicate; every
 other kept run is a group of its own. The sheet still has one row per run.
 
+**DAP-seq merge groups.** The runs-qc column `merge_group` names each kept treatment's
+experiment, one TF in one study: `<study>_<label>` with read lengths, lanes and replicate
+numbers removed, so PRJNA550273's six MSD1 runs (three replicates, each at 75 bp and 100 bp)
+share `PRJNA550273_GST_MSD1`. An experiment's runs that pass QC are to be merged, with the
+controls they use, before peaks are called once (`merge-groups` below). A number that is part
+of a name or a condition stays (`HSFA1b_37` is not `HSFA1b`).
+
 **Studies processed before.** `data/processed.yaml` lists the studies the Genesis team
 processed before this curation (the metadata sheet's ATAC, TSS and DAP-seq tabs, and the
 former repository DAP-seq sheets). Their runs follow the same rules and quality floors as
@@ -211,6 +218,22 @@ known only from a run title, is matched only within its study. DAP-seq has no ti
 treatment: the cap is per TF and genotype, and every control library is kept. When a group has
 more than three samples, the subset takes one per study in turn, deepest first. The rules are
 at the top of `lowrep.py`.
+
+### DAP-seq merge groups
+
+`merge-groups` writes a DAP-seq sheet with a seventh column, `merge_group`: the experiment for a
+treatment row, `-` for a control row, whose runs and controls are to be merged before calling
+peaks. With `--only-merged` it keeps only the experiments of more than one row and the controls
+they use, a small sheet for testing merged peak calling:
+
+```bash
+genesis sheets merge-groups --sheet dap-seq.tsv --runs-qc dap-seq.runs-qc.tsv \
+  --out dap-seq-replicated.tsv --only-merged
+```
+
+genesis-preprocessing reads the six sheet columns only, so the curated sheets keep them until
+its DAP-seq workflow accepts `merge_group`. The log counts experiments whose rows mix single-end
+and paired-end reads (`mixed_layout_experiments`), which cannot be merged as they are.
 
 ## Curated decisions
 

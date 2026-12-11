@@ -17,7 +17,7 @@ from typing import Any
 
 import yaml
 
-from . import adjudicate, atac, dap, lowrep, order, rna, scatac, species, tss
+from . import adjudicate, atac, dap, lowrep, merging, order, rna, scatac, species, tss
 from . import score as scoring
 from .archives import Archive
 from .measure import atac as atac_checks
@@ -340,6 +340,17 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     return {"sheet": str(args.out), **counts}, 0
 
 
+def run_merge_groups(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    columns = [*tsv_header(args.sheet), merging.COLUMN]
+    rows, counts = merging.with_groups(
+        read_tsv(args.sheet), read_tsv(args.runs_qc), only_merged=args.only_merged
+    )
+    lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in rows]
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text("\n".join(lines) + "\n")
+    return {"sheet": str(args.out), **counts}, 0
+
+
 def run_order(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     header = tsv_header(args.sheet)
     rows = read_tsv(args.sheet)
@@ -519,6 +530,20 @@ def configure(parser: argparse.ArgumentParser) -> None:
     low.add_argument("--out", type=Path, required=True, help="The subset sheet to write")
     low.add_argument("--limit", type=int, default=lowrep.LIMIT, help="Samples per group (3)")
     low.set_defaults(curation_handler=run_low_replicate)
+
+    merge = commands.add_parser(
+        "merge-groups",
+        help="A DAP-seq sheet with a merge_group column: the runs to merge before calling peaks",
+    )
+    merge.add_argument("--sheet", type=Path, required=True, help="The curated DAP-seq sheet (TSV)")
+    merge.add_argument("--runs-qc", type=Path, required=True, help="Its runs-qc table (TSV)")
+    merge.add_argument("--out", type=Path, required=True, help="The sheet to write")
+    merge.add_argument(
+        "--only-merged",
+        action="store_true",
+        help="Only experiments of more than one run, and the controls they use",
+    )
+    merge.set_defaults(curation_handler=run_merge_groups)
 
     reorder = commands.add_parser(
         "order", help="Rewrite a sheet in build order: reliable, good-quality samples first"
