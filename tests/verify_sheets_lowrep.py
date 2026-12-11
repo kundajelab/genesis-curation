@@ -135,7 +135,12 @@ def check_dap() -> None:
     kept, counts = lowrep.subset("dap-seq", sheet_of(rows), rows)
     names = [row["sample_id"] for row in kept]
     assert counts["groups"] == 1 and len(names) == 4 and "Control_TF_DNA" in names, names
-    print("PASS dap-seq: replicates of one TF capped, controls kept")
+    # With merge groups, an experiment is one sample: its four replicates stay together.
+    for row in rows[:4]:
+        row["merge_group"] = "D_HSFA6B"
+    kept, counts = lowrep.subset("dap-seq", sheet_of(rows), rows)
+    assert len(kept) == 5 and counts["samples"] == counts["kept_samples"] == 1, counts
+    print("PASS dap-seq: replicates of one TF capped, experiments kept whole, controls kept")
 
 
 def check_order() -> None:

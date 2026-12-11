@@ -210,8 +210,9 @@ genesis sheets low-replicate --workflow rna-seq --sheet rna-seq.tsv \
 ```
 
 The subset has the sheet's columns and rows in the same order. A sample is a BioSample for
-RNA-seq, bulk ATAC and TSS (all runs of a chosen BioSample stay) and a sheet row for scATAC and
-DAP-seq. Genotype means the specific line: reference samples are one group, and mutants or
+RNA-seq, bulk ATAC and TSS (all runs of a chosen BioSample stay), a sheet row for scATAC, and
+an experiment (`merge_group`) for DAP-seq, so a cap never splits an experiment's replicates.
+Genotype means the specific line: reference samples are one group, and mutants or
 other accessions are grouped by their genotype text. Untreated controls are one group, and
 treatments are grouped by their text. A tissue, genotype or treatment that is not stated, or
 known only from a run title, is matched only within its study. DAP-seq has no tissue or
