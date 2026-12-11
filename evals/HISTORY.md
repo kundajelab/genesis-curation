@@ -122,3 +122,6 @@ One row per scored candidate (`genesis sheets score --history evals/HISTORY.md`)
 | 2026-12-07 | Arabidopsis_thaliana | dap-seq | replicate_group column (2026-12-07) | 1.0 | 1.0 | 1.0 | 12/12 |
 | 2026-12-07 | Sorghum_bicolor | dap-seq | replicate_group column (2026-12-07) | 1.0 | 1.0 | 1.0 | 1/1 |
 | 2026-12-07 | Oryza_sativa | dap-seq | replicate_group column (2026-12-07) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-11 | Arabidopsis_thaliana | dap-seq | merge_group column (2026-12-11) | 1.0 | 1.0 | 1.0 | 12/12 |
+| 2026-12-11 | Sorghum_bicolor | dap-seq | merge_group column (2026-12-11) | 1.0 | 1.0 | 1.0 | 1/1 |
+| 2026-12-11 | Oryza_sativa | dap-seq | merge_group column (2026-12-11) | 1.0 | 1.0 | 1.0 | 0/0 |

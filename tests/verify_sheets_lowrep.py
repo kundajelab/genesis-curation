@@ -3,7 +3,7 @@ spread across studies, and DAP-seq controls; and the sheet row order (good sampl
 
 from __future__ import annotations
 
-from genesis_curation.sheets import lowrep, order
+from genesis_curation.sheets import lowrep, merging, order
 
 
 def qc(run: str, study: str, sample: str, **values: str) -> dict[str, str]:
@@ -156,11 +156,50 @@ def check_order() -> None:
     print("PASS order: ENA good, then weaker signal, then GSA downloads")
 
 
+def check_merge_groups() -> None:
+    # Two replicates of one TF share a group; a lone TF is its own; controls get '-' and stay
+    # only when a merged experiment uses them.
+    def row(sample: str, control: str, read2: str = "x") -> dict[str, str]:
+        return {
+            "sample_id": sample,
+            "read1_url": f"x/{sample}_1.fastq.gz",
+            "read2_url": read2,
+            "control_sample": control,
+        }
+
+    sheet = [
+        row("SRR1", "SRR9"),
+        row("SRR2", "SRR8"),
+        row("SRR3", "SRR8"),
+        row("SRR8", "-"),
+        row("SRR9", "-"),
+    ]
+    groups = {"SRR1": "P_MYC2", "SRR2": "P_MYC3", "SRR3": "P_MYC3", "SRR8": "", "SRR9": ""}
+    qc = [{"run": run, "in_sheet": "yes", "merge_group": group} for run, group in groups.items()]
+    rows, counts = merging.with_groups(sheet, qc)
+    assert [r["merge_group"] for r in rows] == ["P_MYC2", "P_MYC3", "P_MYC3", "-", "-"], rows
+    assert counts["experiments"] == 2 and counts["merged_experiments"] == 1, counts
+    rows, counts = merging.with_groups(sheet, qc, only_merged=True)
+    assert [r["sample_id"] for r in rows] == ["SRR2", "SRR3", "SRR8"], rows
+    assert counts["merged_rows"] == 2 and counts["mixed_layout_experiments"] == 0, counts
+    sheet[2]["read2_url"] = "-"
+    assert merging.with_groups(sheet, qc)[1]["mixed_layout_experiments"] == 1
+    qc[0]["merge_group"] = ""
+    try:
+        merging.with_groups(sheet, qc)
+    except ValueError as error:
+        assert "SRR1" in str(error), error
+    else:
+        raise AssertionError("a treatment without a merge_group must fail")
+    print("PASS merge-groups labels experiments and keeps the controls merged ones use")
+
+
 def main() -> None:
     check_order()
     check_groups()
     check_units()
     check_dap()
+    check_merge_groups()
 
 
 if __name__ == "__main__":

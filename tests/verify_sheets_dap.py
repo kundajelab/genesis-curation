@@ -34,6 +34,24 @@ def check_replicate_group() -> None:
     print("PASS replicate_group joins re-sequenced runs of one replicate only")
 
 
+def check_merge_group() -> None:
+    # One TF in one study, whatever the replicate or read length (PRJNA550273, PRJNA856673).
+    group = pairing.merge_group
+    msd1 = {group("PRJ1", f"GST-MSD1_{n}bp_rep{r}") for n in (75, 100) for r in (1, 2, 3)}
+    assert msd1 == {"PRJ1_GST_MSD1"}, msd1
+    assert group("PRJ1", "ADABI5-1_R1") == group("PRJ1", "ADABI5-2_R1") == "PRJ1_ADABI5"
+    assert group("PRJ1", "MYB67 replicate 2") == group("PRJ1", "MYB67 replicate 1") == "PRJ1_MYB67"
+    assert group("PRJ1", "NAC103-Halo, DAP, rep1") == "PRJ1_NAC103_Halo_DAP"
+    assert group("PRJ1", "WRKY1 DAP-2") == group("PRJ1", "WRKY1 DAP-1") == "PRJ1_WRKY1_DAP"
+    # A TF's number, a condition, a tissue, another study or a line name are kept apart.
+    assert group("PRJ1", "MYC2_rep1") != group("PRJ1", "MYC3_rep1")
+    assert group("PRJ1", "HSFA1b") != group("PRJ1", "HSFA1b_37")
+    assert group("PRJ1", "PLT3_DAP_IM_rep2") != group("PRJ1", "PLT3_DAP_SAM_rep2")
+    assert group("PRJ1", "SbBES1 rep1") != group("PRJ2", "SbBES1 rep1")
+    assert group("PRJ1", "1301_WOX11_2") == "PRJ1_1301_WOX11"
+    print("PASS merge_group joins an experiment's replicates and re-sequenced runs")
+
+
 def check_wording() -> None:
     for text in ("HY5 DAP-seq", "WRKY1 DAP-1", "DAPseq_GUS", "LFY ampDAP-seq", "seq-DAP-seq"):
         assert dap.names_dap(text), text
@@ -363,6 +381,7 @@ def check_external_controls() -> None:
 
 def main() -> None:
     check_replicate_group()
+    check_merge_group()
     check_wording()
     check_controls()
     check_pairing()

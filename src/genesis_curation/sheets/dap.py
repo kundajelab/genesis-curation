@@ -505,6 +505,11 @@ def runs_qc(candidates: Iterable[Candidate], reference: str) -> list[dict[str, s
                     if unit and not item.reason
                     else ""
                 ),
+                "merge_group": (
+                    pairing.merge_group(run["study_accession"], unit.label)
+                    if unit and unit.role == "treatment" and not item.reason
+                    else ""
+                ),
                 "genotype_class": genotype_class(item.genotype, reference),
                 "genotype": item.genotype,
                 "read_count": run.get("read_count", ""),
