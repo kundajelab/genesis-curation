@@ -52,6 +52,16 @@ def check_merge_group() -> None:
     print("PASS merge_group joins an experiment's replicates and re-sequenced runs")
 
 
+def check_maize_controls() -> None:
+    # Maize controls (2026-12-11): a tag on a plasmid backbone or on a named inbred's DNA,
+    # and "CK" (check) as a whole label; a protein named CK2 or a CKX gene is not one.
+    for label in ("pUC57-Halo, repeat 3", "GST-B73", "GST-Mo17", "CK-1", "CK", "pIX-HALO"):
+        assert pairing.is_control(label), label
+    for label in ("CK2", "ZmCKX1", "BZIP10", "GI2-1", "GST-MSD1_75bp_rep1", "s2023-B73"):
+        assert not pairing.is_control(label), label
+    print("PASS controls: tags on backbones or inbred DNA, and CK; proteins are not")
+
+
 def check_wording() -> None:
     for text in ("HY5 DAP-seq", "WRKY1 DAP-1", "DAPseq_GUS", "LFY ampDAP-seq", "seq-DAP-seq"):
         assert dap.names_dap(text), text
@@ -382,6 +392,7 @@ def check_external_controls() -> None:
 def main() -> None:
     check_replicate_group()
     check_merge_group()
+    check_maize_controls()
     check_wording()
     check_controls()
     check_pairing()

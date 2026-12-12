@@ -42,7 +42,9 @@ CONTROL_WORDS = re.compile(
     r"input|empty[-_ ]?vector|(?<![a-z])vec(tor)?(?![a-z])|(?<![a-z])beads?(?![a-z])|"
     r"bead[-_ ]?only|(?<![a-z])mock(?![a-z])|no[-_ ]?(bait|protein|tf)(?![a-z])|"
     r"(?<![a-z])empty(?![a-z])|(?<![a-z])igg(?![a-z])|"
-    r"control|(?<![a-z])ctrl(?![a-z])|negative",
+    r"control|(?<![a-z])ctrl(?![a-z])|negative|"
+    # "CK" (check), the usual control name in many submissions, as a whole label: CK-1.
+    r"^ck(?:[-_ ]\d+)?$",
     re.I,
 )
 TAG = re.compile(r"^(p|pix|pixh)?(halo|halotag|gst|gfp|egfp|gus|sbp|mbp|pix)$|^\d*x?flag$", re.I)
@@ -52,14 +54,17 @@ REPLICATE = re.compile(
 REPLICATE_WORDS = frozenset({"rep", "replicate", "repeat", "bio"})
 NOT_NAMES = re.compile(
     r"^(rep(licate|eat)?|r|bio|lib|v)\d*[a-z]?$|^\d+([a-z]{0,6})?$|^[a-z]$|"
-    r"^(gs[em]|[sed]r[rxsp]|sam[nde]a?|prj[a-z]+)\d+$",
+    r"^(gs[em]|[sed]r[rxsp]|sam[nde]a?|prj[a-z]+)\d+$|"
+    # Plasmid backbones (pUC57-Halo, pET28a-GST), not proteins.
+    r"^(puc|pet|pgex|pmal|pcold)\d*[a-z]?$",
     re.I,
 )
 # Words that say nothing about which protein was used (or which control matches).
 GENERIC = frozenset(
     """dap seq dapseq ampdap ampdapseq daps sample samples library lib libraries of for and the
     with to in on at ath atha sb sbi arabidopsis thaliana sorghum bicolor col col0 columbia
-    btx623 rtx430 dna gdna genomic only tag tagged protein replicate repeat rep sequencing
+    btx623 rtx430 b73 mo17 zea mays maize dna gdna genomic only tag tagged protein replicate
+    repeat rep sequencing
     illumina tnt amp colamp halo plant plants seedling seedlings root roots leaf leaves shoot
     shoots flower flowers inflorescence meristem meristems sam im ivt invitro vitro method
     data reads raw purification affinity from""".split()

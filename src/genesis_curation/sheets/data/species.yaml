@@ -54,3 +54,17 @@ Oryza_sativa:
     annotation: Oryza_sativa.IRGSP-1.0.63.gff3.gz
     genes: Oryza_sativa.IRGSP-1.0.63.genes.bed
     organelle_contigs: Pt,Mt
+Zea_mays:
+  scientific_name: Zea mays
+  taxon: 4577
+  more_taxa: [381124]
+  reference_genotype: B73
+  reference_pattern: '(?<![a-z0-9])b[-_ ]?73(?![0-9])'
+  title_marker: '(?<![a-z])b[-_ ]?73(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])zm[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])', '(?<![a-z])mu\d{6,7}(?![0-9])', '(?<![a-z])bm\d(?![0-9])']
+  references:
+    fasta: Zea_mays.Zm-B73-REFERENCE-NAM-5.0_PtMt.fa.gz
+    annotation: Zea_mays.Zm-B73-REFERENCE-NAM-5.0.63_PtMt.gff3.gz
+    genes: Zea_mays.Zm-B73-REFERENCE-NAM-5.0.63_PtMt.genes.bed
+    organelle_contigs: Pt,Mt

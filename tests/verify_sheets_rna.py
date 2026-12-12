@@ -29,6 +29,7 @@ from genesis_curation.sheets.tables import load_runs_qc, load_sheet
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "sheets-rna"
 AT = species.load("Arabidopsis_thaliana")
 SB = species.load("Sorghum_bicolor")
+ZM = species.load("Zea_mays")
 
 
 def run(**values: str) -> dict[str, str]:
@@ -78,6 +79,16 @@ def check_classes() -> None:
     assert genotype(SB, "Tx430") == "other accession / cultivar"  # same shape, a cultivar
     assert genotype(SB, "BTx623") == "reference (BTx623)"
     assert genotype(SB, "BTx623 bmr6") == "mutant / transgenic"
+    # Maize: B73 is the reference; other inbreds, hybrids with B73 and Zm transgenes are not.
+    assert ZM.tax_query == "(tax_eq(4577) OR tax_eq(381124))", ZM.tax_query
+    assert genotype(ZM, "B73") == "reference (B73)"
+    assert genotype(ZM, "B-73") == "reference (B73)"
+    assert genotype(ZM, "Mo17") == "other accession / cultivar"
+    assert genotype(ZM, "PH207") == "other accession / cultivar"
+    assert genotype(ZM, "B73 x Mo17") == "other accession / cultivar"
+    assert genotype(ZM, "B73 ZmMADS69 overexpression") == "mutant / transgenic"
+    assert genotype(ZM, "B73 mu1033562") == "mutant / transgenic"
+    assert genotype(ZM, "B73 bm3") == "mutant / transgenic"
     assert classify.MUTANT.search("Nipponbare | 35S:OsNTF2-7")
     assert classify.MUTANT.search("Osslr1-1") and classify.MUTANT.search("Oself3-1 -/-")
     assert classify.MUTANT.search("35S:His6-FLAG:OsRPL18-2")
@@ -520,6 +531,21 @@ def check_archive_retries() -> None:
         with mock.patch.object(Path, "read_text", side_effect=AssertionError("re-read disk")):
             assert arch.samples(["SAMN1", "SAMN2", "SAMN3"]) == found
     print("PASS a sample ENA does not know is recorded missing without failing its batch")
+
+    def flaky_batches(url: str, data: bytes | None) -> str:
+        names = url.rsplit("/", 1)[-1].split(",")
+        if len(names) > 2 or "SAMN9" in names:
+            raise HTTPError(url, 500, "server error", Message(), None)
+        samples = "".join(f'<SAMPLE accession="{n}"><TITLE>t</TITLE></SAMPLE>' for n in names)
+        return f"<SAMPLE_SET>{samples}</SAMPLE_SET>"
+
+    with tempfile.TemporaryDirectory() as tmp:
+        arch = Archive(Path(tmp), fetcher=flaky_batches, sleep=lambda _: None)
+        found = arch.samples(["SAMN1", "SAMN2", "SAMN3", "SAMN4"])
+        assert all(not found[n].missing for n in ("SAMN1", "SAMN2", "SAMN3", "SAMN4")), found
+        # One sample that still fails is an error, not a missing sample.
+        rejects(lambda: arch.samples(["SAMN9"]), "after retries")
+    print("PASS a batch ENA keeps failing with a server error is split; one sample is an error")
 
 
 def check_build() -> None:
