@@ -36,8 +36,10 @@ Prefix the commands below with `uv run`, or activate `.venv` first.
 `--species` takes the folder name used in genesis-preprocessing sheets. Species settings live in
 [`src/genesis_curation/sheets/data/species.yaml`](../../src/genesis_curation/sheets/data/species.yaml):
 taxon, reference genotype, how titles name it, and the reference file names written to the
-sheet. `Arabidopsis_thaliana`, `Sorghum_bicolor` and `Oryza_sativa` (Nipponbare, Ensembl Plants
-IRGSP-1.0 references) are defined today; rice has no gold sheets yet. Adding a species means
+sheet. `Arabidopsis_thaliana`, `Sorghum_bicolor`, `Oryza_sativa` (Nipponbare, Ensembl Plants
+IRGSP-1.0 references) and `Zea_mays` (B73, Ensembl Plants Zm-B73-REFERENCE-NAM-5.0 with the
+RefSeq chloroplast and mitochondrion; its 91 organelle-derived scaffolds removed, as for
+Sorghum) are defined today; maize has no gold sheets yet. Adding a species means
 adding an entry there and putting its references in the shared references folder that
 genesis-preprocessing runs with. `more_taxa` adds NCBI taxa searched as the same species, such
 as rice's japonica group, where many Nipponbare runs are filed.

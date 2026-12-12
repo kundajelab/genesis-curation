@@ -155,3 +155,13 @@ studies:
     species: Sorghum_bicolor
     genotype: unknown
     note: genotype not stated
+  # Maize (2026-12-11).
+  PRJNA171684:
+    exclude: maize RNA-seq expression atlas (DAP is days after pollination), not DAP-seq
+  PRJNA930042:
+    name: maize TFs on demethylated (deM) and methylated (Met) F1 gDNA
+    controls: '_Halo_|_gDNA_library_'
+  PRJNA660361:
+    name: one TF on B73 and Mo17 gDNA, each with its own GST control
+    pairs:
+      - {match: '-(B73|Mo17)$', control: 'GST-\1'}
