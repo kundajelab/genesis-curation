@@ -31,6 +31,7 @@ from ..web.mining_sources import ENA as PORTAL
 
 BROWSER_XML = "https://www.ebi.ac.uk/ena/browser/api/xml/"
 SAMPLE_BATCH = 80
+SERVER_ERROR = re.compile(r"HTTP Error 5\d\d")
 RUN_BATCH = 300
 # GSA (China National Center for Bioinformation) keeps each run on one of several download
 # servers; a run folder lists its FASTQ files with their sizes.
@@ -332,11 +333,19 @@ class Archive:
     def sample_batch(self, batch: list[str]) -> dict[str, Sample]:
         """ENA answers 404 for a whole batch when one of its samples is unknown (BioSamples
         not yet mirrored from NCBI), so a failed batch is split until the unknown ones are
-        found; those come back absent and are recorded as missing."""
+        found; those come back absent and are recorded as missing. When ENA is slow, its server
+        times out on a whole batch (HTTP 500 after about two minutes) while its halves are
+        served (maize samples, 2026-12-11), so a batch that still fails with a server error after
+        two tries is split too; a single sample that does is an error, so an ENA outage still
+        stops the build."""
         try:
-            xml = self.request(BROWSER_XML + ",".join(batch), keep=False)
+            # A batch is split after two tries: a timed-out batch costs about two minutes a try.
+            attempts = min(2, self.attempts) if len(batch) > 1 else None
+            xml = self.request(BROWSER_XML + ",".join(batch), keep=False, attempts=attempts)
         except ValueError as error:
-            if "HTTP 404" not in str(error):
+            unknown = "HTTP 404" in str(error)
+            server = "after retries" in str(error) and SERVER_ERROR.search(str(error))
+            if not unknown and not (server and len(batch) > 1):
                 raise
             if len(batch) == 1:
                 return {}
