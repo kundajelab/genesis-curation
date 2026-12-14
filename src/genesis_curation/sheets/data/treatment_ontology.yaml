@@ -109,18 +109,19 @@ terms:
     peco: PECO:0007290
     category: abiotic
     patterns:
-      - '\bspaceflight\b'
+      - '\bspace[- ]?flight\b'
       - '\bmicrogravity\b'
       - '\bhypergravity\b'
       - '\bclinostat\b'
+      - '\bclinorotat\w*\b'
       - '\binternational space station\b'
-      - '\biss\b'
+      - '(?<!-)\biss\b(?!\s*(?:-\d|environment(?:al)?\s+(?:simulator|conditions?)))'
 
   - id: uv_radiation
     peco: PECO:0007075
     category: abiotic
     patterns:
-      - '\buv[-_ ]?[abc]?\b'
+      - '\buv(?!\s*[-_ ]?steriliz)[-_ ]?[abc]?\b'
       - '\b(?:low|high)[-_ ]?uv\b'
       - '\bultraviolet\b'
 
@@ -163,6 +164,7 @@ terms:
       - '\bcontinuous[- ]?dark\w*\b'
       - '\betiolat\w*\b'
       - '\bde[- ]?etiolat\w*\b'
+      - '\bblack[- ]?out\s+cloth\b'
       - '^\s*dark(?:ness)?\s*$'
 
   - id: light_quality

@@ -150,6 +150,23 @@ def check_classes() -> None:
     assert genotype(SB, "Tx623*SV") == "other accession / cultivar"
     bare = Sample("S", attributes={"cultivar": "BTx623", "genotype": "MT"})
     assert classify.classify_sample(SB, bare, run()).genotype == "mutant / transgenic"
+    # ArrayExpress `stimulus` attribute and title-level Ground Control are recognized.
+    stim_ctrl = Sample(
+        "S",
+        title="ctl-15-1",
+        description="UV-sterilized hardware; 2D clinorotation or darkness control",
+        attributes={"stimulus": "control"},
+    )
+    sc = classify.classify_sample(AT, stim_ctrl, run())
+    assert (sc.treatment, sc.treatment_canonical) == ("control / untreated", "control"), sc
+    stim_mg = Sample("S", title="mg-15-1", attributes={"stimulus": "microgravity"})
+    sc_mg = classify.classify_sample(AT, stim_mg, run())
+    assert sc_mg.treatment_canonical == "microgravity_spaceflight", sc_mg
+    gc = Sample("S", title="Ground Control, 4 days old, Col-0 Rep1")
+    sc_gc = classify.classify_sample(
+        AT, gc, run(study_title="Plant development on ISS differs from ground")
+    )
+    assert (sc_gc.treatment, sc_gc.treatment_canonical) == ("control / untreated", "control"), sc_gc
     print("PASS genotype, treatment and tissue classes")
 
 

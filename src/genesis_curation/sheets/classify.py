@@ -307,6 +307,7 @@ def classify_sample(
 
     treatment_text = joined(
         a.get("treatment"),
+        a.get("stimulus"),
         a.get("stress"),
         a.get("condition"),
         a.get("growth protocol"),
@@ -372,7 +373,7 @@ def classify_sample(
         fallback_text=descriptive,
         study_text=run.get("study_title", ""),
     )
-    if canon.is_control and not curated and treatment in ("treated", "other condition"):
+    if canon.is_control and not curated:
         treatment = "control / untreated"
     elif treatment == "treated" and not treatment_text and canon.canonical:
         treatment_text = treatment_ontology.describe(canon)

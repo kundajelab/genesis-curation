@@ -60,9 +60,10 @@ PLANT_AGE = re.compile(
 )
 # Routine growth or explicit baseline/solvent control labels that should canonicalize to control.
 CONTROL_LABEL = re.compile(
-    r"^\s*(?:control|ctrl|con|ck|mock|untreated|non[- ]?treated|un[- ]?treated|unstressed|"
+    r"^\s*(?:control|ctrl|ctl|con|ck|mock|untreated|non[- ]?treated|un[- ]?treated|unstressed|"
     r"uninfected|non[- ]?infected|un[- ]?inoculated|uninoculated|not inoculated|"
-    r"unwounded|non[- ]?wounded|non[- ]?saline|well[- ]?watered|ww|ground|ground control|"
+    r"unwounded|non[- ]?wounded|non[- ]?saline|well[- ]?watered|ww|"
+    r"ground|ground[- ]?control|earth[- ]?control|1\s*g[- ]?control|"
     r"normal|standard|ambient|baseline|none|no|no treatment|n/?a|t0|dmso|ethanol|etoh|"
     r"pbs|buffer|water|h2o|ddh2o|air|ld|ld conditions|sd|white light|replete media|"
     r"plusmg|pgr[- ]?free|pi[- ]?sufficien\w*|"
@@ -75,9 +76,10 @@ CONTROL_LABEL = re.compile(
 CONTROL_WORD = re.compile(
     r"\b(?:control|ctrl|mock|untreated|non[- ]?treated|unstressed|uninfected|"
     r"non[- ]?infected|uninoculated|not inoculated|unwounded|non[- ]?wounded|"
-    r"non[- ]?saline|well[- ]?watered|ground control|pgr[- ]?free|pi[- ]?sufficien\w*|"
-    r"plusmg|solvent only|vehicle only|buffer only|water only|no treatment|"
-    r"treated with (?:h2o|water|ddh2o))\b",
+    r"non[- ]?saline|well[- ]?watered|ground[- ]?control|earth[- ]?control|1\s*g[- ]?control|"
+    r"iss\s+environment\s+simulator|isses|kennedy\s+space\s+center|"
+    r"pgr[- ]?free|pi[- ]?sufficien\w*|plusmg|solvent only|vehicle only|buffer only|"
+    r"water only|no treatment|treated with (?:h2o|water|ddh2o))\b",
     re.I,
 )
 # Tokens carrying no stimulus identity on their own (timepoint-only or generic status words).

@@ -251,6 +251,46 @@ def check_canonical_treatments() -> None:
     )
     assert treatment_ontology.canonicalize("other condition", "low_uv").canonical == "uv_radiation"
 
+    # Spaceflight ground controls (KSC ISSES chamber, ecotype ISS-20, UV-sterilized hardware)
+    # must not be misclassified as microgravity_spaceflight or uv_radiation.
+    assert treatment_ontology.canonicalize(
+        "other condition",
+        "Col-0 grown for 11 days at Kennedy Space Center (KSC) within the "
+        "ISS Environment Simulator (ISSES) Chamber imitating ISS environmental conditions",
+    ).is_control
+    assert (
+        treatment_ontology.canonicalize(
+            "other condition",
+            "Ws germinated when Black-Out cloth was removed for 4 hours, then re-wrapped in "
+            "Black-Out cloth at Kennedy Space Center (KSC) within the ISS Environment Simulator",
+        ).canonical
+        == "darkness"
+    )
+    assert (
+        treatment_ontology.canonicalize(
+            "treated",
+            "Col-0 grown for 11 days on the ISS in ambient light",
+        ).canonical
+        == "microgravity_spaceflight"
+    )
+    assert (
+        treatment_ontology.canonicalize(
+            "other condition",
+            "Ws wrapped in Black-Out cloth for 11-day growth period on the ISS",
+        ).canonical
+        == "darkness+microgravity_spaceflight"
+    )
+    assert (
+        treatment_ontology.canonicalize("not stated", "", fallback_text="ISS-20 (9929)").canonical
+        == ""
+    )
+    assert (
+        treatment_ontology.canonicalize(
+            "treated", "2D clinorotation on UV-sterilized hardware"
+        ).canonical
+        == "microgravity_spaceflight"
+    )
+
     # Plant age ("14-day-old") is ignored as a treatment timepoint.
     age_salt = treatment_ontology.canonicalize("treated", "14-day-old seedlings, 150mM NaCl 6h")
     assert age_salt == treatment_ontology.CanonicalTreatment("salt", "150 mM", "6 h"), age_salt
