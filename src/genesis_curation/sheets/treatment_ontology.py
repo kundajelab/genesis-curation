@@ -40,7 +40,17 @@ PHOTOPERIOD_CLAUSE = re.compile(
     r"|\b(?:full\s+day\s+time\s+course|long[- ]?day|short[- ]?day)\b",
     re.I,
 )
-AMBIENT_TEMP_ONLY = re.compile(r"^\s*(?:19|2[0-4])(?:\.\d+)?\s*°?\s*c\s*$", re.I)
+AMBIENT_TEMP_ONLY = re.compile(r"^\s*(?:19|2[0-4])(?:\.\d+)?\s*(?:°|degrees?\s*)?c\s*$", re.I)
+# Routine MS-agar / plate-growth medium clauses (0.5 MS / 0.8% agar / 1% sucrose) that should
+# not trigger `carbon_sugar` on standard plate-grown seedlings.
+ROUTINE_MEDIUM_CLAUSE = re.compile(
+    r"\b(?:(?:0\.5|1/2|half[- ]?|1x)\s*)?ms\b[^|;\n]{0,60}\b(?:sucrose|agar)\b"
+    r"|\b\d+(?:\.\d+)?\s*%\s*(?:\([wv]/[wv]\)\s*)?(?:agar|phytoagar|gelrite)\s*"
+    r"(?:and|/|,)\s*\d+(?:\.\d+)?\s*%\s*(?:\([wv]/[wv]\)\s*)?sucrose\b"
+    r"|\b\d+(?:\.\d+)?\s*%\s*(?:\([wv]/[wv]\)\s*)?sucrose\b(?=\s*(?:and|/|,)\s*"
+    r"(?:\d+(?:\.\d+)?\s*%\s*(?:agar|dmso)|(?:ms|agar|liquid)))",
+    re.I,
+)
 # Plant developmental age clauses stripped before extracting treatment durations/timepoints.
 PLANT_AGE = re.compile(
     r"\b\d+(?:\.\d+)?\s*[- ]?(?:day|week|month|d|wk|w)s?[- ]?old\b"
@@ -50,17 +60,24 @@ PLANT_AGE = re.compile(
 )
 # Routine growth or explicit baseline/solvent control labels that should canonicalize to control.
 CONTROL_LABEL = re.compile(
-    r"^\s*(?:control|ctrl|ck|mock|untreated|non[- ]?treated|un[- ]?treated|unstressed|"
-    r"uninfected|non[- ]?infected|un[- ]?inoculated|uninoculated|well[- ]?watered|ww|"
-    r"normal|standard|ambient|baseline|none|no|no treatment|n/?a|dmso|ethanol|etoh|"
-    r"pbs|buffer|water|h2o|ddh2o|ld|ld conditions|sd|white light|replete media|"
+    r"^\s*(?:control|ctrl|con|ck|mock|untreated|non[- ]?treated|un[- ]?treated|unstressed|"
+    r"uninfected|non[- ]?infected|un[- ]?inoculated|uninoculated|not inoculated|"
+    r"unwounded|non[- ]?wounded|non[- ]?saline|well[- ]?watered|ww|ground|ground control|"
+    r"normal|standard|ambient|baseline|none|no|no treatment|n/?a|t0|dmso|ethanol|etoh|"
+    r"pbs|buffer|water|h2o|ddh2o|air|ld|ld conditions|sd|white light|replete media|"
+    r"plusmg|pgr[- ]?free|pi[- ]?sufficien\w*|"
+    r"(?:(?:0\.5x?|1/2x?|half[- ]?|1x)\s*)?ms(?:\s+(?:medium|media|agar|plates?))?|"
+    r"wild[- ]?type|biological\s+replicate\s*\d+|"
+    r"(?:seedlings?|plants?|leaves?)\s+treated\s+with\s+(?:h2o|water|ddh2o)|"
     r"watered daily[^;]*)\s*(?:\([^)]*\))?\s*$",
     re.I,
 )
 CONTROL_WORD = re.compile(
     r"\b(?:control|ctrl|mock|untreated|non[- ]?treated|unstressed|uninfected|"
-    r"non[- ]?infected|uninoculated|well[- ]?watered|solvent only|vehicle only|"
-    r"buffer only|water only|no treatment)\b",
+    r"non[- ]?infected|uninoculated|not inoculated|unwounded|non[- ]?wounded|"
+    r"non[- ]?saline|well[- ]?watered|ground control|pgr[- ]?free|pi[- ]?sufficien\w*|"
+    r"plusmg|solvent only|vehicle only|buffer only|water only|no treatment|"
+    r"treated with (?:h2o|water|ddh2o))\b",
     re.I,
 )
 # Tokens carrying no stimulus identity on their own (timepoint-only or generic status words).
@@ -115,6 +132,13 @@ ZT_RE = re.compile(r"\bzt\s*(\d+(?:\.\d+)?)\b", re.I)
 # Units / prefixes for SI normalization.
 _MOLAR_TO_NM = {"p": 1e-3, "n": 1.0, "u": 1e3, "µ": 1e3, "μ": 1e3, "m": 1e6, "": 1e9}
 _TEMP_STIMULI = {"heat", "cold"}
+_DEFICIENCY_STIMULI = {
+    "nitrogen_deficiency",
+    "phosphate_deficiency",
+    "iron_deficiency",
+    "potassium_deficiency",
+    "sulfur_deficiency",
+}
 
 
 @dataclass(frozen=True)
@@ -214,7 +238,7 @@ def normalize_dose(text: str, *, include_ambient_temp: bool = False) -> tuple[st
     """Extract canonical SI dose string and whether an explicit zero dose (control) appeared."""
     if not text:
         return "", False
-    cleaned = strip_photoperiod(text)
+    cleaned = ROUTINE_MEDIUM_CLAUSE.sub(" ", strip_photoperiod(text))
     doses: list[str] = []
     zero = False
 
@@ -336,7 +360,7 @@ def normalize_timepoint(text: str) -> tuple[str, bool]:
 
 @lru_cache(maxsize=16384)
 def _match_terms_cached(text: str) -> tuple[str, ...]:
-    cleaned = strip_photoperiod(text)
+    cleaned = ROUTINE_MEDIUM_CLAUSE.sub(" ", strip_photoperiod(text))
     found: set[str] = set()
     for rule in load_rules():
         sub_hits = [f"{rule.id}:{sub_id}" for sub_id, pat in rule.subterms if pat.search(cleaned)]
@@ -344,6 +368,11 @@ def _match_terms_cached(text: str) -> tuple[str, ...]:
             found.update(sub_hits)
         elif rule.pattern.search(cleaned):
             found.add(rule.id)
+    # Explicit deficiency beats bare reagent supply (e.g. "0 mM KNO3" -> nitrogen_deficiency).
+    if "nitrogen_deficiency" in found:
+        found.discard("nitrogen_supply")
+    if "phosphate_deficiency" in found:
+        found.discard("phosphate_supply")
     return tuple(sorted(found))
 
 
@@ -415,16 +444,29 @@ def canonicalize(
 
     # Check primary text for ontology terms.
     terms = match_terms(primary)
-    # Check primary text for explicit control wording when no stimulus matched
-    # (e.g., "title: stress | control", "uninfected (lni)", "mock inoculated").
-    if not terms and primary and CONTROL_WORD.search(primary):
-        return CanonicalTreatment("control", "", "", is_control=True)
+    # Explicit control wording in primary text overrides fallback/study stimulus matching
+    # (e.g. "Unwounded" in a wounding study, "Ground" in an ISS study, "not inoculated").
+    if primary and CONTROL_WORD.search(primary) and not (set(terms) & _DEFICIENCY_STIMULI):
+        if not terms or re.search(
+            r"\b(?:unwounded|non[- ]?wounded|non[- ]?saline|not inoculated|uninoculated|"
+            r"uninfected|non[- ]?infected|pgr[- ]?free|pi[- ]?sufficien\w*|ground control|"
+            r"plusmg)\b",
+            primary,
+            re.I,
+        ):
+            return CanonicalTreatment("control", "", "", is_control=True)
 
     # Extract dose from primary text (deferring ambient temperature unless heat/cold matched).
     dose, zero_dose = normalize_dose(primary, include_ambient_temp=bool(set(terms) & _TEMP_STIMULI))
 
-    # Explicit 0 mM / 0 uM / 0 hpi without another active dose or timepoint -> control baseline.
-    if (zero_dose or zero_time) and not dose and not timepoint:
+    # Explicit 0 mM / 0 uM / 0 hpi without another active dose/timepoint (and not a zero-nutrient
+    # deficiency like "0 mM KNO3" or "0 mM Pi") -> control baseline.
+    if (
+        (zero_dose or zero_time)
+        and not dose
+        and not timepoint
+        and not (set(terms) & _DEFICIENCY_STIMULI)
+    ):
         return CanonicalTreatment("control", "", "", is_control=True)
 
     # If primary text is purely a routine photoperiod/ambient growth description (no stimulus).

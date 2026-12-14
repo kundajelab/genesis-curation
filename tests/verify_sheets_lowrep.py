@@ -224,6 +224,32 @@ def check_canonical_treatments() -> None:
     assert treatment_ontology.canonicalize(
         "other condition", "full day time course, 16h light, 8h dark, 20C"
     ).is_control
+    # Additional baseline/control phrases, MS-agar sucrose, zero-nutrient, and effector checks.
+    for ctrl_text, study_t in (
+        ("Unwounded", "Mechanical wounding response"),
+        ("not inoculated", "Botrytis cinerea infection"),
+        ("Ground", "Spaceflight transcriptome on ISS"),
+        ("plusMg", "Magnesium deficiency response"),
+        ("1/2 MS", ""),
+        ("pi-sufficient, 200 uM Pi", ""),
+        ("SCDY1-treated seedlings under non-saline condition", "Salt stress"),
+    ):
+        assert treatment_ontology.canonicalize(
+            "treated", ctrl_text, study_text=study_t
+        ).is_control, (ctrl_text, study_t)
+    assert treatment_ontology.canonicalize(
+        "treated", "0.5 MS / 0.8% agar / 0.3% sucrose, flg22 1 uM 1 h"
+    ) == treatment_ontology.CanonicalTreatment("pamp_elicitor", "1 uM", "1 h")
+    assert treatment_ontology.canonicalize("treated", "5 days 0 mM KNO3") == (
+        treatment_ontology.CanonicalTreatment("nitrogen_deficiency", "", "5 d")
+    )
+    assert treatment_ontology.canonicalize("treated", "0 mM Pi") == (
+        treatment_ontology.CanonicalTreatment("phosphate_deficiency", "", "")
+    )
+    assert treatment_ontology.canonicalize("treated", "title: 4h | avrRps4") == (
+        treatment_ontology.CanonicalTreatment("bacterial_pathogen:pseudomonas_syringae", "", "4 h")
+    )
+    assert treatment_ontology.canonicalize("other condition", "low_uv").canonical == "uv_radiation"
 
     # Plant age ("14-day-old") is ignored as a treatment timepoint.
     age_salt = treatment_ontology.canonicalize("treated", "14-day-old seedlings, 150mM NaCl 6h")

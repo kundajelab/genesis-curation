@@ -120,7 +120,8 @@ terms:
     peco: PECO:0007075
     category: abiotic
     patterns:
-      - '\buv[- ]?[abc]?\b'
+      - '\buv[-_ ]?[abc]?\b'
+      - '\b(?:low|high)[-_ ]?uv\b'
       - '\bultraviolet\b'
 
   - id: ionizing_radiation
@@ -230,6 +231,7 @@ terms:
       - '\bnitrogen[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|deplet\w*|stress)\b'
       - '\blow[- ]?(?:nitrogen|nitrate|ammonium|\bn\b)\b'
       - '\b(?:no|zero|minus)[- ]?(?:nitrogen|nitrate)\b'
+      - '\b0\s*(?:[muµμ])?m\s*(?:kno3|nh4no3|no3-?|nitrate|nitrogen)\b'
       - '\bn[- ]?(?:deficien\w*|deficit|starv\w*|limit\w*|depriv\w*|free)\b'
       - '(?:^|\s)-n(?:\b|\s)'
 
@@ -251,6 +253,7 @@ terms:
     patterns:
       - '\bphosph(?:ate|orus|orous)[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|deplet\w*|stress)\b'
       - '\blow[- ]?(?:phosphate|phosphorus|phosphorous|pi|\bp\b)\b'
+      - '\b0\s*(?:[muµμ])?m\s*(?:pi|kh2po4|phosphate|phosphorus)\b'
       - '\bpi?[-_ ]?(?:deficien\w*|deficit|starv\w*|limit\w*|depriv\w*)\b'
       - '(?:^|\s)-pi?(?:\b|\s)'
 
@@ -299,7 +302,7 @@ terms:
     category: nutrient
     patterns:
       - '\b(?:magnesium|calcium|boron|manganese|zinc|copper|micronutrient)[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress|supply|treat\w*)\b'
-      - '\b(?:plus|minus)mg\b'
+      - '\bminusmg\b'
       - '\bnutrient[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress)\b'
       - '\b(?:low|high)[- ]?(?:mg|ca|boron|zn)\b'
 
@@ -472,7 +475,7 @@ terms:
         - '\bp\.?\s*syringae\b'
         - '\bpst\b'
         - '\bdc3000\b'
-        - '\bavr(?:rpt2|rpm1|pto|rpp4)\b'
+        - '\bavr(?:rpt2|rpm1|rps4|pto|rpp4)\b'
         - '\bhrcc\b'
       xanthomonas:
         - '\bxanthomonas\b'
