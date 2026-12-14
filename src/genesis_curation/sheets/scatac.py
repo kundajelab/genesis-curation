@@ -52,8 +52,9 @@ from typing import Any
 
 import yaml
 
+from . import adjudicate as adjudication
 from . import classify, writers
-from .archives import Archive, Run, SraExperiment, SraRun, sra_experiments, sra_search
+from .archives import Archive, Run, Sample, SraExperiment, SraRun, sra_experiments, sra_search
 from .classify import L, R
 from .measure import instruments
 from .species import DATA, Species
@@ -111,6 +112,7 @@ class Options:
     vdb_dump: str | None = None
     extra_runs: Path | None = None
     dump: instruments.Dump | None = None  # replaces vdb-dump in tests
+    adjudicate: adjudication.Settings | None = None
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -123,8 +125,17 @@ class Library:
     genotype_class: str = ""
     genotype_note: str = ""
     sample_id: str = ""
+    adjudication: tuple[str, str] | None = None
     probes: dict[str, instruments.RunInstruments] = field(default_factory=dict)
     dropped: dict[str, str] = field(default_factory=dict)  # run -> why it is left out
+
+    @property
+    def run(self) -> Run:
+        fields = self.lead.run_fields()
+        fields["study_title"] = self.lead.study_title
+        if not fields["run_accession"]:
+            fields["run_accession"] = self.lead.accession
+        return fields
 
     @property
     def lead(self) -> SraExperiment:
@@ -535,6 +546,26 @@ def probe_instruments(
         )
 
 
+class _LibrarySamples:
+    """Samples lookup backed by the SRA packages already parsed for scATAC libraries."""
+
+    def __init__(self, libraries: Sequence[Library], archive: adjudication.Samples) -> None:
+        self._known = {
+            lib.lead.sample.accession: lib.lead.sample
+            for lib in libraries
+            if lib.lead.sample.accession
+        }
+        self._archive = archive
+
+    def samples(self, accessions: Iterable[str]) -> dict[str, Sample]:
+        wanted = list(accessions)
+        found = {a: self._known[a] for a in wanted if a in self._known}
+        missing = [a for a in wanted if a and a not in found]
+        if missing:
+            found |= self._archive.samples(missing)
+        return found
+
+
 def build(
     species: Species,
     archive: Archive,
@@ -547,6 +578,23 @@ def build(
     experiments, absent = discover(species, archive, log, options.extra_runs)
     libraries = metadata(species, experiments, chosen)
     options.timings["metadata_seconds"] = round(time.monotonic() - started, 1)
+
+    reviewed: dict[str, Any] = {}
+    if options.adjudicate:
+        started = time.monotonic()
+        only = adjudication.scope_runs(species, libraries, options.adjudicate.scope, log)
+        reviewed = adjudication.apply(
+            libraries,
+            species,
+            WORKFLOW,
+            _LibrarySamples(libraries, archive),
+            options.adjudicate,
+            log,
+            only=only,
+        )
+        sample_ids(libraries)
+        options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
+
     started = time.monotonic()
     if options.probe:
         probe_instruments(libraries, options, log)
@@ -573,6 +621,7 @@ def build(
         "reasons": dict(reasons.most_common()),
         "requests": archive.requests,
         "timings": options.timings,
+        **({"adjudication": reviewed} if reviewed else {}),
     }
 
 
@@ -580,6 +629,7 @@ def sheet_rows(
     species: Species, libraries: Sequence[Library]
 ) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     refs = species.references
+    reviewed = any(lib.adjudication for lib in libraries)
     rows, qc = [], []
     for library in libraries:
         runs = ",".join(run.accession for run in library.runs)
@@ -636,6 +686,18 @@ def sheet_rows(
                         )
                     )[:300],
                     "submitted_files": ",".join(run.files[:4])[:300],
+                    **(
+                        {
+                            "adjudication": (
+                                library.adjudication[0] if library.adjudication else ""
+                            ),
+                            "adjudication_reason": (
+                                library.adjudication[1] if library.adjudication else ""
+                            ),
+                        }
+                        if reviewed
+                        else {}
+                    ),
                 }
             )
     return rows, qc

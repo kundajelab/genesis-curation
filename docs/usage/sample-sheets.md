@@ -126,11 +126,12 @@ processed before this curation (the metadata sheet's ATAC, TSS and DAP-seq tabs,
 former repository DAP-seq sheets). Their runs follow the same rules and quality floors as
 every other run; the runs-qc column `processed_earlier` names the study.
 
-## Metadata review with a model (RNA-seq, optional)
+## Metadata review with a model (optional)
 
 The rules decide most runs from archive fields. Two groups rest on free text: runs the rules
 kept, and runs left out only because the sample title suggests a mutant. With
-`--adjudicate RUNTIME`, a model configured in that runtime (`genesis workspace provider`)
+`--adjudicate RUNTIME` (supported on `rna-seq`, `atac-seq`, `tss-seq`, `dap-seq`, and
+`scatac-reads`), a model configured in that runtime (`genesis workspace provider`)
 reads each study's text and these runs' sample metadata, and answers keep, leave or uncertain
 for each run, quoting the metadata it relied on.
 

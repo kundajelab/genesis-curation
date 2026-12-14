@@ -38,6 +38,7 @@ from typing import Any
 
 import yaml
 
+from . import adjudicate as adjudication
 from . import classify, files, processed, writers
 from .archives import Archive, Run, Sample
 from .measure import atac as checks
@@ -77,6 +78,7 @@ class Options:
     chromap_index: Path | None = None
     tools: checks.Tools | None = None
     pairs: int = checks.PAIRS
+    adjudicate: adjudication.Settings | None = None
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -90,6 +92,7 @@ class Candidate:
     reason: str = ""
     metrics: checks.Metrics | None = None
     processed: str = ""  # the processed study's label (data/processed.yaml)
+    adjudication: tuple[str, str] | None = None
     genotype_class: str = ""
     genotype_note: str = ""
 
@@ -379,6 +382,17 @@ def build(
     log(f"{species.folder}: {len(kept)} runs kept on metadata")
     options.timings["metadata_seconds"] = round(time.monotonic() - started, 1)
 
+    reviewed: dict[str, Any] = {}
+    if options.adjudicate:
+        started = time.monotonic()
+        pool = [c for c in candidates if c.sample]
+        only = adjudication.scope_runs(species, pool, options.adjudicate.scope, log)
+        reviewed = adjudication.apply(
+            pool, species, WORKFLOW, archive, options.adjudicate, log, only=only
+        )
+        options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
+        kept = [c for c in candidates if not c.reason]
+
     started = time.monotonic()
     found = measure(species, kept, options, log)
     options.timings["measure_seconds"] = round(time.monotonic() - started, 1)
@@ -405,6 +419,7 @@ def build(
         ),
         "ena_requests": archive.requests,
         "timings": options.timings,
+        **({"adjudication": reviewed} if reviewed else {}),
     }
 
 
@@ -412,6 +427,7 @@ def sheet_rows(
     species: Species, candidates: list[Candidate]
 ) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     refs = species.references
+    reviewed = any(c.adjudication for c in candidates)
     rows, qc = [], []
     for item in candidates:
         run, value, metrics = item.run, item.sample, item.metrics
@@ -454,6 +470,14 @@ def sheet_rows(
                 "titles": classify.joined(run.get("experiment_title"), run.get("sample_title"))[
                     :200
                 ],
+                **(
+                    {
+                        "adjudication": item.adjudication[0] if item.adjudication else "",
+                        "adjudication_reason": item.adjudication[1] if item.adjudication else "",
+                    }
+                    if reviewed
+                    else {}
+                ),
             }
         )
     return rows, qc

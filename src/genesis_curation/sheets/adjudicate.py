@@ -156,6 +156,18 @@ CRITERIA = {
         "genotype_class separately for the genomic DNA against reference genotype {genotype}. "
         "When the metadata does not say enough to decide, answer uncertain rather than guess."
     ),
+    "scatac-reads": (
+        "Keep a library if it is single-cell or single-nucleus ATAC-seq (10x Genomics, "
+        "sci-ATAC, or droplet/combinatorial-indexing chromatin accessibility) from plant "
+        "tissue of any genotype (reference {genotype}, mutant, transgenic, other accession, "
+        "cultivar, hybrid or unstated) and any tissue, organ, stage or condition: the build "
+        "retains all genotypes and treatments and records them separately. Leave it out only "
+        "if either of these apply: (assay) not single-cell or single-nucleus ATAC-seq: bulk "
+        "ATAC-seq, scRNA-seq alone (unless multiome ATAC reads), ChIP-seq, Hi-C, CUT&Tag, "
+        "genomic DNA or another assay; (tissue) protoplasts, cell culture or callus. Classify "
+        "genotype_class separately against reference genotype {genotype}. When the metadata "
+        "does not say enough to decide, answer uncertain rather than guess."
+    ),
 }
 
 SCHEMA: dict[str, Any] = {
@@ -430,14 +442,19 @@ UNRESOLVED_GENOTYPES = {
 }
 
 
-def needs_escalation(answer: dict[str, Any]) -> bool:
+def needs_escalation(answer: dict[str, Any], workflow: str = "") -> bool:
     """True when archive-only adjudication left decision, genotype, tissue, or treatment
-    unresolved."""
-    return (
+    unresolved. DAP-seq has no plant tissue or treatment, so only decision and genotype
+    escalate there."""
+    if (
         answer["decision"] == "uncertain"
         or answer.get("genotype_class", "uncertain") in UNRESOLVED_GENOTYPES
-        or ("tissue" in answer and answer["tissue"] in UNRESOLVED_METADATA)
-        or ("treatment" in answer and answer["treatment"] in UNRESOLVED_METADATA)
+    ):
+        return True
+    if workflow == "dap-seq":
+        return False
+    return ("tissue" in answer and answer["tissue"] in UNRESOLVED_METADATA) or (
+        "treatment" in answer and answer["treatment"] in UNRESOLVED_METADATA
     )
 
 
@@ -484,7 +501,9 @@ def adjudicate_with_escalation(
         usage = added(usage, batch_usage)
         for item in batch_decisions:
             answers[item["run"]] = item
-    unresolved = [pair for pair in pairs if needs_escalation(answers[pair[0]["run_accession"]])]
+    unresolved = [
+        pair for pair in pairs if needs_escalation(answers[pair[0]["run_accession"]], workflow)
+    ]
     if papers and unresolved:
         stats["papers_checked"] = 1
         glossary, glossary_usage = paper_glossary.for_study(
@@ -785,6 +804,54 @@ def eligible(reason: str) -> bool:
     another assay the rules missed) and runs the title rule left out (the model may find a
     wild-type control). Runs left out on structured fields stay as they are."""
     return not reason or reason.startswith(TITLE_RULE)
+
+
+def alias_pool(species: Species, candidates: Sequence[Any]) -> set[str]:
+    """Kept runs whose alias lacks the wild-type marker other aliases of their study carry."""
+    from . import classify
+
+    reference = classify.StudyTitles(species, []).wild_type
+    by_study: dict[str, list[Run]] = {}
+    for item in candidates:
+        if not item.reason:
+            by_study.setdefault(item.run["study_accession"], []).append(item.run)
+    found: set[str] = set()
+    for runs in by_study.values():
+        found |= classify.alias_candidates(runs, reference)
+    return found
+
+
+def unstated_pool(candidates: Sequence[Any]) -> set[str]:
+    """Kept runs whose archive metadata left genotype, tissue or treatment unresolved."""
+    found: set[str] = set()
+    for item in candidates:
+        if item.reason:
+            continue
+        sample = getattr(item, "sample", None)
+        if getattr(item, "genotype_class", "") in UNRESOLVED_GENOTYPES or (
+            sample is not None
+            and (sample.tissue in UNRESOLVED_METADATA or sample.treatment in UNRESOLVED_METADATA)
+        ):
+            found.add(item.run["run_accession"])
+    return found
+
+
+def scope_runs(
+    species: Species,
+    candidates: Sequence[Any],
+    scope: str,
+    log: Callable[[str], None] = print,
+) -> set[str] | None:
+    """Resolve `--adjudicate-scope` to a run-accession filter (or None for all eligible runs)."""
+    if scope == "alias":
+        only = alias_pool(species, candidates)
+        log(f"{species.folder}: {len(only)} kept runs named against wild-type aliases")
+        return only
+    if scope == "unstated":
+        only = unstated_pool(candidates)
+        log(f"{species.folder}: {len(only)} kept runs with unstated genotype, tissue or treatment")
+        return only
+    return None
 
 
 def apply(

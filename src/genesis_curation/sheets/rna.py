@@ -184,34 +184,12 @@ def metadata(species: Species, archive: Archive, log: Callable[[str], None]) -> 
 
 def alias_pool(species: Species, candidates: list[Candidate]) -> set[str]:
     """Kept runs whose alias lacks the wild-type marker other aliases of their study carry."""
-    reference = classify.StudyTitles(species, []).wild_type
-    by_study: dict[str, list[Run]] = defaultdict(list)
-    for item in candidates:
-        if not item.reason:
-            by_study[item.run["study_accession"]].append(item.run)
-    found: set[str] = set()
-    for runs in by_study.values():
-        found |= classify.alias_candidates(runs, reference)
-    return found
+    return adjudication.alias_pool(species, candidates)
 
 
 def unstated_pool(candidates: list[Candidate]) -> set[str]:
     """Kept runs whose archive metadata left genotype, tissue or treatment unresolved."""
-    return {
-        c.run["run_accession"]
-        for c in candidates
-        if not c.reason
-        and (
-            c.genotype_class in adjudication.UNRESOLVED_GENOTYPES
-            or (
-                c.sample is not None
-                and (
-                    c.sample.tissue in adjudication.UNRESOLVED_METADATA
-                    or c.sample.treatment in adjudication.UNRESOLVED_METADATA
-                )
-            )
-        )
-    }
+    return adjudication.unstated_pool(candidates)
 
 
 def build(
@@ -243,16 +221,7 @@ def build(
     if options.adjudicate:
         started = time.monotonic()
         pool = [c for c in candidates if c.sample]
-        only = None
-        if options.adjudicate.scope == "alias":
-            only = alias_pool(species, pool)
-            log(f"{species.folder}: {len(only)} kept runs named against wild-type aliases")
-        elif options.adjudicate.scope == "unstated":
-            only = unstated_pool(pool)
-            log(
-                f"{species.folder}: {len(only)} kept runs with unstated genotype, "
-                "tissue or treatment"
-            )
+        only = adjudication.scope_runs(species, pool, options.adjudicate.scope, log)
         reviewed = adjudication.apply(
             pool, species, WORKFLOW, archive, options.adjudicate, log, only=only
         )

@@ -34,6 +34,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from ..web.mining_sources import ENA as PORTAL
+from . import adjudicate as adjudication
 from . import files, pairing, probes, processed, writers
 from .archives import RUN_FIELDS, Archive, Run, parse_tsv
 from .pairing import Library, StudyRule, Unit
@@ -76,6 +77,7 @@ class Options:
     probe: bool = True
     skip_runs_in: Sequence[Path] = ()
     fetch_reads: probes.Fetch = probes.http_range  # replaceable for offline tests
+    adjudicate: adjudication.Settings | None = None
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -86,11 +88,15 @@ class Candidate:
     fixed: str = ""  # a library's own reason (files, reads, probe), not its pairing's
     unit: Unit | None = None
     genotype: str = ""
+    genotype_class: str = ""
+    genotype_note: str = ""
+    sample: Any = None
     sample_id: str = ""
     reads: files.ReadFiles = field(default_factory=files.ReadFiles)
     lengths: str = ""
     note: str = ""
     processed: str = ""  # the processed study's label (data/processed.yaml)
+    adjudication: tuple[str, str] | None = None
 
     @property
     def accession(self) -> str:
@@ -259,7 +265,18 @@ def build(
                 "",
             )
             item.genotype = genotype(species, rule, run)
+            item.genotype_class = genotype_class(item.genotype, species.reference_genotype)
     options.timings["metadata_seconds"] = round(time.monotonic() - started, 1)
+
+    reviewed: dict[str, Any] = {}
+    if options.adjudicate:
+        started = time.monotonic()
+        pool = list(candidates.values())
+        only = adjudication.scope_runs(species, pool, options.adjudicate.scope, log)
+        reviewed = adjudication.apply(
+            pool, species, WORKFLOW, archive, options.adjudicate, log, only=only
+        )
+        options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
 
     started = time.monotonic()
     external: dict[str, Candidate] = {}
@@ -295,6 +312,9 @@ def build(
                 run,
                 unit=unit,
                 genotype=genotype(species, rule, run),
+                genotype_class=genotype_class(
+                    genotype(species, rule, run), species.reference_genotype
+                ),
                 processed=processed.label(WORKFLOW, species.folder, run),
                 note=f"external control for {study}",
             )
@@ -325,6 +345,7 @@ def build(
         "reasons": dict(reasons.most_common()),
         "ena_requests": archive.requests,
         "timings": options.timings,
+        **({"adjudication": reviewed} if reviewed else {}),
     }
 
 
@@ -485,9 +506,16 @@ def assemble(species: Species, pairs: Pairs) -> pairing.Assembled:
 
 
 def runs_qc(candidates: Iterable[Candidate], reference: str) -> list[dict[str, str]]:
+    items = list(candidates)
+    reviewed = any(item.adjudication for item in items)
     rows = []
-    for item in candidates:
+    for item in items:
         run, unit = item.run, item.unit
+        label = (
+            item.genotype_class
+            if item.adjudication is not None or item.genotype_class
+            else genotype_class(item.genotype, reference)
+        )
         rows.append(
             {
                 "run": item.accession,
@@ -510,7 +538,7 @@ def runs_qc(candidates: Iterable[Candidate], reference: str) -> list[dict[str, s
                     if unit and unit.role == "treatment" and not item.reason
                     else ""
                 ),
-                "genotype_class": genotype_class(item.genotype, reference),
+                "genotype_class": label,
                 "genotype": item.genotype,
                 "read_count": run.get("read_count", ""),
                 "ena_layout": run.get("library_layout", ""),
@@ -518,6 +546,14 @@ def runs_qc(candidates: Iterable[Candidate], reference: str) -> list[dict[str, s
                 "read_lengths": item.lengths,
                 "note": item.note,
                 "title": run.get("experiment_title", "")[:160],
+                **(
+                    {
+                        "adjudication": item.adjudication[0] if item.adjudication else "",
+                        "adjudication_reason": item.adjudication[1] if item.adjudication else "",
+                    }
+                    if reviewed
+                    else {}
+                ),
             }
         )
     return rows
