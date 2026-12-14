@@ -210,7 +210,7 @@ def adjudication_settings(args: argparse.Namespace) -> adjudicate.Settings | Non
         getattr(args, "adjudicate_scope", "title"),
         adjudicate.recorded_decisions(recorded) if recorded else {},
         papers=not getattr(args, "no_papers", False),
-        require_tissue_treatment=not getattr(args, "allow_unstated_metadata", False),
+        require_stated_metadata=not getattr(args, "allow_unstated_metadata", False),
     )
 
 
@@ -448,7 +448,8 @@ def configure(parser: argparse.ArgumentParser) -> None:
         default="title",
         help="title: every kept run and every run the title rule left out; alias: only kept "
         "runs whose sample alias lacks the wild-type marker other aliases of the study carry; "
-        "unstated: only kept runs whose archive metadata left tissue or treatment not stated",
+        "unstated: only kept runs whose archive metadata left genotype, tissue or treatment "
+        "unresolved",
     )
     review.add_argument(
         "--adjudication-from",
@@ -465,7 +466,7 @@ def configure(parser: argparse.ArgumentParser) -> None:
     review.add_argument(
         "--allow-unstated-metadata",
         action="store_true",
-        help="Keep reviewed runs even when tissue or treatment remains not stated or uncertain",
+        help="Keep reviewed runs even when genotype, tissue or treatment remains unresolved",
     )
     build.add_argument(
         "--extra-runs",

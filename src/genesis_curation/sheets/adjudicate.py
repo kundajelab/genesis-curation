@@ -421,7 +421,13 @@ def adjudicate_study(
     return decisions, usage
 
 
-UNRESOLVED_GENOTYPES = {"", "uncertain", "not stated", "wild type, accession not stated"}
+UNRESOLVED_GENOTYPES = {
+    "",
+    "uncertain",
+    "not stated",
+    "wild type, accession not stated",
+    "uncertain (title suggests mutant)",
+}
 
 
 def needs_escalation(answer: dict[str, Any]) -> bool:
@@ -595,15 +601,16 @@ class Settings:
     limit: int = 2000
     # "title": every kept run and every run the title rule left out; "alias": only the kept
     # runs `classify.alias_candidates` picks, small enough for a whole species; "unstated":
-    # only kept runs whose archive metadata left tissue or treatment not stated.
+    # only kept runs whose archive metadata left genotype, tissue or treatment unresolved.
     scope: str = "title"
     # run -> (decision, reason, reason class[, genotype class[, tissue, treatment,
     # treatment_detail]]) recorded by an earlier review; these runs are not sent again.
     recorded: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
     # Escalate unresolved studies to originating-paper JATS XML glossary extraction.
     papers: bool = True
-    # Leave out reviewed runs whose tissue or treatment remains not stated / uncertain.
-    require_tissue_treatment: bool = True
+    # Leave out reviewed runs whose genotype, tissue or treatment remains unresolved;
+    # uncertain genotypes are unlabeled (genotype_class="") and excluded.
+    require_stated_metadata: bool = True
 
 
 def recorded_decisions(path: Path) -> dict[str, tuple[str, ...]]:
@@ -683,13 +690,14 @@ def decide(
     treatment: str = "",
     treatment_detail: str = "",
     *,
-    require_tissue_treatment: bool = False,
+    require_stated_metadata: bool = False,
 ) -> None:
     """Record a decision on a candidate: a keep clears a rule's reason, a leave sets one
     (for non-genotype, non-treatment exclusions), an uncertain answer keeps the rules'
     decision, and verified genotype/tissue/treatment labels update the candidate independently.
-    When `require_tissue_treatment` is True, runs whose tissue or treatment remains not stated
-    or uncertain after review are left out."""
+    When `require_stated_metadata` is True, runs whose genotype, tissue or treatment remains
+    unresolved after review are left out (and uncertain genotypes are cleared from
+    `genotype_class`)."""
     from . import classify
 
     item.adjudication = (decision, reason)
@@ -733,28 +741,43 @@ def decide(
             if sample.treatment != treatment or new_text != sample.treatment_text:
                 sample = replace(sample, treatment=treatment, treatment_text=new_text)
         item.sample = sample
-        if require_tissue_treatment and not item.reason:
-            miss_tissue = sample.tissue in UNRESOLVED_METADATA
-            miss_treat = sample.treatment in UNRESOLVED_METADATA
-            if miss_tissue and miss_treat:
-                item.reason = "metadata review: tissue and treatment not stated"
-                counts["left_out:unstated_tissue_treatment"] += 1
-            elif miss_tissue:
-                item.reason = "metadata review: tissue not stated"
-                counts["left_out:unstated_tissue"] += 1
-            elif miss_treat:
-                item.reason = "metadata review: treatment not stated"
-                counts["left_out:unstated_treatment"] += 1
-    if hasattr(item, "genotype_class") and genotype and genotype != "uncertain":
-        if item.genotype_note.startswith("genotype: "):
-            # A curated genotype exception (data/exceptions.yaml) wins over the model.
-            return
+    if (
+        hasattr(item, "genotype_class")
+        and genotype
+        and genotype != "uncertain"
+        and not item.genotype_note.startswith("genotype: ")
+    ):
+        # A curated genotype exception (data/exceptions.yaml) wins over the model.
         if genotype in SPECIFIC_GENOTYPES and item.genotype_class != genotype:
             item.genotype_class = genotype
             item.genotype_note = f"metadata review: {reason}"
         elif genotype in UNSTATED_GENOTYPES and not item.genotype_class:
             item.genotype_class = genotype
             item.genotype_note = f"metadata review: {reason}"
+    if require_stated_metadata and not item.reason:
+        miss_geno = hasattr(item, "genotype_class") and item.genotype_class in UNRESOLVED_GENOTYPES
+        miss_tissue = sample is not None and sample.tissue in UNRESOLVED_METADATA
+        miss_treat = sample is not None and sample.treatment in UNRESOLVED_METADATA
+        if miss_geno:
+            item.genotype_class = ""
+        missing = [
+            name
+            for name, is_missing in (
+                ("genotype", miss_geno),
+                ("tissue", miss_tissue),
+                ("treatment", miss_treat),
+            )
+            if is_missing
+        ]
+        if missing:
+            if len(missing) == 1:
+                label = missing[0]
+            elif len(missing) == 2:
+                label = f"{missing[0]} and {missing[1]}"
+            else:
+                label = f"{missing[0]}, {missing[1]} and {missing[2]}"
+            item.reason = f"metadata review: {label} not stated"
+            counts[f"left_out:unstated_{'_'.join(missing)}"] += 1
 
 
 def eligible(reason: str) -> bool:
@@ -803,7 +826,7 @@ def apply(
             tissue,
             treatment,
             treatment_detail,
-            require_tissue_treatment=settings.require_tissue_treatment and len(entry) > 4,
+            require_stated_metadata=settings.require_stated_metadata and len(entry) > 4,
         )
     pool = [c for c in pool if c.run["run_accession"] not in settings.recorded]
     summary = {"runs": len(pool), "reused": len(reused)}
@@ -864,7 +887,7 @@ def apply(
                 answer.get("tissue", ""),
                 answer.get("treatment", ""),
                 answer.get("treatment_detail", ""),
-                require_tissue_treatment=settings.require_tissue_treatment and has_tt,
+                require_stated_metadata=settings.require_stated_metadata and has_tt,
             )
         if number % 20 == 0:
             log(f"{species.folder}: adjudicated {number}/{len(by_study)} studies")

@@ -700,7 +700,9 @@ def check_tissue_treatment_refinement(root: Path) -> None:
     store.initialize(runtime / "state" / "catalog")
     sorghum = load("Sorghum_bicolor")
 
-    def cand(acc: str, tissue: str, treatment: str) -> rna.Candidate:
+    def cand(
+        acc: str, tissue: str, treatment: str, genotype_class: str = "reference"
+    ) -> rna.Candidate:
         return rna.Candidate(
             run={
                 "run_accession": acc,
@@ -711,22 +713,30 @@ def check_tissue_treatment_refinement(root: Path) -> None:
             },
             sample_id=f"PRJNA999001_{classify.tissue_label(tissue)}_SAMN{acc}_{acc}",
             sample=classify.SampleClass(
-                genotype="reference (BTx623)",
+                genotype="reference (BTx623)" if genotype_class == "reference" else genotype_class,
                 treatment=treatment,
                 tissue=tissue,
             ),
-            genotype_class="reference",
+            genotype_class=genotype_class,
         )
 
-    # unstated_pool picks only kept runs missing tissue or treatment.
+    # unstated_pool picks kept runs missing genotype, tissue or treatment.
     c_resolved = cand("SRR30", "leaf", "control / untreated")
-    c_missing_both = cand("SRR31", "not stated", "not stated")
+    c_missing_both = cand("SRR31", "not stated", "not stated", genotype_class="not stated")
     c_still_missing = cand("SRR32", "not stated", "not stated")
     c_cell = cand("SRR33", "not stated", "control / untreated")
-    assert rna.unstated_pool([c_resolved, c_missing_both, c_still_missing, c_cell]) == {
+    c_missing_geno = cand("SRR34", "leaf", "control / untreated", genotype_class="not stated")
+    c_uncertain_geno = cand(
+        "SRR35", "leaf", "control / untreated", genotype_class=classify.UNCERTAIN
+    )
+    assert rna.unstated_pool(
+        [c_resolved, c_missing_both, c_still_missing, c_cell, c_missing_geno, c_uncertain_geno]
+    ) == {
         "SRR31",
         "SRR32",
         "SRR33",
+        "SRR34",
+        "SRR35",
     }
 
     fake_paper = {
@@ -804,12 +814,34 @@ def check_tissue_treatment_refinement(root: Path) -> None:
                                 "reason": "protoplasts",
                                 "quotes": ["SRR33 BTx623"],
                             },
+                            {
+                                "run": "SRR34",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "not stated",
+                                "tissue": "leaf",
+                                "treatment": "control / untreated",
+                                "treatment_detail": "",
+                                "reason": "genotype not stated",
+                                "quotes": ["SRR34 BTx623"],
+                            },
+                            {
+                                "run": "SRR35",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "uncertain",
+                                "tissue": "leaf",
+                                "treatment": "control / untreated",
+                                "treatment_detail": "",
+                                "reason": "unclear mutant title",
+                                "quotes": ["SRR35 BTx623"],
+                            },
                         ]
                     },
                     "usage": {"prompt_tokens": 120, "completion_tokens": 40},
                 }
             }
-        # Pass 1: archive-only leaves tissue/treatment not stated despite resolved decision/genotype
+        # Pass 1: archive-only leaves tissue/treatment (and SRR31/34/35 genotype) unresolved
         return {
             "data": {
                 "response": {
@@ -818,11 +850,15 @@ def check_tissue_treatment_refinement(root: Path) -> None:
                             "run": r,
                             "decision": "keep",
                             "reason_class": "",
-                            "genotype_class": "reference",
-                            "tissue": "not stated",
-                            "treatment": "not stated",
+                            "genotype_class": (
+                                "not stated" if r in {"SRR31", "SRR34", "SRR35"} else "reference"
+                            ),
+                            "tissue": "leaf" if r in {"SRR34", "SRR35"} else "not stated",
+                            "treatment": (
+                                "control / untreated" if r in {"SRR34", "SRR35"} else "not stated"
+                            ),
                             "treatment_detail": "",
-                            "reason": "archive omits tissue and treatment",
+                            "reason": "archive omits metadata",
                             "quotes": [f"{r} BTx623"],
                         }
                         for r in data["runs"]
@@ -832,7 +868,7 @@ def check_tissue_treatment_refinement(root: Path) -> None:
             }
         }
 
-    items = [c_missing_both, c_still_missing, c_cell]
+    items = [c_missing_both, c_still_missing, c_cell, c_missing_geno, c_uncertain_geno]
     with (
         mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
         mock.patch.object(paper_glossary, "fetch_paper", return_value=fake_paper) as fetch_mock,
@@ -847,8 +883,9 @@ def check_tissue_treatment_refinement(root: Path) -> None:
             log=lambda _: None,
         )
     assert fetch_mock.call_count == 1 and stats["papers_checked"] == 1
-    # SRR31 resolved via paper glossary -> kept, sample updated, sample_id tissue updated!
+    # SRR31 resolved via paper glossary -> kept, labeled reference, sample & sample_id updated!
     assert c_missing_both.reason == ""
+    assert c_missing_both.genotype_class == "reference"
     assert c_missing_both.sample is not None
     assert c_missing_both.sample.tissue == "leaf"
     assert c_missing_both.sample.treatment == "control / untreated"
@@ -857,25 +894,32 @@ def check_tissue_treatment_refinement(root: Path) -> None:
     assert c_still_missing.reason == "metadata review: tissue and treatment not stated"
     # SRR33 resolved to cell culture -> excluded!
     assert c_cell.reason == "metadata review: tissue"
+    # SRR34 and SRR35 stayed uncertain/not stated genotype -> unlabeled and excluded!
+    assert c_missing_geno.genotype_class == ""
+    assert c_missing_geno.reason == "metadata review: genotype not stated"
+    assert c_uncertain_geno.genotype_class == ""
+    assert c_uncertain_geno.reason == "metadata review: genotype not stated"
 
-    # --allow-unstated-metadata keeps SRR32 when opted out
+    # --allow-unstated-metadata keeps SRR32 and SRR34 when opted out
     c_opt_out = cand("SRR32", "not stated", "not stated")
+    c_opt_out_geno = cand("SRR34", "leaf", "control / untreated", genotype_class="not stated")
     with (
         mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
         mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
         mock.patch.object(providers, "invoke", side_effect=tt_invoke),
     ):
         adjudicate.apply(
-            [c_opt_out],
+            [c_opt_out, c_opt_out_geno],
             sorghum,
             "rna-seq",
             FakeArchive(),
-            adjudicate.Settings(runtime, require_tissue_treatment=False),
+            adjudicate.Settings(runtime, require_stated_metadata=False),
             log=lambda _: None,
         )
     assert c_opt_out.reason == ""
+    assert c_opt_out_geno.reason == "" and c_opt_out_geno.genotype_class == "not stated"
 
-    # recorded_decisions round-trips resolved tissue/treatment and excludes still-unstated runs
+    # recorded_decisions round-trips resolved fields and excludes still-unstated genotype/tissue
     qc = root / "tt-runs-qc.tsv"
     qc.write_text(
         "run\treason_left_out\tgenotype_class\tgenotype_note\ttissue\ttreatment\t"
@@ -883,6 +927,8 @@ def check_tissue_treatment_refinement(root: Path) -> None:
         "SRR31\t\treference\t\tleaf\tcontrol / untreated\t\tkeep\tgreenhouse leaves\n"
         "SRR32\tmetadata review: tissue and treatment not stated\treference\t\t"
         "not stated\tnot stated\t\tkeep\tstill unclear\n"
+        "SRR34\tmetadata review: genotype not stated\t\t\t"
+        "leaf\tcontrol / untreated\t\tkeep\tgenotype not stated\n"
     )
     rec = adjudicate.recorded_decisions(qc)
     assert rec["SRR31"] == (
@@ -894,20 +940,22 @@ def check_tissue_treatment_refinement(root: Path) -> None:
         "control / untreated",
         "",
     )
-    c_r1 = cand("SRR31", "not stated", "not stated")
+    c_r1 = cand("SRR31", "not stated", "not stated", genotype_class="not stated")
     c_r2 = cand("SRR32", "not stated", "not stated")
+    c_r3 = cand("SRR34", "leaf", "control / untreated", genotype_class="not stated")
     adjudicate.apply(
-        [c_r1, c_r2],
+        [c_r1, c_r2, c_r3],
         sorghum,
         "rna-seq",
         FakeArchive(),
         adjudicate.Settings(None, recorded=rec),
         log=lambda _: None,
     )
-    assert c_r1.reason == "" and c_r1.sample is not None
+    assert c_r1.reason == "" and c_r1.genotype_class == "reference" and c_r1.sample is not None
     assert (c_r1.sample.tissue, c_r1.sample.treatment) == ("leaf", "control / untreated")
     assert c_r1.sample_id == "PRJNA999001_leaf_SAMNSRR31_SRR31"
     assert c_r2.reason == "metadata review: tissue and treatment not stated"
+    assert c_r3.genotype_class == "" and c_r3.reason == "metadata review: genotype not stated"
 
     # CLI wiring for --adjudicate-scope unstated and --allow-unstated-metadata
     ns = cli.build_namespace(
@@ -918,7 +966,7 @@ def check_tissue_treatment_refinement(root: Path) -> None:
     )
     settings = cli.adjudication_settings(ns)
     assert settings is not None
-    assert settings.scope == "unstated" and settings.require_tissue_treatment is False
+    assert settings.scope == "unstated" and settings.require_stated_metadata is False
 
 
 def main() -> None:
