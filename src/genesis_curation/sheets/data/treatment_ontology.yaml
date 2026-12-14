@@ -337,7 +337,7 @@ terms:
     category: nutrient
     peak_hours: [3, 24]
     patterns:
-      - '\b(?:sucrose|glucose|fructose|trehalose)[- ]?(?:treat\w*|starv\w*|supply|addition|stress|fed|medium)?\b'
+      - '\b(?:sucrose|glucose|fructose|trehalose(?!\s*[- ]?6[- ]?phosphate))[- ]?(?:treat\w*|starv\w*|supply|addition|stress|fed|medium)?\b'
       - '\b(?:sugar|carbon)[- ]?(?:starvat\w*|depriv\w*|deplet\w*|supply|treat\w*)\b'
 
   - id: nutrient_stress
@@ -485,6 +485,22 @@ terms:
       - '\bdex\b'
       - '\b(?:beta[- ]?|β[- ]?|17-?β-?)?estradiol\b'
 
+  - id: selection_marker
+    peco: PECO:0007052
+    category: chemical
+    peak_hours: [24, 72]
+    patterns:
+      - '\b(?:kanamycin|hygromycin)\b'
+
+  - id: herbicide
+    peco: PECO:0007183
+    category: chemical
+    peak_hours: [4, 24]
+    patterns:
+      - '\bherbicide\w*\b'
+      - '\b(?:glyphosate|atrazine|mesotrione|acifluorfen|imazethapyr|glufosinate|fluridone|norflurazon)\b'
+      - '\bbasta\b(?!\s*-\d)'
+
   - id: chemical_inhibitor
     peco: PECO:0007189
     category: chemical
@@ -501,7 +517,7 @@ terms:
       - '\bactinomycin[- ]?d\b'
       - '\bmg132\b'
       - '\b(?:oryzalin|latrunculin|dcmu|azd8055|torin|rapamycin|wortmannin|staurosporine)\b'
-      - '\b(?:herbicide|glyphosate|atrazine|mesotrione|acifluorfen|imazethapyr|etoposide|t-?chalcone|fluridone|norflurazon|lincomycin|spectinomycin|kanamycin|hygromycin|basta|glufosinate)\b'
+      - '\b(?:etoposide|t-?chalcone|lincomycin|spectinomycin)\b'
       - '\binhibitor\b'
 
   # --- Biotic & elicitors ---

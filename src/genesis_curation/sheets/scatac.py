@@ -53,7 +53,7 @@ from typing import Any
 import yaml
 
 from . import adjudicate as adjudication
-from . import classify, writers
+from . import classify, treatment_ontology, writers
 from .archives import Archive, Run, Sample, SraExperiment, SraRun, sra_experiments, sra_search
 from .classify import L, R
 from .measure import instruments
@@ -114,6 +114,7 @@ class Options:
     extra_runs: Path | None = None
     dump: instruments.Dump | None = None  # replaces vdb-dump in tests
     adjudicate: adjudication.Settings | None = None
+    exclude_weird_treatment: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -595,6 +596,12 @@ def build(
         )
         sample_ids(libraries)
         options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
+
+    treatment_ontology.filter_candidates(
+        libraries,
+        exclude_other=bool(options.adjudicate and options.adjudicate.require_stated_metadata),
+        exclude_weird=options.exclude_weird_treatment,
+    )
 
     started = time.monotonic()
     if options.probe:

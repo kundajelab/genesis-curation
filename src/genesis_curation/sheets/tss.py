@@ -43,7 +43,7 @@ from typing import Any
 import yaml
 
 from . import adjudicate as adjudication
-from . import classify, files, processed, writers
+from . import classify, files, processed, treatment_ontology, writers
 from .archives import RUN_FIELDS, Archive, Run, Sample
 from .measure import duplicates
 from .measure import tss as signal
@@ -144,6 +144,7 @@ class Options:
     probe_duplicates: bool = True
     extra_runs: Path | None = None
     adjudicate: adjudication.Settings | None = None
+    exclude_weird_treatment: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -536,6 +537,12 @@ def build(
         )
         options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
 
+    treatment_ontology.filter_candidates(
+        candidates,
+        exclude_other=bool(options.adjudicate and options.adjudicate.require_stated_metadata),
+        exclude_weird=options.exclude_weird_treatment,
+    )
+
     started = time.monotonic()
     kept = [c for c in kept if not c.reason]
     signals = reused_signals(options.measure_from) if options.measure_from else {}
@@ -690,4 +697,5 @@ def options(
         probe_duplicates=not args.no_probe,
         extra_runs=args.extra_runs,
         adjudicate=adjudicate,
+        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
     )

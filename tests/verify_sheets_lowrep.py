@@ -3,6 +3,10 @@ spread across studies, and DAP-seq controls; and the sheet row order (good sampl
 
 from __future__ import annotations
 
+import argparse
+from types import SimpleNamespace
+
+from genesis_curation.sheets import cli as sheets_cli
 from genesis_curation.sheets import lowrep, merging, order, treatment_ontology
 
 
@@ -587,6 +591,133 @@ def check_canonical_treatments() -> None:
     ]
     kept_dt, _ = lowrep.subset("rna-seq", sheet_of(dt_rows), dt_rows, limit=1)
     assert [r["sample_id"] for r in kept_dt] == ["A_SRR2"], kept_dt
+
+    # Herbicide split, bioactive chemical_inhibitor retention, selection_marker, and
+    # unhelpful / weird treatment exclusion (with --exclude-weird-treatment default True).
+    assert treatment_ontology.canonicalize("treated", "Glyphosate").canonical == "herbicide"
+    assert treatment_ontology.canonicalize("treated", "Mesotrione").canonical == "herbicide"
+    assert treatment_ontology.canonicalize("treated", "Basta").canonical == "herbicide"
+    assert (
+        treatment_ontology.canonicalize("not stated", "", fallback_text="Basta-1 (9619)").canonical
+        == ""
+    )
+    assert (
+        treatment_ontology.canonicalize("treated", "50 uM antimycin A").canonical
+        == "chemical_inhibitor"
+    )
+    assert (
+        treatment_ontology.canonicalize("treated", "kanamycin selection").canonical
+        == "selection_marker"
+    )
+    assert (
+        treatment_ontology.canonicalize(
+            "not stated", "", study_text="Arabidopsis trehalose-6-phosphate synthase1 (tps1) mutant"
+        ).canonical
+        == ""
+    )
+
+    filt_rows = [
+        qc("SRR1", "A", "S1", treatment="treated", treatment_text="Glyphosate 1 mM"),
+        qc("SRR2", "A", "S2", treatment="treated", treatment_text="50 uM antimycin A"),
+        qc("SRR3", "A", "S3", treatment="treated", treatment_text="10 uM Dexamethasone"),
+        qc("SRR4", "A", "S4", treatment="treated", treatment_text="kanamycin"),
+        qc("SRR5", "A", "S5", treatment="treated", treatment_text="circadian time course"),
+        qc("SRR6", "A", "S6", treatment="treated", treatment_text="opaque_code_XYZ"),
+        qc("SRR7", "A", "S7", treatment="treated", treatment_text="Spaceflight on ISS"),
+        qc("SRR8", "A", "S8", treatment="treated", treatment_text="Dark grown, Spaceflight"),
+    ]
+    kept_default, counts_default = lowrep.subset("rna-seq", sheet_of(filt_rows), filt_rows)
+    assert {r["sample_id"] for r in kept_default} == {"A_SRR1", "A_SRR2"}, kept_default
+    assert counts_default["excluded_treatment_rows"] == 6, counts_default
+
+    kept_weird, counts_weird = lowrep.subset(
+        "rna-seq", sheet_of(filt_rows), filt_rows, exclude_weird=False
+    )
+    assert {r["sample_id"] for r in kept_weird} == {
+        "A_SRR1",
+        "A_SRR2",
+        "A_SRR7",
+        "A_SRR8",
+    }, kept_weird
+    assert counts_weird["excluded_treatment_rows"] == 4, counts_weird
+
+    # filter_candidates marks builder candidates identically and respects exclude_weird.
+    cands = [
+        SimpleNamespace(
+            reason="",
+            sample=SimpleNamespace(treatment_canonical="herbicide"),
+        ),
+        SimpleNamespace(
+            reason="",
+            sample=SimpleNamespace(treatment_canonical="chemical_inhibitor"),
+        ),
+        SimpleNamespace(
+            reason="",
+            sample=SimpleNamespace(treatment_canonical="inducible_chemical"),
+        ),
+        SimpleNamespace(
+            reason="",
+            sample=SimpleNamespace(treatment_canonical="microgravity_spaceflight"),
+        ),
+    ]
+    dropped = treatment_ontology.filter_candidates(cands, exclude_weird=True)
+    assert dropped == 2 and cands[0].reason == "" and cands[1].reason == ""
+    assert "unhelpful" in cands[2].reason and "weird" in cands[3].reason
+    cands_keep_weird = [
+        SimpleNamespace(
+            reason="",
+            sample=SimpleNamespace(treatment_canonical="microgravity_spaceflight"),
+        ),
+    ]
+    assert treatment_ontology.filter_candidates(cands_keep_weird, exclude_weird=False) == 0
+
+    # CLI flags --exclude-weird-treatment / --no-exclude-weird-treatment default to True.
+    parser = argparse.ArgumentParser()
+    sheets_cli.configure(parser)
+    b_default = parser.parse_args(
+        ["build", "--workflow", "rna-seq", "--species", "Arabidopsis_thaliana", "--out", "o"]
+    )
+    b_no = parser.parse_args(
+        [
+            "build",
+            "--workflow",
+            "rna-seq",
+            "--species",
+            "Arabidopsis_thaliana",
+            "--out",
+            "o",
+            "--no-exclude-weird-treatment",
+        ]
+    )
+    l_default = parser.parse_args(
+        [
+            "low-replicate",
+            "--workflow",
+            "rna-seq",
+            "--sheet",
+            "s.tsv",
+            "--runs-qc",
+            "q.tsv",
+            "--out",
+            "o.tsv",
+        ]
+    )
+    l_no = parser.parse_args(
+        [
+            "low-replicate",
+            "--workflow",
+            "rna-seq",
+            "--sheet",
+            "s.tsv",
+            "--runs-qc",
+            "q.tsv",
+            "--out",
+            "o.tsv",
+            "--no-exclude-weird-treatment",
+        ]
+    )
+    assert b_default.exclude_weird_treatment is True and b_no.exclude_weird_treatment is False
+    assert l_default.exclude_weird_treatment is True and l_no.exclude_weird_treatment is False
     print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
 
 

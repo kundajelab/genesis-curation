@@ -368,6 +368,8 @@ def subset(
     min_depth: float | None = None,
     genome_size: int | None = None,
     collapse_treatment: str = DEFAULT_COLLAPSE,
+    exclude_unhelpful: bool = True,
+    exclude_weird: bool = True,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
 
@@ -377,6 +379,9 @@ def subset(
     species when present. `collapse_treatment` ('none', 'timepoint', or 'dose-timepoint')
     collapses timepoints (and optionally doses) per stimulus, preferring paper-reported peak
     effects and stimulus-specific peak windows over premature or chronic/senescent samples.
+    When `exclude_unhelpful` is True (default), unhelpful treatment buckets (`other`,
+    `inducible_chemical`, `selection_marker`, `circadian_photoperiod`) are dropped; when
+    `exclude_weird` is True (default), niche treatments (`microgravity_spaceflight`) are dropped.
     """
     if collapse_treatment not in COLLAPSE_MODES:
         raise ValueError(f"collapse_treatment must be one of {COLLAPSE_MODES}")
@@ -392,11 +397,22 @@ def subset(
     groups: dict[tuple[str, ...], dict[str, list[dict[str, str]]]] = defaultdict(dict)
     group_unit_rows: dict[tuple[tuple[str, ...], str], list[str]] = defaultdict(list)
     controls: set[str] = set()
+    excluded_rows = 0
     for row in sheet:
         qc = qc_by_sample[row["sample_id"]]
         if workflow == "dap-seq" and qc[0].get("role") == "control":
             controls.add(row["sample_id"])
             continue
+        if workflow != "dap-seq":
+            canonical, _, _ = _resolved_treatment(qc[0])
+            if treatment_ontology.exclusion_reason(
+                canonical,
+                exclude_unhelpful=exclude_unhelpful,
+                exclude_other=exclude_unhelpful,
+                exclude_weird=exclude_weird,
+            ):
+                excluded_rows += 1
+                continue
         group = group_of(workflow, qc[0], collapse=collapse_treatment)
         unit = unit_of(workflow, row["sample_id"], qc[0])
         groups[group].setdefault(unit, []).extend(qc)
@@ -431,5 +447,6 @@ def subset(
         "kept_samples": kept_units,
         "groups": len(groups),
         "groups_over_limit": sum(len(units) > cap for units in groups.values()),
+        "excluded_treatment_rows": excluded_rows,
     }
     return kept, counts

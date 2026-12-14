@@ -96,6 +96,11 @@ Useful options for every workflow:
   a rebuild fast; `--offline` uses only the cache.
 - `--no-probe`: skip the cheap read probes (duplicate reads, instruments, read lengths).
 - `--threads N`: threads for read measurement.
+- `--exclude-weird-treatment` / `--no-exclude-weird-treatment`: exclude niche/unusual treatments
+  (currently `microgravity_spaceflight`; default: exclude). Unhelpful treatment buckets
+  (`other`, `inducible_chemical`, `selection_marker`, `circadian_photoperiod`) are always excluded
+  from non-DAP-seq sheets, while herbicides (`herbicide`) and bioactive pharmacological probes
+  (`chemical_inhibitor`) are kept.
 
 Run `genesis sheets build --help` for the full list.
 
@@ -236,7 +241,10 @@ for scATAC) used to prefer good-quality single-run BioSamples over multi-run Bio
 canonical stimulus while prioritizing paper-reported `peak_effect` samples first and then
 samples closest to each stimulus's biological peak response window in `treatment_ontology.yaml`
 (avoiding premature pre-response and chronic/senescent timepoints); pass `timepoint` or `none`
-to keep doses and/or timepoints as separate conditions.
+to keep doses and/or timepoints as separate conditions. Unhelpful treatment buckets (`other`,
+`inducible_chemical`, `selection_marker`, `circadian_photoperiod`) are dropped automatically,
+and `--exclude-weird-treatment` (default; pass `--no-exclude-weird-treatment` to opt back in)
+gates niche treatments such as `microgravity_spaceflight`.
 
 The subset has the sheet's columns and rows in the same order. A sample is a BioSample for
 RNA-seq, bulk ATAC and TSS (all runs of a chosen BioSample stay), a sheet row for scATAC, and

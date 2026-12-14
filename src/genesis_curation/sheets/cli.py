@@ -142,6 +142,7 @@ def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
         tools=tools,
         pairs=args.pairs,
         adjudicate=adjudication_settings(args),
+        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
     )
 
 
@@ -167,6 +168,7 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
                 vdb_dump=args.vdb_dump,
                 extra_runs=args.extra_runs,
                 adjudicate=review,
+                exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
             ),
             log=log,
         )
@@ -195,6 +197,7 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         tools=tools,
         probe_duplicates=not args.no_probe,
         adjudicate=review,
+        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
     )
     summary = rna.build(chosen, archive, args.out, options, log=log)
     (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -234,6 +237,7 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "adjudication_from": None,
         "no_papers": False,
         "allow_unstated_metadata": False,
+        "exclude_weird_treatment": True,
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
@@ -345,6 +349,7 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         args.limit,
         min_depth=getattr(args, "min_depth", None),
         collapse_treatment=getattr(args, "collapse_treatment", lowrep.DEFAULT_COLLAPSE),
+        exclude_weird=getattr(args, "exclude_weird_treatment", True),
     )
     lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -479,6 +484,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
         help="Keep reviewed runs even when genotype, tissue or treatment remains unresolved",
     )
     build.add_argument(
+        "--exclude-weird-treatment",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Exclude niche/unusual treatments such as microgravity_spaceflight (default: exclude; "
+        "pass --no-exclude-weird-treatment to keep them)",
+    )
+    build.add_argument(
         "--extra-runs",
         type=Path,
         help="atac-seq, tss-seq, scatac-seq: more candidate runs, from a metadata-sheet tab "
@@ -566,6 +578,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
         help="Collapse doses and timepoints per canonical treatment (default: dose-timepoint), "
         "selecting paper-reported peak_effect first, then closest to the stimulus peak window; "
         "pass timepoint or none to keep doses and/or timepoints separate",
+    )
+    low.add_argument(
+        "--exclude-weird-treatment",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Exclude niche/unusual treatments such as microgravity_spaceflight (default: exclude; "
+        "pass --no-exclude-weird-treatment to keep them)",
     )
     low.set_defaults(curation_handler=run_low_replicate)
 

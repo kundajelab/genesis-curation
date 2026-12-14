@@ -39,7 +39,7 @@ from typing import Any
 import yaml
 
 from . import adjudicate as adjudication
-from . import classify, files, processed, writers
+from . import classify, files, processed, treatment_ontology, writers
 from .archives import Archive, Run, Sample
 from .measure import atac as checks
 from .species import DATA, Species
@@ -79,6 +79,7 @@ class Options:
     tools: checks.Tools | None = None
     pairs: int = checks.PAIRS
     adjudicate: adjudication.Settings | None = None
+    exclude_weird_treatment: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -391,7 +392,13 @@ def build(
             pool, species, WORKFLOW, archive, options.adjudicate, log, only=only
         )
         options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
-        kept = [c for c in candidates if not c.reason]
+
+    treatment_ontology.filter_candidates(
+        candidates,
+        exclude_other=bool(options.adjudicate and options.adjudicate.require_stated_metadata),
+        exclude_weird=options.exclude_weird_treatment,
+    )
+    kept = [c for c in candidates if not c.reason]
 
     started = time.monotonic()
     found = measure(species, kept, options, log)

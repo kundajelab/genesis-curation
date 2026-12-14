@@ -32,7 +32,7 @@ from typing import Any
 import yaml
 
 from . import adjudicate as adjudication
-from . import classify, files, writers
+from . import classify, files, treatment_ontology, writers
 from .archives import Archive, Run, Sample
 from .measure import duplicates, strand
 from .species import DATA, Species
@@ -55,6 +55,7 @@ class Options:
     tools: strand.Tools | None = None
     probe_duplicates: bool = True
     adjudicate: adjudication.Settings | None = None
+    exclude_weird_treatment: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -226,6 +227,12 @@ def build(
             pool, species, WORKFLOW, archive, options.adjudicate, log, only=only
         )
         options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
+
+    treatment_ontology.filter_candidates(
+        candidates,
+        exclude_other=bool(options.adjudicate and options.adjudicate.require_stated_metadata),
+        exclude_weird=options.exclude_weird_treatment,
+    )
 
     started = time.monotonic()
     kept = [c for c in candidates if c.sample and not c.reason]

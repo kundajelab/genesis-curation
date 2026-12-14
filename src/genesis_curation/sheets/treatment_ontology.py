@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import cache, lru_cache
 from typing import Any
@@ -30,6 +31,28 @@ from .species import DATA
 
 ONTOLOGY_PATH = DATA / "treatment_ontology.yaml"
 UNRESOLVED = {"", "not stated", "uncertain"}
+
+# Known unhelpful treatment buckets excluded from all curated and low-replicate sheets:
+# - 'inducible_chemical': DEX / estradiol transgenic induction reagents (do nothing in WT)
+# - 'selection_marker': plate antibiotic selection (kanamycin / hygromycin)
+# - 'circadian_photoperiod': routine time-of-day / continuous-light sampling
+EXCLUDED_TREATMENTS: frozenset[str] = frozenset(
+    {
+        "inducible_chemical",
+        "selection_marker",
+        "circadian_photoperiod",
+    }
+)
+# Unmapped free-text treatments ('other'): excluded in low-replicate subsets and after
+# adjudication/paper lookup (kept before adjudication so paper lookup can still resolve them).
+UNMAPPED_TREATMENTS: frozenset[str] = frozenset({"other"})
+# Unusual / niche perturbations excluded by default via --exclude-weird-treatment
+# (opt back in with --no-exclude-weird-treatment).
+WEIRD_TREATMENTS: frozenset[str] = frozenset(
+    {
+        "microgravity_spaceflight",
+    }
+)
 
 # Routine photoperiod / ambient growth clauses stripped before stimulus & timepoint matching.
 PHOTOPERIOD_CLAUSE = re.compile(
@@ -715,3 +738,58 @@ def as_dict(value: CanonicalTreatment) -> dict[str, Any]:
         "treatment_dose": value.dose,
         "treatment_timepoint": value.timepoint,
     }
+
+
+def exclusion_reason(
+    canonical: str,
+    *,
+    exclude_unhelpful: bool = True,
+    exclude_other: bool = True,
+    exclude_weird: bool = True,
+) -> str:
+    """Return an exclusion reason if `canonical` belongs to an excluded treatment bucket."""
+    parts = [p.strip().lower() for p in (canonical or "").split("+") if p.strip()]
+    if not parts:
+        return ""
+    if exclude_unhelpful:
+        for part in parts:
+            base = part.split(":", 1)[0]
+            if part in EXCLUDED_TREATMENTS or base in EXCLUDED_TREATMENTS:
+                return f"excluded unhelpful treatment ({part})"
+    if exclude_other:
+        for part in parts:
+            if part in UNMAPPED_TREATMENTS:
+                return f"excluded unhelpful treatment ({part})"
+    if exclude_weird:
+        for part in parts:
+            base = part.split(":", 1)[0]
+            if part in WEIRD_TREATMENTS or base in WEIRD_TREATMENTS:
+                return f"excluded weird treatment ({part})"
+    return ""
+
+
+def filter_candidates(
+    candidates: Iterable[Any],
+    *,
+    exclude_unhelpful: bool = True,
+    exclude_other: bool = True,
+    exclude_weird: bool = True,
+) -> int:
+    """Mark kept candidates with excluded unhelpful or weird treatments as left out."""
+    dropped = 0
+    for item in candidates:
+        if getattr(item, "reason", ""):
+            continue
+        sample = getattr(item, "sample", None)
+        if sample is None:
+            continue
+        reason = exclusion_reason(
+            getattr(sample, "treatment_canonical", ""),
+            exclude_unhelpful=exclude_unhelpful,
+            exclude_other=exclude_other,
+            exclude_weird=exclude_weird,
+        )
+        if reason:
+            item.reason = reason
+            dropped += 1
+    return dropped
