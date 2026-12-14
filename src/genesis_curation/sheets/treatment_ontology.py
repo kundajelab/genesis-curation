@@ -18,6 +18,7 @@ Design rules:
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 from functools import cache, lru_cache
@@ -194,12 +195,22 @@ _DEFICIENCY_STIMULI = {
 }
 
 
+DEFAULT_PEAK_HOURS: tuple[float, float] = (6.0, 24.0)
+_TIMEPOINT_PARSE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(min|hpi|h|dpi|d|wk)\s*$", re.I)
+_DOSE_PARSE = re.compile(
+    r"^\s*(?:OD600=)?(-?\d+(?:\.\d+)?)\s*"
+    r"(pM|nM|uM|mM|M|ng/mL|ug/mL|mg/L|g/L|%|C|Gy|ppm|umol/m2/s)?\s*$"
+)
+_UNIT_HOURS = {"min": 1.0 / 60.0, "h": 1.0, "hpi": 1.0, "d": 24.0, "dpi": 24.0, "wk": 168.0}
+
+
 @dataclass(frozen=True)
 class TermRule:
     id: str
     peco: str
     category: str
     pattern: re.Pattern[str]
+    peak_hours: tuple[float, float] = DEFAULT_PEAK_HOURS
     subterms: tuple[tuple[str, re.Pattern[str]], ...] = ()
 
 
@@ -228,16 +239,104 @@ def load_rules() -> tuple[TermRule, ...]:
             for sub_id, sub_pats in (entry.get("subterms") or {}).items()
             if sub_pats
         )
+        raw_peak = entry.get("peak_hours")
+        peak = (
+            (float(raw_peak[0]), float(raw_peak[1]))
+            if isinstance(raw_peak, list) and len(raw_peak) == 2
+            else DEFAULT_PEAK_HOURS
+        )
         rules.append(
             TermRule(
                 id=str(entry["id"]),
                 peco=str(entry.get("peco", "")),
                 category=str(entry.get("category", "")),
                 pattern=_combine(pats),
+                peak_hours=peak,
                 subterms=subterms,
             )
         )
     return tuple(rules)
+
+
+@cache
+def _rules_by_id() -> dict[str, TermRule]:
+    return {rule.id: rule for rule in load_rules()}
+
+
+def timepoint_hours(timepoint: str) -> float | None:
+    """Convert a normalized timepoint ('30 min', '6 h', '24 hpi', '3 d') to hours, or None."""
+    if not timepoint:
+        return None
+    best: float | None = None
+    for part in timepoint.split(";"):
+        m = _TIMEPOINT_PARSE.match(part)
+        if not m:
+            continue
+        hours = float(m.group(1)) * _UNIT_HOURS[m.group(2).lower()]
+        best = hours if best is None else max(best, hours)
+    return best
+
+
+def peak_window(canonical: str) -> tuple[float, float]:
+    """Canonical peak response window `(low_hours, high_hours)` for a stimulus slug.
+
+    Resolves pathogen subterms (`bacterial_pathogen:pseudomonas_syringae` -> `bacterial_pathogen`)
+    and multi-stress joins (`drought+heat` -> geometric mean of constituent windows).
+    """
+    if not canonical or canonical in ("control", "other", "not stated", "uncertain"):
+        return DEFAULT_PEAK_HOURS
+    by_id = _rules_by_id()
+    windows: list[tuple[float, float]] = []
+    for part in canonical.split("+"):
+        base = part.strip().split(":")[0]
+        if base in by_id:
+            windows.append(by_id[base].peak_hours)
+    if not windows:
+        return DEFAULT_PEAK_HOURS
+    if len(windows) == 1:
+        return windows[0]
+    low = math.exp(sum(math.log(w[0]) for w in windows) / len(windows))
+    high = math.exp(sum(math.log(w[1]) for w in windows) / len(windows))
+    return (low, high)
+
+
+def peak_distance(canonical: str, timepoint: str) -> float:
+    """Log-ratio distance of `timepoint` from `canonical`'s biological peak window.
+
+    Returns 0.0 when `timepoint` falls inside `[low_h, high_h]`, positive values outside
+    (penalizing both too-early pre-response points and chronic/senescent points), and
+    `math.inf` when no timepoint is stated.
+    """
+    hours = timepoint_hours(timepoint)
+    if hours is None or hours <= 0:
+        return math.inf
+    low, high = peak_window(canonical)
+    if hours < low:
+        return math.log(low / hours)
+    if hours > high:
+        return math.log(hours / high)
+    return 0.0
+
+
+def dose_magnitude(dose: str) -> tuple[int, float]:
+    """Comparable `(has_dose, magnitude)` for ranking stronger doses within a stimulus group."""
+    if not dose:
+        return (0, -1.0)
+    part = dose.split(";")[0].strip()
+    m = _DOSE_PARSE.match(part)
+    if not m:
+        return (1, 0.0)
+    val = float(m.group(1))
+    unit = m.group(2) or ""
+    molar = {"pM": 1e-3, "nM": 1.0, "uM": 1e3, "mM": 1e6, "M": 1e9}
+    if unit in molar:
+        return (1, val * molar[unit])
+    mass = {"ng/mL": 1e-3, "ug/mL": 1.0, "mg/L": 1.0, "g/L": 1e3}
+    if unit in mass:
+        return (1, val * mass[unit])
+    if unit == "C":
+        return (1, abs(val - 22.0))
+    return (1, abs(val))
 
 
 @cache
