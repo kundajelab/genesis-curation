@@ -129,6 +129,40 @@ def check_units() -> None:
     assert counts["samples"] == 4 and counts["kept_samples"] == 3, counts
     assert {row["sample_id"] for row in kept} == {"A_SRR3", "B_SRR4", "A_SRR1", "A_SRR2"}, kept
     assert len(kept) == 4
+    # Naive genome-depth floor (bp_per_read * num_reads / genome_size) + signal quality:
+    # a shallow (<5x in Arabidopsis, ~0.60 Gb) or rRNA-rich (gene_fraction < 0.3) single-run
+    # BioSample must not beat a deep, clean 2-run BioSample; in maize (2.13 Gb), a 3 Gb
+    # single-run (~1.4x) is below 5x while a 12 Gb 2-run (~5.6x) qualifies.
+    at_rows = [
+        qc("SRR1", "A", "S1", base_count="1200000000", gene_fraction="0.9"),  # 10x single
+        qc("SRR2", "A", "S2", base_count="200000000", gene_fraction="0.9"),  # 1.7x shallow single
+        qc("SRR3", "A", "S3", base_count="2000000000", gene_fraction="0.15"),  # 16.7x weak signal
+        qc("SRR4", "B", "S4", base_count="900000000", gene_fraction="0.9"),  # 2-run total 15x
+        qc("SRR5", "B", "S4", base_count="900000000", gene_fraction="0.9"),
+        qc("SRR6", "C", "S5", base_count="1500000000", gene_fraction="0.9"),  # 12.5x single
+    ]
+    at_sheet = [{**row, "species": "Arabidopsis_thaliana"} for row in sheet_of(at_rows)]
+    kept, _ = lowrep.subset("rna-seq", at_sheet, at_rows)
+    assert {row["sample_id"] for row in kept} == {
+        "A_SRR1",
+        "C_SRR6",
+        "B_SRR4",
+        "B_SRR5",
+    }, kept
+    # Same bases in maize (2.13 Gb): 3 Gb single-run (1.4x) loses to 12 Gb 2-run (5.6x).
+    zm_rows = [
+        qc("SRR1", "A", "S1", base_count="3000000000", gene_fraction="0.9"),  # 1.4x
+        qc("SRR2", "B", "S2", base_count="6000000000", gene_fraction="0.9"),  # 2-run 5.6x
+        qc("SRR3", "B", "S2", base_count="6000000000", gene_fraction="0.9"),
+    ]
+    zm_sheet = [{**row, "species": "Zea_mays"} for row in sheet_of(zm_rows)]
+    kept, _ = lowrep.subset("rna-seq", zm_sheet, zm_rows, limit=1)
+    assert {row["sample_id"] for row in kept} == {"B_SRR2", "B_SRR3"}, kept
+    # TSS-seq has a lower floor (1.0x): 2.5 Gb (~1.17x in maize) passes Tier 0.
+    kept_tss, _ = lowrep.subset("tss-seq", zm_sheet, zm_rows, limit=1)
+    assert {row["sample_id"] for row in kept_tss} == {"A_SRR1"}, kept_tss
+    # SRA spots * read_lengths fallback works when base_count is absent (scATAC).
+    assert lowrep.bases([{"spots": "1000000", "read_lengths": "50,16,50"}]) == 116_000_000
     # A BioSample shared across different conditions (e.g. control + cold) stays isolated per group.
     shared = [
         qc("SRR1", "A", "S1", read_count="1000000"),

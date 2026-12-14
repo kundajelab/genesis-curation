@@ -25,22 +25,42 @@ How the group of a sample is decided (runs-qc columns):
   suffix) on one genotype's DNA. Control libraries are all kept.
 
 Which samples are kept in a group with more than `limit`: one from each study in turn, so the
-group spans as many studies as it can, deepest sample (most reads) first. For BioSample-based
-modalities (RNA-seq, ATAC-seq, TSS-seq, scATAC), single-run BioSamples are preferred over
-multi-run BioSamples (deepest first), falling back to multi-run BioSamples (fewest runs first,
-then deepest) only when fewer than `limit` single-run BioSamples exist in the group.
+group spans as many studies as it can, deepest sample first. For BioSample-based modalities
+(RNA-seq, ATAC-seq, TSS-seq, scATAC), selection uses three quality-gated tiers based on naive
+genome coverage (`bp_per_read * num_reads / genome_size`, per-modality cutoffs in
+`MIN_GENOME_DEPTH`) and `order.WEAK` signal checks:
+1. Single-run BioSamples meeting the modality's depth floor and signal quality (deepest first).
+2. Multi-run BioSamples meeting the depth floor and signal quality (fewest runs first, then
+   deepest; all runs of a chosen BioSample stay together).
+3. Remaining shallow or weak-signal BioSamples (deepest first), only when fewer than `limit`
+   good-quality BioSamples exist in the group, so no biological condition is lost.
 """
 
 from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from typing import Any
 
-from . import treatment_ontology
+from . import order, species, treatment_ontology
 from .tables import Sheet
 
 LIMIT = 3
+
+# Naive genome coverage (total sequenced bases / genome_size) required for a BioSample to
+# qualify as good-depth in low-replicate selection. Scales cleanly from Arabidopsis (~120 Mb)
+# to maize (~2.1 Gb):
+#   rna-seq:      5.0x  (0.60 Gb Arabidopsis, 1.9 Gb rice, 3.5 Gb sorghum, 10.7 Gb maize)
+#   atac-seq:     5.0x  (genome-wide chromatin accessibility profiling)
+#   tss-seq:      1.0x  (short 5'-end tags targeting transcription start sites)
+#   scatac-reads: 10.0x (multi-cell chromatin accessibility libraries)
+MIN_GENOME_DEPTH: dict[str, float] = {
+    "rna-seq": 5.0,
+    "atac-seq": 5.0,
+    "tss-seq": 1.0,
+    "scatac-reads": 10.0,
+}
 
 NOT_STATED = {"", "not stated", "-", "na", "n/a"}
 NOISE = re.compile(r"^(isolate|ecotype|cultivar|genotype|strain)\s*:\s*", re.I)
@@ -129,12 +149,54 @@ def depth(rows: Iterable[dict[str, str]]) -> int:
     return total
 
 
+def bases(rows: Iterable[dict[str, str]]) -> int:
+    """Total sequenced bases (bp_per_read * num_reads) across `rows`.
+
+    Uses `base_count` / `ena_base_count` when present, else `spots * sum(read_lengths)` for
+    SRA-backed tables (`scatac-reads`), else falls back to `read_count * (200 if paired else 100)`
+    for legacy runs-qc tables lacking `base_count`.
+    """
+    total = 0
+    for row in rows:
+        raw_bases = row.get("base_count") or row.get("ena_base_count") or ""
+        if raw_bases.isdigit() and int(raw_bases) > 0:
+            total += int(raw_bases)
+            continue
+        raw_reads = row.get("read_count") or row.get("spots") or ""
+        reads = int(raw_reads) if raw_reads.isdigit() else 0
+        if not reads:
+            continue
+        lengths = [int(tok) for tok in (row.get("read_lengths") or "").split(",") if tok.isdigit()]
+        if lengths:
+            total += reads * sum(lengths)
+            continue
+        layout = (row.get("layout") or row.get("ena_layout") or "").lower()
+        total += reads * (200 if layout == "paired" else 100)
+    return total
+
+
+def genome_depth(rows: Iterable[dict[str, str]], genome_size: int) -> float:
+    """Naive genome coverage: total sequenced bases divided by `genome_size` (bp)."""
+    return bases(rows) / genome_size if genome_size > 0 else 0.0
+
+
+def species_genome_size(sheet: Sequence[dict[str, str]]) -> int:
+    """Reference genome size (bp) for the sheet's species, or 0 when absent/unknown."""
+    folder = next((row.get("species", "").strip() for row in sheet if row.get("species")), "")
+    if not folder:
+        return 0
+    try:
+        return species.load(folder).genome_size
+    except ValueError:
+        return 0
+
+
 def _round_robin(
     units: dict[str, list[dict[str, str]]], limit: int, *, fewest_first: bool = False
 ) -> list[str]:
-    by_study: dict[str, list[tuple[tuple[int, int, str], str]]] = defaultdict(list)
+    by_study: dict[str, list[tuple[tuple[int, int, int, str], str]]] = defaultdict(list)
     for unit, rows in units.items():
-        key = (len(rows) if fewest_first else 0, -depth(rows), unit)
+        key = (len(rows) if fewest_first else 0, -bases(rows), -depth(rows), unit)
         by_study[rows[0].get("study", "")].append((key, unit))
     queues = [sorted(items) for items in by_study.values()]
     queues.sort(key=lambda queue: queue[0])
@@ -151,17 +213,29 @@ def pick(
     limit: int,
     *,
     prefer_single_run: bool = True,
+    min_bases: float = 0.0,
+    weak: Callable[[Mapping[str, Any]], bool] | None = None,
 ) -> list[str]:
     """At most `limit` units: one per study in turn, deepest first. When `prefer_single_run` is
-    True, single-run units are picked before multi-run units (fewest runs first on fallback),
-    keeping all runs of any chosen unit together."""
+    True, prefers single-run units passing `min_bases` and not flagged by `weak`, then good
+    multi-run units (fewest runs first), then any remaining shallow/weak units (deepest first)."""
     if not prefer_single_run:
         return _round_robin(units, limit, fewest_first=False)
-    singles = {unit: rows for unit, rows in units.items() if len(rows) == 1}
+
+    def good(rows: list[dict[str, str]]) -> bool:
+        if min_bases > 0 and bases(rows) < min_bases:
+            return False
+        return not (weak and any(weak(row) for row in rows))
+
+    singles = {unit: rows for unit, rows in units.items() if len(rows) == 1 and good(rows)}
     chosen = _round_robin(singles, limit, fewest_first=False)
     if len(chosen) < limit:
-        multis = {unit: rows for unit, rows in units.items() if len(rows) > 1}
+        multis = {unit: rows for unit, rows in units.items() if len(rows) > 1 and good(rows)}
         chosen.extend(_round_robin(multis, limit - len(chosen), fewest_first=True))
+    if len(chosen) < limit:
+        picked = set(chosen)
+        rest = {unit: rows for unit, rows in units.items() if unit not in picked}
+        chosen.extend(_round_robin(rest, limit - len(chosen), fewest_first=False))
     return chosen
 
 
@@ -184,8 +258,16 @@ def subset(
     sheet: Sequence[dict[str, str]],
     runs_qc: Sequence[dict[str, str]],
     limit: int = LIMIT,
+    *,
+    min_depth: float | None = None,
+    genome_size: int | None = None,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
-    """The rows of `sheet` kept in its low-replicate subset, and counts for the log."""
+    """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
+
+    `min_depth` overrides the modality's default naive genome-coverage floor (`MIN_GENOME_DEPTH`,
+    multiples of `genome_size`); `genome_size` defaults to `species.yaml`'s value for the sheet's
+    species when present.
+    """
     qc_by_run = {row["run"]: row for row in runs_qc if row.get("in_sheet") == "yes"}
     qc_by_sample = {
         row["sample_id"]: [qc_by_run[run] for run in Sheet.row_runs(row) if run in qc_by_run]
@@ -206,10 +288,20 @@ def subset(
         unit = unit_of(workflow, row["sample_id"], qc[0])
         groups[group].setdefault(unit, []).extend(qc)
         group_unit_rows[(group, unit)].append(row["sample_id"])
+    gsize = species_genome_size(sheet) if genome_size is None else genome_size
+    depth_floor = MIN_GENOME_DEPTH.get(workflow, 0.0) if min_depth is None else min_depth
+    min_bp = depth_floor * gsize if gsize > 0 and depth_floor > 0 else 0.0
+    weak_fn = order.WEAK.get(workflow)
     keep: set[str] = set()
     kept_units = 0
     for group, units in groups.items():
-        chosen = pick(units, limit, prefer_single_run=workflow != "dap-seq")
+        chosen = pick(
+            units,
+            limit,
+            prefer_single_run=workflow != "dap-seq",
+            min_bases=min_bp,
+            weak=weak_fn,
+        )
         kept_units += len(chosen)
         for unit in chosen:
             keep.update(group_unit_rows[(group, unit)])

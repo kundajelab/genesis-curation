@@ -38,6 +38,7 @@ class Species:
     gene_names_mean_mutant: bool
     mutant_terms: tuple[re.Pattern[str], ...]
     references: References
+    genome_size: int = 0
     reference_lines: re.Pattern[str] | None = None
     more_taxa: tuple[int, ...] = ()
 
@@ -75,6 +76,7 @@ def parse(folder: str, entry: dict[str, Any]) -> Species:
         gene_names_mean_mutant=bool(entry.get("gene_names_mean_mutant", False)),
         mutant_terms=tuple(re.compile(term, re.I) for term in entry.get("mutant_terms") or []),
         references=References(**entry["references"]),
+        genome_size=int(entry.get("genome_size") or 0),
         reference_lines=re.compile(entry["reference_lines"], re.I)
         if entry.get("reference_lines")
         else None,
