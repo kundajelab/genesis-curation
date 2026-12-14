@@ -16,6 +16,7 @@ from functools import cache
 
 import yaml
 
+from . import treatment_ontology
 from .archives import Run, Sample
 from .species import DATA, Species
 
@@ -216,6 +217,9 @@ class SampleClass:
     genotype_text: str = ""
     treatment_text: str = ""
     tissue_text: str = ""
+    treatment_canonical: str = ""
+    treatment_dose: str = ""
+    treatment_timepoint: str = ""
 
 
 def joined(*values: str | None) -> str:
@@ -331,7 +335,8 @@ def classify_sample(
             else "other condition"
         )
     else:
-        treatment = "treated" if treated.search(descriptive) else "not stated"
+        clean_desc = treatment_ontology.strip_photoperiod(descriptive)
+        treatment = "treated" if treated.search(clean_desc) else "not stated"
 
     # Tissue fields decide; source, stage and titles are fallbacks, since a stage such as
     # "between anthesis and seed set" names other organs.
@@ -361,6 +366,16 @@ def classify_sample(
     if curated:
         treatment = "treated"
         treatment_text = joined(curated, treatment_text)
+    canon = treatment_ontology.canonicalize(
+        treatment,
+        treatment_text,
+        fallback_text=descriptive,
+        study_text=run.get("study_title", ""),
+    )
+    if canon.is_control and not curated and treatment in ("treated", "other condition"):
+        treatment = "control / untreated"
+    elif treatment == "treated" and not treatment_text and canon.canonical:
+        treatment_text = treatment_ontology.describe(canon)
     return SampleClass(
         genotype=genotype,
         treatment=treatment,
@@ -368,6 +383,9 @@ def classify_sample(
         genotype_text=joined(genotype_text, isolate and f"isolate: {isolate}")[:200],
         treatment_text=treatment_text[:200],
         tissue_text=next((s for s in sources if s), "")[:200],
+        treatment_canonical=canon.canonical,
+        treatment_dose=canon.dose,
+        treatment_timepoint=canon.timepoint,
     )
 
 
@@ -631,8 +649,26 @@ class StudyTitles:
         found = self.treatment(run) if value.treatment != "treated" else ""
         if not found:
             return value
+        new_text = joined(found, value.treatment_text)
+        fallback = joined(
+            run.get("sample_title"),
+            run.get("experiment_title"),
+            run.get("sample_description"),
+        )
+        canon = treatment_ontology.canonicalize(
+            "treated",
+            new_text,
+            fallback_text=fallback,
+            study_text=run.get("study_title", ""),
+        )
+        new_treatment = "control / untreated" if canon.is_control else "treated"
         return replace(
-            value, treatment="treated", treatment_text=joined(found, value.treatment_text)
+            value,
+            treatment=new_treatment,
+            treatment_text=new_text,
+            treatment_canonical=canon.canonical,
+            treatment_dose=canon.dose,
+            treatment_timepoint=canon.timepoint,
         )
 
     def flag(self, run: Run) -> str:
