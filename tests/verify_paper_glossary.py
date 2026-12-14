@@ -1292,6 +1292,108 @@ def check_cross_modal_adjudicate(root: Path) -> None:
     _, sc_qc = scatac.sheet_rows(sorghum, [lib])
     assert sc_qc[0]["adjudication"] == "keep"
 
+    # 7. Unknown generic "treated" runs escalate under unstated scope and are excluded if
+    # treatment_canonical remains unresolved after adjudication; resolved doses/timepoints keep.
+    c_unknown_tr = rna.Candidate(
+        run=make_run("SRR_UNK_TR"),
+        sample_id="PRJNA888001_leaf_SAMN_UNK_TR_SRR_UNK_TR",
+        sample=classify.SampleClass(
+            genotype="reference (BTx623)",
+            treatment="treated",
+            tissue="leaf",
+            treatment_text="title: 6h",
+            treatment_canonical="",
+            treatment_timepoint="6 h",
+        ),
+        genotype_class="reference",
+    )
+    c_known_tr = rna.Candidate(
+        run=make_run("SRR_KNOWN_TR"),
+        sample_id="PRJNA888001_leaf_SAMN_KNOWN_TR_SRR_KNOWN_TR",
+        sample=classify.SampleClass(
+            genotype="reference (BTx623)",
+            treatment="treated",
+            tissue="leaf",
+            treatment_text="title: 6h",
+            treatment_canonical="",
+            treatment_timepoint="6 h",
+        ),
+        genotype_class="reference",
+    )
+    assert adjudicate.unstated_pool([c_unknown_tr, c_known_tr]) == {"SRR_UNK_TR", "SRR_KNOWN_TR"}
+    assert adjudicate.needs_escalation(
+        {
+            "decision": "keep",
+            "genotype_class": "reference",
+            "tissue": "leaf",
+            "treatment": "treated",
+            "treatment_canonical": "not stated",
+        },
+        "rna-seq",
+    )
+
+    def tr_invoke(*args: object, **kwargs: object) -> dict[str, Any]:
+        data = kwargs["data"]
+        assert isinstance(data, dict)
+        return {
+            "data": {
+                "response": {
+                    "decisions": [
+                        {
+                            "run": "SRR_UNK_TR",
+                            "decision": "keep",
+                            "reason_class": "",
+                            "genotype_class": "reference",
+                            "tissue": "leaf",
+                            "treatment": "treated",
+                            "treatment_detail": "",
+                            "treatment_canonical": "not stated",
+                            "treatment_dose": "",
+                            "treatment_timepoint": "6 h",
+                            "reason": "treatment identity not stated",
+                            "quotes": ["SRR_UNK_TR BTx623"],
+                        },
+                        {
+                            "run": "SRR_KNOWN_TR",
+                            "decision": "keep",
+                            "reason_class": "",
+                            "genotype_class": "reference",
+                            "tissue": "leaf",
+                            "treatment": "treated",
+                            "treatment_detail": "0.15 M NaCl 6 hours",
+                            "treatment_canonical": "salt",
+                            "treatment_dose": "0.15 M",
+                            "treatment_timepoint": "6 hours",
+                            "reason": "salt stress 150 mM",
+                            "quotes": ["SRR_KNOWN_TR BTx623"],
+                        },
+                    ]
+                },
+                "usage": {"prompt_tokens": 90, "completion_tokens": 30},
+            }
+        }
+
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=tr_invoke),
+    ):
+        adjudicate.apply(
+            [c_unknown_tr, c_known_tr],
+            sorghum,
+            rna.WORKFLOW,
+            FakeArchive(),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    assert c_unknown_tr.reason == "metadata review: treatment not stated"
+    assert c_known_tr.reason == "" and c_known_tr.sample is not None
+    assert (
+        c_known_tr.sample.treatment_canonical,
+        c_known_tr.sample.treatment_dose,
+        c_known_tr.sample.treatment_timepoint,
+    ) == ("salt", "150 mM", "6 h")
+
 
 def main() -> None:
     with tempfile.TemporaryDirectory(prefix="paper-glossary-") as tmp:

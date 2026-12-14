@@ -3,7 +3,7 @@ spread across studies, and DAP-seq controls; and the sheet row order (good sampl
 
 from __future__ import annotations
 
-from genesis_curation.sheets import lowrep, merging, order
+from genesis_curation.sheets import lowrep, merging, order, treatment_ontology
 
 
 def qc(run: str, study: str, sample: str, **values: str) -> dict[str, str]:
@@ -200,12 +200,86 @@ def check_merge_groups() -> None:
     print("PASS merge-groups: replicates share a group, every other row is its own")
 
 
+def check_canonical_treatments() -> None:
+    # Spelling and SI unit variants merge; distinct doses and timepoints stay separate.
+    a = treatment_ontology.canonicalize("treated", "100mM NaCl 60 min")
+    b = treatment_ontology.canonicalize("treated", "0.1 M sodium chloride 1 hour")
+    c = treatment_ontology.canonicalize("treated", "200 mM NaCl 1 h")
+    d = treatment_ontology.canonicalize("treated", "100 mM NaCl 24 h")
+    assert a == b == treatment_ontology.CanonicalTreatment("salt", "100 mM", "1 h"), (a, b)
+    assert c == treatment_ontology.CanonicalTreatment("salt", "200 mM", "1 h"), c
+    assert d == treatment_ontology.CanonicalTreatment("salt", "100 mM", "24 h"), d
+
+    # Unicode micro variants merge; zero doses and zero hpi map to control.
+    assert treatment_ontology.canonicalize("treated", "10 µM ABA 3h") == (
+        treatment_ontology.CanonicalTreatment("aba", "10 uM", "3 h")
+    )
+    assert treatment_ontology.canonicalize("treated", "10um abscisic acid 3 hours") == (
+        treatment_ontology.CanonicalTreatment("aba", "10 uM", "3 h")
+    )
+    assert treatment_ontology.canonicalize("treated", "0 mM NaCl").is_control
+    assert treatment_ontology.canonicalize("treated", "title: 0hpi").is_control
+    assert treatment_ontology.canonicalize("other condition", "DMSO").is_control
+    assert treatment_ontology.canonicalize("other condition", "CK").is_control
+    assert treatment_ontology.canonicalize(
+        "other condition", "full day time course, 16h light, 8h dark, 20C"
+    ).is_control
+
+    # Plant age ("14-day-old") is ignored as a treatment timepoint.
+    age_salt = treatment_ontology.canonicalize("treated", "14-day-old seedlings, 150mM NaCl 6h")
+    assert age_salt == treatment_ontology.CanonicalTreatment("salt", "150 mM", "6 h"), age_salt
+
+    # Multi-stress combines deterministically in sorted order; pathogen subterms refine parent.
+    m1 = treatment_ontology.canonicalize("treated", "heat stress and drought")
+    m2 = treatment_ontology.canonicalize("treated", "drought + high temperature")
+    assert m1.canonical == m2.canonical == "drought+heat", (m1, m2)
+    pst = treatment_ontology.canonicalize("treated", "Pst DC3000 24hpi")
+    assert pst == treatment_ontology.CanonicalTreatment(
+        "bacterial_pathogen:pseudomonas_syringae", "", "24 hpi"
+    ), pst
+
+    # Single-stress study title resolves a timepoint-only run; multi-stress title does not.
+    single = treatment_ontology.canonicalize(
+        "treated", "title: 24hpi", study_text="Botrytis cinerea infection of leaves"
+    )
+    assert single == treatment_ontology.CanonicalTreatment(
+        "fungal_pathogen:botrytis_cinerea", "", "24 hpi"
+    ), single
+    multi = treatment_ontology.canonicalize(
+        "treated", "title: 6h", study_text="Response to cold, heat and salt stress"
+    )
+    assert multi.canonical == "" and multi.timepoint == "6 h", multi
+
+    # lowrep merges canonical spelling/unit variants across studies, keeps doses & timepoints apart.
+    r1 = qc("SRR1", "A", "S1", treatment="treated", treatment_text="100mM NaCl 1h")
+    r2 = qc("SRR2", "B", "S2", treatment="treated", treatment_text="0.1 M sodium chloride 60 min")
+    r3 = qc("SRR3", "A", "S3", treatment="treated", treatment_text="200 mM NaCl 1h")
+    r4 = qc("SRR4", "A", "S4", treatment="treated", treatment_text="100 mM NaCl 24h")
+    assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r2)
+    assert lowrep.group_of("rna-seq", r1) != lowrep.group_of("rna-seq", r3)
+    assert lowrep.group_of("rna-seq", r1) != lowrep.group_of("rna-seq", r4)
+    # Explicit canonical columns in runs-qc take precedence.
+    r5 = qc(
+        "SRR5",
+        "C",
+        "S5",
+        treatment="treated",
+        treatment_text="salt",
+        treatment_canonical="salt",
+        treatment_dose="100 mM",
+        treatment_timepoint="1 h",
+    )
+    assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r5)
+    print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
+
+
 def main() -> None:
     check_order()
     check_groups()
     check_units()
     check_dap()
     check_merge_groups()
+    check_canonical_treatments()
 
 
 if __name__ == "__main__":
