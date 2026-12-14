@@ -153,6 +153,7 @@ terms:
       - '\blow[- ]?light\b'
       - '\bdim[- ]?light\b'
       - '\blow[- ]?r[/:\-]fr\b'
+      - '\blrfr\b'
       - '\bcanopy[- ]?shade\b'
 
   - id: darkness
@@ -173,6 +174,7 @@ terms:
     patterns:
       - '\b(?:far[- ]?red|red|blue|green)[- ]?light\b'
       - '\bhigh[- ]?r[/:\-]fr\b'
+      - '\bhrfr\b'
       - '\br[/:\-]fr\b'
       - '\bmonochromatic[- ]?light\b'
 
@@ -216,6 +218,7 @@ terms:
     patterns:
       - '\b(?:elevated|high|low)[- ]?co2\b'
       - '\beco2\b'
+      - '\b\d+\s*ppm\s*(?:co2|carbon\s+dioxide)\b'
 
   - id: humidity
     peco: PECO:0007196
@@ -233,6 +236,9 @@ terms:
       - '\bnitrogen[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|deplet\w*|stress)\b'
       - '\blow[- ]?(?:nitrogen|nitrate|ammonium|\bn\b)\b'
       - '\b(?:no|zero|minus)[- ]?(?:nitrogen|nitrate)\b'
+      - '\b(?:no|zero|minus)[- ]+n\b'
+      - '\bminusn\b'
+      - '\bn[- ]?0\s*%'
       - '\b0\s*(?:[muµμ])?m\s*(?:kno3|nh4no3|no3-?|nitrate|nitrogen)\b'
       - '\bn[- ]?(?:deficien\w*|deficit|starv\w*|limit\w*|depriv\w*|free)\b'
       - '(?:^|\s)-n(?:\b|\s)'
@@ -256,6 +262,7 @@ terms:
       - '\bphosph(?:ate|orus|orous)[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|deplet\w*|stress)\b'
       - '\blow[- ]?(?:phosphate|phosphorus|phosphorous|pi|\bp\b)\b'
       - '\b0\s*(?:[muµμ])?m\s*(?:pi|kh2po4|phosphate|phosphorus)\b'
+      - '\bminusp\b'
       - '\bpi?[-_ ]?(?:deficien\w*|deficit|starv\w*|limit\w*|depriv\w*)\b'
       - '(?:^|\s)-pi?(?:\b|\s)'
 
@@ -563,6 +570,13 @@ terms:
       - '\b(?:whitefly|bemisia|thrips|spider[- ]?mite|tetranychus|planthopper|nilaparvata)\b'
       - '\b(?:nematode|heterodera|meloidogyne)\b'
       - '\b(?:herbivor\w*|insect[- ]?(?:infest\w*|feeding|attack))\b'
+
+  - id: parasitic_plant
+    peco: PECO:0007285
+    category: biotic
+    patterns:
+      - '\b(?:striga|cuscuta|orobanche|phtheirospermum|phelipanche)\b'
+      - '\bparasitic[- ]?plant\b'
 
   - id: beneficial_microbe
     peco: PECO:0007120

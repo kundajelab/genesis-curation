@@ -60,26 +60,41 @@ PLANT_AGE = re.compile(
 )
 # Routine growth or explicit baseline/solvent control labels that should canonicalize to control.
 CONTROL_LABEL = re.compile(
-    r"^\s*(?:control|ctrl|ctl|con|ck|mock|untreated|non[- ]?treated|un[- ]?treated|unstressed|"
-    r"uninfected|non[- ]?infected|un[- ]?inoculated|uninoculated|not inoculated|"
+    r"^\s*(?:control|ctrl|cntr|ctl|con|ck|mock|untreated|non[- ]?treated|un[- ]?treated|unstressed|"
+    r"uninfected|non[- ]?infected|un[- ]?inoculated|uninoculated|not inoculated|uninfested|"
     r"unwounded|non[- ]?wounded|non[- ]?saline|well[- ]?watered|ww|"
     r"ground|ground[- ]?control|earth[- ]?control|1\s*g[- ]?control|"
     r"normal|standard|ambient|baseline|none|no|no treatment|n/?a|t0|dmso|ethanol|etoh|"
+    r"dmso\s+treatment(?:\s+for\s+[^;]+)?|"
     r"pbs|buffer|water|h2o|ddh2o|air|ld|ld conditions|sd|white light|replete media|"
+    r"field|field[- ]?grown|plate[- ]?grown|hydroponics?|"
+    r"transposase\s+treatment\s+for\s+atac[- ]?seq|"
     r"plusmg|pgr[- ]?free|pi[- ]?sufficien\w*|"
     r"(?:(?:0\.5x?|1/2x?|half[- ]?|1x)\s*)?ms(?:\s+(?:medium|media|agar|plates?))?|"
-    r"wild[- ]?type|biological\s+replicate\s*\d+|"
+    r"wt|wild[- ]?type|biological\s+replicate\s*\d+|"
     r"(?:seedlings?|plants?|leaves?)\s+treated\s+with\s+(?:h2o|water|ddh2o)|"
     r"watered daily[^;]*)\s*(?:\([^)]*\))?\s*$",
     re.I,
 )
 CONTROL_WORD = re.compile(
-    r"\b(?:control|ctrl|mock|untreated|non[- ]?treated|unstressed|uninfected|"
-    r"non[- ]?infected|uninoculated|not inoculated|unwounded|non[- ]?wounded|"
+    r"\b(?:control|ctrl|cntr|mock|untreated|non[- ]?treated|unstressed|uninfected|"
+    r"non[- ]?infected|uninoculated|not inoculated|uninfested|unwounded|non[- ]?wounded|"
     r"non[- ]?saline|well[- ]?watered|ground[- ]?control|earth[- ]?control|1\s*g[- ]?control|"
     r"iss\s+environment\s+simulator|isses|kennedy\s+space\s+center|"
+    r"transposase\s+treatment\s+for\s+atac[- ]?seq|"
     r"pgr[- ]?free|pi[- ]?sufficien\w*|plusmg|solvent only|vehicle only|buffer only|"
     r"water only|no treatment|treated with (?:h2o|water|ddh2o))\b",
+    re.I,
+)
+# Internal classifier marker stating a sample is treated (NOT a control — strip before matching).
+TITLE_LACKS_CONTROL = re.compile(
+    r"\btitle lacks the control marker of the study's other titles\b\s*\|?\s*",
+    re.I,
+)
+# Zero-concentration non-nutrient chemical clauses (e.g. "0 uM AlCl3" in a pH 4.5 control buffer).
+ZERO_STRESS_CLAUSE = re.compile(
+    r"\b0(?:\.0+)?\s*(?:[pnuµμm])?m\s+(?:alcl3|al3\+|aluminum|aluminium|"
+    r"cdcl2|cadmium|cd|nacl|aba|iaa|meja|ja|sa|mannitol|sorbitol|peg)\b",
     re.I,
 )
 # Tokens carrying no stimulus identity on their own (timepoint-only or generic status words).
@@ -360,9 +375,16 @@ def normalize_timepoint(text: str) -> tuple[str, bool]:
     return "; ".join(unique[:2]), zero and not unique
 
 
+def _clean_for_match(text: str) -> str:
+    """Strip internal title-rule boilerplate and turn underscores into spaces for \\b matching."""
+    return TITLE_LACKS_CONTROL.sub("", text).replace("_", " ").strip()
+
+
 @lru_cache(maxsize=16384)
 def _match_terms_cached(text: str) -> tuple[str, ...]:
-    cleaned = ROUTINE_MEDIUM_CLAUSE.sub(" ", strip_photoperiod(text))
+    cleaned = ZERO_STRESS_CLAUSE.sub(
+        " ", ROUTINE_MEDIUM_CLAUSE.sub(" ", strip_photoperiod(_clean_for_match(text)))
+    )
     found: set[str] = set()
     for rule in load_rules():
         sub_hits = [f"{rule.id}:{sub_id}" for sub_id, pat in rule.subterms if pat.search(cleaned)]
@@ -430,36 +452,47 @@ def canonicalize(
     """
     raw_treatment = (treatment or "").strip()
     primary = (text or "").strip()
+    primary_clean = _clean_for_match(primary)
+    primary_label = TITLE_PREFIX.sub("", primary_clean).strip()
     fallback = (fallback_text or "").strip()
+    fallback_clean = _clean_for_match(fallback)
     study = (study_text or "").strip()
 
     # 1. Explicit control class or exact baseline/solvent label in primary text.
     if raw_treatment == "control / untreated":
         return CanonicalTreatment("control", "", "", is_control=True)
-    if primary and CONTROL_LABEL.fullmatch(primary):
+    if primary_label and CONTROL_LABEL.fullmatch(primary_label):
         return CanonicalTreatment("control", "", "", is_control=True)
 
     # Extract timepoint strictly from sample-level text (never study title ranges).
-    timepoint, zero_time = normalize_timepoint(primary)
-    if not timepoint and not zero_time and fallback:
-        timepoint, zero_time = normalize_timepoint(fallback)
+    timepoint, zero_time = normalize_timepoint(primary_clean)
+    if not timepoint and not zero_time and fallback_clean:
+        timepoint, zero_time = normalize_timepoint(fallback_clean)
 
     # Check primary text for ontology terms.
-    terms = match_terms(primary)
+    terms = match_terms(primary_clean)
     # Explicit control wording in primary text overrides fallback/study stimulus matching
-    # (e.g. "Unwounded" in a wounding study, "Ground" in an ISS study, "not inoculated").
-    if primary and CONTROL_WORD.search(primary) and not (set(terms) & _DEFICIENCY_STIMULI):
+    # (e.g. "Unwounded" in a wounding study, "Ground" in an ISS study, "not inoculated",
+    # "control for 3AT, ABA, MV and SA treatments").
+    if (
+        primary_clean
+        and CONTROL_WORD.search(primary_clean)
+        and not (set(terms) & _DEFICIENCY_STIMULI)
+    ):
         if not terms or re.search(
             r"\b(?:unwounded|non[- ]?wounded|non[- ]?saline|not inoculated|uninoculated|"
-            r"uninfected|non[- ]?infected|pgr[- ]?free|pi[- ]?sufficien\w*|ground control|"
-            r"plusmg)\b",
-            primary,
+            r"uninfected|non[- ]?infected|uninfested|pgr[- ]?free|pi[- ]?sufficien\w*|"
+            r"ground[- ]?control|plusmg|control\s+for|negative\s+control|untreated\s+control|"
+            r"mock\s+control)\b",
+            primary_clean,
             re.I,
         ):
             return CanonicalTreatment("control", "", "", is_control=True)
 
     # Extract dose from primary text (deferring ambient temperature unless heat/cold matched).
-    dose, zero_dose = normalize_dose(primary, include_ambient_temp=bool(set(terms) & _TEMP_STIMULI))
+    dose, zero_dose = normalize_dose(
+        primary_clean, include_ambient_temp=bool(set(terms) & _TEMP_STIMULI)
+    )
 
     # Explicit 0 mM / 0 uM / 0 hpi without another active dose/timepoint (and not a zero-nutrient
     # deficiency like "0 mM KNO3" or "0 mM Pi") -> control baseline.
@@ -472,19 +505,19 @@ def canonicalize(
         return CanonicalTreatment("control", "", "", is_control=True)
 
     # If primary text is purely a routine photoperiod/ambient growth description (no stimulus).
-    if primary and not terms:
-        rem = strip_photoperiod(primary).strip(" ,;:|/-()")
+    if primary_label and not terms:
+        rem = strip_photoperiod(primary_label).strip(" ,;:|/-()")
         if not rem or AMBIENT_TEMP_ONLY.fullmatch(rem):
             return CanonicalTreatment("control", "", "", is_control=True)
 
     # 2. Fall back to sample descriptive text when primary text had no stimulus.
-    if not terms and fallback:
-        if CONTROL_WORD.search(fallback) and not match_terms(fallback):
+    if not terms and fallback_clean:
+        if CONTROL_WORD.search(fallback_clean) and not match_terms(fallback_clean):
             return CanonicalTreatment("control", "", "", is_control=True)
-        terms = match_terms(fallback)
+        terms = match_terms(fallback_clean)
         if not dose:
             dose, fb_zero = normalize_dose(
-                fallback, include_ambient_temp=bool(set(terms) & _TEMP_STIMULI)
+                fallback_clean, include_ambient_temp=bool(set(terms) & _TEMP_STIMULI)
             )
             if fb_zero and not dose and not timepoint:
                 return CanonicalTreatment("control", "", "", is_control=True)
@@ -500,7 +533,7 @@ def canonicalize(
     if terms:
         # Re-check ambient temp dose if heat/cold came from fallback/study.
         if not dose and (set(terms) & _TEMP_STIMULI):
-            dose, _ = normalize_dose(primary or fallback, include_ambient_temp=True)
+            dose, _ = normalize_dose(primary_clean or fallback_clean, include_ambient_temp=True)
         return CanonicalTreatment("+".join(terms), dose, timepoint, is_control=False)
 
     # No ontology term matched.

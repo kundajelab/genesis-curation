@@ -290,6 +290,54 @@ def check_canonical_treatments() -> None:
         ).canonical
         == "microgravity_spaceflight"
     )
+    # Internal title_rules marker ("title lacks the control marker...") must NOT flip to control.
+    assert not treatment_ontology.canonicalize(
+        "treated", "title lacks the control marker of the study's other titles"
+    ).is_control
+    assert (
+        treatment_ontology.canonicalize(
+            "treated", "title lacks the control marker of the study's other titles | HNT"
+        ).canonical
+        == "other"
+    )
+    assert treatment_ontology.canonicalize(
+        "treated", "title lacks the control marker of the study's other titles | well-watered"
+    ).is_control
+    # Explicit "control for ..." overrides listed stimuli; 0 uM AlCl3 does not trigger heavy_metal.
+    assert treatment_ontology.canonicalize(
+        "treated", "title: ABA | control for 3AT, ABA, MV and SA treatments"
+    ).is_control
+    assert (
+        treatment_ontology.canonicalize(
+            "treated", "0.5 mM CaCl2 solution (pH 4.5) containing 0 µM AlCl3 for 8 h."
+        ).canonical
+        == "ph_stress"
+    )
+    # Underscore-separated terms, ATAC-seq / scATAC / rice / sorghum cases.
+    for ctrl in (
+        "control_10d",
+        "day5_Uninfested",
+        "transposase treatment for ATAC-seq",
+        "WT",
+        "Field grown",
+    ):
+        assert treatment_ontology.canonicalize("other condition", ctrl).is_control, ctrl
+    assert treatment_ontology.canonicalize("other condition", "N-0%").canonical == (
+        "nitrogen_deficiency"
+    )
+    assert treatment_ontology.canonicalize("other condition", "minusP").canonical == (
+        "phosphate_deficiency"
+    )
+    assert treatment_ontology.canonicalize("other condition", "title: 1h | LRFR 1h") == (
+        treatment_ontology.CanonicalTreatment("low_light_shade", "", "1 h")
+    )
+    assert treatment_ontology.canonicalize("other condition", "Striga").canonical == (
+        "parasitic_plant"
+    )
+    assert treatment_ontology.canonicalize(
+        "treated",
+        "title lacks the control marker of the study's other titles | 1000 ppm carbon dioxide",
+    ) == treatment_ontology.CanonicalTreatment("co2_elevation", "1000 ppm", "")
 
     # Plant age ("14-day-old") is ignored as a treatment timepoint.
     age_salt = treatment_ontology.canonicalize("treated", "14-day-old seedlings, 150mM NaCl 6h")
