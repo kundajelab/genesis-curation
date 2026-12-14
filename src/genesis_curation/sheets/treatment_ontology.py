@@ -76,14 +76,20 @@ NON_WORD_SPLIT = re.compile(r"[\s,;:|/\-()]+")
 
 # Dose extraction patterns.
 MOLAR_RE = re.compile(
-    r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(p|n|u|µ|μ|m)?\s*(?:m|mol\s*/\s*l)\b",
+    r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(p|n|u|µ|μ|m)?\s*(?:m|mol\s*/\s*l)\b"
+    r"(?!\s*(?:clean|reads?|pair|base|bp|frag|spot|tris|mes|licl|naac|edta|hepes|sds|mops|pbs)\b)",
     re.I,
 )
 MASS_VOL_RE = re.compile(
     r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(n|u|µ|μ|m)?(g)\s*/\s*(m?l)\b",
     re.I,
 )
-PERCENT_RE = re.compile(r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*%")
+PERCENT_RE = re.compile(
+    r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*%"
+    r"(?!\s*(?:\([wv]/[wv]\)\s*)?(?:relative\s+humidity|humidity|rh|agar|phytoagar|gelrite|"
+    r"tween|silwet|triton|dmso|ethanol|etoh|bleach|naocl|sds)\b)",
+    re.I,
+)
 TEMP_RE = re.compile(r"(?<![a-z0-9.])(-?\d+(?:\.\d+)?)\s*°?\s*c\b", re.I)
 PPFD_RE = re.compile(
     r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(?:u|µ|μ)mol(?:\s*m-?2\s*s-?1|\s*/\s*m2\s*/\s*s)?\b",
@@ -215,11 +221,12 @@ def normalize_dose(text: str, *, include_ambient_temp: bool = False) -> tuple[st
     for m in MOLAR_RE.finditer(cleaned):
         val = float(m.group(1))
         prefix = m.group(2) or ""
-        # Bare 'm' without prefix can match 'm' in meters or 'min' only if not boundary-guarded;
-        # require uppercase M or a prefix (mM, uM, nM, pM) or explicit mol/L.
         token = m.group(0)
-        if not prefix and "mol" not in token.lower() and "M" not in token:
-            continue
+        if not prefix and "mol" not in token.lower():
+            # Bare "M" without SI prefix: require uppercase M, whitespace (avoid "20M" reads or
+            # "17M" sample IDs), and plausible biological concentration (<= 5 M).
+            if "M" not in token or not re.search(r"\sM$", token) or val > 5.0:
+                continue
         if val == 0:
             zero = True
             continue

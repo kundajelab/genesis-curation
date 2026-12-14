@@ -229,6 +229,17 @@ def check_canonical_treatments() -> None:
     age_salt = treatment_ontology.canonicalize("treated", "14-day-old seedlings, 150mM NaCl 6h")
     assert age_salt == treatment_ontology.CanonicalTreatment("salt", "150 mM", "6 h"), age_salt
 
+    # Non-treatment dose false positives (read counts, buffers, RH%, agar/DMSO) are ignored.
+    for noise in (
+        "generating 20M clean paired-end reads",
+        "sample 17M leaf",
+        "8 M LiCl and 1 M Tris buffer",
+        "50-70% relative humidity, 1% agar, 0.1% (v/v) DMSO",
+    ):
+        assert treatment_ontology.normalize_dose(noise) == ("", False), noise
+    assert treatment_ontology.normalize_dose("0.3 M sorbitol") == ("300 mM", False)
+    assert treatment_ontology.normalize_dose("10% PEG-6000") == ("10%", False)
+
     # Multi-stress combines deterministically in sorted order; pathogen subterms refine parent.
     m1 = treatment_ontology.canonicalize("treated", "heat stress and drought")
     m2 = treatment_ontology.canonicalize("treated", "drought + high temperature")
