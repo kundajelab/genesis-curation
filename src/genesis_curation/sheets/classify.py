@@ -148,6 +148,11 @@ ASSAYS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
             r"10x[- ]?(genomics|chromium)|chromium",
             "single-cell",
         ),
+        (
+            r"spatial(?:ly)?[- ]?(?:transcriptom\w*|rna[- ]?seq|gene expression|barcod\w*|"
+            r"profiling)|visium|stereo-?seq|slide-?seq|gast-?seq|merfish|seqfish|hdst",
+            "spatial transcriptomics",
+        ),
         (r"pat-?seq", "PAT-seq, poly(A) tails"),
         (
             r"quant-?seq|3' ?mrna-?seq|3end|3'-?end|pas-?seq|polya-?seq|tail-?seq|flep-?seq",
@@ -174,14 +179,18 @@ ASSAYS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         ),
     )
 )
+SPATIAL_STUDY = re.compile(
+    L + r"spatial[- ]?(?:transcriptom\w*|rna[- ]?seq)|visium|stereo-?seq|slide-?seq|gast-?seq" + R,
+    re.I,
+)
 # Libraries in a bulk ATAC search that are not plain bulk ATAC: controls (input, genomic DNA,
 # Tn5 on naked DNA), other chromatin assays and single-cell or capture designs. The right
 # boundary allows digits ("input1"); "gDNA" is often glued to a sample name ("Col0_WTgDNA").
 ATAC_ASSAY = re.compile(
     r"(?<![a-z0-9])(input|gdna|genomic dna|naked dna|purified dna|tn5 (only|control)|"
     r"chip|cut&(run|tag)|cut ?and ?(run|tag)|mnase|dnase|faire|moa-?seq|hi-?c|bs-?seq|bisulfite|"
-    r"rna-?seq|sc-?atac|snatac|sci-?atac|single[- ]?(cell|nucle)|10x|plate ?\d|"
-    r"ribo|nanopore|long[- ]read)(?![a-z])",
+    r"rna-?seq|sc-?atac|snatac|sci-?atac|single[- ]?(cell|nucle)|spatial[- ]?atac|visium|"
+    r"stereo-?seq|slide-?seq|10x|plate ?\d|ribo|nanopore|long[- ]read)(?![a-z])",
     re.I,
 )
 GLUED_GDNA = re.compile(r"(gdna)(?![a-z])", re.I)
@@ -480,6 +489,8 @@ def assay_flag(run: Run) -> str:
             return f"not standard RNA-seq ({label})"
     if SHAPE.search(text):
         return "not standard RNA-seq (RNA structure)"
+    if SPATIAL_STUDY.search(run.get("study_title", "")):
+        return "not standard RNA-seq (spatial transcriptomics)"
     return ""
 
 
