@@ -97,13 +97,37 @@ def check_groups() -> None:
 
 
 def check_units() -> None:
-    # Two runs of one BioSample are one sample: both rows stay, and they count once.
+    # Single-run BioSamples are preferred over deeper multi-run BioSamples (deepest first).
     rows = [qc("SRR1", "A", "S1"), qc("SRR2", "A", "S1")]
-    rows += [qc(f"SRR{i}", "A", f"S{i}") for i in range(3, 7)]
-    rows[0]["read_count"] = rows[1]["read_count"] = "5000000"
+    rows += [qc(f"SRR{i}", "A", f"S{i}", read_count=str(i * 1_000_000)) for i in range(3, 7)]
+    rows[0]["read_count"] = rows[1]["read_count"] = "50000000"
     kept, counts = lowrep.subset("rna-seq", sheet_of(rows), rows)
     assert counts["samples"] == 5 and counts["kept_samples"] == 3, counts
-    assert {"A_SRR1", "A_SRR2"} <= {row["sample_id"] for row in kept}
+    assert {row["sample_id"] for row in kept} == {"A_SRR4", "A_SRR5", "A_SRR6"}, kept
+    # Even across studies, single-run BioSamples win before falling back to multi-run ones.
+    cross = [
+        qc("SRR1", "A", "S1", read_count="50000000"),
+        qc("SRR2", "A", "S1", read_count="50000000"),
+        qc("SRR3", "B", "S3", read_count="4000000"),
+        qc("SRR4", "B", "S4", read_count="3000000"),
+        qc("SRR5", "B", "S5", read_count="2000000"),
+    ]
+    kept, _ = lowrep.subset("rna-seq", sheet_of(cross), cross)
+    assert {row["sample_id"] for row in kept} == {"B_SRR3", "B_SRR4", "B_SRR5"}, kept
+    # When fewer than 3 single-run BioSamples exist, multi-run BioSamples fill the rest
+    # (fewest runs first) and all runs of a chosen BioSample stay together.
+    fallback = [
+        qc("SRR1", "A", "S1", read_count="5000000"),
+        qc("SRR2", "A", "S1", read_count="5000000"),
+        qc("SRR3", "A", "S2", read_count="2000000"),
+        qc("SRR4", "B", "S3", read_count="1000000"),
+        qc("SRR5", "C", "S4", read_count="9000000"),
+        qc("SRR6", "C", "S4", read_count="9000000"),
+        qc("SRR7", "C", "S4", read_count="9000000"),
+    ]
+    kept, counts = lowrep.subset("rna-seq", sheet_of(fallback), fallback)
+    assert counts["samples"] == 4 and counts["kept_samples"] == 3, counts
+    assert {row["sample_id"] for row in kept} == {"A_SRR3", "B_SRR4", "A_SRR1", "A_SRR2"}, kept
     assert len(kept) == 4
     # A BioSample shared across different conditions (e.g. control + cold) stays isolated per group.
     shared = [

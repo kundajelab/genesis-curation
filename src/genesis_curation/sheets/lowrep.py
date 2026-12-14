@@ -25,7 +25,10 @@ How the group of a sample is decided (runs-qc columns):
   suffix) on one genotype's DNA. Control libraries are all kept.
 
 Which samples are kept in a group with more than `limit`: one from each study in turn, so the
-group spans as many studies as it can, deepest sample (most reads) first.
+group spans as many studies as it can, deepest sample (most reads) first. For BioSample-based
+modalities (RNA-seq, ATAC-seq, TSS-seq, scATAC), single-run BioSamples are preferred over
+multi-run BioSamples (deepest first), falling back to multi-run BioSamples (fewest runs first,
+then deepest) only when fewer than `limit` single-run BioSamples exist in the group.
 """
 
 from __future__ import annotations
@@ -126,18 +129,39 @@ def depth(rows: Iterable[dict[str, str]]) -> int:
     return total
 
 
-def pick(units: dict[str, list[dict[str, str]]], limit: int) -> list[str]:
-    """At most `limit` units: one per study in turn, deepest first."""
-    by_study: dict[str, list[tuple[int, str]]] = defaultdict(list)
+def _round_robin(
+    units: dict[str, list[dict[str, str]]], limit: int, *, fewest_first: bool = False
+) -> list[str]:
+    by_study: dict[str, list[tuple[tuple[int, int, str], str]]] = defaultdict(list)
     for unit, rows in units.items():
-        by_study[rows[0].get("study", "")].append((depth(rows), unit))
-    queues = [sorted(items, key=lambda item: (-item[0], item[1])) for items in by_study.values()]
-    queues.sort(key=lambda queue: (-queue[0][0], queue[0][1]))
+        key = (len(rows) if fewest_first else 0, -depth(rows), unit)
+        by_study[rows[0].get("study", "")].append((key, unit))
+    queues = [sorted(items) for items in by_study.values()]
+    queues.sort(key=lambda queue: queue[0])
     chosen: list[str] = []
     while len(chosen) < limit and any(queues):
         for queue in queues:
             if queue and len(chosen) < limit:
                 chosen.append(queue.pop(0)[1])
+    return chosen
+
+
+def pick(
+    units: dict[str, list[dict[str, str]]],
+    limit: int,
+    *,
+    prefer_single_run: bool = True,
+) -> list[str]:
+    """At most `limit` units: one per study in turn, deepest first. When `prefer_single_run` is
+    True, single-run units are picked before multi-run units (fewest runs first on fallback),
+    keeping all runs of any chosen unit together."""
+    if not prefer_single_run:
+        return _round_robin(units, limit, fewest_first=False)
+    singles = {unit: rows for unit, rows in units.items() if len(rows) == 1}
+    chosen = _round_robin(singles, limit, fewest_first=False)
+    if len(chosen) < limit:
+        multis = {unit: rows for unit, rows in units.items() if len(rows) > 1}
+        chosen.extend(_round_robin(multis, limit - len(chosen), fewest_first=True))
     return chosen
 
 
@@ -185,7 +209,7 @@ def subset(
     keep: set[str] = set()
     kept_units = 0
     for group, units in groups.items():
-        chosen = pick(units, limit)
+        chosen = pick(units, limit, prefer_single_run=workflow != "dap-seq")
         kept_units += len(chosen)
         for unit in chosen:
             keep.update(group_unit_rows[(group, unit)])
