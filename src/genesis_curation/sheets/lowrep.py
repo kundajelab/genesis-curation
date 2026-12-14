@@ -56,6 +56,7 @@ DEFAULT_LIMIT: dict[str, int] = {
     "scatac-reads": 3,
 }
 COLLAPSE_MODES = ("none", "timepoint", "dose-timepoint")
+DEFAULT_COLLAPSE = "dose-timepoint"
 
 
 def default_limit(workflow: str) -> int:
@@ -143,7 +144,7 @@ def _resolved_treatment(row: dict[str, str]) -> tuple[str, str, str]:
     return "", "", ""
 
 
-def treatment_key(row: dict[str, str], *, collapse: str = "none") -> tuple[str, ...]:
+def treatment_key(row: dict[str, str], *, collapse: str = DEFAULT_COLLAPSE) -> tuple[str, ...]:
     label = row.get("treatment", "").strip()
     if label == "control / untreated":
         return ("control",)
@@ -350,7 +351,9 @@ def unit_of(workflow: str, sample_id: str, qc: dict[str, str]) -> str:
     return sample_id
 
 
-def group_of(workflow: str, qc: dict[str, str], *, collapse: str = "none") -> tuple[str, ...]:
+def group_of(
+    workflow: str, qc: dict[str, str], *, collapse: str = DEFAULT_COLLAPSE
+) -> tuple[str, ...]:
     if workflow == "dap-seq":
         return dap_key(qc)
     return (*tissue_key(qc), "/", *genotype_key(qc), "/", *treatment_key(qc, collapse=collapse))
@@ -364,7 +367,7 @@ def subset(
     *,
     min_depth: float | None = None,
     genome_size: int | None = None,
-    collapse_treatment: str = "none",
+    collapse_treatment: str = DEFAULT_COLLAPSE,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
 

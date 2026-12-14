@@ -344,7 +344,7 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         read_tsv(args.runs_qc),
         args.limit,
         min_depth=getattr(args, "min_depth", None),
-        collapse_treatment=getattr(args, "collapse_treatment", "none"),
+        collapse_treatment=getattr(args, "collapse_treatment", lowrep.DEFAULT_COLLAPSE),
     )
     lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -562,9 +562,10 @@ def configure(parser: argparse.ArgumentParser) -> None:
     low.add_argument(
         "--collapse-treatment",
         choices=lowrep.COLLAPSE_MODES,
-        default="none",
-        help="Collapse timepoints (or doses and timepoints) per canonical treatment, selecting "
-        "paper-reported peak_effect first, then closest to the stimulus peak response window",
+        default=lowrep.DEFAULT_COLLAPSE,
+        help="Collapse doses and timepoints per canonical treatment (default: dose-timepoint), "
+        "selecting paper-reported peak_effect first, then closest to the stimulus peak window; "
+        "pass timepoint or none to keep doses and/or timepoints separate",
     )
     low.set_defaults(curation_handler=run_low_replicate)
 

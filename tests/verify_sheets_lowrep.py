@@ -519,14 +519,22 @@ def check_canonical_treatments() -> None:
     )
     assert multi.canonical == "" and multi.timepoint == "6 h", multi
 
-    # lowrep merges canonical spelling/unit variants across studies, keeps doses & timepoints apart.
+    # lowrep merges canonical spelling/unit variants across studies; collapse='none' keeps doses
+    # and timepoints apart, while default collapse='dose-timepoint' merges them per stimulus.
     r1 = qc("SRR1", "A", "S1", treatment="treated", treatment_text="100mM NaCl 1h")
     r2 = qc("SRR2", "B", "S2", treatment="treated", treatment_text="0.1 M sodium chloride 60 min")
     r3 = qc("SRR3", "A", "S3", treatment="treated", treatment_text="200 mM NaCl 1h")
     r4 = qc("SRR4", "A", "S4", treatment="treated", treatment_text="100 mM NaCl 24h")
-    assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r2)
-    assert lowrep.group_of("rna-seq", r1) != lowrep.group_of("rna-seq", r3)
-    assert lowrep.group_of("rna-seq", r1) != lowrep.group_of("rna-seq", r4)
+    assert lowrep.group_of("rna-seq", r1, collapse="none") == lowrep.group_of(
+        "rna-seq", r2, collapse="none"
+    )
+    assert lowrep.group_of("rna-seq", r1, collapse="none") != lowrep.group_of(
+        "rna-seq", r3, collapse="none"
+    )
+    assert lowrep.group_of("rna-seq", r1, collapse="none") != lowrep.group_of(
+        "rna-seq", r4, collapse="none"
+    )
+    assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r3)
     # Explicit canonical columns in runs-qc take precedence.
     r5 = qc(
         "SRR5",
@@ -538,7 +546,9 @@ def check_canonical_treatments() -> None:
         treatment_dose="100 mM",
         treatment_timepoint="1 h",
     )
-    assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r5)
+    assert lowrep.group_of("rna-seq", r1, collapse="none") == lowrep.group_of(
+        "rna-seq", r5, collapse="none"
+    )
 
     # Stimulus-specific peak windows avoid both premature and chronic/senescent timepoints:
     # flg22 (pamp_elicitor) peaks at [1, 6] h, whereas drought peaks at [24, 72] h.
@@ -568,16 +578,14 @@ def check_canonical_treatments() -> None:
     )
     assert [r["sample_id"] for r in kept_paper] == ["A_SRR2"], kept_paper
 
-    # --collapse-treatment dose-timepoint picks highest dose within the peak window (200 mM 6h
-    # beats both 50 mM 6h and 200 mM 14d chronic/senescent).
+    # Default collapse_treatment='dose-timepoint' picks highest dose within the peak window
+    # (200 mM 6h beats both 50 mM 6h and 200 mM 14d chronic/senescent).
     dt_rows = [
         qc("SRR1", "A", "S1", treatment="treated", treatment_text="50 mM NaCl 6 h"),
         qc("SRR2", "A", "S2", treatment="treated", treatment_text="200 mM NaCl 6 h"),
         qc("SRR3", "A", "S3", treatment="treated", treatment_text="200 mM NaCl 14 d"),
     ]
-    kept_dt, _ = lowrep.subset(
-        "rna-seq", sheet_of(dt_rows), dt_rows, limit=1, collapse_treatment="dose-timepoint"
-    )
+    kept_dt, _ = lowrep.subset("rna-seq", sheet_of(dt_rows), dt_rows, limit=1)
     assert [r["sample_id"] for r in kept_dt] == ["A_SRR2"], kept_dt
     print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
 

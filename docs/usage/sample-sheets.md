@@ -232,10 +232,11 @@ genesis sheets low-replicate --workflow rna-seq --sheet rna-seq.tsv \
 Optional flags: `--min-depth X` overrides the per-modality naive genome-coverage floor
 (`base_count / genome_size`, default `5.0x` for RNA-seq/ATAC-seq, `1.0x` for TSS-seq, `10.0x`
 for scATAC) used to prefer good-quality single-run BioSamples over multi-run BioSamples;
-`--collapse-treatment timepoint|dose-timepoint` collapses timepoints (or doses and timepoints)
-per canonical stimulus, prioritizing paper-reported `peak_effect` samples first and then
+`--collapse-treatment` defaults to `dose-timepoint`, collapsing doses and timepoints per
+canonical stimulus while prioritizing paper-reported `peak_effect` samples first and then
 samples closest to each stimulus's biological peak response window in `treatment_ontology.yaml`
-(avoiding premature pre-response and chronic/senescent timepoints).
+(avoiding premature pre-response and chronic/senescent timepoints); pass `timepoint` or `none`
+to keep doses and/or timepoints as separate conditions.
 
 The subset has the sheet's columns and rows in the same order. A sample is a BioSample for
 RNA-seq, bulk ATAC and TSS (all runs of a chosen BioSample stay), a sheet row for scATAC, and
