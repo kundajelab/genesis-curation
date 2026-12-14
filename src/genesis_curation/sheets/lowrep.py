@@ -55,6 +55,7 @@ DEFAULT_LIMIT: dict[str, int] = {
     "dap-seq": 3,
     "scatac-reads": 3,
 }
+COLLAPSE_MODES = ("none", "timepoint", "dose-timepoint")
 
 
 def default_limit(workflow: str) -> int:
@@ -121,33 +122,47 @@ def genotype_key(row: dict[str, str]) -> tuple[str, ...]:
     return (label or "not stated", row.get("study", ""), text or row.get("genotype_note", ""))
 
 
-def treatment_key(row: dict[str, str]) -> tuple[str, ...]:
+def _resolved_treatment(row: dict[str, str]) -> tuple[str, str, str]:
     label = row.get("treatment", "").strip()
     if label == "control / untreated":
-        return ("control",)
+        return "control", "", ""
     raw = row.get("treatment_text", "")
-    text = normalize(raw)
     if "treatment_canonical" in row:
-        canonical = row.get("treatment_canonical", "").strip()
-        dose = row.get("treatment_dose", "").strip()
-        timepoint = row.get("treatment_timepoint", "").strip()
-    elif label in ("treated", "other condition"):
-        # Older runs-qc tables without canonical columns: derive on the fly.
+        return (
+            row.get("treatment_canonical", "").strip(),
+            row.get("treatment_dose", "").strip(),
+            row.get("treatment_timepoint", "").strip(),
+        )
+    if label in ("treated", "other condition"):
         derived = treatment_ontology.canonicalize(
             label,
             raw,
             study_text=row.get("ena_study_title", ""),
         )
-        canonical = derived.canonical
-        dose = derived.dose
-        timepoint = derived.timepoint
-    else:
-        canonical, dose, timepoint = "", "", ""
+        return derived.canonical, derived.dose, derived.timepoint
+    return "", "", ""
+
+
+def treatment_key(row: dict[str, str], *, collapse: str = "none") -> tuple[str, ...]:
+    label = row.get("treatment", "").strip()
+    if label == "control / untreated":
+        return ("control",)
+    raw = row.get("treatment_text", "")
+    text = normalize(raw)
+    canonical, dose, timepoint = _resolved_treatment(row)
     if canonical == "control":
         return ("control",)
     if canonical and canonical not in ("other", "not stated", "uncertain"):
+        if collapse == "dose-timepoint":
+            return ("canonical", canonical)
+        if collapse == "timepoint":
+            return ("canonical", canonical, dose)
         return ("canonical", canonical, dose, timepoint)
     if label in ("treated", "other condition") and text and not raw.startswith("title"):
+        if collapse == "dose-timepoint":
+            return ("other", text)
+        if collapse == "timepoint":
+            return ("other", text, dose)
         return ("other", text, dose, timepoint)
     return (label or "not stated", row.get("study", ""), text)
 
@@ -216,13 +231,52 @@ def species_genome_size(sheet: Sequence[dict[str, str]]) -> int:
         return 0
 
 
+def effect_rank(
+    rows: Sequence[dict[str, str]], *, rank_dose: bool = False
+) -> tuple[int, float, int, float, float]:
+    """Smaller tuple = closer to peak biological effect when collapsing timepoints/doses.
+
+    1. Paper-reported `peak_effect` (`yes`) wins first.
+    2. Smallest log-ratio distance from the stimulus's `peak_hours` window (0.0 inside window,
+       avoiding both premature pre-response points and chronic/senescent timepoints).
+    3. When collapsing doses (`rank_dose=True`), stronger physiological dose wins.
+    4. Later timepoint within the peak window breaks ties.
+    """
+    is_peak = any(r.get("peak_effect", "").lower() in {"yes", "true", "1"} for r in rows)
+    canonical, dose, timepoint = _resolved_treatment(rows[0])
+    dist = treatment_ontology.peak_distance(canonical, timepoint)
+    hours = treatment_ontology.timepoint_hours(timepoint)
+    if rank_dose:
+        has_dose, mag = treatment_ontology.dose_magnitude(dose)
+    else:
+        has_dose, mag = 0, 0.0
+    return (
+        0 if is_peak else 1,
+        round(dist, 6),
+        -has_dose,
+        -mag,
+        -(hours if hours is not None else -1.0),
+    )
+
+
 def _round_robin(
-    units: dict[str, list[dict[str, str]]], limit: int, *, fewest_first: bool = False
+    units: dict[str, list[dict[str, str]]],
+    limit: int,
+    *,
+    fewest_first: bool = False,
+    prefer_peak: bool = False,
+    rank_dose: bool = False,
 ) -> list[str]:
-    by_study: dict[str, list[tuple[tuple[int, int, int, str], str]]] = defaultdict(list)
+    by_study: dict[str, list[tuple[tuple[Any, ...], str]]] = defaultdict(list)
     for unit, rows in units.items():
-        key = (len(rows) if fewest_first else 0, -bases(rows), -depth(rows), unit)
-        by_study[rows[0].get("study", "")].append((key, unit))
+        base_key: tuple[Any, ...] = (
+            len(rows) if fewest_first else 0,
+            *(effect_rank(rows, rank_dose=rank_dose) if prefer_peak else ()),
+            -bases(rows),
+            -depth(rows),
+            unit,
+        )
+        by_study[rows[0].get("study", "")].append((base_key, unit))
     queues = [sorted(items) for items in by_study.values()]
     queues.sort(key=lambda queue: queue[0])
     chosen: list[str] = []
@@ -240,12 +294,18 @@ def pick(
     prefer_single_run: bool = True,
     min_bases: float = 0.0,
     weak: Callable[[Mapping[str, Any]], bool] | None = None,
+    prefer_peak: bool = False,
+    rank_dose: bool = False,
 ) -> list[str]:
     """At most `limit` units: one per study in turn, deepest first. When `prefer_single_run` is
     True, prefers single-run units passing `min_bases` and not flagged by `weak`, then good
-    multi-run units (fewest runs first), then any remaining shallow/weak units (deepest first)."""
+    multi-run units (fewest runs first), then any remaining shallow/weak units (deepest first).
+    When `prefer_peak` is True, ranks units within each tier by paper-reported `peak_effect`
+    then proximity to the stimulus's biological peak window (and dose if `rank_dose`)."""
     if not prefer_single_run:
-        return _round_robin(units, limit, fewest_first=False)
+        return _round_robin(
+            units, limit, fewest_first=False, prefer_peak=prefer_peak, rank_dose=rank_dose
+        )
 
     def good(rows: list[dict[str, str]]) -> bool:
         if min_bases > 0 and bases(rows) < min_bases:
@@ -253,14 +313,32 @@ def pick(
         return not (weak and any(weak(row) for row in rows))
 
     singles = {unit: rows for unit, rows in units.items() if len(rows) == 1 and good(rows)}
-    chosen = _round_robin(singles, limit, fewest_first=False)
+    chosen = _round_robin(
+        singles, limit, fewest_first=False, prefer_peak=prefer_peak, rank_dose=rank_dose
+    )
     if len(chosen) < limit:
         multis = {unit: rows for unit, rows in units.items() if len(rows) > 1 and good(rows)}
-        chosen.extend(_round_robin(multis, limit - len(chosen), fewest_first=True))
+        chosen.extend(
+            _round_robin(
+                multis,
+                limit - len(chosen),
+                fewest_first=True,
+                prefer_peak=prefer_peak,
+                rank_dose=rank_dose,
+            )
+        )
     if len(chosen) < limit:
         picked = set(chosen)
         rest = {unit: rows for unit, rows in units.items() if unit not in picked}
-        chosen.extend(_round_robin(rest, limit - len(chosen), fewest_first=False))
+        chosen.extend(
+            _round_robin(
+                rest,
+                limit - len(chosen),
+                fewest_first=False,
+                prefer_peak=prefer_peak,
+                rank_dose=rank_dose,
+            )
+        )
     return chosen
 
 
@@ -272,10 +350,10 @@ def unit_of(workflow: str, sample_id: str, qc: dict[str, str]) -> str:
     return sample_id
 
 
-def group_of(workflow: str, qc: dict[str, str]) -> tuple[str, ...]:
+def group_of(workflow: str, qc: dict[str, str], *, collapse: str = "none") -> tuple[str, ...]:
     if workflow == "dap-seq":
         return dap_key(qc)
-    return (*tissue_key(qc), "/", *genotype_key(qc), "/", *treatment_key(qc))
+    return (*tissue_key(qc), "/", *genotype_key(qc), "/", *treatment_key(qc, collapse=collapse))
 
 
 def subset(
@@ -286,14 +364,19 @@ def subset(
     *,
     min_depth: float | None = None,
     genome_size: int | None = None,
+    collapse_treatment: str = "none",
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
 
     `limit` defaults per modality (`DEFAULT_LIMIT`: 1 for `rna-seq`, 3 for other workflows).
     `min_depth` overrides the modality's default naive genome-coverage floor (`MIN_GENOME_DEPTH`,
     multiples of `genome_size`); `genome_size` defaults to `species.yaml`'s value for the sheet's
-    species when present.
+    species when present. `collapse_treatment` ('none', 'timepoint', or 'dose-timepoint')
+    collapses timepoints (and optionally doses) per stimulus, preferring paper-reported peak
+    effects and stimulus-specific peak windows over premature or chronic/senescent samples.
     """
+    if collapse_treatment not in COLLAPSE_MODES:
+        raise ValueError(f"collapse_treatment must be one of {COLLAPSE_MODES}")
     cap = default_limit(workflow) if limit is None else limit
     qc_by_run = {row["run"]: row for row in runs_qc if row.get("in_sheet") == "yes"}
     qc_by_sample = {
@@ -311,7 +394,7 @@ def subset(
         if workflow == "dap-seq" and qc[0].get("role") == "control":
             controls.add(row["sample_id"])
             continue
-        group = group_of(workflow, qc[0])
+        group = group_of(workflow, qc[0], collapse=collapse_treatment)
         unit = unit_of(workflow, row["sample_id"], qc[0])
         groups[group].setdefault(unit, []).extend(qc)
         group_unit_rows[(group, unit)].append(row["sample_id"])
@@ -319,6 +402,8 @@ def subset(
     depth_floor = MIN_GENOME_DEPTH.get(workflow, 0.0) if min_depth is None else min_depth
     min_bp = depth_floor * gsize if gsize > 0 and depth_floor > 0 else 0.0
     weak_fn = order.WEAK.get(workflow)
+    prefer_peak = collapse_treatment != "none"
+    rank_dose = collapse_treatment == "dose-timepoint"
     keep: set[str] = set()
     kept_units = 0
     for group, units in groups.items():
@@ -328,6 +413,8 @@ def subset(
             prefer_single_run=workflow != "dap-seq",
             min_bases=min_bp,
             weak=weak_fn,
+            prefer_peak=prefer_peak,
+            rank_dose=rank_dose,
         )
         kept_units += len(chosen)
         for unit in chosen:

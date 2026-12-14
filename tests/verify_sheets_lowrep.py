@@ -539,6 +539,46 @@ def check_canonical_treatments() -> None:
         treatment_timepoint="1 h",
     )
     assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r5)
+
+    # Stimulus-specific peak windows avoid both premature and chronic/senescent timepoints:
+    # flg22 (pamp_elicitor) peaks at [1, 6] h, whereas drought peaks at [24, 72] h.
+    assert treatment_ontology.peak_window("pamp_elicitor") == (1.0, 6.0)
+    assert treatment_ontology.peak_window("drought") == (24.0, 72.0)
+    assert treatment_ontology.peak_distance("pamp_elicitor", "3 h") == 0.0
+    assert treatment_ontology.peak_distance("pamp_elicitor", "14 d") > 2.0
+    assert treatment_ontology.peak_distance("drought", "48 h") == 0.0
+    assert treatment_ontology.peak_distance("drought", "1 h") > 2.0
+
+    # --collapse-treatment timepoint selects the stimulus peak window (6h over 15min & 14d),
+    # and paper-reported peak_effect="yes" overrides the heuristic peak window.
+    tc_rows = [
+        qc("SRR1", "A", "S1", treatment="treated", treatment_text="flg22 15 min"),
+        qc("SRR2", "A", "S2", treatment="treated", treatment_text="flg22 3 h"),
+        qc("SRR3", "A", "S3", treatment="treated", treatment_text="flg22 6 h"),
+        qc("SRR4", "A", "S4", treatment="treated", treatment_text="flg22 14 d"),
+    ]
+    kept_tp, _ = lowrep.subset(
+        "rna-seq", sheet_of(tc_rows), tc_rows, limit=1, collapse_treatment="timepoint"
+    )
+    assert [r["sample_id"] for r in kept_tp] == ["A_SRR3"], kept_tp  # 6 h beats 14 d senescence
+    tc_paper = [dict(r) for r in tc_rows]
+    tc_paper[1]["peak_effect"] = "yes"  # paper explicitly reported 3 h as peak DEG count
+    kept_paper, _ = lowrep.subset(
+        "rna-seq", sheet_of(tc_paper), tc_paper, limit=1, collapse_treatment="timepoint"
+    )
+    assert [r["sample_id"] for r in kept_paper] == ["A_SRR2"], kept_paper
+
+    # --collapse-treatment dose-timepoint picks highest dose within the peak window (200 mM 6h
+    # beats both 50 mM 6h and 200 mM 14d chronic/senescent).
+    dt_rows = [
+        qc("SRR1", "A", "S1", treatment="treated", treatment_text="50 mM NaCl 6 h"),
+        qc("SRR2", "A", "S2", treatment="treated", treatment_text="200 mM NaCl 6 h"),
+        qc("SRR3", "A", "S3", treatment="treated", treatment_text="200 mM NaCl 14 d"),
+    ]
+    kept_dt, _ = lowrep.subset(
+        "rna-seq", sheet_of(dt_rows), dt_rows, limit=1, collapse_treatment="dose-timepoint"
+    )
+    assert [r["sample_id"] for r in kept_dt] == ["A_SRR2"], kept_dt
     print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
 
 

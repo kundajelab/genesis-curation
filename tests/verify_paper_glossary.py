@@ -307,6 +307,7 @@ def check_verify_and_cache(root: Path) -> None:
             "tissue": "leaf",
             "treatment": "",
             "treatment_class": "control / untreated",
+            "peak_effect": "",
             "quotes": [
                 "All plants were grown in the BTx623 background.",
                 "fabricated quote not in text",
@@ -514,6 +515,7 @@ def check_escalation_and_cli(root: Path) -> None:
                             "tissue": "leaf",
                             "treatment": "",
                             "treatment_class": "control / untreated",
+                            "peak_effect": "",
                             "quotes": ["All plants were grown in the BTx623 background"],
                         },
                         "entries": [
@@ -762,6 +764,7 @@ def check_tissue_treatment_refinement(root: Path) -> None:
                             "tissue": "leaf",
                             "treatment": "well-watered greenhouse",
                             "treatment_class": "control / untreated",
+                            "peak_effect": "",
                             "quotes": [
                                 "All plants were grown in the BTx623 background under "
                                 "greenhouse conditions.",
@@ -1367,6 +1370,7 @@ def check_cross_modal_adjudicate(root: Path) -> None:
                             "treatment_canonical": "salt",
                             "treatment_dose": "0.15 M",
                             "treatment_timepoint": "6 hours",
+                            "peak_effect": True,
                             "reason": "salt stress 150 mM",
                             "quotes": ["SRR_KNOWN_TR BTx623"],
                         },
@@ -1395,7 +1399,50 @@ def check_cross_modal_adjudicate(root: Path) -> None:
         c_known_tr.sample.treatment_canonical,
         c_known_tr.sample.treatment_dose,
         c_known_tr.sample.treatment_timepoint,
-    ) == ("salt", "150 mM", "6 h")
+        c_known_tr.sample.peak_effect,
+    ) == ("salt", "150 mM", "6 h", "yes")
+
+    # 8. Paper JATS slicing captures Results peak-response sentences and verify_glossary keeps
+    # quote-backed peak_effect; recorded_decisions round-trips peak_effect cleanly.
+    peak_xml = (
+        "<article><front><article-meta>"
+        "<title-group><article-title>Salt time course</article-title></title-group>"
+        "</article-meta></front><body><sec><title>Results</title>"
+        "<p>The largest number of differentially expressed genes was observed at 6 h "
+        "under 150 mM NaCl.</p></sec></body></article>"
+    )
+    sliced = paper_glossary.slice_jats(peak_xml, codes=[])
+    assert "largest number of differentially expressed genes" in sliced["text"]
+    verified_peak = paper_glossary.verify_glossary(
+        {
+            "study_defaults": {
+                "genotype": "",
+                "genotype_class": "",
+                "tissue": "",
+                "treatment": "150 mM NaCl",
+                "treatment_class": "treated",
+                "peak_effect": "150 mM NaCl at 6 h",
+                "quotes": [
+                    "The largest number of differentially expressed genes was observed at 6 h "
+                    "under 150 mM NaCl."
+                ],
+            },
+            "entries": [],
+        },
+        sliced["text"],
+    )
+    assert verified_peak["study_defaults"]["peak_effect"] == "150 mM NaCl at 6 h"
+    assert paper_glossary.has_signal(verified_peak)
+    qc_peak = root / "peak-runs-qc.tsv"
+    qc_peak.write_text(
+        "run\treason_left_out\tgenotype_class\tgenotype_note\ttissue\ttreatment\t"
+        "treatment_text\ttreatment_canonical\ttreatment_dose\ttreatment_timepoint\t"
+        "peak_effect\tadjudication\tadjudication_reason\n"
+        "SRR_KNOWN_TR\t\treference\t\tleaf\ttreated\t150 mM NaCl 6 h\tsalt\t150 mM\t6 h\t"
+        "yes\tkeep\tpeak salt response\n"
+    )
+    rec_peak = adjudicate.recorded_decisions(qc_peak)
+    assert rec_peak["SRR_KNOWN_TR"][-1] == "yes"
 
 
 def main() -> None:

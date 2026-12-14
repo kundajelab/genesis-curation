@@ -344,6 +344,7 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         read_tsv(args.runs_qc),
         args.limit,
         min_depth=getattr(args, "min_depth", None),
+        collapse_treatment=getattr(args, "collapse_treatment", "none"),
     )
     lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -557,6 +558,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
         type=float,
         help="Minimum naive genome depth (bases / genome_size) for preferred single-run samples "
         "(defaults to per-modality floor in lowrep.MIN_GENOME_DEPTH)",
+    )
+    low.add_argument(
+        "--collapse-treatment",
+        choices=lowrep.COLLAPSE_MODES,
+        default="none",
+        help="Collapse timepoints (or doses and timepoints) per canonical treatment, selecting "
+        "paper-reported peak_effect first, then closest to the stimulus peak response window",
     )
     low.set_defaults(curation_handler=run_low_replicate)
 
