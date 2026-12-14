@@ -210,6 +210,7 @@ def adjudication_settings(args: argparse.Namespace) -> adjudicate.Settings | Non
         getattr(args, "adjudicate_scope", "title"),
         adjudicate.recorded_decisions(recorded) if recorded else {},
         papers=not getattr(args, "no_papers", False),
+        require_tissue_treatment=not getattr(args, "allow_unstated_metadata", False),
     )
 
 
@@ -227,6 +228,7 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "adjudicate_scope": "title",
         "adjudication_from": None,
         "no_papers": False,
+        "allow_unstated_metadata": False,
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
@@ -442,10 +444,11 @@ def configure(parser: argparse.ArgumentParser) -> None:
     )
     review.add_argument(
         "--adjudicate-scope",
-        choices=("title", "alias"),
+        choices=("title", "alias", "unstated"),
         default="title",
         help="title: every kept run and every run the title rule left out; alias: only kept "
-        "runs whose sample alias lacks the wild-type marker other aliases of the study carry",
+        "runs whose sample alias lacks the wild-type marker other aliases of the study carry; "
+        "unstated: only kept runs whose archive metadata left tissue or treatment not stated",
     )
     review.add_argument(
         "--adjudication-from",
@@ -458,6 +461,11 @@ def configure(parser: argparse.ArgumentParser) -> None:
         "--no-papers",
         action="store_true",
         help="Disable originating-paper lookup for runs left unresolved by archive metadata",
+    )
+    review.add_argument(
+        "--allow-unstated-metadata",
+        action="store_true",
+        help="Keep reviewed runs even when tissue or treatment remains not stated or uncertain",
     )
     build.add_argument(
         "--extra-runs",

@@ -195,6 +195,20 @@ def alias_pool(species: Species, candidates: list[Candidate]) -> set[str]:
     return found
 
 
+def unstated_pool(candidates: list[Candidate]) -> set[str]:
+    """Kept runs whose archive metadata left tissue or treatment not stated."""
+    return {
+        c.run["run_accession"]
+        for c in candidates
+        if not c.reason
+        and c.sample is not None
+        and (
+            c.sample.tissue in adjudication.UNRESOLVED_METADATA
+            or c.sample.treatment in adjudication.UNRESOLVED_METADATA
+        )
+    }
+
+
 def build(
     species: Species,
     archive: Archive,
@@ -228,6 +242,9 @@ def build(
         if options.adjudicate.scope == "alias":
             only = alias_pool(species, pool)
             log(f"{species.folder}: {len(only)} kept runs named against wild-type aliases")
+        elif options.adjudicate.scope == "unstated":
+            only = unstated_pool(pool)
+            log(f"{species.folder}: {len(only)} kept runs with unstated tissue or treatment")
         reviewed = adjudication.apply(
             pool, species, WORKFLOW, archive, options.adjudicate, log, only=only
         )

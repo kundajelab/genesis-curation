@@ -160,12 +160,20 @@ genesis sheets build --workflow rna-seq --species Sorghum_bicolor --out sb-rna-r
   treated wild type, so they get the review rather than a rule. This scope is small enough
   for a whole species: about 900 A. thaliana runs, where the default `title` scope sends every
   kept run.
+- `--adjudicate-scope unstated` sends only the kept runs whose archive metadata left `tissue`
+  or `treatment` as `not stated` (roughly half the runs of `title` scope), targeting tissue and
+  treatment recovery without re-adjudicating already-stated runs.
+- Independently of keep/leave and `genotype_class`, the model also returns `tissue`,
+  `treatment` (classifying accepted standard growth with no experimental perturbation as
+  `control / untreated`), and `treatment_detail`. Verified values update the candidate's
+  `sample` fields and `sample_id` (replacing `_not-stated_`); runs whose `tissue` or
+  `treatment` remains `not stated` or `uncertain` after paper lookup are left out with
+  `metadata review: tissue/treatment not stated` unless `--allow-unstated-metadata` is passed.
 - By default, if archive-only adjudication leaves any run in a study `uncertain` or with an
-  unresolved `genotype_class` (`uncertain`, `not stated`, or `wild type, accession not stated`),
-  the build fetches the originating paper (PubMed / Europe PMC JATS XML), extracts one
-  quote-verified study glossary (cached under `RUNTIME/state/paper-glossaries/`), and
-  re-adjudicates only those unresolved runs. Pass `--no-papers` to disable paper lookup and
-  adjudicate strictly from archive metadata.
+  unresolved `genotype_class`, `tissue`, or `treatment`, the build fetches the originating paper
+  (PubMed / Europe PMC JATS XML), extracts one quote-verified study glossary (cached under
+  `RUNTIME/state/paper-glossaries/`), and re-adjudicates only those unresolved runs. Pass
+  `--no-papers` to disable paper lookup and adjudicate strictly from archive metadata.
 - The runs-qc table gains `adjudication` and `adjudication_reason` columns, and `build.json`
   gains an `adjudication` block with counts of changed decisions, paper escalations, and tokens
   used.
