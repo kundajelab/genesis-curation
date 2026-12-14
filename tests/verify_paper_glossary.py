@@ -16,7 +16,7 @@ from verify_ai import configuration
 
 from genesis_curation.llm import evaluation, providers
 from genesis_curation.registry import store
-from genesis_curation.sheets import adjudicate, cli
+from genesis_curation.sheets import adjudicate, classify, cli, rna
 from genesis_curation.sheets.archives import Sample
 from genesis_curation.sheets.species import load
 from genesis_curation.web import intake, paper_glossary
@@ -303,7 +303,9 @@ def check_verify_and_cache(root: Path) -> None:
         "study_defaults": {
             "genotype": "BTx623",
             "genotype_class": "reference",
+            "tissue": "leaf",
             "treatment": "",
+            "treatment_class": "control / untreated",
             "quotes": [
                 "All plants were grown in the BTx623 background.",
                 "fabricated quote not in text",
@@ -330,6 +332,8 @@ def check_verify_and_cache(root: Path) -> None:
     }
     verified = paper_glossary.verify_glossary(raw, paper_text)
     assert verified["study_defaults"]["genotype"] == "BTx623"
+    assert verified["study_defaults"]["tissue"] == "leaf"
+    assert verified["study_defaults"]["treatment_class"] == "control / untreated"
     assert verified["study_defaults"]["quotes"] == [
         "All plants were grown in the BTx623 background."
     ]
@@ -506,7 +510,9 @@ def check_escalation_and_cli(root: Path) -> None:
                         "study_defaults": {
                             "genotype": "BTx623",
                             "genotype_class": "reference",
+                            "tissue": "leaf",
                             "treatment": "",
+                            "treatment_class": "control / untreated",
                             "quotes": ["All plants were grown in the BTx623 background"],
                         },
                         "entries": [
@@ -676,6 +682,245 @@ def check_escalation_and_cli(root: Path) -> None:
     assert res_off[0]["predicted_genotype"] == "uncertain"
 
 
+def check_tissue_treatment_refinement(root: Path) -> None:
+    """Paper escalation resolves unstated tissue & treatment (updating sample & sample_id),
+    treats standard baseline growth as control / untreated, excludes runs that remain
+    unstated or resolve to cell culture, and supports --adjudicate-scope unstated."""
+
+    class FakeArchive:
+        def samples(self, accessions: Iterable[str]) -> dict[str, Sample]:
+            return {a: Sample(a) for a in accessions}
+
+    runtime = root / "tt-runtime"
+    (runtime / "config").mkdir(parents=True)
+    config = configuration()
+    (runtime / "config" / "providers.json").write_text(
+        json.dumps({"schema_version": 1, "providers": [config], "default_provider": "test"})
+    )
+    store.initialize(runtime / "state" / "catalog")
+    sorghum = load("Sorghum_bicolor")
+
+    def cand(acc: str, tissue: str, treatment: str) -> rna.Candidate:
+        return rna.Candidate(
+            run={
+                "run_accession": acc,
+                "sample_accession": "SAMN" + acc,
+                "study_accession": "PRJNA999001",
+                "study_title": "Standard growth study",
+                "sample_title": f"{acc} BTx623",
+            },
+            sample_id=f"PRJNA999001_{classify.tissue_label(tissue)}_SAMN{acc}_{acc}",
+            sample=classify.SampleClass(
+                genotype="reference (BTx623)",
+                treatment=treatment,
+                tissue=tissue,
+            ),
+            genotype_class="reference",
+        )
+
+    # unstated_pool picks only kept runs missing tissue or treatment.
+    c_resolved = cand("SRR30", "leaf", "control / untreated")
+    c_missing_both = cand("SRR31", "not stated", "not stated")
+    c_still_missing = cand("SRR32", "not stated", "not stated")
+    c_cell = cand("SRR33", "not stated", "control / untreated")
+    assert rna.unstated_pool([c_resolved, c_missing_both, c_still_missing, c_cell]) == {
+        "SRR31",
+        "SRR32",
+        "SRR33",
+    }
+
+    fake_paper = {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2222222/fullTextXML",
+        "pmid": "22222222",
+        "pmcid": "PMC2222222",
+        "source_kind": "full_text",
+        "relationship": "explicit-data-availability",
+        "xml": JATS_ARTICLE,
+    }
+
+    def tt_invoke(*args: object, **kwargs: object) -> dict[str, Any]:
+        data = kwargs["data"]
+        assert isinstance(data, dict)
+        if "paper_passages" in data:
+            return {
+                "data": {
+                    "response": {
+                        "study_defaults": {
+                            "genotype": "BTx623",
+                            "genotype_class": "reference",
+                            "tissue": "leaf",
+                            "treatment": "well-watered greenhouse",
+                            "treatment_class": "control / untreated",
+                            "quotes": [
+                                "All plants were grown in the BTx623 background under "
+                                "greenhouse conditions.",
+                                "Total RNA was extracted from fourth leaves for stranded "
+                                "polyA RNA-seq.",
+                            ],
+                        },
+                        "entries": [],
+                    },
+                    "usage": {"prompt_tokens": 300, "completion_tokens": 50},
+                }
+            }
+        if "paper_glossary" in data:
+            return {
+                "data": {
+                    "response": {
+                        "decisions": [
+                            {
+                                "run": "SRR31",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "reference",
+                                "tissue": "leaf",
+                                "treatment": "control / untreated",
+                                "treatment_detail": "",
+                                "reason": "fourth leaves in standard greenhouse conditions",
+                                "quotes": [
+                                    "Total RNA was extracted from fourth leaves for stranded "
+                                    "polyA RNA-seq."
+                                ],
+                            },
+                            {
+                                "run": "SRR32",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "reference",
+                                "tissue": "not stated",
+                                "treatment": "not stated",
+                                "treatment_detail": "",
+                                "reason": "tissue and treatment still unclear",
+                                "quotes": ["SRR32 BTx623"],
+                            },
+                            {
+                                "run": "SRR33",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "reference",
+                                "tissue": "cell culture",
+                                "treatment": "control / untreated",
+                                "treatment_detail": "",
+                                "reason": "protoplasts",
+                                "quotes": ["SRR33 BTx623"],
+                            },
+                        ]
+                    },
+                    "usage": {"prompt_tokens": 120, "completion_tokens": 40},
+                }
+            }
+        # Pass 1: archive-only leaves tissue/treatment not stated despite resolved decision/genotype
+        return {
+            "data": {
+                "response": {
+                    "decisions": [
+                        {
+                            "run": r,
+                            "decision": "keep",
+                            "reason_class": "",
+                            "genotype_class": "reference",
+                            "tissue": "not stated",
+                            "treatment": "not stated",
+                            "treatment_detail": "",
+                            "reason": "archive omits tissue and treatment",
+                            "quotes": [f"{r} BTx623"],
+                        }
+                        for r in data["runs"]
+                    ]
+                },
+                "usage": {"prompt_tokens": 100, "completion_tokens": 30},
+            }
+        }
+
+    items = [c_missing_both, c_still_missing, c_cell]
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=fake_paper) as fetch_mock,
+        mock.patch.object(providers, "invoke", side_effect=tt_invoke),
+    ):
+        stats = adjudicate.apply(
+            items,
+            sorghum,
+            "rna-seq",
+            FakeArchive(),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    assert fetch_mock.call_count == 1 and stats["papers_checked"] == 1
+    # SRR31 resolved via paper glossary -> kept, sample updated, sample_id tissue updated!
+    assert c_missing_both.reason == ""
+    assert c_missing_both.sample is not None
+    assert c_missing_both.sample.tissue == "leaf"
+    assert c_missing_both.sample.treatment == "control / untreated"
+    assert c_missing_both.sample_id == "PRJNA999001_leaf_SAMNSRR31_SRR31"
+    # SRR32 stayed not stated after paper lookup -> excluded!
+    assert c_still_missing.reason == "metadata review: tissue and treatment not stated"
+    # SRR33 resolved to cell culture -> excluded!
+    assert c_cell.reason == "metadata review: tissue"
+
+    # --allow-unstated-metadata keeps SRR32 when opted out
+    c_opt_out = cand("SRR32", "not stated", "not stated")
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=tt_invoke),
+    ):
+        adjudicate.apply(
+            [c_opt_out],
+            sorghum,
+            "rna-seq",
+            FakeArchive(),
+            adjudicate.Settings(runtime, require_tissue_treatment=False),
+            log=lambda _: None,
+        )
+    assert c_opt_out.reason == ""
+
+    # recorded_decisions round-trips resolved tissue/treatment and excludes still-unstated runs
+    qc = root / "tt-runs-qc.tsv"
+    qc.write_text(
+        "run\treason_left_out\tgenotype_class\tgenotype_note\ttissue\ttreatment\t"
+        "treatment_text\tadjudication\tadjudication_reason\n"
+        "SRR31\t\treference\t\tleaf\tcontrol / untreated\t\tkeep\tgreenhouse leaves\n"
+        "SRR32\tmetadata review: tissue and treatment not stated\treference\t\t"
+        "not stated\tnot stated\t\tkeep\tstill unclear\n"
+    )
+    rec = adjudicate.recorded_decisions(qc)
+    assert rec["SRR31"] == (
+        "keep",
+        "greenhouse leaves",
+        "",
+        "reference",
+        "leaf",
+        "control / untreated",
+        "",
+    )
+    c_r1 = cand("SRR31", "not stated", "not stated")
+    c_r2 = cand("SRR32", "not stated", "not stated")
+    adjudicate.apply(
+        [c_r1, c_r2],
+        sorghum,
+        "rna-seq",
+        FakeArchive(),
+        adjudicate.Settings(None, recorded=rec),
+        log=lambda _: None,
+    )
+    assert c_r1.reason == "" and c_r1.sample is not None
+    assert (c_r1.sample.tissue, c_r1.sample.treatment) == ("leaf", "control / untreated")
+    assert c_r1.sample_id == "PRJNA999001_leaf_SAMNSRR31_SRR31"
+    assert c_r2.reason == "metadata review: tissue and treatment not stated"
+
+    # CLI wiring for --adjudicate-scope unstated and --allow-unstated-metadata
+    ns = cli.build_namespace(
+        workflow="rna-seq",
+        adjudicate=runtime,
+        adjudicate_scope="unstated",
+        allow_unstated_metadata=True,
+    )
+    settings = cli.adjudication_settings(ns)
+    assert settings is not None
+    assert settings.scope == "unstated" and settings.require_tissue_treatment is False
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory(prefix="paper-glossary-") as tmp:
         root = Path(tmp)
@@ -684,6 +929,7 @@ def main() -> None:
         check_fetch_paper(root)
         check_verify_and_cache(root)
         check_escalation_and_cli(root)
+        check_tissue_treatment_refinement(root)
     print("paper glossary: ok")
 
 
