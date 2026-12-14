@@ -145,6 +145,7 @@ class Options:
     extra_runs: Path | None = None
     adjudicate: adjudication.Settings | None = None
     exclude_weird_treatment: bool = True
+    exclude_ecotypes: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -542,6 +543,7 @@ def build(
         exclude_other=bool(options.adjudicate and options.adjudicate.require_stated_metadata),
         exclude_weird=options.exclude_weird_treatment,
     )
+    classify.filter_ecotypes(candidates, exclude=options.exclude_ecotypes)
 
     started = time.monotonic()
     kept = [c for c in kept if not c.reason]
@@ -698,4 +700,5 @@ def options(
         extra_runs=args.extra_runs,
         adjudicate=adjudicate,
         exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
     )

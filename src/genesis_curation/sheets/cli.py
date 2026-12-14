@@ -143,6 +143,7 @@ def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
         pairs=args.pairs,
         adjudicate=adjudication_settings(args),
         exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
     )
 
 
@@ -169,6 +170,7 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
                 extra_runs=args.extra_runs,
                 adjudicate=review,
                 exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
+                exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
             ),
             log=log,
         )
@@ -198,6 +200,7 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         probe_duplicates=not args.no_probe,
         adjudicate=review,
         exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
     )
     summary = rna.build(chosen, archive, args.out, options, log=log)
     (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -238,6 +241,7 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "no_papers": False,
         "allow_unstated_metadata": False,
         "exclude_weird_treatment": True,
+        "exclude_ecotypes": True,
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
@@ -350,6 +354,7 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         min_depth=getattr(args, "min_depth", None),
         collapse_treatment=getattr(args, "collapse_treatment", lowrep.DEFAULT_COLLAPSE),
         exclude_weird=getattr(args, "exclude_weird_treatment", True),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
     )
     lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -491,6 +496,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
         "pass --no-exclude-weird-treatment to keep them)",
     )
     build.add_argument(
+        "--exclude-ecotypes",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Exclude non-reference ecotypes, accessions, and cultivars "
+        "('other accession / cultivar'; default: exclude; pass --no-exclude-ecotypes to keep them)",
+    )
+    build.add_argument(
         "--extra-runs",
         type=Path,
         help="atac-seq, tss-seq, scatac-seq: more candidate runs, from a metadata-sheet tab "
@@ -585,6 +597,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
         default=True,
         help="Exclude niche/unusual treatments such as microgravity_spaceflight (default: exclude; "
         "pass --no-exclude-weird-treatment to keep them)",
+    )
+    low.add_argument(
+        "--exclude-ecotypes",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Exclude non-reference ecotypes, accessions, and cultivars "
+        "('other accession / cultivar'; default: exclude; pass --no-exclude-ecotypes to keep them)",
     )
     low.set_defaults(curation_handler=run_low_replicate)
 

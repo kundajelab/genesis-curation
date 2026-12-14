@@ -115,6 +115,7 @@ class Options:
     dump: instruments.Dump | None = None  # replaces vdb-dump in tests
     adjudicate: adjudication.Settings | None = None
     exclude_weird_treatment: bool = True
+    exclude_ecotypes: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -602,6 +603,7 @@ def build(
         exclude_other=bool(options.adjudicate and options.adjudicate.require_stated_metadata),
         exclude_weird=options.exclude_weird_treatment,
     )
+    classify.filter_ecotypes(libraries, exclude=options.exclude_ecotypes)
 
     started = time.monotonic()
     if options.probe:

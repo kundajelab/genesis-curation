@@ -44,7 +44,7 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any
 
-from . import order, species, treatment_ontology
+from . import classify, order, species, treatment_ontology
 from .tables import Sheet
 
 LIMIT = 3
@@ -370,6 +370,7 @@ def subset(
     collapse_treatment: str = DEFAULT_COLLAPSE,
     exclude_unhelpful: bool = True,
     exclude_weird: bool = True,
+    exclude_ecotypes: bool = True,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
 
@@ -398,12 +399,18 @@ def subset(
     group_unit_rows: dict[tuple[tuple[str, ...], str], list[str]] = defaultdict(list)
     controls: set[str] = set()
     excluded_rows = 0
+    excluded_ecotypes = 0
     for row in sheet:
         qc = qc_by_sample[row["sample_id"]]
         if workflow == "dap-seq" and qc[0].get("role") == "control":
             controls.add(row["sample_id"])
             continue
         if workflow != "dap-seq":
+            if exclude_ecotypes and classify.is_ecotype(
+                qc[0].get("genotype_class", ""), qc[0].get("genotype", "")
+            ):
+                excluded_ecotypes += 1
+                continue
             canonical, _, _ = _resolved_treatment(qc[0])
             if treatment_ontology.exclusion_reason(
                 canonical,
@@ -448,5 +455,6 @@ def subset(
         "groups": len(groups),
         "groups_over_limit": sum(len(units) > cap for units in groups.values()),
         "excluded_treatment_rows": excluded_rows,
+        "excluded_ecotype_rows": excluded_ecotypes,
     }
     return kept, counts

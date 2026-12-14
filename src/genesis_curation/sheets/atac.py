@@ -80,6 +80,7 @@ class Options:
     pairs: int = checks.PAIRS
     adjudicate: adjudication.Settings | None = None
     exclude_weird_treatment: bool = True
+    exclude_ecotypes: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -398,6 +399,7 @@ def build(
         exclude_other=bool(options.adjudicate and options.adjudicate.require_stated_metadata),
         exclude_weird=options.exclude_weird_treatment,
     )
+    classify.filter_ecotypes(candidates, exclude=options.exclude_ecotypes)
     kept = [c for c in candidates if not c.reason]
 
     started = time.monotonic()

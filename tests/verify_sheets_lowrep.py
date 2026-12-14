@@ -6,8 +6,8 @@ from __future__ import annotations
 import argparse
 from types import SimpleNamespace
 
+from genesis_curation.sheets import classify, lowrep, merging, order, treatment_ontology
 from genesis_curation.sheets import cli as sheets_cli
-from genesis_curation.sheets import lowrep, merging, order, treatment_ontology
 
 
 def qc(run: str, study: str, sample: str, **values: str) -> dict[str, str]:
@@ -718,6 +718,70 @@ def check_canonical_treatments() -> None:
     )
     assert b_default.exclude_weird_treatment is True and b_no.exclude_weird_treatment is False
     assert l_default.exclude_weird_treatment is True and l_no.exclude_weird_treatment is False
+
+    # --exclude-ecotypes / --no-exclude-ecotypes defaults to True across build and low-replicate.
+    eco_rows = [
+        qc("SRR1", "A", "S1"),  # reference
+        qc(
+            "SRR2",
+            "A",
+            "S2",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="abi5-1",
+        ),
+        qc(
+            "SRR3",
+            "A",
+            "S3",
+            genotype="other accession / cultivar",
+            genotype_class="other accession / cultivar",
+            genotype_text="Ler-0",
+        ),
+    ]
+    kept_eco_def, counts_eco_def = lowrep.subset("rna-seq", sheet_of(eco_rows), eco_rows)
+    assert {r["sample_id"] for r in kept_eco_def} == {"A_SRR1", "A_SRR2"}, kept_eco_def
+    assert counts_eco_def["excluded_ecotype_rows"] == 1, counts_eco_def
+    kept_eco_all, counts_eco_all = lowrep.subset(
+        "rna-seq", sheet_of(eco_rows), eco_rows, exclude_ecotypes=False
+    )
+    assert {r["sample_id"] for r in kept_eco_all} == {"A_SRR1", "A_SRR2", "A_SRR3"}, kept_eco_all
+    assert counts_eco_all["excluded_ecotype_rows"] == 0, counts_eco_all
+
+    eco_cands = [
+        SimpleNamespace(reason="", genotype_class="reference", sample=None),
+        SimpleNamespace(reason="", genotype_class="other accession / cultivar", sample=None),
+    ]
+    assert classify.filter_ecotypes(eco_cands, exclude=True) == 1
+    assert eco_cands[0].reason == "" and "ecotype" in eco_cands[1].reason
+    b_no_eco = parser.parse_args(
+        [
+            "build",
+            "--workflow",
+            "rna-seq",
+            "--species",
+            "Arabidopsis_thaliana",
+            "--out",
+            "o",
+            "--no-exclude-ecotypes",
+        ]
+    )
+    l_no_eco = parser.parse_args(
+        [
+            "low-replicate",
+            "--workflow",
+            "rna-seq",
+            "--sheet",
+            "s.tsv",
+            "--runs-qc",
+            "q.tsv",
+            "--out",
+            "o.tsv",
+            "--no-exclude-ecotypes",
+        ]
+    )
+    assert b_default.exclude_ecotypes is True and b_no_eco.exclude_ecotypes is False
+    assert l_default.exclude_ecotypes is True and l_no_eco.exclude_ecotypes is False
     print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
 
 

@@ -10,9 +10,10 @@ means a mutant) come from `species.yaml`.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from functools import cache
+from typing import Any
 
 import yaml
 
@@ -752,3 +753,30 @@ class StudyTitles:
 def tissue_label(tissue: str) -> str:
     """Tissue as written in sample ids: 'whole plant' -> 'whole-plant'."""
     return re.sub(r"\W+", "-", tissue)
+
+
+ECOTYPE_CLASS = "other accession / cultivar"
+ECOTYPE_LEFT_OUT = f"excluded ecotype / cultivar ({ECOTYPE_CLASS})"
+
+
+def is_ecotype(genotype_class: str, genotype: str = "") -> bool:
+    """True when a sample is a non-reference ecotype, accession, cultivar, or cross."""
+    label = (genotype_class or genotype or "").strip()
+    return label == ECOTYPE_CLASS
+
+
+def filter_ecotypes(candidates: Iterable[Any], *, exclude: bool = True) -> int:
+    """Mark kept non-reference accession/cultivar candidates as left out when `exclude` is True."""
+    if not exclude:
+        return 0
+    dropped = 0
+    for item in candidates:
+        if getattr(item, "reason", ""):
+            continue
+        sample = getattr(item, "sample", None)
+        genotype_class = getattr(item, "genotype_class", "")
+        genotype = getattr(sample, "genotype", "") if sample is not None else ""
+        if is_ecotype(genotype_class, genotype):
+            item.reason = ECOTYPE_LEFT_OUT
+            dropped += 1
+    return dropped

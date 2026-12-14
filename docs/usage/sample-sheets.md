@@ -101,6 +101,8 @@ Useful options for every workflow:
   (`other`, `inducible_chemical`, `selection_marker`, `circadian_photoperiod`) are always excluded
   from non-DAP-seq sheets, while herbicides (`herbicide`) and bioactive pharmacological probes
   (`chemical_inhibitor`) are kept.
+- `--exclude-ecotypes` / `--no-exclude-ecotypes`: exclude non-reference ecotypes, accessions, and
+  cultivars (`other accession / cultivar`; default: exclude) from non-DAP-seq sheets.
 
 Run `genesis sheets build --help` for the full list.
 
@@ -244,7 +246,9 @@ samples closest to each stimulus's biological peak response window in `treatment
 to keep doses and/or timepoints as separate conditions. Unhelpful treatment buckets (`other`,
 `inducible_chemical`, `selection_marker`, `circadian_photoperiod`) are dropped automatically,
 and `--exclude-weird-treatment` (default; pass `--no-exclude-weird-treatment` to opt back in)
-gates niche treatments such as `microgravity_spaceflight`.
+gates niche treatments such as `microgravity_spaceflight`. `--exclude-ecotypes` (default; pass
+`--no-exclude-ecotypes` to opt back in) drops non-reference accessions and cultivars
+(`other accession / cultivar`).
 
 The subset has the sheet's columns and rows in the same order. A sample is a BioSample for
 RNA-seq, bulk ATAC and TSS (all runs of a chosen BioSample stay), a sheet row for scATAC, and
