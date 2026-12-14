@@ -1,0 +1,475 @@
+"""PECO-aligned canonical plant treatment, dose, and timepoint normalization.
+
+Species- and modality-agnostic: shared by deterministic sample classification (`classify.py`),
+LLM adjudication / paper glossaries (`adjudicate.py`, `paper_glossary.py`), and low-replicate
+grouping (`lowrep.py`).
+
+Design rules:
+- Canonical stimulus slugs come from `data/treatment_ontology.yaml` (with optional pathogen
+  sub-slugs like `bacterial_pathogen:pseudomonas_syringae`). Multi-stimulus samples join
+  deterministically in sorted order (`drought+heat`).
+- Doses and timepoints are normalized into canonical SI units and preserved separately so
+  dose- and time-dependent responses stay distinct for downstream modeling while spelling and
+  unit variants (`100mM`, `100 mM`, `0.1 M`; `10 µM`, `10uM`; `60 min`, `1h`, `1 hour`) merge.
+- Routine growth-chamber photoperiods (`16h light / 8h dark`, `22 C`, `white light`, `LD`),
+  solvent/mock controls (`DMSO`, `CK`, `uninfected`), and zero doses/timepoints (`0 mM`,
+  `0 hpi`) map to `control` rather than false-positive treatments.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from functools import cache, lru_cache
+from typing import Any
+
+import yaml
+
+from .species import DATA
+
+ONTOLOGY_PATH = DATA / "treatment_ontology.yaml"
+UNRESOLVED = {"", "not stated", "uncertain"}
+
+# Routine photoperiod / ambient growth clauses stripped before stimulus & timepoint matching.
+PHOTOPERIOD_CLAUSE = re.compile(
+    r"\b\d+(?:\.\d+)?\s*h(?:ours?|rs?)?\s*(?:light|day)\s*[/,;:\- ]+\s*"
+    r"\d+(?:\.\d+)?\s*h(?:ours?|rs?)?\s*(?:dark(?:ness)?|night)\b"
+    r"|\b(?:16|14|12|10|8)\s*/\s*(?:8|10|12|14|16)\s*h?\s*(?:light|dark|l/?d|photoperiod)\b"
+    r"|\b\d+(?:\.\d+)?\s*h\s*(?:light|dark)\b(?=\s*[,/;]\s*\d+(?:\.\d+)?\s*h\s*(?:dark|light))"
+    r"|\b(?:grown\s+under\s+)?(?:long|short)[- ]?day\s+conditions?\b"
+    r"|\b(?:full\s+day\s+time\s+course|long[- ]?day|short[- ]?day)\b",
+    re.I,
+)
+AMBIENT_TEMP_ONLY = re.compile(r"^\s*(?:19|2[0-4])(?:\.\d+)?\s*°?\s*c\s*$", re.I)
+# Plant developmental age clauses stripped before extracting treatment durations/timepoints.
+PLANT_AGE = re.compile(
+    r"\b\d+(?:\.\d+)?\s*[- ]?(?:day|week|month|d|wk|w)s?[- ]?old\b"
+    r"|\b\d+(?:\.\d+)?\s*(?:dag|das|dap|dae|dpg|dps)\b"
+    r"|\b(?:day|week)\s+\d+\s+(?:seedling|plant|leaf|rosette)\b",
+    re.I,
+)
+# Routine growth or explicit baseline/solvent control labels that should canonicalize to control.
+CONTROL_LABEL = re.compile(
+    r"^\s*(?:control|ctrl|ck|mock|untreated|non[- ]?treated|un[- ]?treated|unstressed|"
+    r"uninfected|non[- ]?infected|un[- ]?inoculated|uninoculated|well[- ]?watered|ww|"
+    r"normal|standard|ambient|baseline|none|no|no treatment|n/?a|dmso|ethanol|etoh|"
+    r"pbs|buffer|water|h2o|ddh2o|ld|ld conditions|sd|white light|replete media|"
+    r"watered daily[^;]*)\s*(?:\([^)]*\))?\s*$",
+    re.I,
+)
+CONTROL_WORD = re.compile(
+    r"\b(?:control|ctrl|mock|untreated|non[- ]?treated|unstressed|uninfected|"
+    r"non[- ]?infected|uninoculated|well[- ]?watered|solvent only|vehicle only|"
+    r"buffer only|water only|no treatment)\b",
+    re.I,
+)
+# Tokens carrying no stimulus identity on their own (timepoint-only or generic status words).
+GENERIC_TOKEN = re.compile(
+    r"^(?:treated|treatment|stress|stressed|condition|other|sample|experiment|"
+    r"time|course|timecourse|timepoint|infected|inoculated|exposed|induced|title|"
+    r"\d+(?:\.\d+)?(?:min(?:ute)?s?|h(?:our|r)?s?|hpi|dpi|d(?:ay)?s?|w(?:eek)?s?)?|"
+    r"zt\d+|min(?:ute)?s?|h(?:our|r)?s?|hpi|dpi|d(?:ay)?s?|w(?:eek)?s?)$",
+    re.I,
+)
+TITLE_PREFIX = re.compile(r"^(?:title:\s*|title lacks[^|]*\|?\s*)", re.I)
+NON_WORD_SPLIT = re.compile(r"[\s,;:|/\-()]+")
+
+# Dose extraction patterns.
+MOLAR_RE = re.compile(
+    r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(p|n|u|µ|μ|m)?\s*(?:m|mol\s*/\s*l)\b",
+    re.I,
+)
+MASS_VOL_RE = re.compile(
+    r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(n|u|µ|μ|m)?(g)\s*/\s*(m?l)\b",
+    re.I,
+)
+PERCENT_RE = re.compile(r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*%")
+TEMP_RE = re.compile(r"(?<![a-z0-9.])(-?\d+(?:\.\d+)?)\s*°?\s*c\b", re.I)
+PPFD_RE = re.compile(
+    r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(?:u|µ|μ)mol(?:\s*m-?2\s*s-?1|\s*/\s*m2\s*/\s*s)?\b",
+    re.I,
+)
+GRAY_RE = re.compile(r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*gy\b", re.I)
+PPM_RE = re.compile(r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*ppm\b", re.I)
+OD_RE = re.compile(r"\bod\s*600\s*[=:]?\s*(\d+(?:\.\d+)?)\b", re.I)
+
+# Timepoint extraction patterns (applied after stripping PHOTOPERIOD_CLAUSE and PLANT_AGE).
+POST_INOC_RE = re.compile(
+    r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(hpi|dpi|h\s*post[- ]?(?:inocul\w*|infect\w*)|"
+    r"hours?\s+post[- ]?(?:inocul\w*|infect\w*)|d\s*post[- ]?(?:inocul\w*|infect\w*)|"
+    r"days?\s+post[- ]?(?:inocul\w*|infect\w*))\b",
+    re.I,
+)
+DURATION_RE = re.compile(
+    r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(min(?:ute)?s?|h(?:our|r)?s?|d(?:ay)?s?|w(?:eek)?s?)\b",
+    re.I,
+)
+ZT_RE = re.compile(r"\bzt\s*(\d+(?:\.\d+)?)\b", re.I)
+
+# Units / prefixes for SI normalization.
+_MOLAR_TO_NM = {"p": 1e-3, "n": 1.0, "u": 1e3, "µ": 1e3, "μ": 1e3, "m": 1e6, "": 1e9}
+_TEMP_STIMULI = {"heat", "cold"}
+
+
+@dataclass(frozen=True)
+class TermRule:
+    id: str
+    peco: str
+    category: str
+    pattern: re.Pattern[str]
+    subterms: tuple[tuple[str, re.Pattern[str]], ...] = ()
+
+
+@dataclass(frozen=True)
+class CanonicalTreatment:
+    """Normalized treatment identity, dose, and timepoint."""
+
+    canonical: str  # ontology slug (or sorted '+' join), "control", "other", or ""
+    dose: str = ""
+    timepoint: str = ""
+    is_control: bool = False
+
+
+def _combine(patterns: list[str]) -> re.Pattern[str]:
+    return re.compile("|".join(f"(?:{p})" for p in patterns), re.I)
+
+
+@cache
+def load_rules() -> tuple[TermRule, ...]:
+    raw = yaml.safe_load(ONTOLOGY_PATH.read_text()) or {}
+    rules: list[TermRule] = []
+    for entry in raw.get("terms") or []:
+        pats = list(entry.get("patterns") or [])
+        subterms = tuple(
+            (sub_id, _combine(list(sub_pats)))
+            for sub_id, sub_pats in (entry.get("subterms") or {}).items()
+            if sub_pats
+        )
+        rules.append(
+            TermRule(
+                id=str(entry["id"]),
+                peco=str(entry.get("peco", "")),
+                category=str(entry.get("category", "")),
+                pattern=_combine(pats),
+                subterms=subterms,
+            )
+        )
+    return tuple(rules)
+
+
+@cache
+def term_ids() -> frozenset[str]:
+    ids: set[str] = set()
+    for rule in load_rules():
+        ids.add(rule.id)
+        for sub_id, _ in rule.subterms:
+            ids.add(f"{rule.id}:{sub_id}")
+    return frozenset(ids)
+
+
+@cache
+def canonical_enum() -> tuple[str, ...]:
+    """Top-level ontology IDs plus control/other/not stated/uncertain for LLM schemas."""
+    return (
+        "control",
+        *(rule.id for rule in load_rules()),
+        "other",
+        "not stated",
+        "uncertain",
+    )
+
+
+def _fmt_number(value: float) -> str:
+    if value == int(value):
+        return str(int(value))
+    return f"{value:.4g}"
+
+
+def _format_molar(value: float, prefix: str) -> str:
+    nm = value * _MOLAR_TO_NM[prefix.lower()]
+    if nm >= 1e9:
+        return f"{_fmt_number(nm / 1e9)} M"
+    if nm >= 1e6:
+        return f"{_fmt_number(nm / 1e6)} mM"
+    if nm >= 1e3:
+        return f"{_fmt_number(nm / 1e3)} uM"
+    if nm >= 1.0:
+        return f"{_fmt_number(nm)} nM"
+    return f"{_fmt_number(nm * 1e3)} pM"
+
+
+def strip_photoperiod(text: str) -> str:
+    """Remove routine growth-chamber photoperiod clauses so they do not trigger false matches."""
+    return PHOTOPERIOD_CLAUSE.sub(" ", text)
+
+
+@lru_cache(maxsize=16384)
+def normalize_dose(text: str, *, include_ambient_temp: bool = False) -> tuple[str, bool]:
+    """Extract canonical SI dose string and whether an explicit zero dose (control) appeared."""
+    if not text:
+        return "", False
+    cleaned = strip_photoperiod(text)
+    doses: list[str] = []
+    zero = False
+
+    for m in MOLAR_RE.finditer(cleaned):
+        val = float(m.group(1))
+        prefix = m.group(2) or ""
+        # Bare 'm' without prefix can match 'm' in meters or 'min' only if not boundary-guarded;
+        # require uppercase M or a prefix (mM, uM, nM, pM) or explicit mol/L.
+        token = m.group(0)
+        if not prefix and "mol" not in token.lower() and "M" not in token:
+            continue
+        if val == 0:
+            zero = True
+            continue
+        doses.append(_format_molar(val, prefix))
+
+    for m in MASS_VOL_RE.finditer(cleaned):
+        val = float(m.group(1))
+        if val == 0:
+            zero = True
+            continue
+        prefix = (m.group(2) or "").lower().replace("µ", "u").replace("μ", "u")
+        vol = "mL" if m.group(4).lower() == "ml" else "L"
+        doses.append(f"{_fmt_number(val)} {prefix}g/{vol}")
+
+    for m in PERCENT_RE.finditer(cleaned):
+        val = float(m.group(1))
+        if val == 0:
+            zero = True
+            continue
+        doses.append(f"{_fmt_number(val)}%")
+
+    for m in PPFD_RE.finditer(cleaned):
+        val = float(m.group(1))
+        if val == 0:
+            zero = True
+            continue
+        doses.append(f"{_fmt_number(val)} umol/m2/s")
+
+    for m in GRAY_RE.finditer(cleaned):
+        val = float(m.group(1))
+        if val == 0:
+            zero = True
+            continue
+        doses.append(f"{_fmt_number(val)} Gy")
+
+    for m in PPM_RE.finditer(cleaned):
+        val = float(m.group(1))
+        if val == 0:
+            zero = True
+            continue
+        doses.append(f"{_fmt_number(val)} ppm")
+
+    for m in OD_RE.finditer(cleaned):
+        val = float(m.group(1))
+        if val == 0:
+            zero = True
+            continue
+        doses.append(f"OD600={_fmt_number(val)}")
+
+    for m in TEMP_RE.finditer(cleaned):
+        val = float(m.group(1))
+        if not include_ambient_temp and 19.0 <= val <= 24.0:
+            continue
+        doses.append(f"{_fmt_number(val)} C")
+
+    unique = list(dict.fromkeys(doses))
+    return "; ".join(unique[:2]), zero and not unique
+
+
+@lru_cache(maxsize=16384)
+def normalize_timepoint(text: str) -> tuple[str, bool]:
+    """Extract canonical treatment timepoint and whether an explicit zero baseline appeared.
+
+    Ignores routine photoperiods (`16h light / 8h dark`) and plant developmental age
+    (`14-day-old`, `7 DAG`).
+    """
+    if not text:
+        return "", False
+    cleaned = PLANT_AGE.sub(" ", strip_photoperiod(text))
+    points: list[str] = []
+    zero = False
+
+    for m in POST_INOC_RE.finditer(cleaned):
+        val = float(m.group(1))
+        unit = "dpi" if m.group(2).lower().startswith("d") else "hpi"
+        if val == 0:
+            zero = True
+            continue
+        points.append(f"{_fmt_number(val)} {unit}")
+    cleaned_no_pi = POST_INOC_RE.sub(" ", cleaned)
+
+    for m in DURATION_RE.finditer(cleaned_no_pi):
+        val = float(m.group(1))
+        raw_unit = m.group(2).lower()
+        if val == 0:
+            zero = True
+            continue
+        if raw_unit.startswith("min"):
+            if val >= 60 and val % 60 == 0:
+                points.append(f"{_fmt_number(val / 60)} h")
+            else:
+                points.append(f"{_fmt_number(val)} min")
+        elif raw_unit.startswith("h"):
+            points.append(f"{_fmt_number(val)} h")
+        elif raw_unit.startswith("d"):
+            points.append(f"{_fmt_number(val)} d")
+        elif raw_unit.startswith("w"):
+            points.append(f"{_fmt_number(val)} wk")
+
+    for m in ZT_RE.finditer(cleaned_no_pi):
+        val = float(m.group(1))
+        points.append(f"ZT{_fmt_number(val)}")
+
+    unique = list(dict.fromkeys(points))
+    return "; ".join(unique[:2]), zero and not unique
+
+
+@lru_cache(maxsize=16384)
+def _match_terms_cached(text: str) -> tuple[str, ...]:
+    cleaned = strip_photoperiod(text)
+    found: set[str] = set()
+    for rule in load_rules():
+        sub_hits = [f"{rule.id}:{sub_id}" for sub_id, pat in rule.subterms if pat.search(cleaned)]
+        if sub_hits:
+            found.update(sub_hits)
+        elif rule.pattern.search(cleaned):
+            found.add(rule.id)
+    return tuple(sorted(found))
+
+
+def match_terms(text: str) -> list[str]:
+    """Return sorted unique canonical ontology slugs matched in `text`."""
+    if not text:
+        return []
+    return list(_match_terms_cached(text))
+
+
+def _has_specific_phrase(text: str) -> bool:
+    stripped = TITLE_PREFIX.sub("", text).strip()
+    if not stripped:
+        return False
+    cleaned = strip_photoperiod(stripped).strip()
+    if not cleaned:
+        return False
+    tokens = [t for t in NON_WORD_SPLIT.split(cleaned) if t]
+    return bool(tokens) and not all(GENERIC_TOKEN.fullmatch(t) for t in tokens)
+
+
+def normalize_canonical_label(label: str) -> str:
+    """Validate and normalize a canonical slug (including sorted '+' multi-stress joins)."""
+    raw = (label or "").strip().lower()
+    if raw in ("control", "other", "not stated", "uncertain", ""):
+        return raw
+    known = term_ids()
+    parts = [p.strip() for p in raw.split("+") if p.strip()]
+    if parts and all(p in known for p in parts):
+        return "+".join(sorted(set(parts)))
+    # Fall back to matching the string through ontology rules.
+    hits = match_terms(raw)
+    if hits:
+        return "+".join(hits)
+    return ""
+
+
+def canonicalize(
+    treatment: str,
+    text: str = "",
+    *,
+    fallback_text: str = "",
+    study_text: str = "",
+) -> CanonicalTreatment:
+    """Canonicalize treatment class, stimulus slug, SI dose, and normalized timepoint.
+
+    Resolution order for stimulus identity:
+    1. Explicit `control / untreated`, solvent/baseline label, or zero dose/timepoint -> `control`.
+    2. Primary `text` (structured treatment / condition attributes).
+    3. `fallback_text` (sample title / description) when `text` yielded no stimulus.
+    4. `study_text` (study title) when neither `text` nor `fallback_text` yielded a stimulus
+       and the sample is marked treated / other condition.
+    """
+    raw_treatment = (treatment or "").strip()
+    primary = (text or "").strip()
+    fallback = (fallback_text or "").strip()
+    study = (study_text or "").strip()
+
+    # 1. Explicit control class or exact baseline/solvent label in primary text.
+    if raw_treatment == "control / untreated":
+        return CanonicalTreatment("control", "", "", is_control=True)
+    if primary and CONTROL_LABEL.fullmatch(primary):
+        return CanonicalTreatment("control", "", "", is_control=True)
+
+    # Extract timepoint strictly from sample-level text (never study title ranges).
+    timepoint, zero_time = normalize_timepoint(primary)
+    if not timepoint and not zero_time and fallback:
+        timepoint, zero_time = normalize_timepoint(fallback)
+
+    # Check primary text for ontology terms.
+    terms = match_terms(primary)
+    # Check primary text for explicit control wording when no stimulus matched
+    # (e.g., "title: stress | control", "uninfected (lni)", "mock inoculated").
+    if not terms and primary and CONTROL_WORD.search(primary):
+        return CanonicalTreatment("control", "", "", is_control=True)
+
+    # Extract dose from primary text (deferring ambient temperature unless heat/cold matched).
+    dose, zero_dose = normalize_dose(primary, include_ambient_temp=bool(set(terms) & _TEMP_STIMULI))
+
+    # Explicit 0 mM / 0 uM / 0 hpi without another active dose or timepoint -> control baseline.
+    if (zero_dose or zero_time) and not dose and not timepoint:
+        return CanonicalTreatment("control", "", "", is_control=True)
+
+    # If primary text is purely a routine photoperiod/ambient growth description (no stimulus).
+    if primary and not terms:
+        rem = strip_photoperiod(primary).strip(" ,;:|/-()")
+        if not rem or AMBIENT_TEMP_ONLY.fullmatch(rem):
+            return CanonicalTreatment("control", "", "", is_control=True)
+
+    # 2. Fall back to sample descriptive text when primary text had no stimulus.
+    if not terms and fallback:
+        if CONTROL_WORD.search(fallback) and not match_terms(fallback):
+            return CanonicalTreatment("control", "", "", is_control=True)
+        terms = match_terms(fallback)
+        if not dose:
+            dose, fb_zero = normalize_dose(
+                fallback, include_ambient_temp=bool(set(terms) & _TEMP_STIMULI)
+            )
+            if fb_zero and not dose and not timepoint:
+                return CanonicalTreatment("control", "", "", is_control=True)
+
+    # 3. Fall back to study title only when the run is already flagged treated/other AND the
+    # study title unambiguously names a single stimulus (a multi-stress study title like
+    # "cold, heat, and salt" cannot distinguish which run received which stress).
+    if not terms and study and raw_treatment in ("treated", "other condition"):
+        study_terms = match_terms(study)
+        if len(study_terms) == 1:
+            terms = study_terms
+
+    if terms:
+        # Re-check ambient temp dose if heat/cold came from fallback/study.
+        if not dose and (set(terms) & _TEMP_STIMULI):
+            dose, _ = normalize_dose(primary or fallback, include_ambient_temp=True)
+        return CanonicalTreatment("+".join(terms), dose, timepoint, is_control=False)
+
+    # No ontology term matched.
+    if raw_treatment in ("not stated", "uncertain", ""):
+        return CanonicalTreatment("", "", "", is_control=False)
+    if _has_specific_phrase(primary):
+        return CanonicalTreatment("other", dose, timepoint, is_control=False)
+    # Generic "treated" / "title: 6h" with no identifiable stimulus anywhere -> unresolved.
+    return CanonicalTreatment("", dose, timepoint, is_control=False)
+
+
+def describe(value: CanonicalTreatment) -> str:
+    """Compact human-readable summary, e.g. 'salt | 150 mM | 6 h'."""
+    parts = [p for p in (value.canonical, value.dose, value.timepoint) if p]
+    return " | ".join(parts)
+
+
+def as_dict(value: CanonicalTreatment) -> dict[str, Any]:
+    return {
+        "treatment_canonical": value.canonical,
+        "treatment_dose": value.dose,
+        "treatment_timepoint": value.timepoint,
+    }
