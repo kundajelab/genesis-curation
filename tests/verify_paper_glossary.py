@@ -16,8 +16,8 @@ from verify_ai import configuration
 
 from genesis_curation.llm import evaluation, providers
 from genesis_curation.registry import store
-from genesis_curation.sheets import adjudicate, classify, cli, rna
-from genesis_curation.sheets.archives import Sample
+from genesis_curation.sheets import adjudicate, atac, classify, cli, dap, rna, scatac, tss
+from genesis_curation.sheets.archives import Sample, SraExperiment, SraRun
 from genesis_curation.sheets.species import load
 from genesis_curation.web import intake, paper_glossary
 
@@ -969,6 +969,200 @@ def check_tissue_treatment_refinement(root: Path) -> None:
     assert settings.scope == "unstated" and settings.require_stated_metadata is False
 
 
+def check_cross_modal_adjudicate(root: Path) -> None:
+    """Verify --adjudicate works across all five modalities (rna, atac, tss, dap, scatac)."""
+    runtime = root / "cross-modal-runtime"
+    (runtime / "config").mkdir(parents=True)
+    (runtime / "config" / "providers.json").write_text(
+        json.dumps(
+            {"schema_version": 1, "providers": [configuration()], "default_provider": "test"}
+        )
+    )
+    store.initialize(runtime / "state" / "catalog")
+    sorghum = load("Sorghum_bicolor")
+
+    # 1. CLI adjudication_settings accepts all five modalities
+    for wf in ("rna-seq", "atac-seq", "tss-seq", "dap-seq", "scatac-reads"):
+        assert wf in adjudicate.CRITERIA
+        ns = cli.build_namespace(workflow=wf, adjudicate=runtime, adjudicate_scope="unstated")
+        settings = cli.adjudication_settings(ns)
+        assert settings is not None and settings.scope == "unstated"
+
+    # 2. DAP-seq does not escalate on unstated tissue/treatment (only decision + genotype)
+    dap_resolved = {
+        "decision": "keep",
+        "genotype_class": "reference",
+        "tissue": "not stated",
+        "treatment": "not stated",
+    }
+    assert adjudicate.needs_escalation(dap_resolved, "dap-seq") is False
+    assert adjudicate.needs_escalation(dap_resolved, "atac-seq") is True
+    assert adjudicate.needs_escalation({**dap_resolved, "genotype_class": "not stated"}, "dap-seq")
+
+    class FakeArchive:
+        def samples(self, accessions: Iterable[str]) -> dict[str, Sample]:
+            return {a: Sample(a) for a in accessions}
+
+    def ok_invoke(*args: object, **kwargs: object) -> dict[str, Any]:
+        data = kwargs["data"]
+        assert isinstance(data, dict)
+        return {
+            "data": {
+                "response": {
+                    "decisions": [
+                        {
+                            "run": r,
+                            "decision": "keep",
+                            "reason_class": "",
+                            "genotype_class": "reference",
+                            "tissue": "leaf",
+                            "treatment": "control / untreated",
+                            "treatment_detail": "",
+                            "reason": "BTx623 leaf control",
+                            "quotes": [f"{r} BTx623"],
+                        }
+                        for r in data["runs"]
+                    ]
+                },
+                "usage": {"prompt_tokens": 80, "completion_tokens": 20},
+            }
+        }
+
+    def make_run(acc: str) -> dict[str, str]:
+        return {
+            "run_accession": acc,
+            "sample_accession": "SAMN" + acc,
+            "study_accession": "PRJNA888001",
+            "study_title": "BTx623 chromatin study",
+            "sample_title": f"{acc} BTx623",
+            "experiment_title": f"{acc} BTx623",
+            "library_layout": "PAIRED",
+            "read_count": "10000000",
+        }
+
+    # 3. ATAC-seq candidate adjudication + runs-qc columns
+    atac_cand = atac.Candidate(
+        run=make_run("SRR_ATAC1"),
+        source="ena",
+        sample_id="PRJNA888001_not-stated_SAMNSRR_ATAC1_SRR_ATAC1",
+        sample=classify.SampleClass("not stated", "not stated", "not stated"),
+        genotype_class="not stated",
+    )
+    assert adjudicate.scope_runs(sorghum, [atac_cand], "unstated", lambda _: None) == {"SRR_ATAC1"}
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=ok_invoke),
+    ):
+        adjudicate.apply(
+            [atac_cand],
+            sorghum,
+            atac.WORKFLOW,
+            FakeArchive(),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    assert atac_cand.reason == "" and atac_cand.genotype_class == "reference"
+    assert atac_cand.sample is not None and atac_cand.sample.tissue == "leaf"
+    assert atac_cand.sample_id == "PRJNA888001_leaf_SAMNSRR_ATAC1_SRR_ATAC1"
+    _, atac_qc = atac.sheet_rows(sorghum, [atac_cand])
+    assert atac_qc[0]["adjudication"] == "keep"
+
+    # 4. TSS-seq candidate adjudication + runs-qc columns
+    tss_cand = tss.Candidate(
+        run=make_run("SRR_TSS1"),
+        study="PRJNA888001",
+        method="CAGE",
+        sample_id="PRJNA888001_not-stated_SAMNSRR_TSS1_SRR_TSS1",
+        sample=classify.SampleClass("not stated", "not stated", "not stated"),
+        genotype_class="not stated",
+    )
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=ok_invoke),
+    ):
+        adjudicate.apply(
+            [tss_cand],
+            sorghum,
+            tss.WORKFLOW,
+            FakeArchive(),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    assert tss_cand.reason == "" and tss_cand.genotype_class == "reference"
+    tss_cand.signal = tss.Signal(10000, 0.8, 0.5, 0.6, "0", 0, "TruSeq")
+    _, tss_qc = tss.sheet_rows(sorghum, [tss_cand])
+    assert tss_qc[0]["adjudication"] == "keep"
+
+    # 5. DAP-seq candidate adjudication (no sample/tissue/treatment; genotype only)
+    dap_cand = dap.Candidate(
+        run=make_run("SRR_DAP1"),
+        genotype="unknown",
+        genotype_class="not stated",
+    )
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=ok_invoke),
+    ):
+        adjudicate.apply(
+            [dap_cand],
+            sorghum,
+            dap.WORKFLOW,
+            FakeArchive(),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    assert dap_cand.reason == "" and dap_cand.genotype_class == "reference"
+    dap_qc = dap.runs_qc([dap_cand], sorghum.reference_genotype)
+    assert dap_qc[0]["genotype_class"] == "reference" and dap_qc[0]["adjudication"] == "keep"
+
+    # 6. scATAC-reads Library adjudication + sample_ids refresh + runs-qc columns
+    exp = SraExperiment(
+        accession="SRX_SC1",
+        study="PRJNA888001",
+        study_title="BTx623 single-cell chromatin study",
+        title="SRR_SC1 BTx623",
+        library_name="lib1",
+        strategy="ATAC-seq",
+        source="GENOMIC",
+        selection="other",
+        instrument="Illumina NovaSeq 6000",
+        taxon=4558,
+        organism="Sorghum bicolor",
+        sample=Sample("SAMN_SC1", title="SRR_SC1 BTx623"),
+        runs=(SraRun("SRR_SC1", 5_000_000, (50.0, 16.0, 50.0)),),
+    )
+    lib = scatac.Library(
+        experiments=[exp],
+        chemistry="10x-atac-v1",
+        sample=classify.SampleClass("not stated", "not stated", "not stated"),
+        genotype_class="not stated",
+    )
+    scatac.sample_ids([lib])
+    assert lib.sample_id == "PRJNA888001_not-stated"
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=ok_invoke),
+    ):
+        adjudicate.apply(
+            [lib],
+            sorghum,
+            scatac.WORKFLOW,
+            scatac._LibrarySamples([lib], FakeArchive()),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    scatac.sample_ids([lib])
+    assert lib.reason == "" and lib.genotype_class == "reference"
+    assert lib.sample is not None and lib.sample.tissue == "leaf"
+    assert lib.sample_id == "PRJNA888001_leaf"
+    _, sc_qc = scatac.sheet_rows(sorghum, [lib])
+    assert sc_qc[0]["adjudication"] == "keep"
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory(prefix="paper-glossary-") as tmp:
         root = Path(tmp)
@@ -978,6 +1172,7 @@ def main() -> None:
         check_verify_and_cache(root)
         check_escalation_and_cli(root)
         check_tissue_treatment_refinement(root)
+        check_cross_modal_adjudicate(root)
     print("paper glossary: ok")
 
 
