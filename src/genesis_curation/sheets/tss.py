@@ -657,6 +657,7 @@ def sheet_rows(
                 "treatment_canonical": value.treatment_canonical if value else "",
                 "treatment_dose": value.treatment_dose if value else "",
                 "treatment_timepoint": value.treatment_timepoint if value else "",
+                "peak_effect": value.peak_effect if value else "",
                 "tissue": value.tissue if value else "",
                 "title": run_text(run, species)[:200],
                 **(

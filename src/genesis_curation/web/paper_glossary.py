@@ -48,6 +48,12 @@ MATERIAL_TABLE = re.compile(
     r"genotype|tissue|condition|replicate|rna|atac|dap|tss",
     re.I,
 )
+PEAK_RESPONSE_CUE = re.compile(
+    r"\b(?:largest|most|maximum|maximal|highest|peak|strongest)\b.{0,80}"
+    r"\b(?:degs?|differentially expressed|transcriptional|chromatin|accessible|peaks?|"
+    r"response|induction|induced|up-?regulated|down-?regulated|changes?)\b",
+    re.I,
+)
 REPLICATE_TOKEN = re.compile(r"^(?:r|rep|s|br|tr|bio|tech|lane|set|run|batch)\d+$", re.I)
 ARCHIVE_ID = re.compile(
     r"^(?:GSM|[SED]R[RSXP]|SAM[END][A-Z]?|PRJ[EDN][AB]|GSE)\d+$",
@@ -478,11 +484,24 @@ def slice_jats(
         for i in sorted(hit_indices)
     ]
 
+    peak_blocks = [
+        {"locator": f"body:p{num}", "kind": "peak", "text": body}
+        for idx, (num, body) in enumerate(body_paragraphs)
+        if idx not in hit_indices and PEAK_RESPONSE_CUE.search(body)
+    ][:2]
+
     # Assemble in priority order within `max_chars`
     chosen: list[dict[str, str]] = []
     seen_text: set[str] = set()
     used = 0
-    for group in (front_blocks, code_tables, window_blocks, method_blocks, material_tables):
+    for group in (
+        front_blocks,
+        code_tables,
+        window_blocks,
+        method_blocks,
+        peak_blocks,
+        material_tables,
+    ):
         for block in group:
             if block["text"] in seen_text:
                 continue
@@ -651,6 +670,7 @@ GLOSSARY_SCHEMA: dict[str, Any] = {
                 "tissue": {"enum": list(TISSUE_LABELS)},
                 "treatment": {"type": "string"},
                 "treatment_class": {"enum": list(TREATMENT_LABELS)},
+                "peak_effect": {"type": "string"},
                 "quotes": {"type": "array", "items": {"type": "string"}},
             },
             "required": [
@@ -659,6 +679,7 @@ GLOSSARY_SCHEMA: dict[str, Any] = {
                 "tissue",
                 "treatment",
                 "treatment_class",
+                "peak_effect",
                 "quotes",
             ],
             "additionalProperties": False,
@@ -694,7 +715,10 @@ GLOSSARY_INSTRUCTION = (
     "conditions). When plants were grown under an accepted standard method (e.g. soil, greenhouse, "
     "or standard MS agar) with no experimental perturbation, set treatment_class to "
     "'control / untreated'; set 'treated' for abiotic/biotic stresses, hormones, chemicals, or "
-    "other perturbations. Set genotype_class against reference_genotype when field is genotype "
+    "other perturbations. If paper_passages explicitly states which timepoint or dose produced "
+    "the largest/peak transcriptional or chromatin response (e.g. 'maximum DEGs at 6 h'), "
+    "record that condition concisely in study_defaults.peak_effect ('' if not stated). Set "
+    "genotype_class against reference_genotype when field is genotype "
     "(or '' otherwise). Only extract study_defaults and genotype_class for species; if the paper "
     "describes a different species, leave study_defaults empty and record the species mismatch "
     "in an 'other' entry with genotype_class=''."
@@ -729,6 +753,7 @@ def verify_glossary(raw: dict[str, Any], paper_text: str) -> dict[str, Any]:
             "treatment_class": treatment_class_val
             if treatment_class_val in TREATMENT_LABELS
             else "",
+            "peak_effect": str(defaults.get("peak_effect") or "").strip()[:160],
             "quotes": default_quotes,
         }
     else:
@@ -738,6 +763,7 @@ def verify_glossary(raw: dict[str, Any], paper_text: str) -> dict[str, Any]:
             "tissue": "",
             "treatment": "",
             "treatment_class": "",
+            "peak_effect": "",
             "quotes": [],
         }
 
@@ -782,6 +808,7 @@ def has_signal(glossary: dict[str, Any] | None) -> bool:
         or defaults.get("tissue") not in {None, "", "not stated", "uncertain"}
         or defaults.get("treatment")
         or defaults.get("treatment_class") not in {None, "", "not stated", "uncertain"}
+        or defaults.get("peak_effect")
     )
 
 
@@ -841,6 +868,7 @@ def extract_glossary(
             "tissue": "",
             "treatment": "",
             "treatment_class": "",
+            "peak_effect": "",
             "quotes": [],
         },
         "entries": [],

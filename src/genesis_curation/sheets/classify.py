@@ -229,6 +229,7 @@ class SampleClass:
     treatment_canonical: str = ""
     treatment_dose: str = ""
     treatment_timepoint: str = ""
+    peak_effect: str = ""
 
 
 _SENTENCE_BREAK = re.compile(r"[a-z]{2,}\.\s+[A-Z]")
