@@ -710,13 +710,16 @@ def decide(
     treatment_detail: str = "",
     *,
     require_stated_metadata: bool = False,
+    replay_unstated: bool = False,
 ) -> None:
     """Record a decision on a candidate: a keep clears a rule's reason, a leave sets one
     (for non-genotype, non-treatment exclusions), an uncertain answer keeps the rules'
-    decision, and verified genotype/tissue/treatment labels update the candidate independently.
-    When `require_stated_metadata` is True, runs whose genotype, tissue or treatment remains
-    unresolved after review are left out (and uncertain genotypes are cleared from
-    `genotype_class`)."""
+    decision, and verified genotype/tissue/treatment labels fill unresolved fields without
+    overwriting already-stated rule or curated tissue/treatment (except excluding `cell culture`).
+    When `require_stated_metadata` is True (live review), runs whose genotype, tissue or
+    treatment remains unresolved after review are left out (and uncertain genotypes are cleared
+    from `genotype_class`). When `replay_unstated` is True (replaying `--adjudication-from`),
+    only runs whose recorded `reason_left_out` was an unstated-metadata drop are left out."""
     from . import classify
 
     item.adjudication = (decision, reason)
@@ -744,7 +747,7 @@ def decide(
                 sample = replace(sample, tissue="cell culture")
                 if not item.reason:
                     item.reason = "metadata review: tissue"
-            elif old_tissue in UNRESOLVED_METADATA or old_tissue != tissue:
+            elif old_tissue in UNRESOLVED_METADATA:
                 sample = replace(sample, tissue=tissue)
                 sample_id = getattr(item, "sample_id", "")
                 old_tok = f"_{classify.tissue_label(old_tissue)}_"
@@ -752,13 +755,19 @@ def decide(
                 if sample_id and old_tok in sample_id:
                     item.sample_id = sample_id.replace(old_tok, new_tok, 1)
         if treatment and treatment not in UNRESOLVED_METADATA:
-            new_text = sample.treatment_text
-            if treatment_detail and (not new_text or sample.treatment in UNRESOLVED_METADATA):
-                new_text = treatment_detail
-            elif treatment == "control / untreated" and sample.treatment in UNRESOLVED_METADATA:
-                new_text = ""
-            if sample.treatment != treatment or new_text != sample.treatment_text:
+            if sample.treatment in UNRESOLVED_METADATA:
+                new_text = (
+                    ""
+                    if treatment == "control / untreated"
+                    else (treatment_detail or sample.treatment_text)
+                )
                 sample = replace(sample, treatment=treatment, treatment_text=new_text)
+            elif (
+                sample.treatment in ("treated", "other condition")
+                and not sample.treatment_text
+                and treatment_detail
+            ):
+                sample = replace(sample, treatment_text=treatment_detail)
         item.sample = sample
     if (
         hasattr(item, "genotype_class")
@@ -773,7 +782,13 @@ def decide(
         elif genotype in UNSTATED_GENOTYPES and not item.genotype_class:
             item.genotype_class = genotype
             item.genotype_note = f"metadata review: {reason}"
-    if require_stated_metadata and not item.reason:
+    if replay_unstated and kind.endswith(" not stated") and not item.reason:
+        missing = [name for name in ("genotype", "tissue", "treatment") if name in kind]
+        if "genotype" in missing and hasattr(item, "genotype_class"):
+            item.genotype_class = ""
+        item.reason = f"metadata review: {kind}"
+        counts[f"left_out:unstated_{'_'.join(missing) or 'metadata'}"] += 1
+    elif require_stated_metadata and not item.reason:
         miss_geno = hasattr(item, "genotype_class") and item.genotype_class in UNRESOLVED_GENOTYPES
         miss_tissue = sample is not None and sample.tissue in UNRESOLVED_METADATA
         miss_treat = sample is not None and sample.treatment in UNRESOLVED_METADATA
@@ -893,7 +908,8 @@ def apply(
             tissue,
             treatment,
             treatment_detail,
-            require_stated_metadata=settings.require_stated_metadata and len(entry) > 4,
+            require_stated_metadata=False,
+            replay_unstated=settings.require_stated_metadata,
         )
     pool = [c for c in pool if c.run["run_accession"] not in settings.recorded]
     summary = {"runs": len(pool), "reused": len(reused)}
@@ -943,7 +959,11 @@ def apply(
         answers = {d["run"]: d for d in decisions}
         for item in group:
             answer = answers[item.run["run_accession"]]
-            has_tt = "tissue" in answer or "treatment" in answer
+            has_meta = (
+                "genotype_class" in answer
+                if workflow == "dap-seq"
+                else ("tissue" in answer or "treatment" in answer)
+            )
             decide(
                 item,
                 answer["decision"],
@@ -954,7 +974,7 @@ def apply(
                 answer.get("tissue", ""),
                 answer.get("treatment", ""),
                 answer.get("treatment_detail", ""),
-                require_stated_metadata=settings.require_stated_metadata and has_tt,
+                require_stated_metadata=settings.require_stated_metadata and has_meta,
             )
         if number % 20 == 0:
             log(f"{species.folder}: adjudicated {number}/{len(by_study)} studies")

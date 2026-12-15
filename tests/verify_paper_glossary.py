@@ -6,8 +6,9 @@ from __future__ import annotations
 import json
 import tempfile
 import xml.etree.ElementTree as ET
+from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 from unittest import mock
@@ -956,6 +957,135 @@ def check_tissue_treatment_refinement(root: Path) -> None:
     assert c_r1.sample_id == "PRJNA999001_leaf_SAMNSRR31_SRR31"
     assert c_r2.reason == "metadata review: tissue and treatment not stated"
     assert c_r3.genotype_class == "" and c_r3.reason == "metadata review: genotype not stated"
+
+    # --allow-unstated-metadata also keeps recorded unstated drops on replay.
+    c_r2_allow = cand("SRR32", "not stated", "not stated")
+    adjudicate.apply(
+        [c_r2_allow],
+        sorghum,
+        "rna-seq",
+        FakeArchive(),
+        adjudicate.Settings(None, recorded=rec, require_stated_metadata=False),
+        log=lambda _: None,
+    )
+    assert c_r2_allow.reason == ""
+
+    # Legacy RNA runs-qc (already has tissue/treatment columns, but review predated unstated
+    # drops so reason_left_out is empty) must NOT drop kept runs on replay.
+    legacy_qc = root / "legacy-rna-runs-qc.tsv"
+    legacy_qc.write_text(
+        "run\treason_left_out\tgenotype_class\tgenotype_note\ttissue\ttreatment\t"
+        "treatment_text\tadjudication\tadjudication_reason\n"
+        "SRR40\t\treference\t\tnot stated\tnot stated\t\tkeep\tconfirmed bulk RNA-seq\n"
+    )
+    legacy_rec = adjudicate.recorded_decisions(legacy_qc)
+    c_legacy = cand("SRR40", "not stated", "not stated")
+    adjudicate.apply(
+        [c_legacy],
+        sorghum,
+        "rna-seq",
+        FakeArchive(),
+        adjudicate.Settings(None, recorded=legacy_rec),
+        log=lambda _: None,
+    )
+    assert c_legacy.reason == "", c_legacy.reason
+
+    # DAP-seq replay (no tissue/treatment columns in runs-qc) must drop the same unresolved
+    # genotypes that a live DAP-seq run dropped, and keep them with --allow-unstated-metadata.
+    dap_qc = root / "dap-runs-qc.tsv"
+    dap_qc.write_text(
+        "run\treason_left_out\tgenotype_class\tgenotype_note\tadjudication\tadjudication_reason\n"
+        "SRR41\tmetadata review: genotype not stated\t\t\tkeep\tgenotype not stated\n"
+        "SRR42\t\treference\tmetadata review: BTx623\tkeep\tBTx623 gDNA\n"
+    )
+    dap_rec = adjudicate.recorded_decisions(dap_qc)
+    dap_c1 = rna.Candidate(
+        run={"run_accession": "SRR41", "study_accession": "PRJNA999001", "sample_accession": "S41"},
+        genotype_class="not stated",
+    )
+    dap_c2 = rna.Candidate(
+        run={"run_accession": "SRR42", "study_accession": "PRJNA999001", "sample_accession": "S42"},
+        genotype_class="not stated",
+    )
+    adjudicate.apply(
+        [dap_c1, dap_c2],
+        sorghum,
+        "dap-seq",
+        FakeArchive(),
+        adjudicate.Settings(None, recorded=dap_rec),
+        log=lambda _: None,
+    )
+    assert dap_c1.reason == "metadata review: genotype not stated" and dap_c1.genotype_class == ""
+    assert dap_c2.reason == "" and dap_c2.genotype_class == "reference"
+    dap_c1_allow = rna.Candidate(
+        run={"run_accession": "SRR41", "study_accession": "PRJNA999001", "sample_accession": "S41"},
+        genotype_class="not stated",
+    )
+    adjudicate.apply(
+        [dap_c1_allow],
+        sorghum,
+        "dap-seq",
+        FakeArchive(),
+        adjudicate.Settings(None, recorded=dap_rec, require_stated_metadata=False),
+        log=lambda _: None,
+    )
+    assert dap_c1_allow.reason == "" and dap_c1_allow.genotype_class == "not stated"
+
+    # Model must not overwrite an already-stated rule/curated tissue or treatment (which would
+    # also rewrite sample_id), except excluding cell culture.
+    c_stated = cand("SRR50", "seedling", "treated")
+    assert c_stated.sample is not None
+    c_stated.sample = replace(c_stated.sample, treatment_text="100 mM NaCl")
+    counts_s: Counter[str] = Counter()
+    adjudicate.decide(
+        c_stated,
+        "keep",
+        "paper says whole plant control",
+        "",
+        counts_s,
+        genotype="reference",
+        tissue="whole plant",
+        treatment="control / untreated",
+        treatment_detail="",
+        require_stated_metadata=True,
+    )
+    assert c_stated.reason == ""
+    assert c_stated.sample is not None
+    assert c_stated.sample.tissue == "seedling"
+    assert c_stated.sample_id == "PRJNA999001_seedling_SAMNSRR50_SRR50"
+    assert c_stated.sample.treatment == "treated"
+    assert c_stated.sample.treatment_text == "100 mM NaCl"
+    # Bare stated 'treated' with empty treatment_text may still get treatment_text populated.
+    c_bare = cand("SRR51", "leaf", "treated")
+    adjudicate.decide(
+        c_bare,
+        "keep",
+        "drought stress",
+        "",
+        counts_s,
+        genotype="reference",
+        tissue="root",
+        treatment="treated",
+        treatment_detail="drought 48 h",
+        require_stated_metadata=True,
+    )
+    assert c_bare.sample is not None
+    assert c_bare.sample.tissue == "leaf" and c_bare.sample.treatment_text == "drought 48 h"
+    # Model revealing cell culture still overrides a stated organ tissue to exclude it.
+    c_proto = cand("SRR52", "leaf", "control / untreated")
+    adjudicate.decide(
+        c_proto,
+        "keep",
+        "mesophyll protoplasts",
+        "",
+        counts_s,
+        genotype="reference",
+        tissue="cell culture",
+        treatment="control / untreated",
+        require_stated_metadata=True,
+    )
+    assert c_proto.sample is not None and c_proto.sample.tissue == "cell culture"
+    assert c_proto.reason == "metadata review: tissue"
 
     # CLI wiring for --adjudicate-scope unstated and --allow-unstated-metadata
     ns = cli.build_namespace(
