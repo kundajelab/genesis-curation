@@ -85,6 +85,7 @@ class Options:
     exclude_whole_plant: bool = True
     exclude_unstated_tissue: bool = True
     exclude_unnamed_mutants: bool = True
+    exclude_conflicting_biosamples: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -398,6 +399,16 @@ def build(
         )
         options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
 
+    biosample_conflicts, excluded_conflict_runs = classify.filter_conflicting_biosamples(
+        candidates, exclude=options.exclude_conflicting_biosamples
+    )
+    if biosample_conflicts:
+        preview = ", ".join(list(biosample_conflicts)[:10])
+        more = f" (+{len(biosample_conflicts) - 10} more)" if len(biosample_conflicts) > 10 else ""
+        log(
+            f"{species.folder}: {len(biosample_conflicts)} BioSamples have conflicting runs "
+            f"({excluded_conflict_runs} runs left out): {preview}{more}"
+        )
     treatment_ontology.filter_candidates(
         candidates,
         exclude_unhelpful=options.exclude_unhelpful_treatment,
@@ -440,6 +451,17 @@ def build(
         ),
         "ena_requests": archive.requests,
         "timings": options.timings,
+        **(
+            {
+                "conflicting_biosamples": {
+                    "count": len(biosample_conflicts),
+                    "excluded_runs": excluded_conflict_runs,
+                    "samples": biosample_conflicts,
+                }
+            }
+            if biosample_conflicts
+            else {}
+        ),
         **({"adjudication": reviewed} if reviewed else {}),
     }
 

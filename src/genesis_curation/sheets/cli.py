@@ -17,7 +17,19 @@ from typing import Any
 
 import yaml
 
-from . import adjudicate, atac, dap, lowrep, merging, order, rna, scatac, species, tss
+from . import (
+    adjudicate,
+    atac,
+    classify,
+    dap,
+    lowrep,
+    merging,
+    order,
+    rna,
+    scatac,
+    species,
+    tss,
+)
 from . import score as scoring
 from .archives import Archive
 from .measure import atac as atac_checks
@@ -357,10 +369,16 @@ def tsv_header(path: Path) -> list[str]:
 def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     columns = tsv_header(args.sheet)
     allow_unstated = getattr(args, "allow_unstated_metadata", False)
+    runs_qc = read_tsv(args.runs_qc)
+    conflicts = (
+        classify.biosample_conflicts(row for row in runs_qc if row.get("in_sheet") == "yes")
+        if args.workflow in lowrep.BIOSAMPLE_WORKFLOWS
+        else {}
+    )
     kept, counts = lowrep.subset(
         args.workflow,
         read_tsv(args.sheet),
-        read_tsv(args.runs_qc),
+        runs_qc,
         args.limit,
         min_depth=getattr(args, "min_depth", None),
         collapse_treatment=getattr(args, "collapse_treatment", lowrep.DEFAULT_COLLAPSE),
@@ -370,10 +388,20 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         exclude_unstated_genotype=not allow_unstated,
         exclude_unstated_treatment=not allow_unstated,
     )
+    if conflicts:
+        preview = ", ".join(list(conflicts)[:10])
+        more = f" (+{len(conflicts) - 10} more)" if len(conflicts) > 10 else ""
+        log(
+            f"low-replicate: {len(conflicts)} BioSamples have conflicting runs "
+            f"({counts['excluded_conflicting_biosample_rows']} rows excluded): {preview}{more}"
+        )
     lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(lines) + "\n")
-    return {"sheet": str(args.out), **counts}, 0
+    report: dict[str, Any] = {"sheet": str(args.out), **counts}
+    if conflicts:
+        report["conflicting_biosample_details"] = conflicts
+    return report, 0
 
 
 def run_merge_groups(args: argparse.Namespace) -> tuple[dict[str, Any], int]:

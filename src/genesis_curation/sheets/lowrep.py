@@ -55,6 +55,7 @@ DEFAULT_LIMIT: dict[str, int] = {
     "dap-seq": 3,
     "scatac-reads": 3,
 }
+BIOSAMPLE_WORKFLOWS = ("rna-seq", "atac-seq", "tss-seq")
 COLLAPSE_MODES = ("none", "timepoint", "dose-timepoint")
 DEFAULT_COLLAPSE = "dose-timepoint"
 
@@ -410,7 +411,7 @@ def pick(
 
 
 def unit_of(workflow: str, sample_id: str, qc: dict[str, str]) -> str:
-    if workflow in ("rna-seq", "atac-seq", "tss-seq") and qc.get("sample"):
+    if workflow in BIOSAMPLE_WORKFLOWS and qc.get("sample"):
         return qc["sample"]
     if workflow == "dap-seq" and qc.get("merge_group"):
         return qc["merge_group"]
@@ -442,6 +443,7 @@ def subset(
     exclude_unstated_genotype: bool = True,
     exclude_unstated_treatment: bool = True,
     exclude_unnamed_mutants: bool = True,
+    exclude_conflicting_biosamples: bool = True,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
 
@@ -466,6 +468,9 @@ def subset(
     missing = [sample for sample, rows in qc_by_sample.items() if not rows]
     if missing:
         raise ValueError(f"{len(missing)} sheet rows have no runs-qc row, e.g. {missing[0]}")
+    conflicts = (
+        classify.biosample_conflicts(qc_by_run.values()) if workflow in BIOSAMPLE_WORKFLOWS else {}
+    )
     groups: dict[tuple[str, ...], dict[str, list[dict[str, str]]]] = defaultdict(dict)
     group_unit_rows: dict[tuple[tuple[str, ...], str], list[str]] = defaultdict(list)
     controls: set[str] = set()
@@ -475,10 +480,18 @@ def subset(
     excluded_unstated_genotypes = 0
     excluded_unstated_treatments = 0
     excluded_unnamed_mutants = 0
+    excluded_conflicting_biosamples = 0
     for row in sheet:
         qc = qc_by_sample[row["sample_id"]]
         if workflow == "dap-seq" and qc[0].get("role") == "control":
             controls.add(row["sample_id"])
+            continue
+        if (
+            exclude_conflicting_biosamples
+            and conflicts
+            and (qc[0].get("sample") or "").strip() in conflicts
+        ):
+            excluded_conflicting_biosamples += 1
             continue
         if workflow != "dap-seq":
             if classify.tissue_exclusion_reason(
@@ -572,5 +585,7 @@ def subset(
         "excluded_unstated_genotype_rows": excluded_unstated_genotypes,
         "excluded_unstated_treatment_rows": excluded_unstated_treatments,
         "excluded_unnamed_mutant_rows": excluded_unnamed_mutants,
+        "conflicting_biosamples": len(conflicts),
+        "excluded_conflicting_biosample_rows": excluded_conflicting_biosamples,
     }
     return kept, counts

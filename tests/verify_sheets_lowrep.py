@@ -182,7 +182,8 @@ def check_units() -> None:
     assert {row["sample_id"] for row in kept_tss} == {"A_SRR1"}, kept_tss
     # SRA spots * read_lengths fallback works when base_count is absent (scATAC).
     assert lowrep.bases([{"spots": "1000000", "read_lengths": "50,16,50"}]) == 116_000_000
-    # A BioSample shared across different conditions (e.g. control + cold) stays isolated per group.
+    # A BioSample shared across conflicting conditions (e.g. control + cold) is detected and
+    # excluded by default; when opted out, it stays isolated per group.
     shared = [
         qc("SRR1", "A", "S1", read_count="1000000"),
         qc("SRR2", "A", "S1", read_count="9000000", treatment="treated", treatment_text="cold"),
@@ -190,15 +191,50 @@ def check_units() -> None:
         qc("SRR4", "A", "S3", read_count="5000000"),
         qc("SRR5", "A", "S4", read_count="5000000"),
     ]
-    kept, counts = lowrep.subset("rna-seq", sheet_of(shared), shared, limit=3)
+    kept_clean, counts_clean = lowrep.subset("rna-seq", sheet_of(shared), shared, limit=3)
+    assert {row["sample_id"] for row in kept_clean} == {"A_SRR3", "A_SRR4", "A_SRR5"}, kept_clean
+    assert counts_clean["conflicting_biosamples"] == 1, counts_clean
+    assert counts_clean["excluded_conflicting_biosample_rows"] == 2, counts_clean
+    kept, counts = lowrep.subset(
+        "rna-seq", sheet_of(shared), shared, limit=3, exclude_conflicting_biosamples=False
+    )
     kept_ids = {row["sample_id"] for row in kept}
     assert "A_SRR2" in kept_ids and "A_SRR1" not in kept_ids, kept_ids
     assert counts["samples"] == 5 and counts["kept_samples"] == 4 and len(kept) == 4, counts
     # When both conditions pick the same shared BioSample, counts stay consistent (no overcount).
     pair = shared[:2]
-    kept, counts = lowrep.subset("rna-seq", sheet_of(pair), pair, limit=3)
+    kept, counts = lowrep.subset(
+        "rna-seq", sheet_of(pair), pair, limit=3, exclude_conflicting_biosamples=False
+    )
     assert counts["samples"] == 2 and counts["kept_samples"] == 2 and len(kept) == 2, counts
-    print("PASS units: a BioSample's runs are kept together")
+    # BioSample conflict detector catches study, genotype, tissue, and treatment disagreements
+    # while allowing legitimate technical replicates of the same condition.
+    conflict_rows = [
+        qc("SRR1", "A", "BS_OK", treatment="treated", treatment_text="100 mM NaCl"),
+        qc("SRR2", "A", "BS_OK", treatment="treated", treatment_text="0.1 M NaCl"),
+        qc("SRR3", "A", "BS_STUDY"),
+        qc("SRR4", "B", "BS_STUDY"),
+        qc("SRR5", "A", "BS_GENO"),
+        qc(
+            "SRR6",
+            "A",
+            "BS_GENO",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="abi5-1",
+        ),
+        qc("SRR7", "A", "BS_TISSUE", tissue="leaf"),
+        qc("SRR8", "A", "BS_TISSUE", tissue="root"),
+        qc("SRR9", "A", "BS_TR", treatment="treated", treatment_text="cold"),
+        qc("SRR10", "A", "BS_TR", treatment="treated", treatment_text="salt"),
+    ]
+    assert classify.biosample_conflicts(conflict_rows) == {
+        "BS_GENO": ["genotype"],
+        "BS_STUDY": ["study"],
+        "BS_TISSUE": ["tissue"],
+        "BS_TR": ["treatment"],
+    }
+    print("PASS units: a BioSample's runs are kept together and conflicting BioSamples excluded")
 
 
 def check_dap() -> None:

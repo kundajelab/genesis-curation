@@ -10,7 +10,8 @@ means a mutant) come from `species.yaml`.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable, Sequence
+from collections import defaultdict
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from functools import cache
 from typing import Any
@@ -928,6 +929,7 @@ def filter_tissues(
 ECOTYPE_CLASS = "other accession / cultivar"
 ECOTYPE_LEFT_OUT = f"excluded ecotype / cultivar ({ECOTYPE_CLASS})"
 UNNAMED_MUTANT_LEFT_OUT = "excluded unnamed mutant (mutant gene not stated)"
+BIOSAMPLE_CONFLICT_LEFT_OUT = "conflicting runs share one BioSample"
 
 _MUTANT_FIELD_PREFIX = re.compile(
     r"^(?:isolate|ecotype|cultivar|genotype|strain|line)\s*:\s*", re.I
@@ -1056,3 +1058,143 @@ def filter_ecotypes(candidates: Iterable[Any], *, exclude: bool = True) -> int:
             item.reason = ECOTYPE_LEFT_OUT
             dropped += 1
     return dropped
+
+
+def _biosample_signature(
+    *,
+    study: str,
+    genotype_class: str,
+    genotype: str,
+    genotype_text: str,
+    genotype_note: str,
+    tissue: str,
+    treatment: str,
+    treatment_canonical: str,
+) -> tuple[str, tuple[str, ...], str, tuple[str, str]]:
+    """Comparable `(study, genotype, tissue, treatment)` signature for BioSample consistency."""
+    gcls = (genotype_class or genotype or "").strip()
+    if gcls.startswith("reference"):
+        geno_sig: tuple[str, ...] = ("reference",)
+    elif gcls == "mutant / transgenic":
+        if neutral_reporter_label(genotype_text) or neutral_reporter_label(genotype_note):
+            geno_sig = ("reference",)
+        else:
+            mut = normalize_mutant_key(genotype_text) or normalize_mutant_key(
+                clean_mutant_note(genotype_note)
+            )
+            geno_sig = ("mutant / transgenic", mut)
+    elif gcls == ECOTYPE_CLASS:
+        geno_sig = (ECOTYPE_CLASS, (genotype_text or "").strip().lower())
+    else:
+        geno_sig = (gcls,)
+
+    tr = (treatment or "").strip().lower()
+    can = (treatment_canonical or "").strip().lower()
+    if tr == "control / untreated" or can == "control":
+        tr_sig = ("control", "control")
+    else:
+        tr_sig = (tr, can)
+
+    return ((study or "").strip(), geno_sig, (tissue or "").strip().lower(), tr_sig)
+
+
+def _find_conflicts(
+    by_biosample: dict[str, list[tuple[str, tuple[str, ...], str, tuple[str, str]]]],
+) -> dict[str, list[str]]:
+    conflicts: dict[str, list[str]] = {}
+    for bs in sorted(by_biosample):
+        sigs = by_biosample[bs]
+        if len(sigs) < 2:
+            continue
+        diffs: list[str] = []
+        if len({s[0] for s in sigs if s[0]}) > 1:
+            diffs.append("study")
+        if len({s[1] for s in sigs}) > 1:
+            diffs.append("genotype")
+        if len({s[2] for s in sigs}) > 1:
+            diffs.append("tissue")
+        if len({s[3] for s in sigs}) > 1:
+            diffs.append("treatment")
+        if diffs:
+            conflicts[bs] = diffs
+    return conflicts
+
+
+def biosample_conflicts(rows: Iterable[Mapping[str, str]]) -> dict[str, list[str]]:
+    """Return `{biosample: [conflicting_fields]}` for runs-qc rows sharing a BioSample whose
+    runs disagree on study, genotype, tissue, or treatment."""
+    by_bs: dict[str, list[tuple[str, tuple[str, ...], str, tuple[str, str]]]] = defaultdict(list)
+    for row in rows:
+        bs = (row.get("sample") or "").strip()
+        if not bs:
+            continue
+        tr = (row.get("treatment") or "").strip()
+        if "treatment_canonical" in row:
+            can = (row.get("treatment_canonical") or "").strip()
+        elif tr in ("treated", "other condition"):
+            can = treatment_ontology.canonicalize(
+                tr,
+                row.get("treatment_text", ""),
+                study_text=row.get("ena_study_title", ""),
+            ).canonical
+        else:
+            can = ""
+        by_bs[bs].append(
+            _biosample_signature(
+                study=row.get("study", ""),
+                genotype_class=row.get("genotype_class", ""),
+                genotype=row.get("genotype", ""),
+                genotype_text=row.get("genotype_text", ""),
+                genotype_note=row.get("genotype_note", ""),
+                tissue=row.get("tissue", ""),
+                treatment=tr,
+                treatment_canonical=can,
+            )
+        )
+    return _find_conflicts(by_bs)
+
+
+def filter_conflicting_biosamples(
+    candidates: Iterable[Any], *, exclude: bool = True
+) -> tuple[dict[str, list[str]], int]:
+    """Detect BioSamples whose assay-valid runs disagree on study, genotype, tissue, or
+    treatment, and mark any still-kept runs of those BioSamples as left out when `exclude` is
+    True. Returns `(conflicts, excluded_run_count)`."""
+    items = list(candidates)
+    by_bs: dict[str, list[tuple[str, tuple[str, ...], str, tuple[str, str]]]] = defaultdict(list)
+    for item in items:
+        sample = getattr(item, "sample", None)
+        if sample is None:
+            continue
+        reason = getattr(item, "reason", "")
+        if reason and not reason.startswith("unresolved"):
+            continue
+        run = getattr(item, "run", None) or {}
+        bs = (run.get("sample_accession") or "").strip()
+        if not bs:
+            continue
+        study = getattr(item, "study", "") or run.get("study_accession", "")
+        by_bs[bs].append(
+            _biosample_signature(
+                study=study,
+                genotype_class=getattr(item, "genotype_class", ""),
+                genotype=getattr(sample, "genotype", ""),
+                genotype_text=getattr(sample, "genotype_text", ""),
+                genotype_note=getattr(item, "genotype_note", ""),
+                tissue=getattr(sample, "tissue", ""),
+                treatment=getattr(sample, "treatment", ""),
+                treatment_canonical=getattr(sample, "treatment_canonical", ""),
+            )
+        )
+    conflicts = _find_conflicts(by_bs)
+    dropped = 0
+    if exclude and conflicts:
+        for item in items:
+            if getattr(item, "reason", ""):
+                continue
+            run = getattr(item, "run", None) or {}
+            bs = (run.get("sample_accession") or "").strip()
+            if bs in conflicts:
+                item.reason = f"{BIOSAMPLE_CONFLICT_LEFT_OUT} ({', '.join(conflicts[bs])})"
+                dropped += 1
+    return conflicts, dropped

@@ -314,6 +314,45 @@ def check_classes() -> None:
     ):
         ctrl_val = classify.classify_sample(AT, Sample("S", attributes=attrs), run())
         assert ctrl_val.genotype == expected_geno, (attrs, ctrl_val.genotype)
+    # filter_conflicting_biosamples catches conflicts even when half of a reused BioSample's runs
+    # were already marked unresolved, while ignoring non-assay exclusions.
+    c_keep_ref = rna.Candidate(
+        run=run(run_accession="SRR1", sample_accession="SAMN_BAD", study_accession="PRJ1"),
+        sample=classify.SampleClass(
+            "reference (Col-0)", "control / untreated", "leaf", treatment_canonical="control"
+        ),
+        genotype_class="reference",
+    )
+    c_unres_mut = rna.Candidate(
+        run=run(run_accession="SRR2", sample_accession="SAMN_BAD", study_accession="PRJ1"),
+        sample=classify.SampleClass(
+            "mutant / transgenic", "not stated", "leaf", genotype_text="npr1-1"
+        ),
+        genotype_class="mutant / transgenic",
+        reason="unresolved treatment (not stated)",
+    )
+    c_non_assay = rna.Candidate(
+        run=run(run_accession="SRR3", sample_accession="SAMN_OK", study_accession="PRJ1"),
+        sample=classify.SampleClass("mutant / transgenic", "treated", "root"),
+        genotype_class="mutant / transgenic",
+        reason="not standard RNA-seq (ChIP)",
+    )
+    c_ok = rna.Candidate(
+        run=run(run_accession="SRR4", sample_accession="SAMN_OK", study_accession="PRJ1"),
+        sample=classify.SampleClass(
+            "reference (Col-0)", "control / untreated", "leaf", treatment_canonical="control"
+        ),
+        genotype_class="reference",
+    )
+    conflicts, dropped = classify.filter_conflicting_biosamples(
+        [c_keep_ref, c_unres_mut, c_non_assay, c_ok]
+    )
+    assert conflicts == {"SAMN_BAD": ["genotype", "treatment"]} and dropped == 1, (
+        conflicts,
+        dropped,
+    )
+    assert c_keep_ref.reason == "conflicting runs share one BioSample (genotype, treatment)"
+    assert c_ok.reason == ""
     print("PASS genotype, treatment and tissue classes")
 
 
