@@ -1,12 +1,18 @@
-"""DAP-seq merge groups: the runs of one experiment, to merge before calling peaks.
+"""Merge groups: the sheet rows to merge before calling peaks or counting, one name per group.
 
-An experiment is one TF in one study (runs-qc `merge_group`: the label without read lengths,
-lanes or replicate numbers). Its replicates and the runs that sequence one replicate again are
-merged, and so are the controls they use, then peaks are called once (Adam He, 2026-12-11). The
-sheet keeps one row per run, so per-run QC can still leave a run out before merging.
+Every curated sheet, and its low-replicate subset, carries a `merge_group` column (added by
+`with_groups`, after `order` and before `low-replicate`). A row that is merged with no other
+has its own `sample_id`, so a workflow can always group rows by the column.
 
-`with_groups` adds the `merge_group` column to a DAP-seq sheet: the experiment for a treatment
-row, `-` for a control row (a control is merged with the others its group's treatments use).
+- dap-seq: an experiment is one TF in one study (runs-qc `merge_group`: the label without read
+  lengths, lanes or replicate numbers). Its replicates and the runs that sequence one replicate
+  again are merged, and so are the controls they use, then peaks are called once (Adam He,
+  2026-12-11). The treatments of an experiment of more than one row share the experiment's
+  name. A control row is its own group: the controls merged with an experiment are the ones
+  its rows name in `control_sample`.
+- Other workflows: every row is its own group.
+
+The sheet keeps one row per run, so per-run QC can still leave a run out before merging.
 """
 
 from __future__ import annotations
@@ -19,40 +25,45 @@ from .tables import Sheet
 COLUMN = "merge_group"
 
 
-def with_groups(
-    sheet: Sequence[dict[str, str]],
-    runs_qc: Sequence[dict[str, str]],
-    *,
-    only_merged: bool = False,
-) -> tuple[list[dict[str, str]], dict[str, int]]:
-    """The sheet's rows with `merge_group`, and counts for the log. With `only_merged`, only the
-    experiments of more than one row and the controls they use."""
+def experiments(
+    sheet: Sequence[dict[str, str]], runs_qc: Sequence[dict[str, str]]
+) -> dict[str, str]:
+    """The runs-qc experiment of each DAP-seq treatment row, by sample_id."""
     qc_by_run = {row["run"]: row for row in runs_qc if row.get("in_sheet") == "yes"}
-    rows: list[dict[str, str]] = []
+    found: dict[str, str] = {}
     for row in sheet:
         if row["control_sample"] == "-":
-            rows.append(row | {COLUMN: "-"})
             continue
         groups = {qc_by_run[run].get(COLUMN, "") for run in Sheet.row_runs(row) if run in qc_by_run}
         if len(groups) != 1 or not (group := groups.pop()):
             raise ValueError(f"{row['sample_id']}: no single {COLUMN} in the runs-qc")
-        rows.append(row | {COLUMN: group})
-    sizes = Counter(row[COLUMN] for row in rows if row[COLUMN] != "-")
+        found[row["sample_id"]] = group
+    return found
+
+
+def with_groups(
+    workflow: str,
+    sheet: Sequence[dict[str, str]],
+    runs_qc: Sequence[dict[str, str]],
+) -> tuple[list[dict[str, str]], dict[str, int]]:
+    """The sheet's rows, in order, with `merge_group`, and counts for the log."""
+    found = experiments(sheet, runs_qc) if workflow == "dap-seq" else {}
+    sizes = Counter(found.values())
     merged = {group for group, size in sizes.items() if size > 1}
-    if only_merged:
-        treatments = [row for row in rows if row[COLUMN] in merged]
-        keep = {row["sample_id"] for row in treatments} | {
-            row["control_sample"] for row in treatments
-        }
-        rows = [row for row in rows if row["sample_id"] in keep]
+    rows = [
+        row
+        | {COLUMN: group if (group := found.get(row["sample_id"])) in merged else row["sample_id"]}
+        for row in sheet
+    ]
     layouts = {
-        group: {row["read2_url"] == "-" for row in rows if row[COLUMN] == group} for group in merged
+        group: {row.get("read2_url", "-") == "-" for row in rows if row[COLUMN] == group}
+        for group in merged
     }
     counts = {
         "rows": len(rows),
-        "experiments": len(sizes),
-        "merged_experiments": len(merged),
+        "groups": len({row[COLUMN] for row in rows}),
+        "merged_groups": len(merged),
         "merged_rows": sum(sizes[group] for group in merged),
-        "mixed_layout_experiments": sum(len(kinds) > 1 for kinds in layouts.values()),
+        "mixed_layout_groups": sum(len(kinds) > 1 for kinds in layouts.values()),
     }
     return rows, counts

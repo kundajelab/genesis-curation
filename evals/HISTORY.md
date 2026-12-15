@@ -125,3 +125,18 @@ One row per scored candidate (`genesis sheets score --history evals/HISTORY.md`)
 | 2026-12-11 | Arabidopsis_thaliana | dap-seq | merge_group column (2026-12-11) | 1.0 | 1.0 | 1.0 | 12/12 |
 | 2026-12-11 | Sorghum_bicolor | dap-seq | merge_group column (2026-12-11) | 1.0 | 1.0 | 1.0 | 1/1 |
 | 2026-12-11 | Oryza_sativa | dap-seq | merge_group column (2026-12-11) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-14 | Arabidopsis_thaliana | rna-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 19/29 |
+| 2026-12-14 | Arabidopsis_thaliana | atac-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 2/2 |
+| 2026-12-14 | Arabidopsis_thaliana | tss-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 8/8 |
+| 2026-12-14 | Arabidopsis_thaliana | dap-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 12/12 |
+| 2026-12-14 | Arabidopsis_thaliana | scatac-reads | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 9/9 |
+| 2026-12-14 | Sorghum_bicolor | rna-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 4/6 |
+| 2026-12-14 | Sorghum_bicolor | atac-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 3/3 |
+| 2026-12-14 | Sorghum_bicolor | tss-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-14 | Sorghum_bicolor | dap-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 1/1 |
+| 2026-12-14 | Sorghum_bicolor | scatac-reads | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 3/3 |
+| 2026-12-14 | Oryza_sativa | rna-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-14 | Oryza_sativa | atac-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-14 | Oryza_sativa | tss-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-14 | Oryza_sativa | dap-seq | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 0/0 |
+| 2026-12-14 | Oryza_sativa | scatac-reads | merge_group in every sheet (2026-12-14) | 1.0 | 1.0 | 1.0 | 0/0 |

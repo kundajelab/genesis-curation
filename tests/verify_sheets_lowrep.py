@@ -162,8 +162,7 @@ def check_order() -> None:
 
 
 def check_merge_groups() -> None:
-    # Two replicates of one TF share a group; a lone TF is its own; controls get '-' and stay
-    # only when a merged experiment uses them.
+    # Two replicates of one TF share a group; a lone TF and each control are their own.
     def row(sample: str, control: str, read2: str = "x") -> dict[str, str]:
         return {
             "sample_id": sample,
@@ -181,22 +180,24 @@ def check_merge_groups() -> None:
     ]
     groups = {"SRR1": "P_MYC2", "SRR2": "P_MYC3", "SRR3": "P_MYC3", "SRR8": "", "SRR9": ""}
     qc = [{"run": run, "in_sheet": "yes", "merge_group": group} for run, group in groups.items()]
-    rows, counts = merging.with_groups(sheet, qc)
-    assert [r["merge_group"] for r in rows] == ["P_MYC2", "P_MYC3", "P_MYC3", "-", "-"], rows
-    assert counts["experiments"] == 2 and counts["merged_experiments"] == 1, counts
-    rows, counts = merging.with_groups(sheet, qc, only_merged=True)
-    assert [r["sample_id"] for r in rows] == ["SRR2", "SRR3", "SRR8"], rows
-    assert counts["merged_rows"] == 2 and counts["mixed_layout_experiments"] == 0, counts
+    rows, counts = merging.with_groups("dap-seq", sheet, qc)
+    assert [r["merge_group"] for r in rows] == ["SRR1", "P_MYC3", "P_MYC3", "SRR8", "SRR9"], rows
+    assert counts["groups"] == 4 and counts["merged_groups"] == 1, counts
+    assert counts["merged_rows"] == 2 and counts["mixed_layout_groups"] == 0, counts
     sheet[2]["read2_url"] = "-"
-    assert merging.with_groups(sheet, qc)[1]["mixed_layout_experiments"] == 1
+    assert merging.with_groups("dap-seq", sheet, qc)[1]["mixed_layout_groups"] == 1
+    # Other workflows: every row is its own group; the runs-qc is not needed.
+    rows, counts = merging.with_groups("rna-seq", sheet, [])
+    assert [r["merge_group"] for r in rows] == [r["sample_id"] for r in sheet], rows
+    assert counts["merged_groups"] == 0, counts
     qc[0]["merge_group"] = ""
     try:
-        merging.with_groups(sheet, qc)
+        merging.with_groups("dap-seq", sheet, qc)
     except ValueError as error:
         assert "SRR1" in str(error), error
     else:
         raise AssertionError("a treatment without a merge_group must fail")
-    print("PASS merge-groups labels experiments and keeps the controls merged ones use")
+    print("PASS merge-groups: replicates share a group, every other row is its own")
 
 
 def main() -> None:
