@@ -84,6 +84,7 @@ class Options:
     exclude_ecotypes: bool = False
     exclude_whole_plant: bool = True
     exclude_unstated_tissue: bool = True
+    exclude_unnamed_mutants: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -410,6 +411,7 @@ def build(
         exclude_whole_plant=options.exclude_whole_plant,
         exclude_not_stated=options.exclude_unstated_tissue,
     )
+    classify.filter_unnamed_mutants(candidates, exclude=options.exclude_unnamed_mutants)
     kept = [c for c in candidates if not c.reason]
 
     started = time.monotonic()

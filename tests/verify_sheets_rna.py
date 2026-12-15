@@ -232,6 +232,46 @@ def check_classes() -> None:
     assert classify.assay_flag(run(sample_title="Grid-seq spatial transcriptomics")) == (
         "not standard RNA-seq (spatial transcriptomics)"
     )
+    # Natural ecotypes in cultivar/ecotype fields must not be misclassified as mutant/transgenic.
+    for acc in ("Borky1", "Zdarec3", "Draha2", "Ko-2", "Lag1-4", "UKNW06-481", "Lerik2-6"):
+        eco = classify.classify_sample(AT, Sample("S", attributes={"cultivar": acc}), run())
+        assert eco.genotype == "other accession / cultivar", (acc, eco.genotype)
+    # Neutral reporter-only lines in reference background merge into reference with a note;
+    # mutants, inducible TFs, and functional gene fusions stay mutant / transgenic.
+    for attrs, expected_reporter in (
+        ({"genotype": "PET111:GFP", "ecotype": "Col-0"}, "PET111:GFP"),
+        ({"genotype": "CLV3:H2B-mCherry", "ecotype": "Col-0"}, "CLV3:H2B-mCherry"),
+        ({"ecotype": "Col-0", "isolate": "pWRKY33-LUC"}, "pWRKY33-LUC"),
+        ({"genotype": "35spro:EYFP (transgenic control)", "ecotype": "Col-0"}, "35spro:EYFP"),
+        ({"genotype": "proQRT2::nlsGFP-GUS"}, "proQRT2::nlsGFP-GUS"),
+        ({"genotype": "Col-0/pER-GUS"}, "pER-GUS"),
+    ):
+        rep_val = classify.classify_sample(
+            AT, Sample("S", attributes=attrs), run(sample_title=expected_reporter)
+        )
+        cls, note = classify.genotype_label(rep_val, flags=("title mentions GFP",))
+        assert cls == "reference" and note == f"neutral reporter line ({expected_reporter})", (
+            attrs,
+            cls,
+            note,
+        )
+    for non_neutral in (
+        "pCASP1::FLS2-GFP fls2",
+        "XVE:ROS1-YFP line 5",
+        "UBQ10::YFP-TCP14-4",
+        "pUBI10::mCherry-GR-linker-WUS",
+        "pTPR1:TPR1-GFP sid2-1",
+        "35S:ANT-GR in a Ler background",
+    ):
+        mut_val = classify.classify_sample(
+            AT, Sample("S", attributes={"genotype": non_neutral}), run()
+        )
+        assert mut_val.genotype == "mutant / transgenic", (non_neutral, mut_val.genotype)
+    assert classify.is_unnamed_mutant("mutant / transgenic", "", "")
+    assert classify.is_unnamed_mutant("mutant / transgenic", "mutant | Col-0", "mutant | Col-0")
+    assert not classify.is_unnamed_mutant(
+        "mutant / transgenic", "Col-0", "metadata review: Osatg7-1 autophagy mutant."
+    )
     print("PASS genotype, treatment and tissue classes")
 
 

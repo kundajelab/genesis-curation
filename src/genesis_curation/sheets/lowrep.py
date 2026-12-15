@@ -113,14 +113,25 @@ def genotype_key(row: dict[str, str]) -> tuple[str, ...]:
     label = row.get("genotype_class", "") or row.get("genotype", "")
     if label.startswith("reference"):
         return ("reference",)
+    raw_text = row.get("genotype_text", "")
+    note = row.get("genotype_note", "")
+    if label == "mutant / transgenic" and (
+        classify.neutral_reporter_label(raw_text) or classify.neutral_reporter_label(note)
+    ):
+        return ("reference",)
     overridden = bool(
         row.get("genotype_class") and row.get("genotype") and row["genotype"] != label
     )
-    text = "" if overridden else normalize(row.get("genotype_text", ""))
-    if label in ("mutant / transgenic", "other accession / cultivar") and text:
+    if label == "mutant / transgenic":
+        canon_mut = "" if overridden else classify.normalize_mutant_key(raw_text)
+        if canon_mut:
+            return (label, canon_mut)
+        return (label, row.get("study", ""), note)
+    text = "" if overridden else normalize(raw_text)
+    if label == "other accession / cultivar" and text:
         return (label, text)
     # Not stated, wild type of an unnamed accession, overridden background, or title-only flag.
-    return (label or "not stated", row.get("study", ""), text or row.get("genotype_note", ""))
+    return (label or "not stated", row.get("study", ""), text or note)
 
 
 def _resolved_treatment(row: dict[str, str]) -> tuple[str, str, str]:
@@ -426,6 +437,7 @@ def subset(
     exclude_ecotypes: bool = True,
     exclude_whole_plant: bool = True,
     exclude_unstated_tissue: bool = True,
+    exclude_unnamed_mutants: bool = True,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
 
@@ -456,6 +468,7 @@ def subset(
     excluded_rows = 0
     excluded_ecotypes = 0
     excluded_tissues = 0
+    excluded_unnamed_mutants = 0
     for row in sheet:
         qc = qc_by_sample[row["sample_id"]]
         if workflow == "dap-seq" and qc[0].get("role") == "control":
@@ -473,6 +486,20 @@ def subset(
                 qc[0].get("genotype_class", ""), qc[0].get("genotype", "")
             ):
                 excluded_ecotypes += 1
+                continue
+            geno_class = qc[0].get("genotype_class", "") or qc[0].get("genotype", "")
+            geno_text = qc[0].get("genotype_text", "")
+            geno_note = qc[0].get("genotype_note", "")
+            is_reporter = bool(
+                classify.neutral_reporter_label(geno_text)
+                or classify.neutral_reporter_label(geno_note)
+            )
+            if (
+                exclude_unnamed_mutants
+                and not is_reporter
+                and classify.is_unnamed_mutant(geno_class, geno_text, geno_note)
+            ):
+                excluded_unnamed_mutants += 1
                 continue
             canonical, _, _ = _resolved_treatment(qc[0])
             if treatment_ontology.exclusion_reason(
@@ -520,5 +547,6 @@ def subset(
         "excluded_treatment_rows": excluded_rows,
         "excluded_ecotype_rows": excluded_ecotypes,
         "excluded_tissue_rows": excluded_tissues,
+        "excluded_unnamed_mutant_rows": excluded_unnamed_mutants,
     }
     return kept, counts

@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 from types import SimpleNamespace
 
-from genesis_curation.sheets import classify, lowrep, merging, order, treatment_ontology
+from genesis_curation.sheets import adjudicate, classify, lowrep, merging, order, treatment_ontology
 from genesis_curation.sheets import cli as sheets_cli
 
 
@@ -834,6 +834,94 @@ def check_canonical_treatments() -> None:
     assert tis_cands[0].reason == ""
     assert tis_cands[1].reason == "excluded tissue (whole plant)"
     assert tis_cands[2].reason == "excluded tissue (not stated)"
+
+    # Mutant key normalization merges fragmented spellings while preserving allele numbers.
+    assert classify.normalize_mutant_key("ddm1 mutant | Col-0") == "ddm1"
+    assert classify.normalize_mutant_key("ddm1-/-") == "ddm1"
+    assert classify.normalize_mutant_key("hda9-1(SALK_007123)") == "hda9-1"
+    assert classify.normalize_mutant_key("hda9-1 | Columbia") == "hda9-1"
+    assert classify.normalize_mutant_key("atxr5/atxr6 mutant | Col0") == "atxr5 atxr6"
+    assert classify.normalize_mutant_key("atxr5; atxr6") == "atxr5 atxr6"
+    assert classify.normalize_mutant_key("npr1-1") != classify.normalize_mutant_key("npr1-2")
+
+    # Neutral reporter lines merge into reference in lowrep; unnamed mutants are excluded.
+    mut_rows = [
+        qc(
+            "SRR1",
+            "A",
+            "S1",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="ddm1 mutant | Col-0",
+        ),
+        qc(
+            "SRR2",
+            "B",
+            "S2",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="ddm1-/-",
+        ),
+        qc(
+            "SRR3",
+            "C",
+            "S3",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="PET111:GFP | Col-0",
+        ),
+        qc(
+            "SRR4",
+            "D",
+            "S4",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="",
+        ),
+        qc(
+            "SRR5",
+            "E",
+            "S5",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="mutant",
+        ),
+    ]
+    assert (
+        lowrep.genotype_key(mut_rows[0])
+        == lowrep.genotype_key(mut_rows[1])
+        == (
+            "mutant / transgenic",
+            "ddm1",
+        )
+    )
+    assert lowrep.genotype_key(mut_rows[2]) == ("reference",)
+    kept_mut, counts_mut = lowrep.subset("rna-seq", sheet_of(mut_rows), mut_rows, limit=3)
+    assert {r["sample_id"] for r in kept_mut} == {"A_SRR1", "B_SRR2", "C_SRR3"}, kept_mut
+    assert counts_mut["excluded_unnamed_mutant_rows"] == 2, counts_mut
+
+    # Unnamed mutants escalate to paper lookup (unstated_pool & needs_escalation).
+    unnamed_cand = SimpleNamespace(
+        run={"run_accession": "SRR99"},
+        reason="",
+        genotype_class="mutant / transgenic",
+        genotype_note="",
+        sample=SimpleNamespace(
+            genotype_text="",
+            tissue="leaf",
+            treatment="control / untreated",
+            treatment_canonical="control",
+        ),
+    )
+    assert adjudicate.unstated_pool([unnamed_cand]) == {"SRR99"}
+    assert adjudicate.needs_escalation(
+        {"decision": "keep", "genotype_class": "mutant / transgenic", "reason": "mutant line"},
+        "rna-seq",
+    )
+    assert not adjudicate.needs_escalation(
+        {"decision": "keep", "genotype_class": "mutant / transgenic", "reason": "abi5-7 mutant"},
+        "rna-seq",
+    )
     print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
 
 
