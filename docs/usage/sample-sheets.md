@@ -221,11 +221,12 @@ sheet in this order.
 ### Low-replicate subset
 
 For a first round that covers many conditions quickly, `low-replicate` writes a subset of a
-sheet with at most three samples for each combination of tissue, genotype and treatment:
+sheet with at most one sample for `rna-seq` and at most three samples for other workflows
+(configurable via `--limit`) for each combination of tissue, genotype and treatment:
 
 ```bash
 genesis sheets low-replicate --workflow rna-seq --sheet rna-seq.tsv \
-  --runs-qc rna-seq.runs-qc.tsv --out rna-seq-low-replicate.tsv   # --limit 3 by default
+  --runs-qc rna-seq.runs-qc.tsv --out rna-seq-low-replicate.tsv   # --limit 1 for rna-seq, 3 otherwise
 ```
 
 The subset has the sheet's columns and rows in the same order. A sample is a BioSample for
@@ -235,8 +236,9 @@ Genotype means the specific line: reference samples are one group, and mutants o
 other accessions are grouped by their genotype text. Untreated controls are one group, and
 treatments are grouped by their text. A tissue, genotype or treatment that is not stated, or
 known only from a run title, is matched only within its study. DAP-seq has no tissue or
-treatment: the cap is per TF and genotype, and every control library is kept. When a group has
-more than three samples, the subset takes one per study in turn, deepest first. The rules are
+treatment: the cap is per TF, genotype and assay (`DAP` vs. `ampDAP`, so native and amplified
+libraries never compete), and every control library is kept. When a group has
+more than `--limit` samples, the subset takes one per study in turn, deepest first. The rules are
 at the top of `lowrep.py`.
 
 ### Merge groups

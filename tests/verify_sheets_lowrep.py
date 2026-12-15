@@ -32,17 +32,28 @@ def sheet_of(rows: list[dict[str, str]]) -> list[dict[str, str]]:
 
 
 def check_groups() -> None:
-    # Reference controls of two studies are one group: 3 of 5 BioSamples, both studies used.
+    # Per-modality defaults: 1 replicate for rna-seq, 3 for other workflows.
     rows = [qc(f"SRR{i}", "A" if i < 3 else "B", f"S{i}") for i in range(5)]
     rows[4]["read_count"] = "9000000"
-    kept, counts = lowrep.subset("rna-seq", sheet_of(rows), rows)
+    assert lowrep.default_limit("rna-seq") == 1
+    for wf in ("atac-seq", "tss-seq", "dap-seq", "scatac-reads"):
+        assert lowrep.default_limit(wf) == 3, wf
+    kept_one, counts_one = lowrep.subset("rna-seq", sheet_of(rows), rows)
+    assert counts_one["groups"] == 1 and [r["sample_id"] for r in kept_one] == ["B_SRR4"], (
+        kept_one,
+        counts_one,
+    )
+    kept_atac, counts_atac = lowrep.subset("atac-seq", sheet_of(rows), rows)
+    assert counts_atac["groups"] == 1 and len(kept_atac) == 3, counts_atac
+    # Reference controls of two studies are one group: 3 of 5 BioSamples, both studies used.
+    kept, counts = lowrep.subset("rna-seq", sheet_of(rows), rows, limit=3)
     kept_ids = [row["sample_id"] for row in kept]
     assert counts["groups"] == 1 and len(kept) == 3, counts
     assert "B_SRR4" in kept_ids  # deepest of study B
     assert {row.split("_")[0] for row in kept_ids} == {"A", "B"}
     # A treatment not stated is matched only within its study.
     rows = [qc(f"SRR{i}", "A" if i < 4 else "B", f"S{i}", treatment="not stated") for i in range(8)]
-    kept, counts = lowrep.subset("rna-seq", sheet_of(rows), rows)
+    kept, counts = lowrep.subset("rna-seq", sheet_of(rows), rows, limit=3)
     assert counts["groups"] == 2 and len(kept) == 6, counts
     # The same mutant line in two studies is one group; different lines are not.
     mutant = {"genotype": "mutant / transgenic", "genotype_class": "mutant / transgenic"}
@@ -101,7 +112,7 @@ def check_units() -> None:
     rows = [qc("SRR1", "A", "S1"), qc("SRR2", "A", "S1")]
     rows += [qc(f"SRR{i}", "A", f"S{i}", read_count=str(i * 1_000_000)) for i in range(3, 7)]
     rows[0]["read_count"] = rows[1]["read_count"] = "50000000"
-    kept, counts = lowrep.subset("rna-seq", sheet_of(rows), rows)
+    kept, counts = lowrep.subset("rna-seq", sheet_of(rows), rows, limit=3)
     assert counts["samples"] == 5 and counts["kept_samples"] == 3, counts
     assert {row["sample_id"] for row in kept} == {"A_SRR4", "A_SRR5", "A_SRR6"}, kept
     # Even across studies, single-run BioSamples win before falling back to multi-run ones.
@@ -112,7 +123,7 @@ def check_units() -> None:
         qc("SRR4", "B", "S4", read_count="3000000"),
         qc("SRR5", "B", "S5", read_count="2000000"),
     ]
-    kept, _ = lowrep.subset("rna-seq", sheet_of(cross), cross)
+    kept, _ = lowrep.subset("rna-seq", sheet_of(cross), cross, limit=3)
     assert {row["sample_id"] for row in kept} == {"B_SRR3", "B_SRR4", "B_SRR5"}, kept
     # When fewer than 3 single-run BioSamples exist, multi-run BioSamples fill the rest
     # (fewest runs first) and all runs of a chosen BioSample stay together.
@@ -125,7 +136,7 @@ def check_units() -> None:
         qc("SRR6", "C", "S4", read_count="9000000"),
         qc("SRR7", "C", "S4", read_count="9000000"),
     ]
-    kept, counts = lowrep.subset("rna-seq", sheet_of(fallback), fallback)
+    kept, counts = lowrep.subset("rna-seq", sheet_of(fallback), fallback, limit=3)
     assert counts["samples"] == 4 and counts["kept_samples"] == 3, counts
     assert {row["sample_id"] for row in kept} == {"A_SRR3", "B_SRR4", "A_SRR1", "A_SRR2"}, kept
     assert len(kept) == 4
@@ -142,7 +153,7 @@ def check_units() -> None:
         qc("SRR6", "C", "S5", base_count="1500000000", gene_fraction="0.9"),  # 12.5x single
     ]
     at_sheet = [{**row, "species": "Arabidopsis_thaliana"} for row in sheet_of(at_rows)]
-    kept, _ = lowrep.subset("rna-seq", at_sheet, at_rows)
+    kept, _ = lowrep.subset("rna-seq", at_sheet, at_rows, limit=3)
     assert {row["sample_id"] for row in kept} == {
         "A_SRR1",
         "C_SRR6",
@@ -193,6 +204,28 @@ def check_dap() -> None:
     kept, counts = lowrep.subset("dap-seq", sheet_of(rows), rows)
     names = [row["sample_id"] for row in kept]
     assert counts["groups"] == 1 and len(names) == 4 and "Control_TF_DNA" in names, names
+    # Native DAP (_col_) and PCR-amplified ampDAP (_colamp_) for the same TF are separate groups
+    # and never compete for the same replicate slot, even at limit=1.
+    dap_amp = [
+        qc("SRR30", "D", "", label="ABI3VP1_tnt.VRN1_col_a", role="treatment"),
+        qc("SRR31", "D", "", label="ABI3VP1_tnt.VRN1_colamp_a", role="treatment"),
+        qc("SRR32", "D", "", label="Control_TF_DNA", role="control"),
+    ]
+    for row in dap_amp:
+        row["sample_id"] = row["label"]
+    kept_amp, counts_amp = lowrep.subset("dap-seq", sheet_of(dap_amp), dap_amp, limit=1)
+    assert counts_amp["groups"] == 2 and {r["sample_id"] for r in kept_amp} == {
+        "ABI3VP1_tnt.VRN1_col_a",
+        "ABI3VP1_tnt.VRN1_colamp_a",
+        "Control_TF_DNA",
+    }, (kept_amp, counts_amp)
+    # TF names ending in R<digits> (e.g. maize MYBR21/MYBR26) stay distinct while _R1/-R2 strip.
+    assert lowrep.dap_key(qc("SRR33", "D", "", label="MYBR21")) != lowrep.dap_key(
+        qc("SRR34", "D", "", label="MYBR26")
+    )
+    assert lowrep.dap_key(qc("SRR35", "D", "", label="MYBR21_R1")) == lowrep.dap_key(
+        qc("SRR36", "D", "", label="MYBR21-R2")
+    )
     # With merge groups, an experiment is one sample: its four replicates stay together.
     for row in rows[:4]:
         row["merge_group"] = "D_HSFA6B"

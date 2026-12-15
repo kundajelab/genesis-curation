@@ -1,9 +1,10 @@
 """Low-replicate subsets of a curated sheet: at most N samples per tissue x genotype x treatment.
 
 A curated sheet is already one species and one modality. Its low-replicate subset keeps, for
-each combination of tissue, genotype and treatment, at most `limit` samples (default 3), so a
-first round of processing covers many conditions without spending most of its time on
-replicates. The subset has the same columns as the sheet; rows keep their order.
+each combination of tissue, genotype and treatment, at most `limit` samples (default 1 for
+`rna-seq`, 3 for other workflows), so a first round of processing covers many conditions without
+spending most of its time on replicates. The subset has the same columns as the sheet; rows keep
+their order.
 
 What counts as one sample:
 - rna-seq, atac-seq, tss-seq: a BioSample (runs-qc `sample`); every row of a chosen BioSample is
@@ -47,6 +48,19 @@ from . import order, species, treatment_ontology
 from .tables import Sheet
 
 LIMIT = 3
+DEFAULT_LIMIT: dict[str, int] = {
+    "rna-seq": 1,
+    "atac-seq": 3,
+    "tss-seq": 3,
+    "dap-seq": 3,
+    "scatac-reads": 3,
+}
+
+
+def default_limit(workflow: str) -> int:
+    """Default maximum samples per condition group for `workflow`."""
+    return DEFAULT_LIMIT.get(workflow, LIMIT)
+
 
 # Naive genome coverage (total sequenced bases / genome_size) required for a BioSample to
 # qualify as good-depth in low-replicate selection. Scales cleanly from Arabidopsis (~120 Mb)
@@ -66,10 +80,14 @@ NOT_STATED = {"", "not stated", "-", "na", "n/a"}
 NOISE = re.compile(r"^(isolate|ecotype|cultivar|genotype|strain)\s*:\s*", re.I)
 EMPTY_PART = {"not applicable", "not collected", "missing", "none", "na", "n/a", "unknown"}
 # Replicate suffixes in DAP-seq labels: "_rep2", " rep1", "-R1", "_col_a", "_colamp_b".
+# Single-letter "r<n>" requires a leading separator so TF names like MYBR21/MYBR26 stay distinct.
 DAP_REPLICATE = re.compile(
-    r"([_\- .]*(rep|r|replicate)\s*\d+|_col(amp)?_[a-z]\d*|[_\-][a-c])$", re.I
+    r"([_\- .]*(?:rep|replicate)\s*\d+|[_\- .]+r\s*\d+|_col(amp)?_[a-z]\d*|[_\-][a-c])$", re.I
 )
 DAP_PLATE = re.compile(r"_DAPi\w+$")
+# PCR-amplified (unmethylated gDNA) ampDAP-seq libraries are biologically distinct from native
+# methylated DAP-seq for the same TF and must not compete for the same replicate slot.
+DAP_AMP = re.compile(r"(?<![a-z0-9])(?:colamp|amp[-_ ]?dap(?:[-_ ]?seq)?|amp)(?![a-z0-9])", re.I)
 
 
 def normalize(text: str) -> str:
@@ -138,7 +156,14 @@ def dap_key(row: dict[str, str]) -> tuple[str, ...]:
     label = row.get("label", "") or row.get("sample_id", "")
     tf = DAP_PLATE.sub("", label)
     tf = DAP_REPLICATE.sub("", tf).lower()
-    return (row.get("study", ""), row.get("genotype", ""), tf)
+    assay_text = " ".join(
+        filter(
+            None,
+            (label, row.get("sample_id", ""), row.get("control", ""), row.get("title", "")),
+        )
+    )
+    assay = "amp" if DAP_AMP.search(assay_text) else "dap"
+    return (row.get("study", ""), row.get("genotype", ""), assay, tf)
 
 
 def depth(rows: Iterable[dict[str, str]]) -> int:
@@ -257,17 +282,19 @@ def subset(
     workflow: str,
     sheet: Sequence[dict[str, str]],
     runs_qc: Sequence[dict[str, str]],
-    limit: int = LIMIT,
+    limit: int | None = None,
     *,
     min_depth: float | None = None,
     genome_size: int | None = None,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
 
+    `limit` defaults per modality (`DEFAULT_LIMIT`: 1 for `rna-seq`, 3 for other workflows).
     `min_depth` overrides the modality's default naive genome-coverage floor (`MIN_GENOME_DEPTH`,
     multiples of `genome_size`); `genome_size` defaults to `species.yaml`'s value for the sheet's
     species when present.
     """
+    cap = default_limit(workflow) if limit is None else limit
     qc_by_run = {row["run"]: row for row in runs_qc if row.get("in_sheet") == "yes"}
     qc_by_sample = {
         row["sample_id"]: [qc_by_run[run] for run in Sheet.row_runs(row) if run in qc_by_run]
@@ -297,7 +324,7 @@ def subset(
     for group, units in groups.items():
         chosen = pick(
             units,
-            limit,
+            cap,
             prefer_single_run=workflow != "dap-seq",
             min_bases=min_bp,
             weak=weak_fn,
@@ -313,6 +340,6 @@ def subset(
         "samples": len(group_unit_rows),
         "kept_samples": kept_units,
         "groups": len(groups),
-        "groups_over_limit": sum(len(units) > limit for units in groups.values()),
+        "groups_over_limit": sum(len(units) > cap for units in groups.values()),
     }
     return kept, counts
