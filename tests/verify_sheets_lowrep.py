@@ -241,8 +241,61 @@ def check_canonical_treatments() -> None:
         "treated", "0.5 MS / 0.8% agar / 0.3% sucrose, flg22 1 uM 1 h"
     ) == treatment_ontology.CanonicalTreatment("pamp_elicitor", "1 uM", "1 h")
     assert treatment_ontology.canonicalize("treated", "5 days 0 mM KNO3") == (
-        treatment_ontology.CanonicalTreatment("nitrogen_deficiency", "", "5 d")
+        treatment_ontology.CanonicalTreatment("nitrogen_deficiency", "", "120 h")
     )
+    # Timepoint unit normalization: 1 d == 24 h, 1 wk == 7 d == 168 h, 1 dpi == 24 hpi.
+    assert treatment_ontology.normalize_timepoint("1 d") == ("24 h", False)
+    assert treatment_ontology.normalize_timepoint("1.5 days") == ("36 h", False)
+    assert treatment_ontology.normalize_timepoint("1 week") == ("168 h", False)
+    assert treatment_ontology.normalize_timepoint("1 dpi") == ("24 hpi", False)
+    assert lowrep.group_of(
+        "rna-seq", qc("SRR1", "A", "S1", treatment="treated", treatment_text="drought 1 d")
+    ) == lowrep.group_of(
+        "rna-seq", qc("SRR2", "B", "S2", treatment="treated", treatment_text="drought 24 h")
+    )
+    # Negated stress/treatment phrases map to control, while nutrient deficiencies stay treated.
+    for neg in (
+        "non-inoculated",
+        "no heat",
+        "no stress",
+        "without salt",
+        "not heat-treated",
+        "unheated",
+        "Col-0 no heat stress",
+    ):
+        assert treatment_ontology.canonicalize("other condition", neg).is_control, neg
+    assert (
+        treatment_ontology.canonicalize("treated", "no nitrogen").canonical == "nitrogen_deficiency"
+    )
+    assert (
+        treatment_ontology.canonicalize("treated", "without phosphate").canonical
+        == "phosphate_deficiency"
+    )
+    # Mock/Control fallback titles stay control even when the title also names the study stimulus,
+    # while "vs control" or "under the control of" does not flip treated samples to control.
+    for fb in ("Mock_heat_rep1", "Control_drought_rep1", "Col-0 mock Pst DC3000"):
+        assert treatment_ontology.canonicalize("not stated", "", fallback_text=fb).is_control, fb
+    assert (
+        treatment_ontology.canonicalize(
+            "treated", "", fallback_text="salt-treated vs control"
+        ).canonical
+        == "salt"
+    )
+    # Ploidy (2C, 4C nuclei, 8C) and hyphenated alleles (abi1-1C) must not match cold / -1 C.
+    for non_temp in ("4C nuclei", "2C nuclei", "8C ploidy", "abi1-1C", "Col-4C"):
+        c_nt = treatment_ontology.canonicalize("other condition", non_temp)
+        assert c_nt.canonical != "cold" and "-1 C" not in c_nt.dose and "4 C" not in c_nt.dose, (
+            non_temp,
+            c_nt,
+        )
+    for real_temp, exp_can, exp_dose in (
+        ("4 °C cold", "cold", "4 C"),
+        ("at 4C", "cold", "4 C"),
+        ("-4C freezing", "cold", "-4 C"),
+        ("37C heat", "heat", "37 C"),
+    ):
+        c_rt = treatment_ontology.canonicalize("treated", real_temp)
+        assert (c_rt.canonical, c_rt.dose) == (exp_can, exp_dose), (real_temp, c_rt)
     assert treatment_ontology.canonicalize("treated", "0 mM Pi") == (
         treatment_ontology.CanonicalTreatment("phosphate_deficiency", "", "")
     )

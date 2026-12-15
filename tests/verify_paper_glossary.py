@@ -977,11 +977,13 @@ def check_tissue_treatment_refinement(root: Path) -> None:
         "run\treason_left_out\tgenotype_class\tgenotype_note\ttissue\ttreatment\t"
         "treatment_text\tadjudication\tadjudication_reason\n"
         "SRR40\t\treference\t\tnot stated\tnot stated\t\tkeep\tconfirmed bulk RNA-seq\n"
+        "SRR43\t\treference\t\tleaf\ttreated\ttitle: 6h\tkeep\tconfirmed treated RNA-seq\n"
     )
     legacy_rec = adjudicate.recorded_decisions(legacy_qc)
     c_legacy = cand("SRR40", "not stated", "not stated")
+    c_legacy_tr = cand("SRR43", "leaf", "treated")
     adjudicate.apply(
-        [c_legacy],
+        [c_legacy, c_legacy_tr],
         sorghum,
         "rna-seq",
         FakeArchive(),
@@ -989,6 +991,7 @@ def check_tissue_treatment_refinement(root: Path) -> None:
         log=lambda _: None,
     )
     assert c_legacy.reason == "", c_legacy.reason
+    assert c_legacy_tr.reason == "", c_legacy_tr.reason
 
     # DAP-seq replay (no tissue/treatment columns in runs-qc) must drop the same unresolved
     # genotypes that a live DAP-seq run dropped, and keep them with --allow-unstated-metadata.

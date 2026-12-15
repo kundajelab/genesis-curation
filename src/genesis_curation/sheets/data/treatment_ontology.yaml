@@ -39,7 +39,7 @@ terms:
       - '\belevated[- ]?temp(?:erature)?\b'
       - '\bwarm(?:ing|[- ]?temp(?:erature)?)\b'
       - '\bthermomorphogenesis\b'
-      - '\b(?:2[7-9]|[3-5]\d)\s*°?\s*c\b'
+      - '(?<![a-z0-9.])(?<!\w-)(?:2[7-9]|[3-5]\d)(?:\s*(?:°|deg(?:rees?)?\.?)\s*c|\s+c|(?-i:C))\b'
 
   - id: cold
     peco: PECO:0007173
@@ -51,7 +51,9 @@ terms:
       - '\bfrost\b'
       - '\blow[- ]?temp(?:erature)?\b'
       - '\bsubzero\b'
-      - '\b(?:-[1-9]\d?|[0-9]|1[0-5])\s*°?\s*c\b'
+      - '(?<![a-z0-9.])(?<!\w-)(?:-[1-9]\d?|[0-9]|1[0-5])(?:\s*(?:°|deg(?:rees?)?\.?)\s*c|\s+c)\b'
+      - '(?<![a-z0-9.])(?<!\w-)(?:-[1-9]\d?|[0135679]|1[0-5])(?-i:C)(?!\s*(?:nuclei|nucleus|ploidy|dna|cells?|chromatin))\b'
+      - '\b(?:at|to|cold|chill\w*|freez\w*|temp\w*)\s+(?:2|4|8)(?-i:C)\b'
 
   - id: osmotic
     peco: PECO:0007049
@@ -235,7 +237,7 @@ terms:
     patterns:
       - '\bnitrogen[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|deplet\w*|stress)\b'
       - '\blow[- ]?(?:nitrogen|nitrate|ammonium|\bn\b)\b'
-      - '\b(?:no|zero|minus)[- ]?(?:nitrogen|nitrate)\b'
+      - '\b(?:no|zero|minus|without)[- ]?(?:nitrogen|nitrate)\b'
       - '\b(?:no|zero|minus)[- ]+n\b'
       - '\bminusn\b'
       - '\bn[- ]?0\s*%'
@@ -261,6 +263,7 @@ terms:
     patterns:
       - '\bphosph(?:ate|orus|orous)[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|deplet\w*|stress)\b'
       - '\blow[- ]?(?:phosphate|phosphorus|phosphorous|pi|\bp\b)\b'
+      - '\b(?:no|zero|minus|without)[- ]?(?:phosphate|phosphorus|phosphorous|pi)\b'
       - '\b0\s*(?:[muµμ])?m\s*(?:pi|kh2po4|phosphate|phosphorus)\b'
       - '\bminusp\b'
       - '\bpi?[-_ ]?(?:deficien\w*|deficit|starv\w*|limit\w*|depriv\w*)\b'

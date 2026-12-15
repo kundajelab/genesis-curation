@@ -222,6 +222,24 @@ class SampleClass:
     treatment_timepoint: str = ""
 
 
+_SENTENCE_BREAK = re.compile(r"[a-z]{2,}\.\s+[A-Z]")
+_PROTOCOL_SENTENCE_SPLIT = re.compile(r"[.;\n]+")
+
+
+def _short_sample_label(text: str | None) -> str:
+    """Keep a free-text description for treatment fallback only when it is a short single-line
+    sample label, not a `Protocols:` dump or multi-sentence methods/abstract paragraph."""
+    value = (text or "").strip()
+    if (
+        not value
+        or len(value) > 120
+        or value.lower().startswith("protocols:")
+        or _SENTENCE_BREAK.search(value)
+    ):
+        return ""
+    return value
+
+
 def joined(*values: str | None) -> str:
     return " | ".join(v for v in values if v and v.strip() and v.strip().lower() not in EMPTY)
 
@@ -272,6 +290,14 @@ def classify_sample(
         run.get("experiment_title"),
         *(run.get(name) for name in more_descriptive),
     )
+    treatment_fallback = joined(
+        sample.title,
+        _short_sample_label(sample.description),
+        a.get("source_name"),
+        run.get("sample_title"),
+        run.get("experiment_title"),
+        *(run.get(name) for name in more_descriptive),
+    )
     gene_allele = (
         species.gene_names_mean_mutant
         and GENE_ALLELE.search(genotype_text)
@@ -310,23 +336,27 @@ def classify_sample(
         a.get("stimulus"),
         a.get("stress"),
         a.get("condition"),
-        a.get("growth protocol"),
         a.get("experimental_factor"),
         run.get("experimental_factor"),
     )
     # A growth protocol or stage can state a treatment that the treatment field denies
     # ("treatment: No treatment", "growth_protocol: Phosphorous deficit"; "dev_stage: 4 days
-    # after aphid infestation").
+    # after aphid infestation"). Sentence-scope growth protocols so routine stratification,
+    # sterilization, or ambient growth sentences do not leak into treatment_text.
     condition = joined(a.get("growth_protocol"), a.get("growth protocol"))
     stage = joined(a.get("dev_stage"), a.get("development stage"), run.get("dev_stage"))
-    if (
-        condition
-        and PROTOCOL_TREATED.search(condition)
-        and not CONTROL.search(condition)
-        and not MOCK.search(condition)
-    ) or (AFTER_TREATMENT.search(stage)):
+    proto_hits = [
+        part.strip()
+        for part in _PROTOCOL_SENTENCE_SPLIT.split(condition)
+        if part.strip()
+        and PROTOCOL_TREATED.search(part)
+        and not CONTROL.search(part)
+        and not MOCK.search(part)
+    ]
+    stage_treated = bool(AFTER_TREATMENT.search(stage))
+    if proto_hits or stage_treated:
         treatment = "treated"
-        treatment_text = joined(treatment_text, condition, stage)
+        treatment_text = joined(treatment_text, *proto_hits, stage if stage_treated else "")
     elif treatment_text:
         treatment = (
             "control / untreated"
@@ -336,7 +366,7 @@ def classify_sample(
             else "other condition"
         )
     else:
-        clean_desc = treatment_ontology.strip_photoperiod(descriptive)
+        clean_desc = treatment_ontology.strip_photoperiod(treatment_fallback)
         treatment = "treated" if treated.search(clean_desc) else "not stated"
 
     # Tissue fields decide; source, stage and titles are fallbacks, since a stage such as
@@ -370,7 +400,7 @@ def classify_sample(
     canon = treatment_ontology.canonicalize(
         treatment,
         treatment_text,
-        fallback_text=descriptive,
+        fallback_text=treatment_fallback,
         study_text=run.get("study_title", ""),
     )
     if canon.is_control and not curated:
@@ -654,7 +684,7 @@ class StudyTitles:
         fallback = joined(
             run.get("sample_title"),
             run.get("experiment_title"),
-            run.get("sample_description"),
+            _short_sample_label(run.get("sample_description")),
         )
         canon = treatment_ontology.canonicalize(
             "treated",

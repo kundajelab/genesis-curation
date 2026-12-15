@@ -61,8 +61,8 @@ PLANT_AGE = re.compile(
 # Routine growth or explicit baseline/solvent control labels that should canonicalize to control.
 CONTROL_LABEL = re.compile(
     r"^\s*(?:control|ctrl|cntr|ctl|con|ck|mock|untreated|non[- ]?treated|un[- ]?treated|unstressed|"
-    r"uninfected|non[- ]?infected|un[- ]?inoculated|uninoculated|not inoculated|uninfested|"
-    r"unwounded|non[- ]?wounded|non[- ]?saline|well[- ]?watered|ww|"
+    r"uninfected|non[- ]?infected|un[- ]?inoculated|uninoculated|non[- ]?inoculated|not inoculated|"
+    r"uninfested|unwounded|non[- ]?wounded|non[- ]?saline|well[- ]?watered|ww|"
     r"ground|ground[- ]?control|earth[- ]?control|1\s*g[- ]?control|"
     r"normal|standard|ambient|baseline|none|no|no treatment|n/?a|t0|dmso|ethanol|etoh|"
     r"dmso\s+treatment(?:\s+for\s+[^;]+)?|"
@@ -78,12 +78,40 @@ CONTROL_LABEL = re.compile(
 )
 CONTROL_WORD = re.compile(
     r"\b(?:control|ctrl|cntr|mock|untreated|non[- ]?treated|unstressed|uninfected|"
-    r"non[- ]?infected|uninoculated|not inoculated|uninfested|unwounded|non[- ]?wounded|"
-    r"non[- ]?saline|well[- ]?watered|ground[- ]?control|earth[- ]?control|1\s*g[- ]?control|"
+    r"non[- ]?infected|uninoculated|non[- ]?inoculated|not inoculated|uninfested|"
+    r"unwounded|non[- ]?wounded|non[- ]?saline|well[- ]?watered|ground[- ]?control|"
+    r"earth[- ]?control|1\s*g[- ]?control|"
     r"iss\s+environment\s+simulator|isses|kennedy\s+space\s+center|"
     r"transposase\s+treatment\s+for\s+atac[- ]?seq|"
     r"pgr[- ]?free|pi[- ]?sufficien\w*|plusmg|solvent only|vehicle only|buffer only|"
     r"water only|no treatment|treated with (?:h2o|water|ddh2o))\b",
+    re.I,
+)
+# Negated stress/treatment phrases ("no heat", "no stress", "non-inoculated", "without salt")
+# that indicate untreated controls rather than active stresses (explicitly excludes nutrient
+# deficiencies such as "no nitrogen" or "no Pi").
+NEGATED_TREATMENT = re.compile(
+    r"\b(?:no|not|non[- ]?|without|un[- ]?)\s*"
+    r"(?:heat(?:ed|[- ]?(?:stress|shock|treat\w*))?|"
+    r"cold(?:[- ]?(?:stress|shock|treat\w*))?|"
+    r"salt(?:[- ]?(?:stress|treat\w*))?|saline|"
+    r"drought(?:[- ]?stress)?|"
+    r"osmotic(?:[- ]?stress)?|"
+    r"oxidative(?:[- ]?stress)?|"
+    r"stress(?:ed)?|"
+    r"treat(?:ed|ment)?|"
+    r"inoculat(?:ed|ion)?|"
+    r"infect(?:ed|ion)?|"
+    r"infest(?:ed|ation)?|"
+    r"wound(?:ed|ing)?|"
+    r"irradiat(?:ed|ion)?|"
+    r"uv(?:[- ]?[ab])?)\b",
+    re.I,
+)
+# Phrases where "control"/"mock" refers to a promoter or study comparison, not this sample.
+_NON_CONTROL_CONTEXT = re.compile(
+    r"\b(?:under\s+(?:the\s+)?control\s+of|"
+    r"(?:vs\.?|versus|compared\s+(?:to|with)|relative\s+to)\s+(?:the\s+)?(?:mock|control|untreated))\b",
     re.I,
 )
 # Internal classifier marker stating a sample is treated (NOT a control — strip before matching).
@@ -124,7 +152,15 @@ PERCENT_RE = re.compile(
     r"tween|silwet|triton|dmso|ethanol|etoh|bleach|naocl|sds)\b)",
     re.I,
 )
-TEMP_RE = re.compile(r"(?<![a-z0-9.])(-?\d+(?:\.\d+)?)\s*°?\s*c\b", re.I)
+TEMP_RE = re.compile(
+    r"(?<![a-z0-9.])(?<!\w-)(-?\d+(?:\.\d+)?)"
+    r"(?:\s*(?:°|deg(?:rees?)?\.?)\s*c|\s+c|"
+    r"(?-i:C)(?!\s*(?:nuclei|nucleus|ploidy|dna|cells?|chromatin)))\b",
+    re.I,
+)
+_TEMP_PREFIX = re.compile(
+    r"\b(?:at|to|temp\w*|cold|chill\w*|freez\w*|heat\w*|incubat\w*)\s*$", re.I
+)
 PPFD_RE = re.compile(
     r"(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(?:u|µ|μ)mol(?:\s*m-?2\s*s-?1|\s*/\s*m2\s*/\s*s)?\b",
     re.I,
@@ -319,6 +355,14 @@ def normalize_dose(text: str, *, include_ambient_temp: bool = False) -> tuple[st
 
     for m in TEMP_RE.finditer(cleaned):
         val = float(m.group(1))
+        token = m.group(0)
+        # Skip bare glued ploidy counts (2C, 4C, 8C, 16C) unless degree/space/temp-context present.
+        if (
+            val in (2.0, 4.0, 8.0, 16.0)
+            and re.fullmatch(r"\d+C", token)
+            and not _TEMP_PREFIX.search(cleaned[: m.start()])
+        ):
+            continue
         if not include_ambient_temp and 19.0 <= val <= 24.0:
             continue
         doses.append(f"{_fmt_number(val)} C")
@@ -342,11 +386,11 @@ def normalize_timepoint(text: str) -> tuple[str, bool]:
 
     for m in POST_INOC_RE.finditer(cleaned):
         val = float(m.group(1))
-        unit = "dpi" if m.group(2).lower().startswith("d") else "hpi"
         if val == 0:
             zero = True
             continue
-        points.append(f"{_fmt_number(val)} {unit}")
+        hours = val * 24.0 if m.group(2).lower().startswith("d") else val
+        points.append(f"{_fmt_number(hours)} hpi")
     cleaned_no_pi = POST_INOC_RE.sub(" ", cleaned)
 
     for m in DURATION_RE.finditer(cleaned_no_pi):
@@ -363,9 +407,9 @@ def normalize_timepoint(text: str) -> tuple[str, bool]:
         elif raw_unit.startswith("h"):
             points.append(f"{_fmt_number(val)} h")
         elif raw_unit.startswith("d"):
-            points.append(f"{_fmt_number(val)} d")
+            points.append(f"{_fmt_number(val * 24.0)} h")
         elif raw_unit.startswith("w"):
-            points.append(f"{_fmt_number(val)} wk")
+            points.append(f"{_fmt_number(val * 168.0)} h")
 
     for m in ZT_RE.finditer(cleaned_no_pi):
         val = float(m.group(1))
@@ -380,10 +424,18 @@ def _clean_for_match(text: str) -> str:
     return TITLE_LACKS_CONTROL.sub("", text).replace("_", " ").strip()
 
 
+def _has_control_signal(text: str) -> bool:
+    cleaned = _NON_CONTROL_CONTEXT.sub(" ", text)
+    return bool(CONTROL_WORD.search(cleaned) or NEGATED_TREATMENT.search(cleaned))
+
+
 @lru_cache(maxsize=16384)
 def _match_terms_cached(text: str) -> tuple[str, ...]:
-    cleaned = ZERO_STRESS_CLAUSE.sub(
-        " ", ROUTINE_MEDIUM_CLAUSE.sub(" ", strip_photoperiod(_clean_for_match(text)))
+    cleaned = NEGATED_TREATMENT.sub(
+        " ",
+        ZERO_STRESS_CLAUSE.sub(
+            " ", ROUTINE_MEDIUM_CLAUSE.sub(" ", strip_photoperiod(_clean_for_match(text)))
+        ),
     )
     found: set[str] = set()
     for rule in load_rules():
@@ -461,7 +513,9 @@ def canonicalize(
     # 1. Explicit control class or exact baseline/solvent label in primary text.
     if raw_treatment == "control / untreated":
         return CanonicalTreatment("control", "", "", is_control=True)
-    if primary_label and CONTROL_LABEL.fullmatch(primary_label):
+    if primary_label and (
+        CONTROL_LABEL.fullmatch(primary_label) or NEGATED_TREATMENT.fullmatch(primary_label)
+    ):
         return CanonicalTreatment("control", "", "", is_control=True)
 
     # Extract timepoint strictly from sample-level text (never study title ranges).
@@ -476,16 +530,20 @@ def canonicalize(
     # "control for 3AT, ABA, MV and SA treatments").
     if (
         primary_clean
-        and CONTROL_WORD.search(primary_clean)
+        and _has_control_signal(primary_clean)
         and not (set(terms) & _DEFICIENCY_STIMULI)
     ):
-        if not terms or re.search(
-            r"\b(?:unwounded|non[- ]?wounded|non[- ]?saline|not inoculated|uninoculated|"
-            r"uninfected|non[- ]?infected|uninfested|pgr[- ]?free|pi[- ]?sufficien\w*|"
-            r"ground[- ]?control|plusmg|control\s+for|negative\s+control|untreated\s+control|"
-            r"mock\s+control)\b",
-            primary_clean,
-            re.I,
+        if (
+            not terms
+            or NEGATED_TREATMENT.search(primary_clean)
+            or re.search(
+                r"\b(?:unwounded|non[- ]?wounded|non[- ]?saline|not inoculated|uninoculated|"
+                r"non[- ]?inoculated|uninfected|non[- ]?infected|uninfested|pgr[- ]?free|"
+                r"pi[- ]?sufficien\w*|ground[- ]?control|plusmg|control\s+for|negative\s+control|"
+                r"untreated\s+control|mock\s+control)\b",
+                primary_clean,
+                re.I,
+            )
         ):
             return CanonicalTreatment("control", "", "", is_control=True)
 
@@ -512,9 +570,10 @@ def canonicalize(
 
     # 2. Fall back to sample descriptive text when primary text had no stimulus.
     if not terms and fallback_clean:
-        if CONTROL_WORD.search(fallback_clean) and not match_terms(fallback_clean):
+        fb_terms = match_terms(fallback_clean)
+        if _has_control_signal(fallback_clean) and not (set(fb_terms) & _DEFICIENCY_STIMULI):
             return CanonicalTreatment("control", "", "", is_control=True)
-        terms = match_terms(fallback_clean)
+        terms = fb_terms
         if not dose:
             dose, fb_zero = normalize_dose(
                 fallback_clean, include_ambient_temp=bool(set(terms) & _TEMP_STIMULI)
