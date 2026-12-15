@@ -118,7 +118,7 @@ other kept run is a group of its own. The sheet still has one row per run.
 experiment, one TF in one study: `<study>_<label>` with read lengths, lanes and replicate
 numbers removed, so PRJNA550273's six MSD1 runs (three replicates, each at 75 bp and 100 bp)
 share `PRJNA550273_GST_MSD1`. An experiment's runs that pass QC are to be merged, with the
-controls they use, before peaks are called once (`merge-groups` below). A number that is part
+controls they use, before peaks are called once (see Merge groups below). A number that is part
 of a name or a condition stays (`HSFA1b_37` is not `HSFA1b`).
 
 **Studies processed before.** `data/processed.yaml` lists the studies the Genesis team
@@ -222,21 +222,20 @@ treatment: the cap is per TF and genotype, and every control library is kept. Wh
 more than three samples, the subset takes one per study in turn, deepest first. The rules are
 at the top of `lowrep.py`.
 
-### DAP-seq merge groups
+### Merge groups
 
-`merge-groups` writes a DAP-seq sheet with a seventh column, `merge_group`: the experiment for a
-treatment row, `-` for a control row, whose runs and controls are to be merged before calling
-peaks. With `--only-merged` it keeps only the experiments of more than one row and the controls
-they use, a small sheet for testing merged peak calling:
+Every curated sheet and its low-replicate subset end with a `merge_group` column: rows with the
+same value are merged before peaks are called or reads counted. `merge-groups` adds it to a
+sheet after `order` and before `low-replicate`, so the subset carries it too:
 
 ```bash
-genesis sheets merge-groups --sheet dap-seq.tsv --runs-qc dap-seq.runs-qc.tsv \
-  --out dap-seq-replicated.tsv --only-merged
+genesis sheets merge-groups --workflow dap-seq --sheet dap-seq.tsv --runs-qc dap-seq.runs-qc.tsv
 ```
 
-genesis-preprocessing reads the six sheet columns only, so the curated sheets keep them until
-its DAP-seq workflow accepts `merge_group`. The log counts experiments whose rows mix single-end
-and paired-end reads (`mixed_layout_experiments`), which cannot be merged as they are.
+For DAP-seq, the treatments of an experiment of more than one row share the experiment's name;
+the controls merged with it are the ones those rows name in `control_sample`. Every other row,
+and every row of the other workflows, has its own `sample_id`. The log counts groups whose rows
+mix single-end and paired-end reads (`mixed_layout_groups`), which cannot be merged as they are.
 
 ## Curated decisions
 
