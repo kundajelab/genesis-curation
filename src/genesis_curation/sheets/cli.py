@@ -145,6 +145,7 @@ def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
         exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
         exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
         exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
+        exclude_unstated_tissue=not getattr(args, "allow_unstated_metadata", False),
     )
 
 
@@ -173,6 +174,7 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
                 exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
                 exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
                 exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
+                exclude_unstated_tissue=not getattr(args, "allow_unstated_metadata", False),
             ),
             log=log,
         )
@@ -204,6 +206,7 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
         exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
         exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
+        exclude_unstated_tissue=not getattr(args, "allow_unstated_metadata", False),
     )
     summary = rna.build(chosen, archive, args.out, options, log=log)
     (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")

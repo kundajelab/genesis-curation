@@ -58,6 +58,8 @@ class Options:
     exclude_unhelpful_treatment: bool = False
     exclude_weird_treatment: bool = False
     exclude_ecotypes: bool = False
+    exclude_whole_plant: bool = True
+    exclude_unstated_tissue: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -170,6 +172,9 @@ def metadata(species: Species, archive: Archive, log: Callable[[str], None]) -> 
                     for reason in (
                         "sample under 1M reads" if depth < MIN_SAMPLE_READS else "",
                         classify.assay_flag(run),
+                        "not standard RNA-seq (subcellular fraction)"
+                        if classify.nuclei_tissue_flag(sample, run)
+                        else "",
                         "" if exception.startswith("genotype: ") else exception,
                         item.reads.reason,
                         # Protoplasts, callus and cultured cells are not plant tissue (policy
@@ -238,6 +243,11 @@ def build(
         exclude_weird=options.exclude_weird_treatment,
     )
     classify.filter_ecotypes(candidates, exclude=options.exclude_ecotypes)
+    classify.filter_tissues(
+        candidates,
+        exclude_whole_plant=options.exclude_whole_plant,
+        exclude_not_stated=options.exclude_unstated_tissue,
+    )
 
     started = time.monotonic()
     kept = [c for c in candidates if c.sample and not c.reason]

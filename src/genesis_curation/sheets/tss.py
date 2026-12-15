@@ -147,6 +147,8 @@ class Options:
     exclude_unhelpful_treatment: bool = False
     exclude_weird_treatment: bool = False
     exclude_ecotypes: bool = False
+    exclude_whole_plant: bool = True
+    exclude_unstated_tissue: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -547,6 +549,11 @@ def build(
         exclude_weird=options.exclude_weird_treatment,
     )
     classify.filter_ecotypes(candidates, exclude=options.exclude_ecotypes)
+    classify.filter_tissues(
+        candidates,
+        exclude_whole_plant=options.exclude_whole_plant,
+        exclude_not_stated=options.exclude_unstated_tissue,
+    )
 
     started = time.monotonic()
     kept = [c for c in kept if not c.reason]
@@ -705,4 +712,5 @@ def options(
         exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
         exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
         exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
+        exclude_unstated_tissue=not getattr(args, "allow_unstated_metadata", False),
     )

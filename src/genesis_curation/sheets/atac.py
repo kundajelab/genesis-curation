@@ -82,6 +82,8 @@ class Options:
     exclude_unhelpful_treatment: bool = False
     exclude_weird_treatment: bool = False
     exclude_ecotypes: bool = False
+    exclude_whole_plant: bool = True
+    exclude_unstated_tissue: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -403,6 +405,11 @@ def build(
         exclude_weird=options.exclude_weird_treatment,
     )
     classify.filter_ecotypes(candidates, exclude=options.exclude_ecotypes)
+    classify.filter_tissues(
+        candidates,
+        exclude_whole_plant=options.exclude_whole_plant,
+        exclude_not_stated=options.exclude_unstated_tissue,
+    )
     kept = [c for c in candidates if not c.reason]
 
     started = time.monotonic()

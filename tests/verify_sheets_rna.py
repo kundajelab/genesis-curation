@@ -102,9 +102,24 @@ def check_classes() -> None:
         ("root protoplasts", "cell culture"),
         ("hypocotyl explant-derived callus", "cell culture"),
         ("Cell suspension culture", "cell culture"),
-        ("Total mRNAs from callus, leaf, panicle, root, seed, and shoot", "seed"),
-        ("a mixture of 22 organs (Sheath, Blade, Callus)", "leaf"),
+        ("Total mRNAs from callus, leaf, panicle, root, seed, and shoot", "whole plant"),
+        ("a mixture of 22 organs (Sheath, Blade, Callus)", "whole plant"),
         ("leaves infiltrated with a bacterial suspension", "leaf"),
+        # Refined tissue classification rules:
+        ("Plant sample from Oryza sativa", "not stated"),
+        ("plant structure development stage", "not stated"),
+        ("root and leaf", "whole plant"),
+        ("Whole seedling (root and shoot)", "seedling"),
+        ("Rice axillary bud", "shoot"),
+        ("tillering bud and basal part", "shoot"),
+        ("whole plant flowering stage", "whole plant"),
+        ("stem cells", "not stated"),
+        ("apical (= distal) leaf halves of fully expanded leaves", "leaf"),
+        ("apical part", "shoot"),
+        ("SAM", "shoot"),
+        ("unfertilized ovules (Ov)", "flower"),
+        ("lemma", "flower"),
+        ("spikelet", "flower"),
     ):
         found = classify.classify_sample(AT, Sample("S", attributes={"tissue": tissue}), run())
         assert found.tissue == expected, (tissue, found.tissue)
@@ -212,6 +227,11 @@ def check_classes() -> None:
         attributes={"growth protocol": "grown at 28 C under 16h light/8h dark"},
     )
     assert classify.classify_sample(AT, gp_routine, run()).treatment_canonical == ""
+    assert classify.nuclei_tissue_flag(Sample("S", attributes={"tissue": "seed nuclei"}), run())
+    assert not classify.nuclei_tissue_flag(Sample("S", attributes={"tissue": "seed"}), run())
+    assert classify.assay_flag(run(sample_title="Grid-seq spatial transcriptomics")) == (
+        "not standard RNA-seq (spatial transcriptomics)"
+    )
     print("PASS genotype, treatment and tissue classes")
 
 
@@ -648,7 +668,8 @@ def check_build() -> None:
         sheet = load_sheet(root / "out" / "rna-seq.tsv", "rna-seq")
         qc = load_runs_qc(root / "out" / "rna-seq.runs-qc.tsv")
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
-        assert set(sheet.by_run) == {"DRR031752", "SRR8294703", "SRR29139257"}, reasons
+        # SRR8294703 ("whole plant 35") is excluded by default as whole plant tissue.
+        assert set(sheet.by_run) == {"DRR031752", "SRR29139257"}, reasons
         assert sheet.fields("SRR29139257")["strandedness"] == "reverse"
         assert sheet.fields("DRR031752")["layout"] == "paired"
         expected = {
@@ -659,6 +680,7 @@ def check_build() -> None:
             "SRR28843394": "not standard RNA-seq (polysome)",
             "SRR10742663": "not standard RNA-seq (IP)",
             "SRR17332297": "too few reads on genes",
+            "SRR8294703": "excluded tissue (whole plant)",
             "DRR031755": "strandedness not measured",
         }
         for accession, reason in expected.items():

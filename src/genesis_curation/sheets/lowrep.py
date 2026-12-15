@@ -424,6 +424,8 @@ def subset(
     exclude_unhelpful: bool = True,
     exclude_weird: bool = True,
     exclude_ecotypes: bool = True,
+    exclude_whole_plant: bool = True,
+    exclude_unstated_tissue: bool = True,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
 
@@ -453,12 +455,20 @@ def subset(
     controls: set[str] = set()
     excluded_rows = 0
     excluded_ecotypes = 0
+    excluded_tissues = 0
     for row in sheet:
         qc = qc_by_sample[row["sample_id"]]
         if workflow == "dap-seq" and qc[0].get("role") == "control":
             controls.add(row["sample_id"])
             continue
         if workflow != "dap-seq":
+            if classify.tissue_exclusion_reason(
+                qc[0].get("tissue", ""),
+                exclude_whole_plant=exclude_whole_plant,
+                exclude_not_stated=exclude_unstated_tissue,
+            ):
+                excluded_tissues += 1
+                continue
             if exclude_ecotypes and classify.is_ecotype(
                 qc[0].get("genotype_class", ""), qc[0].get("genotype", "")
             ):
@@ -509,5 +519,6 @@ def subset(
         "groups_over_limit": sum(len(units) > cap for units in groups.values()),
         "excluded_treatment_rows": excluded_rows,
         "excluded_ecotype_rows": excluded_ecotypes,
+        "excluded_tissue_rows": excluded_tissues,
     }
     return kept, counts

@@ -103,6 +103,9 @@ Useful options for every workflow:
   (`chemical_inhibitor`) are kept.
 - `--exclude-ecotypes` / `--no-exclude-ecotypes`: exclude non-reference ecotypes, accessions, and
   cultivars (`other accession / cultivar`; default: exclude) from non-DAP-seq sheets.
+- **Excluded tissues**: `whole plant` (including multi-organ pools) and `not stated` tissues are
+  excluded from non-DAP-seq builds and low-replicate subsets (pass `--allow-unstated-metadata` on
+  `build` to retain `not stated` tissues).
 
 Run `genesis sheets build --help` for the full list.
 
@@ -249,7 +252,8 @@ timepoints as separate conditions. Unhelpful treatment buckets (`other`, `induci
 and `--exclude-ecotypes` (`other accession / cultivar`) are excluded by default in `low-replicate`
 (pass `--no-exclude-weird-treatment` / `--no-exclude-ecotypes` to opt back in) and kept by default
 in full `build` sheets (pass `--exclude-unhelpful-treatment`, `--exclude-weird-treatment`, or
-`--exclude-ecotypes` to exclude them at build time).
+`--exclude-ecotypes` to exclude them at build time). Samples with `whole plant` or `not stated`
+tissue are also excluded.
 
 The subset has the sheet's columns and rows in the same order. A sample is a BioSample for
 RNA-seq, bulk ATAC and TSS (all runs of a chosen BioSample stay), a sheet row for scATAC, and

@@ -814,6 +814,26 @@ def check_canonical_treatments() -> None:
         ]
     )
     assert l_default.exclude_ecotypes is True and l_no_eco.exclude_ecotypes is False
+
+    # Tissue exclusion: 'whole plant' and 'not stated' are excluded by default in lowrep & build.
+    tis_rows = [
+        qc("SRR1", "A", "S1", tissue="leaf"),
+        qc("SRR2", "A", "S2", tissue="seedling"),
+        qc("SRR3", "A", "S3", tissue="whole plant"),
+        qc("SRR4", "A", "S4", tissue="not stated"),
+    ]
+    kept_tis, counts_tis = lowrep.subset("rna-seq", sheet_of(tis_rows), tis_rows)
+    assert {r["sample_id"] for r in kept_tis} == {"A_SRR1", "A_SRR2"}, kept_tis
+    assert counts_tis["excluded_tissue_rows"] == 2, counts_tis
+    tis_cands = [
+        SimpleNamespace(reason="", sample=SimpleNamespace(tissue="leaf")),
+        SimpleNamespace(reason="", sample=SimpleNamespace(tissue="whole plant")),
+        SimpleNamespace(reason="", sample=SimpleNamespace(tissue="not stated")),
+    ]
+    assert classify.filter_tissues(tis_cands) == 2
+    assert tis_cands[0].reason == ""
+    assert tis_cands[1].reason == "excluded tissue (whole plant)"
+    assert tis_cands[2].reason == "excluded tissue (not stated)"
     print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
 
 

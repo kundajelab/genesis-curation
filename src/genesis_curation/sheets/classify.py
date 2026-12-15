@@ -110,6 +110,23 @@ ORGAN_POOL = re.compile(
     rf"mixture of|\d+ organs|call(?:us|i)\s*,\s*{_ORGAN}|{_ORGAN}\s*,\s*(?:and\s+)?call(?:us|i)",
     re.I,
 )
+# Explicit multi-organ pools combining roots with above-ground organs (or N-organ mixtures)
+# are whole-plant pools, not single-organ samples.
+_ABOVE_GROUND = r"(?:leaf|leaves|rosettes?|shoots?|stems?|flowers?|inflorescences?|panicles?)"
+MULTI_ORGAN_POOL = re.compile(
+    rf"\broots?\b[^|;\n]{{0,30}}\b{_ABOVE_GROUND}\b"
+    rf"|\b{_ABOVE_GROUND}\b[^|;\n]{{0,30}}\broots?\b"
+    r"|\bmixture\s+of\b|\b\d+\s+organs\b",
+    re.I,
+)
+# Generic NCBI BioSample placeholders that must not trigger `whole plant`.
+GENERIC_TISSUE_BOILERPLATE = re.compile(
+    r"\b(?:plant|generic|mimarks\s+specimen|migs\s+eukaryotic)\s+sample\s+from\b[^|;\n]*"
+    r"|\bplant\s+structure\s+development\s+stage\b",
+    re.I,
+)
+SAM_TISSUE = re.compile(r"\bsam\b", re.I)
+NUCLEI_TISSUE = re.compile(L + r"nuclear\s+rna|nuclei|nucleus|nucleoplasm\w*" + R, re.I)
 # First match wins, in this order; "shoot" alone is checked after leaf and stem.
 TISSUES: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
     (name, re.compile(pattern, re.I))
@@ -123,17 +140,28 @@ TISSUES: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
         ("pollen", r"pollen"),
         ("seedling", r"seedling|seeding\b"),
         ("seed", r"\bseeds?\b|seed[ _-]|embryo|endosperm|silique|grain|kernel|caryopsis"),
+        # Vegetative axillary/tiller/lateral buds are shoot, not flower.
+        ("shoot", r"(?:axillary|tiller(?:ing)?|lateral|shoot|vegetative)[- ]+buds?"),
         (
             "flower",
-            r"flower|inflorescence|floral|bud|panicle|anther|pistil|stamen|petal|sepal|carpel|"
-            r"meristem.*infl",
+            r"flower(?!ing\s+(?:stage|time|phase|period))|inflorescence|floral|bud|panicle|"
+            r"spikelet|floret|lemma|palea|glume|rachis|tassel|\bear\b|anther|pistil|stamen|"
+            r"petal|sepal|carpel|\bovules?\b|meristem.*infl",
         ),
         ("root", r"root"),
-        ("shoot", r"shoot apex|apex|apical|meristem|tiller|growing ?point"),
+        (
+            "shoot",
+            r"shoot\s+apic(?:es|al)|shoot\s+apex|\bapex\b|"
+            r"apical\s+(?:meristem|shoot|bud|part|tip|region)|meristem|tiller|growing ?point",
+        ),
         ("leaf", r"leaf|leaves|rosette|cotyledon|mesophyll|guard cell|blade|sheath"),
-        ("stem", r"stem|internode|peduncle|hypocotyl|culm|stalk|rind|pith"),
+        ("stem", r"\bstems?(?!\s+cells?)\b|internode|peduncle|hypocotyl|culm|stalk|rind|pith"),
         ("shoot", r"shoot"),
-        ("whole plant", r"whole plant|plant|aerial|above[- ]?ground"),
+        (
+            "whole plant",
+            r"\bwhole\s+plants?\b|\bentire\s+plants?\b|"
+            r"\baerial(?:\s+(?:part|tissue|portion|organ)s?)?\b|\babove[- ]?ground\b",
+        ),
     )
 )
 
@@ -151,7 +179,7 @@ ASSAYS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         ),
         (
             r"spatial(?:ly)?[- ]?(?:transcriptom\w*|rna[- ]?seq|gene expression|barcod\w*|"
-            r"profiling)|visium|stereo-?seq|slide-?seq|gast-?seq|merfish|seqfish|hdst",
+            r"profiling)|visium|stereo-?seq|slide-?seq|gast-?seq|grid-?seq|merfish|seqfish|hdst",
             "spatial transcriptomics",
         ),
         (r"pat-?seq", "PAT-seq, poly(A) tails"),
@@ -181,7 +209,8 @@ ASSAYS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
     )
 )
 SPATIAL_STUDY = re.compile(
-    L + r"spatial[- ]?(?:transcriptom\w*|rna[- ]?seq)|visium|stereo-?seq|slide-?seq|gast-?seq" + R,
+    L + r"spatial[- ]?(?:transcriptom\w*|rna[- ]?seq)|visium|stereo-?seq|slide-?seq|"
+    r"gast-?seq|grid-?seq" + R,
     re.I,
 )
 # Libraries in a bulk ATAC search that are not plain bulk ATAC: controls (input, genomic DNA,
@@ -394,16 +423,7 @@ def classify_sample(
         joined(a.get("dev_stage"), a.get("development stage"), run.get("dev_stage")),
         descriptive,
     ]
-    tissue = next(
-        (
-            name
-            for source in sources
-            if source
-            for name, pattern in TISSUES
-            if pattern.search(source) and not (name == "cell culture" and ORGAN_POOL.search(source))
-        ),
-        "not stated",
-    )
+    tissue = classify_tissue(sources)
     curated = curated_treatment(species.folder, run)
     if curated:
         treatment = "treated"
@@ -753,6 +773,90 @@ class StudyTitles:
 def tissue_label(tissue: str) -> str:
     """Tissue as written in sample ids: 'whole plant' -> 'whole-plant'."""
     return re.sub(r"\W+", "-", tissue)
+
+
+def classify_tissue(sources: Sequence[str]) -> str:
+    """Resolve tissue class from prioritized metadata sources (tissue, source, stage, titles)."""
+    for idx, raw in enumerate(sources):
+        if not raw:
+            continue
+        source = GENERIC_TISSUE_BOILERPLATE.sub(" ", raw).strip()
+        if not source:
+            continue
+        # Explicit multi-organ pools in tissue/source fields (combining roots + above-ground organs,
+        # or N-organ mixtures) are whole-plant pools unless explicitly labeled as a seedling.
+        if (
+            idx < 2
+            and MULTI_ORGAN_POOL.search(source)
+            and not re.search(r"seedling|seeding\b", source, re.I)
+        ):
+            return "whole plant"
+        for name, pattern in TISSUES:
+            if pattern.search(source) and not (
+                name == "cell culture" and ORGAN_POOL.search(source)
+            ):
+                return name
+        if idx < 2 and SAM_TISSUE.search(source):
+            return "shoot"
+    return "not stated"
+
+
+def nuclei_tissue_flag(sample: Sample, run: Run) -> bool:
+    """True when structured tissue/cell-type fields explicitly name isolated nuclei."""
+    a = sample.attributes
+    structured = joined(
+        a.get("tissue"),
+        a.get("tissue_type"),
+        run.get("tissue_type"),
+        a.get("cell type"),
+        run.get("cell_type"),
+        a.get("source_name"),
+    )
+    return bool(structured and NUCLEI_TISSUE.search(structured))
+
+
+EXCLUDED_TISSUES: frozenset[str] = frozenset({"whole plant"})
+UNSTATED_TISSUES: frozenset[str] = frozenset({"", "not stated", "uncertain"})
+
+
+def tissue_exclusion_reason(
+    tissue: str,
+    *,
+    exclude_whole_plant: bool = True,
+    exclude_not_stated: bool = True,
+) -> str:
+    """Return an exclusion reason if `tissue` is excluded ('whole plant' or 'not stated')."""
+    value = (tissue or "").strip().lower()
+    if exclude_whole_plant and value in EXCLUDED_TISSUES:
+        return f"excluded tissue ({value})"
+    if exclude_not_stated and value in UNSTATED_TISSUES:
+        return "excluded tissue (not stated)"
+    return ""
+
+
+def filter_tissues(
+    candidates: Iterable[Any],
+    *,
+    exclude_whole_plant: bool = True,
+    exclude_not_stated: bool = True,
+) -> int:
+    """Mark kept candidates with excluded tissues ('whole plant', 'not stated') as left out."""
+    dropped = 0
+    for item in candidates:
+        if getattr(item, "reason", ""):
+            continue
+        sample = getattr(item, "sample", None)
+        if sample is None:
+            continue
+        reason = tissue_exclusion_reason(
+            getattr(sample, "tissue", ""),
+            exclude_whole_plant=exclude_whole_plant,
+            exclude_not_stated=exclude_not_stated,
+        )
+        if reason:
+            item.reason = reason
+            dropped += 1
+    return dropped
 
 
 ECOTYPE_CLASS = "other accession / cultivar"
