@@ -90,6 +90,9 @@ ISOLATE_WILD_TYPE = re.compile(r"wil?de?[- ]?type|\bwt\b", re.I)
 GENE_ALLELE = re.compile(r"\b(at)?[a-z]{3,6}\d{1,3}[a-z]?\b", re.I)
 WILD_TYPE = re.compile(r"wild[- ]?type|\bwt\b|wildtype", re.I)
 ONLY_WILD_TYPE = re.compile(r"(\s*\|?\s*(wild[- ]?type( genotype)?|wt|wildtype)\s*)+", re.I)
+# "control for KO", "Wild type (control for lsm4 mutant)": wild-type control of a mutant
+# experiment (never "under the control of <promoter>").
+GENOTYPE_CONTROL_FOR = re.compile(r"\(?\bcontrols?\s+for\b[^|)]*\)?", re.I)
 OTHER_GENOTYPE = re.compile(r"natural|ecotype|accession|cultivar|landrace", re.I)
 CROSS = re.compile(r"\bx\b|×|\w\*\w|crossed|\bf1\b|hybrid", re.I)
 GERMPLASM = re.compile(r"(?<![a-z])pi ?\d{5,6}\b", re.I)
@@ -220,12 +223,12 @@ ASSAYS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
             "3' end",
         ),
         (r"tif-?seq", "TIF-seq"),
-        (r"nanopare|pare|degradome|peat", "degradome"),
+        (r"nanopare|pare|degradome|peat|gmuct", "degradome"),
         (r"m6a[- ]?ip|merip", "m6A IP"),
         (r"rip|clip|iclip|immunoprecipitat\w*|tert ip|[a-z0-9]+ ip", "IP"),
         (r"ribo-?seq|ribosome profiling|footprint\w*", "ribosome profiling"),
         (r"polysom\w*", "polysome"),
-        (r"trap|trap-?seq|translatome", "translatome"),
+        (r"trap|trap-?seq|translatome|(?:hf[-_ ]?)?rpl18[-_ ]ip", "translatome"),
         (r"nascent|gro-?seq|pro-?seq|net-?seq", "nascent RNA"),
         (r"dms|structure-?seq|icshape", "RNA structure"),
         (r"small ?rna|srna|mirna", "small RNA"),
@@ -245,6 +248,8 @@ SPATIAL_STUDY = re.compile(
     r"gast-?seq|grid-?seq" + R,
     re.I,
 )
+POLYSOME_STUDY = re.compile(L + r"polysom\w*|translatome" + R, re.I)
+POLYSOME_ABBREV = re.compile(L + r"poly" + R, re.I)
 # Libraries in a bulk ATAC search that are not plain bulk ATAC: controls (input, genomic DNA,
 # Tn5 on naked DNA), other chromatin assays and single-cell or capture designs. The right
 # boundary allows digits ("input1"); "gDNA" is often glued to a sample name ("Col0_WTgDNA").
@@ -351,11 +356,14 @@ def classify_sample(
     )
     accession_source = joined(
         a.get("ecotype"),
+        a.get("ecotype/background"),
         a.get("cultivar"),
         run.get("ecotype"),
         run.get("cultivar"),
     )
     genotype_text = joined(mutant_source, accession_source)
+    mutant_check = GENOTYPE_CONTROL_FOR.sub("", mutant_source).strip(" ()|-")
+    clean_genotype_text = joined(mutant_check, accession_source)
     descriptive = joined(
         sample.title,
         sample.description,
@@ -377,15 +385,15 @@ def classify_sample(
     # ecotypes in `ecotype`/`cultivar` (Borky1, Ko-2, Lag1-4) stay `other accession / cultivar`.
     gene_allele = (
         species.gene_names_mean_mutant
-        and bool(mutant_source)
-        and bool(GENE_ALLELE.search(mutant_source))
-        and not re.search(r"\bcol\d|wild[- ]?type|\bwt\b", mutant_source, re.I)
+        and bool(mutant_check)
+        and bool(GENE_ALLELE.search(mutant_check))
+        and not re.search(r"\bcol\d|wild[- ]?type|\bwt\b", mutant_check, re.I)
     )
     isolate = a.get("isolate") or ""
     mutant = (
-        bool(MUTANT.search(mutant_source))
+        bool(MUTANT.search(mutant_check))
         or bool(EXPLICIT_MUTANT.search(accession_source))
-        or any(term.search(mutant_source) for term in species.mutant_terms)
+        or any(term.search(mutant_check) for term in species.mutant_terms)
         or (bool(ISOLATE_MUTANT.search(isolate)) and not ISOLATE_WILD_TYPE.search(isolate))
     )
     # a bare "MT" or "mut" in the genotype field, beside "WT" samples of the same study
@@ -396,16 +404,16 @@ def classify_sample(
         genotype = f"reference ({species.reference_genotype})"
     elif mutant or gene_allele or bare_mutant or (not genotype_text and MUTANT.search(descriptive)):
         genotype = "mutant / transgenic"
-    elif CROSS.search(genotype_text):
+    elif CROSS.search(clean_genotype_text):
         genotype = "other accession / cultivar"
-    elif species.reference.search(genotype_text or descriptive):
+    elif species.reference.search(clean_genotype_text or descriptive):
         genotype = f"reference ({species.reference_genotype})"
-    elif ONLY_WILD_TYPE.fullmatch(genotype_text) or (
-        not genotype_text and WILD_TYPE.search(descriptive)
+    elif ONLY_WILD_TYPE.fullmatch(clean_genotype_text) or (
+        not clean_genotype_text and WILD_TYPE.search(descriptive)
     ):
         genotype = "wild type, accession not stated"
     elif (
-        genotype_text
+        clean_genotype_text
         or WILD_TYPE.search(descriptive)
         or OTHER_GENOTYPE.search(descriptive)
         or GERMPLASM.search(descriptive)
@@ -518,6 +526,16 @@ def is_reference(value: SampleClass) -> bool:
 
 
 UNCERTAIN = "uncertain (title suggests mutant)"
+UNRESOLVED_METADATA: frozenset[str] = frozenset({"", "not stated", "uncertain"})
+UNRESOLVED_GENOTYPES: frozenset[str] = frozenset(
+    {
+        "",
+        "uncertain",
+        "not stated",
+        "wild type, accession not stated",
+        UNCERTAIN,
+    }
+)
 
 
 def genotype_label(
@@ -559,6 +577,8 @@ def assay_flag(run: Run) -> str:
         return "not standard RNA-seq (RNA structure)"
     if SPATIAL_STUDY.search(run.get("study_title", "")):
         return "not standard RNA-seq (spatial transcriptomics)"
+    if POLYSOME_STUDY.search(run.get("study_title", "")) and POLYSOME_ABBREV.search(text):
+        return "not standard RNA-seq (polysome)"
     return ""
 
 
@@ -916,7 +936,7 @@ _MUTANT_EMPTY_VALUE = re.compile(
     r"\b(?:not\s+applicable|not\s+collected|not\s+provided|missing|unknown|none|n/?a)\b", re.I
 )
 _MUTANT_BACKGROUND = re.compile(
-    r"(?<!\bx\s)(?<!×\s)\b(?:col[-_ ]?0|columbia(?:[-_ ]?0)?|landsberg\s+erecta|"
+    r"(?<!\bx\s)(?<!×\s)\b(?:col(?:[-_ ]?0|-[34])?|columbia(?:[-_ ]?[034])?|landsberg\s+erecta|"
     r"ler[-_ ]?0?|wassilewskija|ws[-_ ]?[024]?|nipponbare|btx623|b73|wild[- ]?type|wt)\b"
     r"(?!\s*(?:x\b|×))",
     re.I,
@@ -926,7 +946,8 @@ _MUTANT_GENERIC_WORDS = re.compile(
     r"heterozygous|t-?dna\s+(?:insertion\s+)?(?:line|mutant|knock[- ]?out)|"
     r"t-?dna|mutants?|mut|mt|transgenics?|transgene|knock[- ]?outs?|ko|knock[- ]?downs?|kd|"
     r"overexpress(?:ion|or|ing)?|oe|ox|crispr|cas9|rnai|amirna|ems|lines?|seedlings?|"
-    r"plants?|leaves?|roots?|shoots?|in\s+a|in)\b",
+    r"plants?|leaves?|roots?|shoots?|samples?|arabidopsis|thaliana|oryza|sativa|"
+    r"sorghum|bicolor|zea|mays|in\s+a|in)\b",
     re.I,
 )
 _MUTANT_OE = re.compile(r"\b(?:overexpress(?:ion|or|ing)?|oe|ox)\b", re.I)
@@ -980,6 +1001,11 @@ def normalize_mutant_key(text: str) -> str:
     return " ".join(unique)
 
 
+def clean_mutant_note(note: str) -> str:
+    """Strip boilerplate prefixes/phrases from a `genotype_note` before key normalization."""
+    return _MUTANT_NOTE_BOILERPLATE.sub(" ", note or "").strip(" ()")
+
+
 def is_unnamed_mutant(genotype_class: str, genotype_text: str, genotype_note: str = "") -> bool:
     """True when a run is classified `mutant / transgenic` without any identifiable gene,
     allele, or construct name in either `genotype_text` or `genotype_note`."""
@@ -987,8 +1013,7 @@ def is_unnamed_mutant(genotype_class: str, genotype_text: str, genotype_note: st
         return False
     if normalize_mutant_key(genotype_text):
         return False
-    note = _MUTANT_NOTE_BOILERPLATE.sub(" ", genotype_note or "").strip(" ()")
-    return not normalize_mutant_key(note)
+    return not normalize_mutant_key(clean_mutant_note(genotype_note))
 
 
 def filter_unnamed_mutants(candidates: Iterable[Any], *, exclude: bool = True) -> int:

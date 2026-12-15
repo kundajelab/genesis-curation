@@ -275,9 +275,45 @@ def check_classes() -> None:
         assert mut_val.genotype == "mutant / transgenic", (non_neutral, mut_val.genotype)
     assert classify.is_unnamed_mutant("mutant / transgenic", "", "")
     assert classify.is_unnamed_mutant("mutant / transgenic", "mutant | Col-0", "mutant | Col-0")
+    assert classify.is_unnamed_mutant(
+        "mutant / transgenic", "mutant | mutant | isolate: Arabidopsis sample", ""
+    )
     assert not classify.is_unnamed_mutant(
         "mutant / transgenic", "Col-0", "metadata review: Osatg7-1 autophagy mutant."
     )
+    # "control for <mutant/OE/KO>" names a wild-type control, not a mutant; "under the control of"
+    # names a transgenic promoter and stays mutant / transgenic.
+    for attrs, expected_geno in (
+        (
+            {"genotype/variation": "control for KO", "ecotype/background": "Col0"},
+            "reference (Col-0)",
+        ),
+        (
+            {"genotype/variation": "control for overexpression", "ecotype/background": "Col0"},
+            "reference (Col-0)",
+        ),
+        (
+            {"genotype/variation": "control for induction", "ecotype/background": "Col0"},
+            "reference (Col-0)",
+        ),
+        (
+            {"genotype": "Wild type (control for lsm4 mutant)", "ecotype": "Columbia"},
+            "reference (Col-0)",
+        ),
+        (
+            {"genotype": "Wild type (control for lsm5/sad1 mutant)", "ecotype": "C24"},
+            "other accession / cultivar",
+        ),
+        (
+            {
+                "genotype": "Col-0 transformed with PRPL4 CDS under the control of "
+                "dexamethasone-inducible promoter"
+            },
+            "mutant / transgenic",
+        ),
+    ):
+        ctrl_val = classify.classify_sample(AT, Sample("S", attributes=attrs), run())
+        assert ctrl_val.genotype == expected_geno, (attrs, ctrl_val.genotype)
     print("PASS genotype, treatment and tissue classes")
 
 
@@ -291,6 +327,8 @@ def check_assays() -> None:
         ("Sorghum Root smar2C2", "TSS"),
         ("scRNA-seq of cotyledon", "single-cell"),
         ("TRAP_seq in 35S_LD", "translatome"),
+        ("hyl1_p35S_HF-RPL18-IP Rep1", "translatome"),
+        ("Control GMUCT Rep1 Arabidopsis thaliana", "degradome"),
         ("icSHAPE library", "RNA structure"),
     ):
         flag = classify.assay_flag(run(experiment_title=title))
@@ -314,6 +352,24 @@ def check_assays() -> None:
             )
         )
         == "not standard RNA-seq (spatial transcriptomics)"
+    )
+    assert (
+        classify.assay_flag(
+            run(
+                experiment_title="dcp5-1 T15 poly rep3 Arabidopsis thaliana RNA-Seq",
+                study_title="Polysome profiling of Arabidopsis translatome upon hypertonic stress",
+            )
+        )
+        == "not standard RNA-seq (polysome)"
+    )
+    assert (
+        classify.assay_flag(
+            run(
+                experiment_title="dcp5-1 T15 input rep3 Arabidopsis thaliana RNA-Seq",
+                study_title="Polysome profiling of Arabidopsis translatome upon hypertonic stress",
+            )
+        )
+        == ""
     )
     assert classify.assay_flag(run(library_selection="CAGE")).endswith("(selection CAGE)")
     reference = classify.StudyTitles(AT, []).wild_type

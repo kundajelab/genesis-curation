@@ -356,6 +356,7 @@ def tsv_header(path: Path) -> list[str]:
 
 def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     columns = tsv_header(args.sheet)
+    allow_unstated = getattr(args, "allow_unstated_metadata", False)
     kept, counts = lowrep.subset(
         args.workflow,
         read_tsv(args.sheet),
@@ -365,6 +366,9 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         collapse_treatment=getattr(args, "collapse_treatment", lowrep.DEFAULT_COLLAPSE),
         exclude_weird=getattr(args, "exclude_weird_treatment", True),
         exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
+        exclude_unstated_tissue=not allow_unstated,
+        exclude_unstated_genotype=not allow_unstated,
+        exclude_unstated_treatment=not allow_unstated,
     )
     lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -622,6 +626,12 @@ def configure(parser: argparse.ArgumentParser) -> None:
         default=True,
         help="Exclude non-reference ecotypes, accessions, and cultivars "
         "('other accession / cultivar'; default: exclude; pass --no-exclude-ecotypes to keep them)",
+    )
+    low.add_argument(
+        "--allow-unstated-metadata",
+        action="store_true",
+        help="Keep rows whose genotype, tissue, or treatment is unresolved ('not stated', "
+        "'uncertain', or 'wild type, accession not stated')",
     )
     low.set_defaults(curation_handler=run_low_replicate)
 

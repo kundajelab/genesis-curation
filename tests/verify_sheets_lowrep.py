@@ -55,9 +55,13 @@ def check_groups() -> None:
     assert counts["groups"] == 1 and len(kept) == 3, counts
     assert "B_SRR4" in kept_ids  # deepest of study B
     assert {row.split("_")[0] for row in kept_ids} == {"A", "B"}
-    # A treatment not stated is matched only within its study.
+    # A treatment not stated is excluded by default, and matched only within its study when kept.
     rows = [qc(f"SRR{i}", "A" if i < 4 else "B", f"S{i}", treatment="not stated") for i in range(8)]
-    kept, counts = lowrep.subset("rna-seq", sheet_of(rows), rows, limit=3)
+    kept_def, counts_def = lowrep.subset("rna-seq", sheet_of(rows), rows)
+    assert len(kept_def) == 0 and counts_def["excluded_unstated_treatment_rows"] == 8, counts_def
+    kept, counts = lowrep.subset(
+        "rna-seq", sheet_of(rows), rows, limit=3, exclude_unstated_treatment=False
+    )
     assert counts["groups"] == 2 and len(kept) == 6, counts
     # The same mutant line in two studies is one group; different lines are not.
     mutant = {"genotype": "mutant / transgenic", "genotype_class": "mutant / transgenic"}
@@ -848,6 +852,90 @@ def check_canonical_treatments() -> None:
     assert classify.normalize_mutant_key("LYK4-OX") == "lyk4 oe"
     assert classify.normalize_mutant_key("lyk4 mutant | Col-0") == "lyk4"
     assert classify.normalize_mutant_key("overexpression line | Col-0") == ""
+    assert classify.normalize_mutant_key("spx4-2 | Col-4 | Col-4") == "spx4-2"
+    assert classify.normalize_mutant_key("var1-1 | Columbia (Col) | Columbia (Col)") == "var1-1"
+    assert classify.normalize_mutant_key("VaNAC17-OE | Arabidopsis thaliana") == "vanac17 oe"
+    assert classify.normalize_mutant_key("col3-1 | Col-0") == "col3-1"
+    assert classify.normalize_mutant_key("mutant | isolate: Arabidopsis sample") == ""
+    # Overridden mutant notes normalize across studies while boilerplate-only notes stay per-study.
+    ov_a = qc(
+        "SRR1",
+        "A",
+        "S1",
+        genotype_class="mutant / transgenic",
+        genotype_note="metadata review: npr1-1 mutant",
+    )
+    ov_b = qc(
+        "SRR2",
+        "B",
+        "S2",
+        genotype_class="mutant / transgenic",
+        genotype_note="genotype: mutant / transgenic (npr1-1 mutant)",
+    )
+    assert (
+        lowrep.genotype_key(ov_a)
+        == lowrep.genotype_key(ov_b)
+        == (
+            "mutant / transgenic",
+            "npr1-1",
+        )
+    )
+    alias_a = qc(
+        "SRR3",
+        "A",
+        "S3",
+        genotype_class="mutant / transgenic",
+        genotype_note="genotype: mutant / transgenic (named in the sample alias)",
+    )
+    alias_b = qc(
+        "SRR4",
+        "B",
+        "S4",
+        genotype_class="mutant / transgenic",
+        genotype_note="genotype: mutant / transgenic (named in the sample alias)",
+    )
+    assert lowrep.genotype_key(alias_a) != lowrep.genotype_key(alias_b)
+
+    # Standalone lowrep excludes unresolved genotypes & treatments by default; opt-in via flag.
+    unres_rows = [
+        qc("SRR1", "A", "S1"),  # clean reference + control
+        qc("SRR2", "A", "S2", genotype_class="not stated", genotype="not stated"),
+        qc(
+            "SRR3",
+            "A",
+            "S3",
+            genotype_class="wild type, accession not stated",
+            genotype="wild type, accession not stated",
+        ),
+        qc(
+            "SRR4",
+            "A",
+            "S4",
+            genotype_class=classify.UNCERTAIN,
+            genotype_note="title suggests mutant",
+        ),
+        qc("SRR5", "A", "S5", treatment="not stated", treatment_text=""),
+        qc("SRR6", "A", "S6", treatment="treated", treatment_text="title: 6h"),
+    ]
+    kept_u, counts_u = lowrep.subset("rna-seq", sheet_of(unres_rows), unres_rows)
+    assert [r["sample_id"] for r in kept_u] == ["A_SRR1"], kept_u
+    assert counts_u["excluded_unstated_genotype_rows"] == 3, counts_u
+    assert counts_u["excluded_unstated_treatment_rows"] == 2, counts_u
+    l_allow = parser.parse_args(
+        [
+            "low-replicate",
+            "--workflow",
+            "rna-seq",
+            "--sheet",
+            "s.tsv",
+            "--runs-qc",
+            "q.tsv",
+            "--out",
+            "o.tsv",
+            "--allow-unstated-metadata",
+        ]
+    )
+    assert l_default.allow_unstated_metadata is False and l_allow.allow_unstated_metadata is True
 
     # Neutral reporter lines merge into reference in lowrep; unnamed mutants are excluded.
     mut_rows = [

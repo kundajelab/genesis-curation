@@ -21,7 +21,7 @@ from typing import Any, Protocol
 
 from ..contracts.records import canonical, fingerprint
 from ..llm import providers
-from . import treatment_ontology
+from . import classify, treatment_ontology
 from .archives import Run, Sample
 from .species import Species
 
@@ -65,7 +65,7 @@ TREATMENT_CLASSES = (
     "not stated",
     "uncertain",
 )
-UNRESOLVED_METADATA = {"", "not stated", "uncertain"}
+UNRESOLVED_METADATA = set(classify.UNRESOLVED_METADATA)
 RUN_KEYS = (
     "experiment_title",
     "sample_title",
@@ -479,13 +479,7 @@ def adjudicate_study(
     return decisions, usage
 
 
-UNRESOLVED_GENOTYPES = {
-    "",
-    "uncertain",
-    "not stated",
-    "wild type, accession not stated",
-    "uncertain (title suggests mutant)",
-}
+UNRESOLVED_GENOTYPES = set(classify.UNRESOLVED_GENOTYPES)
 
 
 def needs_escalation(answer: dict[str, Any], workflow: str = "") -> bool:

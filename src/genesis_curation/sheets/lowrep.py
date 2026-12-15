@@ -124,6 +124,8 @@ def genotype_key(row: dict[str, str]) -> tuple[str, ...]:
     )
     if label == "mutant / transgenic":
         canon_mut = "" if overridden else classify.normalize_mutant_key(raw_text)
+        if not canon_mut and note:
+            canon_mut = classify.normalize_mutant_key(classify.clean_mutant_note(note))
         if canon_mut:
             return (label, canon_mut)
         return (label, row.get("study", ""), note)
@@ -437,6 +439,8 @@ def subset(
     exclude_ecotypes: bool = True,
     exclude_whole_plant: bool = True,
     exclude_unstated_tissue: bool = True,
+    exclude_unstated_genotype: bool = True,
+    exclude_unstated_treatment: bool = True,
     exclude_unnamed_mutants: bool = True,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
@@ -468,6 +472,8 @@ def subset(
     excluded_rows = 0
     excluded_ecotypes = 0
     excluded_tissues = 0
+    excluded_unstated_genotypes = 0
+    excluded_unstated_treatments = 0
     excluded_unnamed_mutants = 0
     for row in sheet:
         qc = qc_by_sample[row["sample_id"]]
@@ -487,7 +493,10 @@ def subset(
             ):
                 excluded_ecotypes += 1
                 continue
-            geno_class = qc[0].get("genotype_class", "") or qc[0].get("genotype", "")
+            geno_class = (qc[0].get("genotype_class", "") or qc[0].get("genotype", "")).strip()
+            if exclude_unstated_genotype and geno_class in classify.UNRESOLVED_GENOTYPES:
+                excluded_unstated_genotypes += 1
+                continue
             geno_text = qc[0].get("genotype_text", "")
             geno_note = qc[0].get("genotype_note", "")
             is_reporter = bool(
@@ -501,7 +510,20 @@ def subset(
             ):
                 excluded_unnamed_mutants += 1
                 continue
+            tr_label = qc[0].get("treatment", "").strip()
             canonical, _, _ = _resolved_treatment(qc[0])
+            if exclude_unstated_treatment and (
+                (
+                    tr_label in classify.UNRESOLVED_METADATA
+                    and canonical in classify.UNRESOLVED_METADATA
+                )
+                or (
+                    tr_label in ("treated", "other condition")
+                    and canonical in classify.UNRESOLVED_METADATA
+                )
+            ):
+                excluded_unstated_treatments += 1
+                continue
             if treatment_ontology.exclusion_reason(
                 canonical,
                 exclude_unhelpful=exclude_unhelpful,
@@ -547,6 +569,8 @@ def subset(
         "excluded_treatment_rows": excluded_rows,
         "excluded_ecotype_rows": excluded_ecotypes,
         "excluded_tissue_rows": excluded_tissues,
+        "excluded_unstated_genotype_rows": excluded_unstated_genotypes,
+        "excluded_unstated_treatment_rows": excluded_unstated_treatments,
         "excluded_unnamed_mutant_rows": excluded_unnamed_mutants,
     }
     return kept, counts
