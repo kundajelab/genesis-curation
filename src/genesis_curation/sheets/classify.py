@@ -63,16 +63,19 @@ _REPORTER_TAG = (
     r"(?:gfp|yfp|cfp|rfp|mcherry|cherry|venus|tdtomato|tomato|gus|luc|luciferase))"
 )
 NEUTRAL_REPORTER_CONSTRUCT = re.compile(
-    rf"\b(?:[a-z0-9][a-z0-9_-]{{1,18}}(?:pro)?\s*::?\s*{_REPORTER_TAG}"
-    rf"(?:-{_REPORTER_TAG})?(?![-_][a-z0-9])"
-    r"|p(?:er|[a-z0-9]{2,12})-(?:luc|luciferase|gus|gfp|yfp)(?![-_][a-z0-9])"
+    rf"(?<![:\w])(?:[a-z0-9][a-z0-9_-]{{1,18}}(?:pro)?\s*::?\s*{_REPORTER_TAG}"
+    rf"(?:-{_REPORTER_TAG})?(?![-_:\s]*:[a-z0-9])(?![-_][a-z0-9])"
+    r"|(?-i:p(?:ER|[A-Za-z][A-Za-z0-9]{1,11}))-(?:luc|luciferase|gus|gfp|yfp)"
+    r"(?![-_:\s]*:[a-z0-9])(?![-_][a-z0-9])"
     r"|empty\s+vector|vector\s+control)\b",
     re.I,
 )
 REPORTER_DISQUALIFIER = re.compile(
     r"\b(?:mutant|knock[- ]?(?:out|down)|ko|kd|crispr|cas9|rnai|amirna|t-?dna|salk|sail|gabi|"
-    r"wisc|ems|overexpress\w*|oe|ox|xve|intact|ntf\d?|bira|complement\w*|gr-|-gr|"
-    r"ler|landsberg|ws[-_ ]?\d?|wassilewskija|c24|cvi|bay|sha)\b"
+    r"wisc|ems|overexpress\w*|oe|ox|xve|intact|ntf\d?|bira|complement\w*|gr-|-gr|resistant|"
+    r"srdx|vp16|x|ler|landsberg|ws[-_ ]?\d?|wassilewskija|c24|cvi|bay|sha|shahdara)\b|×"
+    r"|(?<![a-z0-9])(?:gfp|yfp|cfp|rfp|mcherry|venus)[-_:]"
+    r"(?!(?:gfp|yfp|cfp|rfp|mcherry|venus|gus|luc)\b)[a-z][a-z0-9]{2,}"
     rf"|\b(?-i:{ALLELE})\b|\b(?-i:{OS_ALLELE})\b|\w-/-",
     re.I,
 )
@@ -926,6 +929,7 @@ _MUTANT_GENERIC_WORDS = re.compile(
     r"plants?|leaves?|roots?|shoots?|in\s+a|in)\b",
     re.I,
 )
+_MUTANT_OE = re.compile(r"\b(?:overexpress(?:ion|or|ing)?|oe|ox)\b", re.I)
 _MUTANT_STOCK_PAREN = re.compile(r"\((?:salk|sail|gabi|wisc|cs|gk)[^)]*\)", re.I)
 _MUTANT_ZYGOSITY = re.compile(r"\(?-/-?\)?")
 _MUTANT_NOTE_BOILERPLATE = re.compile(
@@ -950,9 +954,10 @@ def neutral_reporter_label(text: str) -> str:
 def normalize_mutant_key(text: str) -> str:
     """Canonical comparable key for a named mutant/transgenic line, stripping background
     accessions, zygosity, stock-ID parentheticals, and generic mutant/line noise words while
-    preserving allele numbers."""
+    preserving allele numbers and distinguishing overexpression ('oe') from knockouts."""
     if not text:
         return ""
+    is_oe = bool(_MUTANT_OE.search(text))
     cleaned_parts: list[str] = []
     for raw in text.split("|"):
         part = _MUTANT_FIELD_PREFIX.sub("", raw.strip())
@@ -969,7 +974,10 @@ def normalize_mutant_key(text: str) -> str:
         tokens = [t for t in tokens if len(t) > 1 or t.isdigit()]
         if tokens:
             cleaned_parts.extend(tokens)
-    return " ".join(sorted(set(cleaned_parts)))
+    unique = sorted(set(cleaned_parts))
+    if unique and is_oe and not any(t.startswith("35s:") for t in unique):
+        unique.append("oe")
+    return " ".join(unique)
 
 
 def is_unnamed_mutant(genotype_class: str, genotype_text: str, genotype_note: str = "") -> bool:

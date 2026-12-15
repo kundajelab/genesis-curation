@@ -262,6 +262,12 @@ def check_classes() -> None:
         "pUBI10::mCherry-GR-linker-WUS",
         "pTPR1:TPR1-GFP sid2-1",
         "35S:ANT-GR in a Ler background",
+        "PIN1::PIN1-GFP in Col-0",
+        "auxin resistant pIAA26::IAA26-P108H-GFP transgenic | Shahdara",
+        "Transgenes pCLV::H2BmCherry and pAGO9::GFP-AGO9 in Col-0 ecotype",
+        "wox5 x pCYCD6:GUS-GFP (CEI marker)",
+        "pUBI10::GFP:IDD4:SRDX | Columbia",
+        "35S::Mlp72983:GFP",
     ):
         mut_val = classify.classify_sample(
             AT, Sample("S", attributes={"genotype": non_neutral}), run()

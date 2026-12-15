@@ -843,6 +843,11 @@ def check_canonical_treatments() -> None:
     assert classify.normalize_mutant_key("atxr5/atxr6 mutant | Col0") == "atxr5 atxr6"
     assert classify.normalize_mutant_key("atxr5; atxr6") == "atxr5 atxr6"
     assert classify.normalize_mutant_key("npr1-1") != classify.normalize_mutant_key("npr1-2")
+    assert classify.normalize_mutant_key("LYK4 OE") == "lyk4 oe"
+    assert classify.normalize_mutant_key("LYK4 overexpression | Col-0") == "lyk4 oe"
+    assert classify.normalize_mutant_key("LYK4-OX") == "lyk4 oe"
+    assert classify.normalize_mutant_key("lyk4 mutant | Col-0") == "lyk4"
+    assert classify.normalize_mutant_key("overexpression line | Col-0") == ""
 
     # Neutral reporter lines merge into reference in lowrep; unnamed mutants are excluded.
     mut_rows = [
