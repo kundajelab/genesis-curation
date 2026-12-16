@@ -126,11 +126,12 @@ processed before this curation (the metadata sheet's ATAC, TSS and DAP-seq tabs,
 former repository DAP-seq sheets). Their runs follow the same rules and quality floors as
 every other run; the runs-qc column `processed_earlier` names the study.
 
-## Metadata review with a model (RNA-seq, optional)
+## Metadata review with a model (optional)
 
 The rules decide most runs from archive fields. Two groups rest on free text: runs the rules
 kept, and runs left out only because the sample title suggests a mutant. With
-`--adjudicate RUNTIME`, a model configured in that runtime (`genesis workspace provider`)
+`--adjudicate RUNTIME` (supported on `rna-seq`, `atac-seq`, `tss-seq`, `dap-seq`, and
+`scatac-reads`), a model configured in that runtime (`genesis workspace provider`)
 reads each study's text and these runs' sample metadata, and answers keep, leave or uncertain
 for each run, quoting the metadata it relied on.
 
@@ -160,12 +161,24 @@ genesis sheets build --workflow rna-seq --species Sorghum_bicolor --out sb-rna-r
   treated wild type, so they get the review rather than a rule. This scope is small enough
   for a whole species: about 900 A. thaliana runs, where the default `title` scope sends every
   kept run.
+- `--adjudicate-scope unstated` sends only the kept runs whose archive metadata left
+  `genotype_class`, `tissue`, or `treatment` unresolved (about half the runs of `title` scope),
+  targeting genotype, tissue, and treatment recovery without re-adjudicating already-stated
+  runs.
+- Known genotypes (`reference`, `mutant / transgenic`, `other accession / cultivar`) are
+  retained as a label in `genotype_class`. Independently of keep/leave and `genotype_class`,
+  the model also returns `tissue`, `treatment` (classifying accepted standard growth with no
+  experimental perturbation as `control / untreated`), and `treatment_detail`. Verified values
+  update the candidate's `sample` fields and `sample_id` (replacing `_not-stated_`). Runs whose
+  `genotype`, `tissue`, or `treatment` remains unresolved (`not stated`, `uncertain`, or
+  `wild type, accession not stated`) after paper lookup are left out with
+  `metadata review: <fields> not stated`, and uncertain genotypes are cleared from
+  `genotype_class` (unlabeled and excluded), unless `--allow-unstated-metadata` is passed.
 - By default, if archive-only adjudication leaves any run in a study `uncertain` or with an
-  unresolved `genotype_class` (`uncertain`, `not stated`, or `wild type, accession not stated`),
-  the build fetches the originating paper (PubMed / Europe PMC JATS XML), extracts one
-  quote-verified study glossary (cached under `RUNTIME/state/paper-glossaries/`), and
-  re-adjudicates only those unresolved runs. Pass `--no-papers` to disable paper lookup and
-  adjudicate strictly from archive metadata.
+  unresolved `genotype_class`, `tissue`, or `treatment`, the build fetches the originating paper
+  (PubMed / Europe PMC JATS XML), extracts one quote-verified study glossary (cached under
+  `RUNTIME/state/paper-glossaries/`), and re-adjudicates only those unresolved runs. Pass
+  `--no-papers` to disable paper lookup and adjudicate strictly from archive metadata.
 - The runs-qc table gains `adjudication` and `adjudication_reason` columns, and `build.json`
   gains an `adjudication` block with counts of changed decisions, paper escalations, and tokens
   used.

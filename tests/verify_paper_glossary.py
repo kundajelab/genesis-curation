@@ -6,8 +6,9 @@ from __future__ import annotations
 import json
 import tempfile
 import xml.etree.ElementTree as ET
+from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 from unittest import mock
@@ -16,8 +17,8 @@ from verify_ai import configuration
 
 from genesis_curation.llm import evaluation, providers
 from genesis_curation.registry import store
-from genesis_curation.sheets import adjudicate, cli
-from genesis_curation.sheets.archives import Sample
+from genesis_curation.sheets import adjudicate, atac, classify, cli, dap, rna, scatac, tss
+from genesis_curation.sheets.archives import Sample, SraExperiment, SraRun
 from genesis_curation.sheets.species import load
 from genesis_curation.web import intake, paper_glossary
 
@@ -303,7 +304,9 @@ def check_verify_and_cache(root: Path) -> None:
         "study_defaults": {
             "genotype": "BTx623",
             "genotype_class": "reference",
+            "tissue": "leaf",
             "treatment": "",
+            "treatment_class": "control / untreated",
             "quotes": [
                 "All plants were grown in the BTx623 background.",
                 "fabricated quote not in text",
@@ -330,6 +333,8 @@ def check_verify_and_cache(root: Path) -> None:
     }
     verified = paper_glossary.verify_glossary(raw, paper_text)
     assert verified["study_defaults"]["genotype"] == "BTx623"
+    assert verified["study_defaults"]["tissue"] == "leaf"
+    assert verified["study_defaults"]["treatment_class"] == "control / untreated"
     assert verified["study_defaults"]["quotes"] == [
         "All plants were grown in the BTx623 background."
     ]
@@ -506,7 +511,9 @@ def check_escalation_and_cli(root: Path) -> None:
                         "study_defaults": {
                             "genotype": "BTx623",
                             "genotype_class": "reference",
+                            "tissue": "leaf",
                             "treatment": "",
+                            "treatment_class": "control / untreated",
                             "quotes": ["All plants were grown in the BTx623 background"],
                         },
                         "entries": [
@@ -676,6 +683,616 @@ def check_escalation_and_cli(root: Path) -> None:
     assert res_off[0]["predicted_genotype"] == "uncertain"
 
 
+def check_tissue_treatment_refinement(root: Path) -> None:
+    """Paper escalation resolves unstated tissue & treatment (updating sample & sample_id),
+    treats standard baseline growth as control / untreated, excludes runs that remain
+    unstated or resolve to cell culture, and supports --adjudicate-scope unstated."""
+
+    class FakeArchive:
+        def samples(self, accessions: Iterable[str]) -> dict[str, Sample]:
+            return {a: Sample(a) for a in accessions}
+
+    runtime = root / "tt-runtime"
+    (runtime / "config").mkdir(parents=True)
+    config = configuration()
+    (runtime / "config" / "providers.json").write_text(
+        json.dumps({"schema_version": 1, "providers": [config], "default_provider": "test"})
+    )
+    store.initialize(runtime / "state" / "catalog")
+    sorghum = load("Sorghum_bicolor")
+
+    def cand(
+        acc: str, tissue: str, treatment: str, genotype_class: str = "reference"
+    ) -> rna.Candidate:
+        return rna.Candidate(
+            run={
+                "run_accession": acc,
+                "sample_accession": "SAMN" + acc,
+                "study_accession": "PRJNA999001",
+                "study_title": "Standard growth study",
+                "sample_title": f"{acc} BTx623",
+            },
+            sample_id=f"PRJNA999001_{classify.tissue_label(tissue)}_SAMN{acc}_{acc}",
+            sample=classify.SampleClass(
+                genotype="reference (BTx623)" if genotype_class == "reference" else genotype_class,
+                treatment=treatment,
+                tissue=tissue,
+            ),
+            genotype_class=genotype_class,
+        )
+
+    # unstated_pool picks kept runs missing genotype, tissue or treatment.
+    c_resolved = cand("SRR30", "leaf", "control / untreated")
+    c_missing_both = cand("SRR31", "not stated", "not stated", genotype_class="not stated")
+    c_still_missing = cand("SRR32", "not stated", "not stated")
+    c_cell = cand("SRR33", "not stated", "control / untreated")
+    c_missing_geno = cand("SRR34", "leaf", "control / untreated", genotype_class="not stated")
+    c_uncertain_geno = cand(
+        "SRR35", "leaf", "control / untreated", genotype_class=classify.UNCERTAIN
+    )
+    assert rna.unstated_pool(
+        [c_resolved, c_missing_both, c_still_missing, c_cell, c_missing_geno, c_uncertain_geno]
+    ) == {
+        "SRR31",
+        "SRR32",
+        "SRR33",
+        "SRR34",
+        "SRR35",
+    }
+
+    fake_paper = {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2222222/fullTextXML",
+        "pmid": "22222222",
+        "pmcid": "PMC2222222",
+        "source_kind": "full_text",
+        "relationship": "explicit-data-availability",
+        "xml": JATS_ARTICLE,
+    }
+
+    def tt_invoke(*args: object, **kwargs: object) -> dict[str, Any]:
+        data = kwargs["data"]
+        assert isinstance(data, dict)
+        if "paper_passages" in data:
+            return {
+                "data": {
+                    "response": {
+                        "study_defaults": {
+                            "genotype": "BTx623",
+                            "genotype_class": "reference",
+                            "tissue": "leaf",
+                            "treatment": "well-watered greenhouse",
+                            "treatment_class": "control / untreated",
+                            "quotes": [
+                                "All plants were grown in the BTx623 background under "
+                                "greenhouse conditions.",
+                                "Total RNA was extracted from fourth leaves for stranded "
+                                "polyA RNA-seq.",
+                            ],
+                        },
+                        "entries": [],
+                    },
+                    "usage": {"prompt_tokens": 300, "completion_tokens": 50},
+                }
+            }
+        if "paper_glossary" in data:
+            return {
+                "data": {
+                    "response": {
+                        "decisions": [
+                            {
+                                "run": "SRR31",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "reference",
+                                "tissue": "leaf",
+                                "treatment": "control / untreated",
+                                "treatment_detail": "",
+                                "reason": "fourth leaves in standard greenhouse conditions",
+                                "quotes": [
+                                    "Total RNA was extracted from fourth leaves for stranded "
+                                    "polyA RNA-seq."
+                                ],
+                            },
+                            {
+                                "run": "SRR32",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "reference",
+                                "tissue": "not stated",
+                                "treatment": "not stated",
+                                "treatment_detail": "",
+                                "reason": "tissue and treatment still unclear",
+                                "quotes": ["SRR32 BTx623"],
+                            },
+                            {
+                                "run": "SRR33",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "reference",
+                                "tissue": "cell culture",
+                                "treatment": "control / untreated",
+                                "treatment_detail": "",
+                                "reason": "protoplasts",
+                                "quotes": ["SRR33 BTx623"],
+                            },
+                            {
+                                "run": "SRR34",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "not stated",
+                                "tissue": "leaf",
+                                "treatment": "control / untreated",
+                                "treatment_detail": "",
+                                "reason": "genotype not stated",
+                                "quotes": ["SRR34 BTx623"],
+                            },
+                            {
+                                "run": "SRR35",
+                                "decision": "keep",
+                                "reason_class": "",
+                                "genotype_class": "uncertain",
+                                "tissue": "leaf",
+                                "treatment": "control / untreated",
+                                "treatment_detail": "",
+                                "reason": "unclear mutant title",
+                                "quotes": ["SRR35 BTx623"],
+                            },
+                        ]
+                    },
+                    "usage": {"prompt_tokens": 120, "completion_tokens": 40},
+                }
+            }
+        # Pass 1: archive-only leaves tissue/treatment (and SRR31/34/35 genotype) unresolved
+        return {
+            "data": {
+                "response": {
+                    "decisions": [
+                        {
+                            "run": r,
+                            "decision": "keep",
+                            "reason_class": "",
+                            "genotype_class": (
+                                "not stated" if r in {"SRR31", "SRR34", "SRR35"} else "reference"
+                            ),
+                            "tissue": "leaf" if r in {"SRR34", "SRR35"} else "not stated",
+                            "treatment": (
+                                "control / untreated" if r in {"SRR34", "SRR35"} else "not stated"
+                            ),
+                            "treatment_detail": "",
+                            "reason": "archive omits metadata",
+                            "quotes": [f"{r} BTx623"],
+                        }
+                        for r in data["runs"]
+                    ]
+                },
+                "usage": {"prompt_tokens": 100, "completion_tokens": 30},
+            }
+        }
+
+    items = [c_missing_both, c_still_missing, c_cell, c_missing_geno, c_uncertain_geno]
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=fake_paper) as fetch_mock,
+        mock.patch.object(providers, "invoke", side_effect=tt_invoke),
+    ):
+        stats = adjudicate.apply(
+            items,
+            sorghum,
+            "rna-seq",
+            FakeArchive(),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    assert fetch_mock.call_count == 1 and stats["papers_checked"] == 1
+    # SRR31 resolved via paper glossary -> kept, labeled reference, sample & sample_id updated!
+    assert c_missing_both.reason == ""
+    assert c_missing_both.genotype_class == "reference"
+    assert c_missing_both.sample is not None
+    assert c_missing_both.sample.tissue == "leaf"
+    assert c_missing_both.sample.treatment == "control / untreated"
+    assert c_missing_both.sample_id == "PRJNA999001_leaf_SAMNSRR31_SRR31"
+    # SRR32 stayed not stated after paper lookup -> excluded!
+    assert c_still_missing.reason == "metadata review: tissue and treatment not stated"
+    # SRR33 resolved to cell culture -> excluded!
+    assert c_cell.reason == "metadata review: tissue"
+    # SRR34 and SRR35 stayed uncertain/not stated genotype -> unlabeled and excluded!
+    assert c_missing_geno.genotype_class == ""
+    assert c_missing_geno.reason == "metadata review: genotype not stated"
+    assert c_uncertain_geno.genotype_class == ""
+    assert c_uncertain_geno.reason == "metadata review: genotype not stated"
+
+    # --allow-unstated-metadata keeps SRR32 and SRR34 when opted out
+    c_opt_out = cand("SRR32", "not stated", "not stated")
+    c_opt_out_geno = cand("SRR34", "leaf", "control / untreated", genotype_class="not stated")
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=tt_invoke),
+    ):
+        adjudicate.apply(
+            [c_opt_out, c_opt_out_geno],
+            sorghum,
+            "rna-seq",
+            FakeArchive(),
+            adjudicate.Settings(runtime, require_stated_metadata=False),
+            log=lambda _: None,
+        )
+    assert c_opt_out.reason == ""
+    assert c_opt_out_geno.reason == "" and c_opt_out_geno.genotype_class == "not stated"
+
+    # recorded_decisions round-trips resolved fields and excludes still-unstated genotype/tissue
+    qc = root / "tt-runs-qc.tsv"
+    qc.write_text(
+        "run\treason_left_out\tgenotype_class\tgenotype_note\ttissue\ttreatment\t"
+        "treatment_text\tadjudication\tadjudication_reason\n"
+        "SRR31\t\treference\t\tleaf\tcontrol / untreated\t\tkeep\tgreenhouse leaves\n"
+        "SRR32\tmetadata review: tissue and treatment not stated\treference\t\t"
+        "not stated\tnot stated\t\tkeep\tstill unclear\n"
+        "SRR34\tmetadata review: genotype not stated\t\t\t"
+        "leaf\tcontrol / untreated\t\tkeep\tgenotype not stated\n"
+    )
+    rec = adjudicate.recorded_decisions(qc)
+    assert rec["SRR31"] == (
+        "keep",
+        "greenhouse leaves",
+        "",
+        "reference",
+        "leaf",
+        "control / untreated",
+        "",
+    )
+    c_r1 = cand("SRR31", "not stated", "not stated", genotype_class="not stated")
+    c_r2 = cand("SRR32", "not stated", "not stated")
+    c_r3 = cand("SRR34", "leaf", "control / untreated", genotype_class="not stated")
+    adjudicate.apply(
+        [c_r1, c_r2, c_r3],
+        sorghum,
+        "rna-seq",
+        FakeArchive(),
+        adjudicate.Settings(None, recorded=rec),
+        log=lambda _: None,
+    )
+    assert c_r1.reason == "" and c_r1.genotype_class == "reference" and c_r1.sample is not None
+    assert (c_r1.sample.tissue, c_r1.sample.treatment) == ("leaf", "control / untreated")
+    assert c_r1.sample_id == "PRJNA999001_leaf_SAMNSRR31_SRR31"
+    assert c_r2.reason == "metadata review: tissue and treatment not stated"
+    assert c_r3.genotype_class == "" and c_r3.reason == "metadata review: genotype not stated"
+
+    # --allow-unstated-metadata also keeps recorded unstated drops on replay.
+    c_r2_allow = cand("SRR32", "not stated", "not stated")
+    adjudicate.apply(
+        [c_r2_allow],
+        sorghum,
+        "rna-seq",
+        FakeArchive(),
+        adjudicate.Settings(None, recorded=rec, require_stated_metadata=False),
+        log=lambda _: None,
+    )
+    assert c_r2_allow.reason == ""
+
+    # Legacy RNA runs-qc (already has tissue/treatment columns, but review predated unstated
+    # drops so reason_left_out is empty) must NOT drop kept runs on replay.
+    legacy_qc = root / "legacy-rna-runs-qc.tsv"
+    legacy_qc.write_text(
+        "run\treason_left_out\tgenotype_class\tgenotype_note\ttissue\ttreatment\t"
+        "treatment_text\tadjudication\tadjudication_reason\n"
+        "SRR40\t\treference\t\tnot stated\tnot stated\t\tkeep\tconfirmed bulk RNA-seq\n"
+    )
+    legacy_rec = adjudicate.recorded_decisions(legacy_qc)
+    c_legacy = cand("SRR40", "not stated", "not stated")
+    adjudicate.apply(
+        [c_legacy],
+        sorghum,
+        "rna-seq",
+        FakeArchive(),
+        adjudicate.Settings(None, recorded=legacy_rec),
+        log=lambda _: None,
+    )
+    assert c_legacy.reason == "", c_legacy.reason
+
+    # DAP-seq replay (no tissue/treatment columns in runs-qc) must drop the same unresolved
+    # genotypes that a live DAP-seq run dropped, and keep them with --allow-unstated-metadata.
+    dap_qc = root / "dap-runs-qc.tsv"
+    dap_qc.write_text(
+        "run\treason_left_out\tgenotype_class\tgenotype_note\tadjudication\tadjudication_reason\n"
+        "SRR41\tmetadata review: genotype not stated\t\t\tkeep\tgenotype not stated\n"
+        "SRR42\t\treference\tmetadata review: BTx623\tkeep\tBTx623 gDNA\n"
+    )
+    dap_rec = adjudicate.recorded_decisions(dap_qc)
+    dap_c1 = rna.Candidate(
+        run={"run_accession": "SRR41", "study_accession": "PRJNA999001", "sample_accession": "S41"},
+        genotype_class="not stated",
+    )
+    dap_c2 = rna.Candidate(
+        run={"run_accession": "SRR42", "study_accession": "PRJNA999001", "sample_accession": "S42"},
+        genotype_class="not stated",
+    )
+    adjudicate.apply(
+        [dap_c1, dap_c2],
+        sorghum,
+        "dap-seq",
+        FakeArchive(),
+        adjudicate.Settings(None, recorded=dap_rec),
+        log=lambda _: None,
+    )
+    assert dap_c1.reason == "metadata review: genotype not stated" and dap_c1.genotype_class == ""
+    assert dap_c2.reason == "" and dap_c2.genotype_class == "reference"
+    dap_c1_allow = rna.Candidate(
+        run={"run_accession": "SRR41", "study_accession": "PRJNA999001", "sample_accession": "S41"},
+        genotype_class="not stated",
+    )
+    adjudicate.apply(
+        [dap_c1_allow],
+        sorghum,
+        "dap-seq",
+        FakeArchive(),
+        adjudicate.Settings(None, recorded=dap_rec, require_stated_metadata=False),
+        log=lambda _: None,
+    )
+    assert dap_c1_allow.reason == "" and dap_c1_allow.genotype_class == "not stated"
+
+    # Model must not overwrite an already-stated rule/curated tissue or treatment (which would
+    # also rewrite sample_id), except excluding cell culture.
+    c_stated = cand("SRR50", "seedling", "treated")
+    assert c_stated.sample is not None
+    c_stated.sample = replace(c_stated.sample, treatment_text="100 mM NaCl")
+    counts_s: Counter[str] = Counter()
+    adjudicate.decide(
+        c_stated,
+        "keep",
+        "paper says whole plant control",
+        "",
+        counts_s,
+        genotype="reference",
+        tissue="whole plant",
+        treatment="control / untreated",
+        treatment_detail="",
+        require_stated_metadata=True,
+    )
+    assert c_stated.reason == ""
+    assert c_stated.sample is not None
+    assert c_stated.sample.tissue == "seedling"
+    assert c_stated.sample_id == "PRJNA999001_seedling_SAMNSRR50_SRR50"
+    assert c_stated.sample.treatment == "treated"
+    assert c_stated.sample.treatment_text == "100 mM NaCl"
+    # Bare stated 'treated' with empty treatment_text may still get treatment_text populated.
+    c_bare = cand("SRR51", "leaf", "treated")
+    adjudicate.decide(
+        c_bare,
+        "keep",
+        "drought stress",
+        "",
+        counts_s,
+        genotype="reference",
+        tissue="root",
+        treatment="treated",
+        treatment_detail="drought 48 h",
+        require_stated_metadata=True,
+    )
+    assert c_bare.sample is not None
+    assert c_bare.sample.tissue == "leaf" and c_bare.sample.treatment_text == "drought 48 h"
+    # Model revealing cell culture still overrides a stated organ tissue to exclude it.
+    c_proto = cand("SRR52", "leaf", "control / untreated")
+    adjudicate.decide(
+        c_proto,
+        "keep",
+        "mesophyll protoplasts",
+        "",
+        counts_s,
+        genotype="reference",
+        tissue="cell culture",
+        treatment="control / untreated",
+        require_stated_metadata=True,
+    )
+    assert c_proto.sample is not None and c_proto.sample.tissue == "cell culture"
+    assert c_proto.reason == "metadata review: tissue"
+
+    # CLI wiring for --adjudicate-scope unstated and --allow-unstated-metadata
+    ns = cli.build_namespace(
+        workflow="rna-seq",
+        adjudicate=runtime,
+        adjudicate_scope="unstated",
+        allow_unstated_metadata=True,
+    )
+    settings = cli.adjudication_settings(ns)
+    assert settings is not None
+    assert settings.scope == "unstated" and settings.require_stated_metadata is False
+
+
+def check_cross_modal_adjudicate(root: Path) -> None:
+    """Verify --adjudicate works across all five modalities (rna, atac, tss, dap, scatac)."""
+    runtime = root / "cross-modal-runtime"
+    (runtime / "config").mkdir(parents=True)
+    (runtime / "config" / "providers.json").write_text(
+        json.dumps(
+            {"schema_version": 1, "providers": [configuration()], "default_provider": "test"}
+        )
+    )
+    store.initialize(runtime / "state" / "catalog")
+    sorghum = load("Sorghum_bicolor")
+
+    # 1. CLI adjudication_settings accepts all five modalities
+    for wf in ("rna-seq", "atac-seq", "tss-seq", "dap-seq", "scatac-reads"):
+        assert wf in adjudicate.CRITERIA
+        ns = cli.build_namespace(workflow=wf, adjudicate=runtime, adjudicate_scope="unstated")
+        settings = cli.adjudication_settings(ns)
+        assert settings is not None and settings.scope == "unstated"
+
+    # 2. DAP-seq does not escalate on unstated tissue/treatment (only decision + genotype)
+    dap_resolved = {
+        "decision": "keep",
+        "genotype_class": "reference",
+        "tissue": "not stated",
+        "treatment": "not stated",
+    }
+    assert adjudicate.needs_escalation(dap_resolved, "dap-seq") is False
+    assert adjudicate.needs_escalation(dap_resolved, "atac-seq") is True
+    assert adjudicate.needs_escalation({**dap_resolved, "genotype_class": "not stated"}, "dap-seq")
+
+    class FakeArchive:
+        def samples(self, accessions: Iterable[str]) -> dict[str, Sample]:
+            return {a: Sample(a) for a in accessions}
+
+    def ok_invoke(*args: object, **kwargs: object) -> dict[str, Any]:
+        data = kwargs["data"]
+        assert isinstance(data, dict)
+        return {
+            "data": {
+                "response": {
+                    "decisions": [
+                        {
+                            "run": r,
+                            "decision": "keep",
+                            "reason_class": "",
+                            "genotype_class": "reference",
+                            "tissue": "leaf",
+                            "treatment": "control / untreated",
+                            "treatment_detail": "",
+                            "reason": "BTx623 leaf control",
+                            "quotes": [f"{r} BTx623"],
+                        }
+                        for r in data["runs"]
+                    ]
+                },
+                "usage": {"prompt_tokens": 80, "completion_tokens": 20},
+            }
+        }
+
+    def make_run(acc: str) -> dict[str, str]:
+        return {
+            "run_accession": acc,
+            "sample_accession": "SAMN" + acc,
+            "study_accession": "PRJNA888001",
+            "study_title": "BTx623 chromatin study",
+            "sample_title": f"{acc} BTx623",
+            "experiment_title": f"{acc} BTx623",
+            "library_layout": "PAIRED",
+            "read_count": "10000000",
+        }
+
+    # 3. ATAC-seq candidate adjudication + runs-qc columns
+    atac_cand = atac.Candidate(
+        run=make_run("SRR_ATAC1"),
+        source="ena",
+        sample_id="PRJNA888001_not-stated_SAMNSRR_ATAC1_SRR_ATAC1",
+        sample=classify.SampleClass("not stated", "not stated", "not stated"),
+        genotype_class="not stated",
+    )
+    assert adjudicate.scope_runs(sorghum, [atac_cand], "unstated", lambda _: None) == {"SRR_ATAC1"}
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=ok_invoke),
+    ):
+        adjudicate.apply(
+            [atac_cand],
+            sorghum,
+            atac.WORKFLOW,
+            FakeArchive(),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    assert atac_cand.reason == "" and atac_cand.genotype_class == "reference"
+    assert atac_cand.sample is not None and atac_cand.sample.tissue == "leaf"
+    assert atac_cand.sample_id == "PRJNA888001_leaf_SAMNSRR_ATAC1_SRR_ATAC1"
+    _, atac_qc = atac.sheet_rows(sorghum, [atac_cand])
+    assert atac_qc[0]["adjudication"] == "keep"
+
+    # 4. TSS-seq candidate adjudication + runs-qc columns
+    tss_cand = tss.Candidate(
+        run=make_run("SRR_TSS1"),
+        study="PRJNA888001",
+        method="CAGE",
+        sample_id="PRJNA888001_not-stated_SAMNSRR_TSS1_SRR_TSS1",
+        sample=classify.SampleClass("not stated", "not stated", "not stated"),
+        genotype_class="not stated",
+    )
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=ok_invoke),
+    ):
+        adjudicate.apply(
+            [tss_cand],
+            sorghum,
+            tss.WORKFLOW,
+            FakeArchive(),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    assert tss_cand.reason == "" and tss_cand.genotype_class == "reference"
+    tss_cand.signal = tss.Signal(10000, 0.8, 0.5, 0.6, "0", 0, "TruSeq")
+    _, tss_qc = tss.sheet_rows(sorghum, [tss_cand])
+    assert tss_qc[0]["adjudication"] == "keep"
+
+    # 5. DAP-seq candidate adjudication (no sample/tissue/treatment; genotype only)
+    dap_cand = dap.Candidate(
+        run=make_run("SRR_DAP1"),
+        genotype="unknown",
+        genotype_class="not stated",
+    )
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=ok_invoke),
+    ):
+        adjudicate.apply(
+            [dap_cand],
+            sorghum,
+            dap.WORKFLOW,
+            FakeArchive(),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    assert dap_cand.reason == "" and dap_cand.genotype_class == "reference"
+    dap_qc = dap.runs_qc([dap_cand], sorghum.reference_genotype)
+    assert dap_qc[0]["genotype_class"] == "reference" and dap_qc[0]["adjudication"] == "keep"
+
+    # 6. scATAC-reads Library adjudication + sample_ids refresh + runs-qc columns
+    exp = SraExperiment(
+        accession="SRX_SC1",
+        study="PRJNA888001",
+        study_title="BTx623 single-cell chromatin study",
+        title="SRR_SC1 BTx623",
+        library_name="lib1",
+        strategy="ATAC-seq",
+        source="GENOMIC",
+        selection="other",
+        instrument="Illumina NovaSeq 6000",
+        taxon=4558,
+        organism="Sorghum bicolor",
+        sample=Sample("SAMN_SC1", title="SRR_SC1 BTx623"),
+        runs=(SraRun("SRR_SC1", 5_000_000, (50.0, 16.0, 50.0)),),
+    )
+    lib = scatac.Library(
+        experiments=[exp],
+        chemistry="10x-atac-v1",
+        sample=classify.SampleClass("not stated", "not stated", "not stated"),
+        genotype_class="not stated",
+    )
+    scatac.sample_ids([lib])
+    assert lib.sample_id == "PRJNA888001_not-stated"
+    with (
+        mock.patch("genesis_curation.web.mining_sources.inspect", side_effect=ValueError("off")),
+        mock.patch.object(paper_glossary, "fetch_paper", return_value=None),
+        mock.patch.object(providers, "invoke", side_effect=ok_invoke),
+    ):
+        adjudicate.apply(
+            [lib],
+            sorghum,
+            scatac.WORKFLOW,
+            scatac._LibrarySamples([lib], FakeArchive()),
+            adjudicate.Settings(runtime, scope="unstated"),
+            log=lambda _: None,
+        )
+    scatac.sample_ids([lib])
+    assert lib.reason == "" and lib.genotype_class == "reference"
+    assert lib.sample is not None and lib.sample.tissue == "leaf"
+    assert lib.sample_id == "PRJNA888001_leaf"
+    _, sc_qc = scatac.sheet_rows(sorghum, [lib])
+    assert sc_qc[0]["adjudication"] == "keep"
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory(prefix="paper-glossary-") as tmp:
         root = Path(tmp)
@@ -684,6 +1301,8 @@ def main() -> None:
         check_fetch_paper(root)
         check_verify_and_cache(root)
         check_escalation_and_cli(root)
+        check_tissue_treatment_refinement(root)
+        check_cross_modal_adjudicate(root)
     print("paper glossary: ok")
 
 

@@ -141,6 +141,7 @@ def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
         chromap_index=args.chromap_index,
         tools=tools,
         pairs=args.pairs,
+        adjudicate=adjudication_settings(args),
     )
 
 
@@ -148,8 +149,11 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     chosen = species.load(args.species)
     cache = args.cache or args.out / "cache"
     archive = Archive(cache / "ena", offline=args.offline)
+    review = adjudication_settings(args)
     if args.workflow == "tss-seq":
-        summary = tss.build(chosen, archive, args.out, tss.options(args, cache), log=log)
+        summary = tss.build(
+            chosen, archive, args.out, tss.options(args, cache, adjudicate=review), log=log
+        )
         (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
         return summary, 0
     if args.workflow == "scatac-reads":
@@ -162,13 +166,16 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
                 probe=not args.no_probe,
                 vdb_dump=args.vdb_dump,
                 extra_runs=args.extra_runs,
+                adjudicate=review,
             ),
             log=log,
         )
         (args.out / "build.json").write_text(json.dumps(found, indent=2) + "\n")
         return found, 0
     if args.workflow == "dap-seq":
-        options = dap.Options(cache, probe=not args.no_probe, skip_runs_in=args.skip_runs_in)
+        options = dap.Options(
+            cache, probe=not args.no_probe, skip_runs_in=args.skip_runs_in, adjudicate=review
+        )
         summary = dap.build(chosen, archive, args.out, options, log=log)
         (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
         return summary, 0
@@ -187,7 +194,7 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         star_index=args.star_index,
         tools=tools,
         probe_duplicates=not args.no_probe,
-        adjudicate=adjudication_settings(args),
+        adjudicate=review,
     )
     summary = rna.build(chosen, archive, args.out, options, log=log)
     (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -199,10 +206,8 @@ def adjudication_settings(args: argparse.Namespace) -> adjudicate.Settings | Non
     recorded = getattr(args, "adjudication_from", None)
     if runtime is None and recorded is None:
         return None
-    if args.workflow != rna.WORKFLOW:
-        # criteria exist for more workflows (for `genesis eval llm`), but only the RNA-seq
-        # builder applies the review so far
-        raise ValueError("--adjudicate and --adjudication-from support rna-seq only")
+    if args.workflow not in adjudicate.CRITERIA:
+        raise ValueError(f"--adjudicate does not support workflow {args.workflow!r}")
     return adjudicate.Settings(
         runtime,
         getattr(args, "adjudicate_provider", None),
@@ -210,6 +215,7 @@ def adjudication_settings(args: argparse.Namespace) -> adjudicate.Settings | Non
         getattr(args, "adjudicate_scope", "title"),
         adjudicate.recorded_decisions(recorded) if recorded else {},
         papers=not getattr(args, "no_papers", False),
+        require_stated_metadata=not getattr(args, "allow_unstated_metadata", False),
     )
 
 
@@ -227,6 +233,7 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "adjudicate_scope": "title",
         "adjudication_from": None,
         "no_papers": False,
+        "allow_unstated_metadata": False,
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
@@ -426,7 +433,7 @@ def configure(parser: argparse.ArgumentParser) -> None:
     build.add_argument("--featurecounts", help="featureCounts executable (default: on PATH)")
     build.add_argument("--gffread", help="gffread executable (default: on PATH)")
     build.add_argument("--threads", type=int, default=16, help="Threads for read measurements")
-    review = build.add_argument_group("metadata review (rna-seq)")
+    review = build.add_argument_group("metadata review (all workflows)")
     review.add_argument(
         "--adjudicate",
         type=Path,
@@ -442,10 +449,12 @@ def configure(parser: argparse.ArgumentParser) -> None:
     )
     review.add_argument(
         "--adjudicate-scope",
-        choices=("title", "alias"),
+        choices=("title", "alias", "unstated"),
         default="title",
         help="title: every kept run and every run the title rule left out; alias: only kept "
-        "runs whose sample alias lacks the wild-type marker other aliases of the study carry",
+        "runs whose sample alias lacks the wild-type marker other aliases of the study carry; "
+        "unstated: only kept runs whose archive metadata left genotype, tissue or treatment "
+        "unresolved",
     )
     review.add_argument(
         "--adjudication-from",
@@ -458,6 +467,11 @@ def configure(parser: argparse.ArgumentParser) -> None:
         "--no-papers",
         action="store_true",
         help="Disable originating-paper lookup for runs left unresolved by archive metadata",
+    )
+    review.add_argument(
+        "--allow-unstated-metadata",
+        action="store_true",
+        help="Keep reviewed runs even when genotype, tissue or treatment remains unresolved",
     )
     build.add_argument(
         "--extra-runs",

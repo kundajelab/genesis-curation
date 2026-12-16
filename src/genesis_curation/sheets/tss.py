@@ -42,6 +42,7 @@ from typing import Any
 
 import yaml
 
+from . import adjudicate as adjudication
 from . import classify, files, processed, writers
 from .archives import RUN_FIELDS, Archive, Run, Sample
 from .measure import duplicates
@@ -142,6 +143,7 @@ class Options:
     tools: signal.Tools | None = None
     probe_duplicates: bool = True
     extra_runs: Path | None = None
+    adjudicate: adjudication.Settings | None = None
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -172,6 +174,7 @@ class Candidate:
     reason: str = ""
     signal: Signal | None = None
     processed: str = ""  # the processed study's label (data/processed.yaml)
+    adjudication: tuple[str, str] | None = None
     genotype_class: str = ""
     genotype_note: str = ""
 
@@ -523,6 +526,16 @@ def build(
                 )
     options.timings["metadata_seconds"] = round(time.monotonic() - started, 1)
 
+    reviewed: dict[str, Any] = {}
+    if options.adjudicate:
+        started = time.monotonic()
+        pool = [c for c in candidates if c.sample]
+        only = adjudication.scope_runs(species, pool, options.adjudicate.scope, log)
+        reviewed = adjudication.apply(
+            pool, species, WORKFLOW, archive, options.adjudicate, log, only=only
+        )
+        options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
+
     started = time.monotonic()
     kept = [c for c in kept if not c.reason]
     signals = reused_signals(options.measure_from) if options.measure_from else {}
@@ -579,6 +592,7 @@ def build(
         "reused_signals": sum(1 for c in kept if c.signal and c.signal.source == "reused"),
         "ena_requests": archive.requests,
         "timings": options.timings,
+        **({"adjudication": reviewed} if reviewed else {}),
     }
 
 
@@ -586,6 +600,7 @@ def sheet_rows(
     species: Species, candidates: list[Candidate]
 ) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     refs = species.references
+    reviewed = any(c.adjudication for c in candidates)
     rows, qc = [], []
     for item in candidates:
         run, value, measured = item.run, item.sample, item.signal
@@ -640,12 +655,24 @@ def sheet_rows(
                 "treatment": value.treatment if value else "",
                 "tissue": value.tissue if value else "",
                 "title": run_text(run, species)[:200],
+                **(
+                    {
+                        "adjudication": item.adjudication[0] if item.adjudication else "",
+                        "adjudication_reason": item.adjudication[1] if item.adjudication else "",
+                    }
+                    if reviewed
+                    else {}
+                ),
             }
         )
     return rows, qc
 
 
-def options(args: argparse.Namespace, cache: Path) -> Options:
+def options(
+    args: argparse.Namespace,
+    cache: Path,
+    adjudicate: adjudication.Settings | None = None,
+) -> Options:
     """Options from `genesis sheets build` arguments."""
     measure = not args.no_measure
     return Options(
@@ -657,4 +684,5 @@ def options(args: argparse.Namespace, cache: Path) -> Options:
         tools=signal.Tools.find(args.star, args.threads) if measure else None,
         probe_duplicates=not args.no_probe,
         extra_runs=args.extra_runs,
+        adjudicate=adjudicate,
     )

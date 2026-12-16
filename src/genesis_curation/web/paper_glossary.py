@@ -617,6 +617,29 @@ GENOTYPE_LABELS = (
     "not stated",
     "uncertain",
 )
+TISSUE_LABELS = (
+    "",
+    "leaf",
+    "seedling",
+    "root",
+    "shoot",
+    "seed",
+    "flower",
+    "stem",
+    "pollen",
+    "whole plant",
+    "cell culture",
+    "not stated",
+    "uncertain",
+)
+TREATMENT_LABELS = (
+    "",
+    "control / untreated",
+    "treated",
+    "other condition",
+    "not stated",
+    "uncertain",
+)
 GLOSSARY_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
@@ -625,10 +648,19 @@ GLOSSARY_SCHEMA: dict[str, Any] = {
             "properties": {
                 "genotype": {"type": "string"},
                 "genotype_class": {"enum": list(GENOTYPE_LABELS)},
+                "tissue": {"enum": list(TISSUE_LABELS)},
                 "treatment": {"type": "string"},
+                "treatment_class": {"enum": list(TREATMENT_LABELS)},
                 "quotes": {"type": "array", "items": {"type": "string"}},
             },
-            "required": ["genotype", "genotype_class", "treatment", "quotes"],
+            "required": [
+                "genotype",
+                "genotype_class",
+                "tissue",
+                "treatment",
+                "treatment_class",
+                "quotes",
+            ],
             "additionalProperties": False,
         },
         "entries": {
@@ -658,11 +690,14 @@ GLOSSARY_INSTRUCTION = (
     "Every quote must be copied verbatim character for character from paper_passages; "
     "omit any code whose meaning is not explicitly stated in paper_passages rather than guessing. "
     "Use study_defaults only for facts explicitly stated to apply to the whole study of species "
-    "(e.g. the background ecotype/cultivar of all plants). Set genotype_class against "
-    "reference_genotype when field is genotype (or '' otherwise). "
-    "Only extract study_defaults and genotype_class for species; if the paper describes a "
-    "different species, leave study_defaults empty and record the species mismatch in an "
-    "'other' entry with genotype_class=''."
+    "(e.g. background ecotype/cultivar, tissue sampled across all plants, or standard growth "
+    "conditions). When plants were grown under an accepted standard method (e.g. soil, greenhouse, "
+    "or standard MS agar) with no experimental perturbation, set treatment_class to "
+    "'control / untreated'; set 'treated' for abiotic/biotic stresses, hormones, chemicals, or "
+    "other perturbations. Set genotype_class against reference_genotype when field is genotype "
+    "(or '' otherwise). Only extract study_defaults and genotype_class for species; if the paper "
+    "describes a different species, leave study_defaults empty and record the species mismatch "
+    "in an 'other' entry with genotype_class=''."
 )
 
 
@@ -684,14 +719,27 @@ def verify_glossary(raw: dict[str, Any], paper_text: str) -> dict[str, Any]:
         if isinstance(q, str) and _quote_in_text(q, paper_text)
     ][:3]
     if default_quotes:
+        tissue_val = str(defaults.get("tissue") or "")
+        treatment_class_val = str(defaults.get("treatment_class") or "")
         verified_defaults = {
             "genotype": str(defaults.get("genotype") or "")[:160],
             "genotype_class": str(defaults.get("genotype_class") or ""),
+            "tissue": tissue_val if tissue_val in TISSUE_LABELS else "",
             "treatment": str(defaults.get("treatment") or "")[:160],
+            "treatment_class": treatment_class_val
+            if treatment_class_val in TREATMENT_LABELS
+            else "",
             "quotes": default_quotes,
         }
     else:
-        verified_defaults = {"genotype": "", "genotype_class": "", "treatment": "", "quotes": []}
+        verified_defaults = {
+            "genotype": "",
+            "genotype_class": "",
+            "tissue": "",
+            "treatment": "",
+            "treatment_class": "",
+            "quotes": [],
+        }
 
     verified_entries: list[dict[str, str]] = []
     seen: set[tuple[str, str]] = set()
@@ -731,7 +779,9 @@ def has_signal(glossary: dict[str, Any] | None) -> bool:
         glossary.get("entries")
         or defaults.get("genotype")
         or defaults.get("genotype_class")
+        or defaults.get("tissue") not in {None, "", "not stated", "uncertain"}
         or defaults.get("treatment")
+        or defaults.get("treatment_class") not in {None, "", "not stated", "uncertain"}
     )
 
 
@@ -785,7 +835,14 @@ def extract_glossary(
         "paper_passages": sliced["text"],
     }
     mock = {
-        "study_defaults": {"genotype": "", "genotype_class": "", "treatment": "", "quotes": []},
+        "study_defaults": {
+            "genotype": "",
+            "genotype_class": "",
+            "tissue": "",
+            "treatment": "",
+            "treatment_class": "",
+            "quotes": [],
+        },
         "entries": [],
     }
     try:
