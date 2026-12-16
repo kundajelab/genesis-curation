@@ -332,8 +332,9 @@ class Archive:
 
     def sample_batch(self, batch: list[str]) -> dict[str, Sample]:
         """ENA answers 404 for a whole batch when one of its samples is unknown (BioSamples
-        not yet mirrored from NCBI), so a failed batch is split until the unknown ones are
-        found; those come back absent and are recorded as missing. When ENA is slow, its server
+        not yet mirrored from NCBI), and 400 when one is not an INSDC accession at all (GSA
+        `SAMC...` samples), so a failed batch is split until the unknown ones are found; those
+        come back absent and are recorded as missing. When ENA is slow, its server
         times out on a whole batch (HTTP 500 after about two minutes) while its halves are
         served (maize samples, 2026-12-11), so a batch that still fails with a server error after
         two tries is split too; a single sample that does is an error, so an ENA outage still
@@ -343,7 +344,7 @@ class Archive:
             attempts = min(2, self.attempts) if len(batch) > 1 else None
             xml = self.request(BROWSER_XML + ",".join(batch), keep=False, attempts=attempts)
         except ValueError as error:
-            unknown = "HTTP 404" in str(error)
+            unknown = "HTTP 404" in str(error) or "HTTP 400" in str(error)
             server = "after retries" in str(error) and SERVER_ERROR.search(str(error))
             if not unknown and not (server and len(batch) > 1):
                 raise

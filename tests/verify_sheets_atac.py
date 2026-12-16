@@ -154,6 +154,18 @@ def check_files() -> None:
         assert flaky.gsa_files("CRA2", "CRR2") == []
         assert "CRR2" not in json.loads((Path(tmp) / "gsa.json").read_text())  # asked again
 
+        # ENA answers 400 for a batch holding a GSA sample (SAMC...): that sample is missing,
+        # the build goes on.
+        def no_gsa(url: str, data: bytes | None) -> str:
+            if "SAMC" in url:
+                raise ValueError(f"HTTP 400 for {url}")
+            return "<SAMPLE_SET/>"
+
+        mixed = Archive(Path(tmp) / "mixed", fetcher=no_gsa, attempts=1).samples(
+            ["SAMC1", "SAMEA1"]
+        )
+        assert mixed["SAMC1"].missing and mixed["SAMEA1"].missing, mixed
+
         # GSA rows sharing a BioSample (or with empty biosample) must not overwrite each other.
         tab_path = Path(tmp) / "gsa-shared.tsv"
         tab_path.write_text(
