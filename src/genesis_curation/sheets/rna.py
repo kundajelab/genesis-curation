@@ -60,7 +60,7 @@ class Options:
     exclude_ecotypes: bool = False
     exclude_whole_plant: bool = False
     exclude_unstated_tissue: bool = False
-    exclude_unnamed_mutants: bool = True
+    exclude_unnamed_mutants: bool = False
     exclude_conflicting_biosamples: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 

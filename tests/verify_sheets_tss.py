@@ -282,7 +282,6 @@ def check_build() -> None:
             measure=False,
             measure_from=reused,
             probe_duplicates=False,
-            exclude_unnamed_mutants=False,
         )
         summary = tss.build(AT, archive, root / "out", options, log=lambda _: None)
         assert summary["runs"] == 13 and summary["reused_signals"] == 5, summary

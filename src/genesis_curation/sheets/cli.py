@@ -159,7 +159,7 @@ def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
         exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
         exclude_whole_plant=getattr(args, "exclude_whole_plant", False),
         exclude_unstated_tissue=getattr(args, "exclude_unstated_tissue", False),
-        exclude_unnamed_mutants=not getattr(args, "allow_unstated_metadata", False),
+        exclude_unnamed_mutants=getattr(args, "exclude_unnamed_mutants", False),
     )
 
 
@@ -190,7 +190,7 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
                 exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
                 exclude_whole_plant=getattr(args, "exclude_whole_plant", False),
                 exclude_unstated_tissue=getattr(args, "exclude_unstated_tissue", False),
-                exclude_unnamed_mutants=not getattr(args, "allow_unstated_metadata", False),
+                exclude_unnamed_mutants=getattr(args, "exclude_unnamed_mutants", False),
             ),
             log=log,
         )
@@ -224,7 +224,7 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
         exclude_whole_plant=getattr(args, "exclude_whole_plant", False),
         exclude_unstated_tissue=getattr(args, "exclude_unstated_tissue", False),
-        exclude_unnamed_mutants=not getattr(args, "allow_unstated_metadata", False),
+        exclude_unnamed_mutants=getattr(args, "exclude_unnamed_mutants", False),
     )
     summary = rna.build(chosen, archive, args.out, options, log=log)
     (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -269,6 +269,7 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "exclude_ecotypes": False,
         "exclude_whole_plant": False,
         "exclude_unstated_tissue": False,
+        "exclude_unnamed_mutants": False,
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
@@ -393,6 +394,7 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         exclude_unstated_tissue=not allow_unstated,
         exclude_unstated_genotype=not allow_unstated,
         exclude_unstated_treatment=not allow_unstated,
+        exclude_unnamed_mutants=getattr(args, "exclude_unnamed_mutants", True),
     )
     if conflicts:
         preview = ", ".join(list(conflicts)[:10])
@@ -573,6 +575,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
         "excluded by default in low-replicate)",
     )
     build.add_argument(
+        "--exclude-unnamed-mutants",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Exclude 'mutant / transgenic' samples with no identifiable gene, allele, or "
+        "construct name (default: keep in full sheets; excluded by default in low-replicate)",
+    )
+    build.add_argument(
         "--extra-runs",
         type=Path,
         help="atac-seq, tss-seq, scatac-seq: more candidate runs, from a metadata-sheet tab "
@@ -681,6 +690,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
         default=True,
         help="Exclude samples with 'whole plant' tissue (default: exclude; pass "
         "--no-exclude-whole-plant to keep them)",
+    )
+    low.add_argument(
+        "--exclude-unnamed-mutants",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Exclude 'mutant / transgenic' samples with no identifiable gene, allele, or "
+        "construct name (default: exclude; pass --no-exclude-unnamed-mutants to keep them)",
     )
     low.add_argument(
         "--allow-unstated-metadata",

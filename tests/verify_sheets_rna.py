@@ -337,6 +337,75 @@ def check_classes() -> None:
     assert not classify.is_unnamed_mutant(
         "mutant / transgenic", "Col-0", "metadata review: Osatg7-1 autophagy mutant."
     )
+    assert not classify.is_unnamed_mutant(
+        "mutant / transgenic",
+        "Col-0 | Col-0",
+        "genotype: mutant / transgenic (named in the sample alias)",
+    )
+    assert not classify.is_unnamed_mutant(
+        "mutant / transgenic", "", "", fallback_text="Est_P2_3 | met1 mutant | Est_P2_3"
+    )
+    assert classify.is_unnamed_mutant(
+        "mutant / transgenic", "", "", fallback_text="A. thaliana Col-0 Transgenic line"
+    )
+    # Wild-type / reference runs whose study-wide experiment_title mentions mutants (PRJEB33339
+    # WT_CON_A, PRJEB47979 Col_018D1, PRJEB53354 Est_WT) or whose Treatment mentions a pathogen
+    # mutant (PRJEB34959 wt_kv_4h_1) stay wild type / reference instead of unnamed mutant;
+    # companion mutant samples extract their mutant gene name into genotype_text.
+    exp_33339 = (
+        "Illumina HiSeq 2500 sequencing: Single-end sequencing of Arabidopsis thaliana leaf "
+        "before and during heat or cold or salt stress in four mediator mutants and WT plants"
+    )
+    wt_con = classify.classify_sample(
+        AT,
+        Sample("S", "P6960_101", "WT_CON_A"),
+        run(sample_title="P6960_101", experiment_title=exp_33339),
+    )
+    assert wt_con.genotype == "wild type, accession not stated", wt_con
+    med9 = classify.classify_sample(
+        AT,
+        Sample("S", "P6960_105", "med9_CON_A"),
+        run(sample_title="P6960_105", experiment_title=exp_33339),
+    )
+    assert med9.genotype == "mutant / transgenic" and med9.genotype_text == "med9", med9
+    assert not classify.is_unnamed_mutant(med9.genotype, med9.genotype_text)
+    est_wt = classify.classify_sample(
+        AT,
+        Sample("S", "Est_WT_3", "wildtype"),
+        run(
+            sample_title="Est_WT_3",
+            experiment_title="Illumina HiSeq 3000 sequencing: met1 mutants across accessions",
+        ),
+    )
+    assert est_wt.genotype == "wild type, accession not stated", est_wt
+    est_p2 = classify.classify_sample(
+        AT,
+        Sample("S", "Est_P2_3", "met1 mutant"),
+        run(sample_title="Est_P2_3", experiment_title="Illumina HiSeq 3000 sequencing"),
+    )
+    assert est_p2.genotype == "mutant / transgenic" and est_p2.genotype_text == "met1", est_p2
+    col0_18d = classify.classify_sample(
+        AT,
+        Sample("S", "Col_018D1", "Replicate 1 of the genotype Col_0 collected at 18D"),
+        run(
+            sample_title="Col_018D1",
+            experiment_title=(
+                "Illumina NovaSeq 6000 sequencing: trehalose 6-phosphate synthase 1 mutant"
+            ),
+        ),
+    )
+    assert col0_18d.genotype == "reference (Col-0)", col0_18d
+    atac_wt = classify.classify_sample(
+        AT,
+        Sample(
+            "S",
+            "wt_kv_4h_1",
+            "22 degree, short-day light. Genotype: wt=Col-0. Replicate: 1st biological replicate. "
+            "Treatment: Infiltration leaves with Pf0-1:AvrRps4(KRVY135-138AAAA mutant).",
+        ),
+        run(sample_title="wt_kv_4h_1"),
+    )
+    assert atac_wt.genotype == "reference (Col-0)", atac_wt
     # "control for <mutant/OE/KO>" names a wild-type control, not a mutant; "under the control of"
     # names a transgenic promoter and stays mutant / transgenic.
     for attrs, expected_geno in (

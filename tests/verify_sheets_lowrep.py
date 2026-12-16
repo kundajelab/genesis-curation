@@ -731,6 +731,7 @@ def check_canonical_treatments() -> None:
             "--exclude-ecotypes",
             "--exclude-whole-plant",
             "--exclude-unstated-tissue",
+            "--exclude-unnamed-mutants",
         ]
     )
     l_default = parser.parse_args(
@@ -759,6 +760,7 @@ def check_canonical_treatments() -> None:
             "o.tsv",
             "--no-exclude-weird-treatment",
             "--no-exclude-whole-plant",
+            "--no-exclude-unnamed-mutants",
         ]
     )
     assert b_default.exclude_unhelpful_treatment is False
@@ -766,13 +768,16 @@ def check_canonical_treatments() -> None:
     assert b_default.exclude_ecotypes is False
     assert b_default.exclude_whole_plant is False
     assert b_default.exclude_unstated_tissue is False
+    assert b_default.exclude_unnamed_mutants is False
     assert b_excl.exclude_unhelpful_treatment is True
     assert b_excl.exclude_weird_treatment is True
     assert b_excl.exclude_ecotypes is True
     assert b_excl.exclude_whole_plant is True
     assert b_excl.exclude_unstated_tissue is True
+    assert b_excl.exclude_unnamed_mutants is True
     assert l_default.exclude_weird_treatment is True and l_no.exclude_weird_treatment is False
     assert l_default.exclude_whole_plant is True and l_no.exclude_whole_plant is False
+    assert l_default.exclude_unnamed_mutants is True and l_no.exclude_unnamed_mutants is False
 
     # Paper-reported peak_effect="yes" on a good-quality multi-run BioSample beats a non-peak
     # single-run BioSample when collapsing treatments.

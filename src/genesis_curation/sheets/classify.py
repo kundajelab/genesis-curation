@@ -123,8 +123,108 @@ SPECIES_ONLY_GENOTYPE = re.compile(
     r"zea\s+mays|z\.\s*mays|maize|corn)$",
     re.I,
 )
-WILD_TYPE = re.compile(r"wild[- ]?type|\bwt\b|wildtype", re.I)
+WILD_TYPE = re.compile(r"(?<![a-z])(?:wild[- ]?type|wildtype|wt)(?![a-z])", re.I)
 ONLY_WILD_TYPE = re.compile(r"(\s*\|?\s*(wild[- ]?type( genotype)?|wt|wildtype)\s*)+", re.I)
+# Explicit "Genotype: ..." clause inside a sample description (e.g. "Genotype: wt=Col-0.
+# Replicate: 1. Treatment: ... AvrRps4(... mutant)"), stopping before the next labelled sentence.
+_DESC_GENOTYPE_CLAUSE = re.compile(
+    r"\bgenotype\s*[:=]\s*(.+?)(?=\.\s+[A-Z][a-z]+\s*:|[|\n]|$)", re.I
+)
+_DESC_SEQ_TAIL = re.compile(r"\b(?:illumina|hiseq|novaseq|nextseq|miseq|bgiseq|dnbseq)\b.*$", re.I)
+_GENERIC_BEFORE_MUTANT: frozenset[str] = frozenset(
+    {
+        "a",
+        "an",
+        "the",
+        "of",
+        "in",
+        "for",
+        "to",
+        "and",
+        "or",
+        "with",
+        "from",
+        "by",
+        "is",
+        "are",
+        "col",
+        "col-0",
+        "col0",
+        "columbia",
+        "arabidopsis",
+        "thaliana",
+        "oryza",
+        "sativa",
+        "rice",
+        "sorghum",
+        "bicolor",
+        "zea",
+        "mays",
+        "maize",
+        "plant",
+        "plants",
+        "seedling",
+        "seedlings",
+        "leaf",
+        "leaves",
+        "root",
+        "roots",
+        "shoot",
+        "shoots",
+        "flower",
+        "flowers",
+        "seed",
+        "seeds",
+        "wild",
+        "wildtype",
+        "type",
+        "wt",
+        "single",
+        "double",
+        "triple",
+        "quadruple",
+        "null",
+        "loss",
+        "homozygous",
+        "heterozygous",
+        "knockout",
+        "knockdown",
+        "crispr",
+        "cas9",
+        "t-dna",
+        "tdna",
+        "ems",
+        "insertion",
+        "transgenic",
+        "overexpression",
+        "overexpressing",
+        "mutant",
+        "mutants",
+        "line",
+        "lines",
+        "four",
+        "two",
+        "three",
+        "mediator",
+        "inducible",
+        "control",
+        "mock",
+        "treated",
+    }
+)
+_FREE_TEXT_MUTANT_TOKEN = re.compile(
+    rf"\b(?-i:{ALLELE})\b|\b(?-i:{OS_ALLELE})\b|"
+    rf"(?-i:{LOWER_ALLELE.pattern})|(?-i:{SHORT_MUTANT_PAIR.pattern})|"
+    rf"(?-i:{LOWER_GENE_ALLELE.pattern})|"
+    r"\b35[sS]:[A-Za-z0-9_-]+|\bp[A-Za-z0-9]{2,8}:[A-Za-z0-9_-]+|"
+    r"[A-Za-z0-9_-]{2,18}::[A-Za-z0-9_-]+|[A-Za-z0-9_-]{2,18}>>[A-Za-z0-9_-]+|"
+    r"[a-z]{2,8}\d{0,3}-/-"
+)
+_WORD_BEFORE_MUTANT = re.compile(
+    r"\b([a-z][a-z0-9_-]{2,20})\s+(?:(?:single|double|triple|null|crispr|t-?dna)\s+)?"
+    r"(?:mutants?|knock[- ]?(?:out|down)s?|ko|overexpress\w*)\b",
+    re.I,
+)
 # "control for KO", "Wild type (control for lsm4 mutant)": wild-type control of a mutant
 # experiment (never "under the control of <promoter>").
 GENOTYPE_CONTROL_FOR = re.compile(r"\(?\bcontrols?\s+for\b[^|)]*\)?", re.I)
@@ -424,15 +524,16 @@ def classify_sample(
             if not SPECIES_ONLY_GENOTYPE.fullmatch(part)
         )
     )
-    descriptive = joined(
+    sample_own_desc = joined(
         sample.title,
         sample.description,
         a.get("sample comment"),
         a.get("source_name"),
         run.get("sample_title"),
-        run.get("experiment_title"),
         *(run.get(name) for name in more_descriptive),
     )
+    experiment_desc = run.get("experiment_title") or ""
+    descriptive = joined(sample_own_desc, experiment_desc)
     treatment_fallback = joined(
         sample.title,
         _short_sample_label(sample.description),
@@ -477,18 +578,35 @@ def classify_sample(
     )
     # a bare "MT" or "mut" in the genotype field, beside "WT" samples of the same study
     bare_mutant = re.fullmatch(r"\s*(mt|mut)\s*", a.get("genotype") or "", re.I)
+    # When BioSample genotype fields are empty, check the sample's own title/description before
+    # experiment_title: an explicit "Genotype: ..." clause or sample-level WT/reference marker
+    # (e.g. WT_CON_A in PRJEB33339, Col_0 in PRJEB47979, wt=Col-0 in PRJEB34959, Est_WT in
+    # PRJEB53354) must not be overridden by a study-wide experiment title mentioning mutants.
+    desc_clause = _DESC_GENOTYPE_CLAUSE.search(sample_own_desc)
+    desc_geno_scope = desc_clause.group(1).strip() if desc_clause else sample_own_desc
+    own_wt_or_ref = bool(
+        desc_geno_scope
+        and (WILD_TYPE.search(desc_geno_scope) or species.reference.search(desc_geno_scope))
+    )
+    desc_mutant = not genotype_text and (
+        bool(MUTANT.search(desc_geno_scope))
+        or (not own_wt_or_ref and bool(MUTANT.search(experiment_desc)))
+    )
     full_gt_with_isolate = joined(genotype_text, isolate and f"isolate: {isolate}")
     reporter = neutral_reporter_label(full_gt_with_isolate)
     if reporter and (not accession_source or bool(species.reference.search(accession_source))):
         genotype = f"reference ({species.reference_genotype})"
-    elif mutant or gene_allele or bare_mutant or (not genotype_text and MUTANT.search(descriptive)):
+    elif mutant or gene_allele or bare_mutant or desc_mutant:
         genotype = "mutant / transgenic"
     elif CROSS.search(clean_genotype_text):
         genotype = "other accession / cultivar"
-    elif species.reference.search(clean_genotype_text or descriptive):
+    elif species.reference.search(
+        clean_genotype_text or (desc_geno_scope if desc_clause else descriptive)
+    ):
         genotype = f"reference ({species.reference_genotype})"
     elif ONLY_WILD_TYPE.fullmatch(clean_genotype_text) or (
-        not clean_genotype_text and WILD_TYPE.search(descriptive)
+        not clean_genotype_text
+        and WILD_TYPE.search(desc_geno_scope if desc_clause else descriptive)
     ):
         genotype = "wild type, accession not stated"
     elif (
@@ -500,6 +618,11 @@ def classify_sample(
         genotype = "other accession / cultivar"
     else:
         genotype = "not stated"
+
+    if genotype == "mutant / transgenic" and not genotype_text:
+        inferred_mut = extract_named_mutant_from_text(desc_geno_scope)
+        if inferred_mut:
+            genotype_text = inferred_mut
 
     treatment_text = joined(
         a.get("treatment"),
@@ -1099,14 +1222,67 @@ def clean_mutant_note(note: str) -> str:
     return _MUTANT_NOTE_BOILERPLATE.sub(" ", note or "").strip(" ()")
 
 
-def is_unnamed_mutant(genotype_class: str, genotype_text: str, genotype_note: str = "") -> bool:
+def extract_named_mutant_from_text(text: str) -> str:
+    """Extract identifiable mutant gene/allele/construct token(s) from free-text sample titles
+    or descriptions (ignoring sequencing-platform tails and generic words), or '' if none."""
+    if not text:
+        return ""
+    cleaned = _DESC_SEQ_TAIL.sub("", text)
+    found: list[str] = []
+    for match in _FREE_TEXT_MUTANT_TOKEN.finditer(cleaned):
+        token = match.group(0).strip(" -_.:()[]{}").lower()
+        if token and token not in _GENERIC_BEFORE_MUTANT and token not in found:
+            found.append(token)
+    for match in _WORD_BEFORE_MUTANT.finditer(cleaned):
+        token = match.group(1).strip(" -_.:()[]{}").lower()
+        if (
+            token
+            and len(token) > 1
+            and token not in _GENERIC_BEFORE_MUTANT
+            and not any(token == existing or existing.startswith(token) for existing in found)
+        ):
+            found.append(token)
+    return " ".join(found)
+
+
+def is_unnamed_mutant(
+    genotype_class: str,
+    genotype_text: str,
+    genotype_note: str = "",
+    *,
+    fallback_text: str = "",
+) -> bool:
     """True when a run is classified `mutant / transgenic` without any identifiable gene,
-    allele, or construct name in either `genotype_text` or `genotype_note`."""
+    allele, or construct name in `genotype_text`, `genotype_note`, or `fallback_text`."""
     if (genotype_class or "").strip() != "mutant / transgenic":
         return False
     if normalize_mutant_key(genotype_text):
         return False
-    return not normalize_mutant_key(clean_mutant_note(genotype_note))
+    if "named in the sample alias" in (genotype_note or "").lower():
+        return False
+    if normalize_mutant_key(clean_mutant_note(genotype_note)):
+        return False
+    return not extract_named_mutant_from_text(fallback_text)
+
+
+def _candidate_mutant_fallback(item: object) -> str:
+    """Sample-level title/alias/description text on a build candidate for mutant-name lookup."""
+    parts: list[str] = []
+    run = getattr(item, "run", None)
+    if isinstance(run, Mapping):
+        alias = (run.get("sample_alias") or "").strip()
+        if alias and not ACCESSION_ALIAS.match(alias):
+            parts.append(alias)
+        for key in ("sample_title", "sample_description"):
+            val = (run.get(key) or "").strip()
+            if val:
+                parts.append(val)
+    sample = getattr(item, "sample", None)
+    if sample is not None and not getattr(sample, "genotype_text", ""):
+        tissue_text = (getattr(sample, "tissue_text", "") or "").strip()
+        if tissue_text:
+            parts.append(tissue_text)
+    return " | ".join(parts)
 
 
 def filter_unnamed_mutants(candidates: Iterable[Any], *, exclude: bool = True) -> int:
@@ -1122,7 +1298,12 @@ def filter_unnamed_mutants(candidates: Iterable[Any], *, exclude: bool = True) -
         genotype_class = getattr(item, "genotype_class", "")
         genotype_text = getattr(sample, "genotype_text", "") if sample is not None else ""
         genotype_note = getattr(item, "genotype_note", "")
-        if is_unnamed_mutant(genotype_class, genotype_text, genotype_note):
+        if is_unnamed_mutant(
+            genotype_class,
+            genotype_text,
+            genotype_note,
+            fallback_text=_candidate_mutant_fallback(item),
+        ):
             item.reason = UNNAMED_MUTANT_LEFT_OUT
             dropped += 1
     return dropped

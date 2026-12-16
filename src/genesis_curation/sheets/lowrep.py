@@ -127,6 +127,10 @@ def genotype_key(row: dict[str, str]) -> tuple[str, ...]:
         canon_mut = "" if overridden else classify.normalize_mutant_key(raw_text)
         if not canon_mut and note:
             canon_mut = classify.normalize_mutant_key(classify.clean_mutant_note(note))
+        if not canon_mut and not raw_text and not note:
+            inferred = classify.extract_named_mutant_from_text(row.get("tissue_text", ""))
+            if inferred:
+                canon_mut = classify.normalize_mutant_key(inferred)
         if canon_mut:
             return (label, canon_mut)
         return (label, row.get("study", ""), note)
@@ -519,7 +523,12 @@ def subset(
             if (
                 exclude_unnamed_mutants
                 and not is_reporter
-                and classify.is_unnamed_mutant(geno_class, geno_text, geno_note)
+                and classify.is_unnamed_mutant(
+                    geno_class,
+                    geno_text,
+                    geno_note,
+                    fallback_text=qc[0].get("tissue_text", ""),
+                )
             ):
                 excluded_unnamed_mutants += 1
                 continue
