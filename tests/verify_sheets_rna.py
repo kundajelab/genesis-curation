@@ -231,6 +231,24 @@ def check_assays() -> None:
         assert flag == f"not standard RNA-seq ({label})", (title, flag)
     for title in ("leaf shape mutants are not here", "Col-0 rosette, ripening", "trapped"):
         assert classify.assay_flag(run(experiment_title=title)) == "", title
+    for title in (
+        "Arabidopsis leaf spatial transcriptomics",
+        "GaST-seq wounding rep1",
+        "10x Visium inflorescence",
+        "Stereo-seq leaf section",
+    ):
+        assert classify.assay_flag(run(sample_title=title)) == (
+            "not standard RNA-seq (spatial transcriptomics)"
+        ), title
+    assert (
+        classify.assay_flag(
+            run(
+                experiment_title="NextSeq 500 sequencing",
+                study_title="Arabidopsis thaliana spatial transcriptomics of aphid probing",
+            )
+        )
+        == "not standard RNA-seq (spatial transcriptomics)"
+    )
     assert classify.assay_flag(run(library_selection="CAGE")).endswith("(selection CAGE)")
     reference = classify.StudyTitles(AT, []).wild_type
     assert classify.transgene_flag(run(sample_title="35S:SUC2_OE line"), reference)

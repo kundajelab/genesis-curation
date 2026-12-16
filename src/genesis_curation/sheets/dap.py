@@ -541,6 +541,7 @@ def runs_qc(candidates: Iterable[Candidate], reference: str) -> list[dict[str, s
                 "genotype_class": label,
                 "genotype": item.genotype,
                 "read_count": run.get("read_count", ""),
+                "base_count": run.get("base_count", ""),
                 "ena_layout": run.get("library_layout", ""),
                 "layout": item.reads.layout if unit and not item.reason else "",
                 "read_lengths": item.lengths,

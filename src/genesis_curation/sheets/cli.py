@@ -339,7 +339,11 @@ def tsv_header(path: Path) -> list[str]:
 def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     columns = tsv_header(args.sheet)
     kept, counts = lowrep.subset(
-        args.workflow, read_tsv(args.sheet), read_tsv(args.runs_qc), args.limit
+        args.workflow,
+        read_tsv(args.sheet),
+        read_tsv(args.runs_qc),
+        args.limit,
+        min_depth=getattr(args, "min_depth", None),
     )
     lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -542,7 +546,18 @@ def configure(parser: argparse.ArgumentParser) -> None:
     low.add_argument("--sheet", type=Path, required=True, help="The curated sheet (TSV)")
     low.add_argument("--runs-qc", type=Path, required=True, help="Its runs-qc table (TSV)")
     low.add_argument("--out", type=Path, required=True, help="The subset sheet to write")
-    low.add_argument("--limit", type=int, default=lowrep.LIMIT, help="Samples per group (3)")
+    low.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Samples per group (default: 1 for rna-seq, 3 for other workflows)",
+    )
+    low.add_argument(
+        "--min-depth",
+        type=float,
+        help="Minimum naive genome depth (bases / genome_size) for preferred single-run samples "
+        "(defaults to per-modality floor in lowrep.MIN_GENOME_DEPTH)",
+    )
     low.set_defaults(curation_handler=run_low_replicate)
 
     merge = commands.add_parser(
