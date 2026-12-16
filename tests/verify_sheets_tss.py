@@ -276,12 +276,12 @@ def check_build() -> None:
         reused = root / "signals.tsv"
         reused.write_text(REUSED)
         archive = Archive(root / "cache", fetcher=fixture_fetch)
+        # Default build keeps unstated tissues (DRR098884); opt-in exclude_unstated_tissue drops it.
         options = tss.Options(
             cache=root / "cache",
             measure=False,
             measure_from=reused,
             probe_duplicates=False,
-            exclude_unstated_tissue=False,
             exclude_unnamed_mutants=False,
         )
         summary = tss.build(AT, archive, root / "out", options, log=lambda _: None)
@@ -320,9 +320,13 @@ def check_build() -> None:
         assert (root / "again" / "tss-seq.tsv").read_text() == (
             root / "out" / "tss-seq.tsv"
         ).read_text()
-        # Default exclude_unstated_tissue=True leaves out runs with tissue == 'not stated'.
+        # Opt-in exclude_unstated_tissue=True leaves out runs with tissue == 'not stated'.
         strict = tss.Options(
-            cache=root / "cache", measure=False, measure_from=reused, probe_duplicates=False
+            cache=root / "cache",
+            measure=False,
+            measure_from=reused,
+            probe_duplicates=False,
+            exclude_unstated_tissue=True,
         )
         tss.build(AT, offline, root / "strict", strict, log=lambda _: None)
         strict_qc = load_runs_qc(root / "strict" / "tss-seq.runs-qc.tsv")

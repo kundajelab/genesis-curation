@@ -147,8 +147,8 @@ class Options:
     exclude_unhelpful_treatment: bool = False
     exclude_weird_treatment: bool = False
     exclude_ecotypes: bool = False
-    exclude_whole_plant: bool = True
-    exclude_unstated_tissue: bool = True
+    exclude_whole_plant: bool = False
+    exclude_unstated_tissue: bool = False
     exclude_unnamed_mutants: bool = True
     exclude_conflicting_biosamples: bool = True
     timings: dict[str, float] = field(default_factory=dict)
@@ -736,6 +736,7 @@ def options(
         exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
         exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
         exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
-        exclude_unstated_tissue=not getattr(args, "allow_unstated_metadata", False),
+        exclude_whole_plant=getattr(args, "exclude_whole_plant", False),
+        exclude_unstated_tissue=getattr(args, "exclude_unstated_tissue", False),
         exclude_unnamed_mutants=not getattr(args, "allow_unstated_metadata", False),
     )

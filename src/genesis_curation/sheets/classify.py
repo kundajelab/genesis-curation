@@ -40,21 +40,27 @@ ALLELE_CROSS = rf"(?!(?:{ALLELE_EXCLUSIONS})\d)[a-z]{{2,6}}\d{{1,3}}\s*[xX]\s*[a
 # OsRPL18-2, Osslr1-1, Oself3-1).
 OS_ALLELE = r"Os[A-Za-z]{2,6}\d{1,3}-\d{1,3}"
 MUTANT = re.compile(
-    r"mutant|knock[- ]?(out|down)|\bko\b|overexpress|\boe\b|\b\w+[- ]ox\b|crispr|cas9|\brnai\b|"
-    r"amirna|t-dna|transgen|\bsalk[_ ]|\bsail[_ ]|\bgk[-_]\d|\bwisc|\bflag[_ ]\d|"
+    r"mutant|mutagenesis|knock[- ]?(out|down)|\bko\b(?!-\d)|overexpress|"
+    r"(?<![a-z0-9])oe(?![a-z0-9])|\b\w+[- ]ox\b|crispr|cas9|"
+    r"\brnai\b|amirna|t-dna|transgen|\bsalk[_ ]|\bsail[_ ]|\bgk[-_]\d|\bwisc|\bflag[_ ]\d|"
     rf"\b(?-i:{ALLELE})\b|\b(?-i:{ALLELE_CROSS})|"  # alleles: abi3-1, pif4-101, abi3 x abi5
     rf"\b(?-i:{OS_ALLELE})\b|\b35s:|"  # rice OsNTF2-7; 35S promoter constructs
-    r"complement|reporter|gfp|gus\b|::|\bline\s*\d|\w-/-|"  # wrky22-/-: homozygous mutant
-    r"\bp[a-z0-9]{2,8}:[a-z]|\bntf\d?\b|\bintact\b",  # promoter fusions: p35S:NTF2, pCMZ:NTF
+    r"complement|reporter|gfp|(?<![a-z0-9])(?:e|m|s|sf|er|nls)?(?:yfp|cfp|rfp|mcherry|tdtomato)"
+    r"(?![a-z0-9])|gus\b|::|>>|\bline\s*\d|(?:^|[\w\s(])-/-|"  # wrky22-/-, syd-/-, RPS5A>>ATML1
+    r"\bp[a-z0-9]{2,8}:[a-z0-9]|\bntf\d?\b|\bintact\b",  # promoter fusions: p35S:NTF2, pER8:3xFlag
     re.I,
 )
-# Explicit mutant/transgenic keywords safe to check even inside `ecotype`/`cultivar` fields
-# (never matches natural accession names like Borky1, Zdarec3, Ko-2, Lag1-4, UKNW06-481).
+# Explicit mutant/transgenic keywords and strictly lowercase alleles safe to check even inside
+# `ecotype`/`cultivar` fields (never matches TitleCase natural accessions like Borky1, Zdarec3,
+# Ko-2, Lag1-4, UKNW06-481, while still catching submitter-misplaced alleles like tcp14-1).
 EXPLICIT_MUTANT = re.compile(
-    r"mutant|knock[- ]?(out|down)|\bko\b(?!-\d)|overexpress|\boe\b|\b\w+[- ]ox\b|crispr|cas9|"
+    r"mutant|mutagenesis|knock[- ]?(out|down)|\bko\b(?!-\d)|overexpress|"
+    r"(?<![a-z0-9])oe(?![a-z0-9])|\b\w+[- ]ox\b|crispr|cas9|"
     r"\brnai\b|amirna|t-dna|transgen|\bsalk[_ ]|\bsail[_ ]|\bgk[-_]\d|\bwisc|\bflag[_ ]\d|"
-    r"\b35s:|complement|reporter|gfp|gus\b|::|\w-/-|"
-    r"\bp[a-z0-9]{2,8}:[a-z]|\bntf\d?\b|\bintact\b",
+    rf"\b(?-i:{ALLELE})\b|\b(?-i:{ALLELE_CROSS})|\b(?-i:{OS_ALLELE})\b|"
+    r"\b35s:|complement|reporter|gfp|(?<![a-z0-9])(?:e|m|s|sf|er|nls)?"
+    r"(?:yfp|cfp|rfp|mcherry|tdtomato)(?![a-z0-9])|gus\b|::|>>|(?:^|[\w\s(])-/-|"
+    r"\bp[a-z0-9]{2,8}:[a-z0-9]|\bntf\d?\b|\bintact\b",
     re.I,
 )
 # Neutral transcriptional/fluorophore/histone reporter-only transgenes (no endogenous gene KO/OE)
@@ -64,9 +70,9 @@ _REPORTER_TAG = (
     r"(?:gfp|yfp|cfp|rfp|mcherry|cherry|venus|tdtomato|tomato|gus|luc|luciferase))"
 )
 NEUTRAL_REPORTER_CONSTRUCT = re.compile(
-    rf"(?<![:\w])(?:[a-z0-9][a-z0-9_-]{{1,18}}(?:pro)?\s*::?\s*{_REPORTER_TAG}"
+    rf"(?<![:\w-])(?:[a-z0-9][a-z0-9_-]{{1,18}}(?:pro)?\s*::?\s*{_REPORTER_TAG}"
     rf"(?:-{_REPORTER_TAG})?(?![-_:\s]*:[a-z0-9])(?![-_][a-z0-9])"
-    r"|(?-i:p(?:ER|[A-Za-z][A-Za-z0-9]{1,11}))-(?:luc|luciferase|gus|gfp|yfp)"
+    r"|(?-i:p(?:ER|[A-Z][A-Z0-9]{1,9}))-(?:luc|luciferase|gus)"
     r"(?![-_:\s]*:[a-z0-9])(?![-_][a-z0-9])"
     r"|empty\s+vector|vector\s+control)\b",
     re.I,
@@ -77,7 +83,16 @@ REPORTER_DISQUALIFIER = re.compile(
     r"srdx|vp16|x|ler|landsberg|ws[-_ ]?\d?|wassilewskija|c24|cvi|bay|sha|shahdara)\b|×"
     r"|(?<![a-z0-9])(?:gfp|yfp|cfp|rfp|mcherry|venus)[-_:]"
     r"(?!(?:gfp|yfp|cfp|rfp|mcherry|venus|gus|luc)\b)[a-z][a-z0-9]{2,}"
-    rf"|\b(?-i:{ALLELE})\b|\b(?-i:{OS_ALLELE})\b|\w-/-",
+    rf"|\b(?-i:{ALLELE})\b|\b(?-i:{OS_ALLELE})\b|(?:^|[\w\s(])-/-",
+    re.I,
+)
+# Allowed residual words around a neutral reporter construct in a reference/WT background.
+_REPORTER_ALLOWED_RESIDUAL = re.compile(
+    r"\b(?:col(?:umbia)?(?:[-_ ]?0)?|nipponbare|btx[-_ ]?623|b73|wild[- ]?type|wildtype|wt|"
+    r"eco(?:type)?|background|transgenic|control|reporter|marker|lines?|expressing|promoter|"
+    r"construct|vector|in|and|with|of|the|a|an|"
+    r"arabidopsis|thaliana|oryza|sativa|sorghum|bicolor|zea|mays|"
+    r"not\s+applicable|not\s+collected|not\s+provided|missing|none|n/?a|t[1-5])\b",
     re.I,
 )
 # BioSample `isolate` is free text ("WT biorep 3", "iso1", "Col-rep2"), so it counts only when
@@ -89,6 +104,25 @@ ISOLATE_MUTANT = re.compile(
 )
 ISOLATE_WILD_TYPE = re.compile(r"wil?de?[- ]?type|\bwt\b", re.I)
 GENE_ALLELE = re.compile(r"\b(at)?[a-z]{3,6}\d{1,3}[a-z]?\b", re.I)
+# Strictly lowercase gene/allele patterns safe to check even inside `ecotype`/`cultivar` when
+# `species.gene_names_mean_mutant` is True (e.g. pif3, npr1, tpst-1, hy5/hyh) without matching
+# capitalized natural accessions (Borky1, Zdarec3, Est1, Lag1-4, Ko-2, K-oze-1).
+LOWER_GENE_ALLELE = re.compile(
+    rf"(?<![A-Za-z0-9])(?!(?:{ALLELE_EXCLUSIONS})\d)(?:at)?[a-z]{{3,6}}\d{{1,3}}[a-z]?(?![A-Za-z0-9])"
+)
+LOWER_ALLELE = re.compile(
+    r"(?<![A-Za-z0-9-])(?!(?:col|ler|erecta|rep|days?|weeks?|hours?|run|set|exp|bio|tech|"
+    r"line|lane|plate|batch|block|time|ctrl|mock|pool|wt|ck|sub|var|pop|acc|eco|iso)\b)"
+    r"[a-z]{3,6}-[1-9]\d{0,2}(?![A-Za-z0-9])"
+)
+SHORT_MUTANT_PAIR = re.compile(r"(?<![A-Za-z0-9])[a-z]{2}\d{1,2}/[a-z]{2,6}\d{0,2}(?![A-Za-z0-9])")
+SPECIES_ONLY_GENOTYPE = re.compile(
+    r"^(?:arabidopsis(?:\s+thaliana)?|a\.\s*thaliana|"
+    r"oryza\s+sativa|o\.\s*sativa|rice|"
+    r"sorghum\s+bicolor|s\.\s*bicolor|sorghum|"
+    r"zea\s+mays|z\.\s*mays|maize|corn)$",
+    re.I,
+)
 WILD_TYPE = re.compile(r"wild[- ]?type|\bwt\b|wildtype", re.I)
 ONLY_WILD_TYPE = re.compile(r"(\s*\|?\s*(wild[- ]?type( genotype)?|wt|wildtype)\s*)+", re.I)
 # "control for KO", "Wild type (control for lsm4 mutant)": wild-type control of a mutant
@@ -147,11 +181,18 @@ ORGAN_POOL = re.compile(
     re.I,
 )
 # Explicit multi-organ pools combining roots with above-ground organs (or N-organ mixtures)
-# are whole-plant pools, not single-organ samples.
-_ABOVE_GROUND = r"(?:leaf|leaves|rosettes?|shoots?|stems?|flowers?|inflorescences?|panicles?)"
+# are whole-plant pools, not single-organ samples. Exclude modifiers like "shoot-borne roots",
+# "root-derived shoot", "stem cell niche", and negations/removals ("no root", "roots removed").
+_ABOVE_GROUND = (
+    r"(?:leaf|leaves|rosettes?|shoots?(?![- ]?borne)|stems?(?!\s+cells?)|"
+    r"flowers?|inflorescences?|panicles?)"
+)
+_POOL_SEP = r"(?:\s*(?:,|、|/|&|\+|\band\b|\bor\b)\s*(?:[a-z]+\s+){0,3})"
 MULTI_ORGAN_POOL = re.compile(
-    rf"\broots?\b[^|;\n]{{0,30}}\b{_ABOVE_GROUND}\b"
-    rf"|\b{_ABOVE_GROUND}\b[^|;\n]{{0,30}}\broots?\b"
+    r"(?<!\bno\s)(?<!without\s)"
+    rf"(?:\broots?(?![- ]?derived)\b(?:\s+tips?)?{_POOL_SEP}\b{_ABOVE_GROUND}\b"
+    rf"|\b{_ABOVE_GROUND}\b(?:\s+(?:tips?|blades?|bases?))?{_POOL_SEP}\broots?\b)"
+    r"(?![^|;\n]{0,25}\b(?:removed|excised|excluded)\b)"
     r"|\bmixture\s+of\b|\b\d+\s+organs\b",
     re.I,
 )
@@ -175,23 +216,33 @@ TISSUES: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
         ),
         ("pollen", r"pollen"),
         ("seedling", r"seedling|seeding\b"),
-        ("seed", r"\bseeds?\b|seed[ _-]|embryo|endosperm|silique|grain|kernel|caryopsis"),
+        (
+            "seed",
+            r"(?<![a-z0-9])seeds?(?![a-z0-9])|seed[ _-]|embryo|endosperm|"
+            r"silique|grain|kernel|caryopsis",
+        ),
         # Vegetative axillary/tiller/lateral buds are shoot, not flower.
         ("shoot", r"(?:axillary|tiller(?:ing)?|lateral|shoot|vegetative)[- ]+buds?"),
         (
             "flower",
             r"flower(?!ing\s+(?:stage|time|phase|period))|inflorescence|floral|bud|panicle|"
-            r"spikelet|floret|lemma|palea|glume|rachis|tassel|\bear\b|anther|pistil|stamen|"
-            r"petal|sepal|carpel|\bovules?\b|meristem.*infl",
+            r"spikelet|floret|lemma|palea|glume|rachis|tassel|"
+            r"(?<![a-z0-9])ear(?![ -]?(?:leaf|leaves|blade|sheath|node|internode|stalk))"
+            r"(?![a-z0-9])|anther|pistil|stamen|petal|sepal|carpel|"
+            r"(?<![a-z0-9])ovules?(?![a-z0-9])|meristem.*infl",
         ),
         ("root", r"root"),
         (
             "shoot",
-            r"shoot\s+apic(?:es|al)|shoot\s+apex|\bapex\b|"
+            r"shoot\s+apic(?:es|al)|shoot\s+apex|(?<![a-z0-9])apex(?![a-z0-9])|"
             r"apical\s+(?:meristem|shoot|bud|part|tip|region)|meristem|tiller|growing ?point",
         ),
         ("leaf", r"leaf|leaves|rosette|cotyledon|mesophyll|guard cell|blade|sheath"),
-        ("stem", r"\bstems?(?!\s+cells?)\b|internode|peduncle|hypocotyl|culm|stalk|rind|pith"),
+        (
+            "stem",
+            r"(?<![a-z0-9])stems?(?!\s+cells?)(?![a-z0-9])|"
+            r"internode|peduncle|hypocotyl|culm|stalk|rind|pith",
+        ),
         ("shoot", r"shoot"),
         (
             "whole plant",
@@ -363,8 +414,16 @@ def classify_sample(
         run.get("cultivar"),
     )
     genotype_text = joined(mutant_source, accession_source)
-    mutant_check = GENOTYPE_CONTROL_FOR.sub("", mutant_source).strip(" ()|-")
-    clean_genotype_text = joined(mutant_check, accession_source)
+    mutant_check = GENOTYPE_CONTROL_FOR.sub("", mutant_source).strip(" ()|")
+    clean_genotype_text = joined(
+        *(
+            part
+            for part in (
+                p.strip() for p in joined(mutant_check, accession_source).split("|") if p.strip()
+            )
+            if not SPECIES_ONLY_GENOTYPE.fullmatch(part)
+        )
+    )
     descriptive = joined(
         sample.title,
         sample.description,
@@ -382,19 +441,38 @@ def classify_sample(
         run.get("experiment_title"),
         *(run.get(name) for name in more_descriptive),
     )
-    # Run bare gene-name / short-allele heuristics only on true genotype/line fields so natural
-    # ecotypes in `ecotype`/`cultivar` (Borky1, Ko-2, Lag1-4) stay `other accession / cultivar`.
-    gene_allele = (
-        species.gene_names_mean_mutant
-        and bool(mutant_check)
-        and bool(GENE_ALLELE.search(mutant_check))
-        and not re.search(r"\bcol\d|wild[- ]?type|\bwt\b", mutant_check, re.I)
+    # Run case-insensitive bare gene-name heuristics only on genotype/line fields; on
+    # `ecotype`/`cultivar`, require strictly lowercase mutant alleles (pif3, npr1, tpst-1,
+    # hy5/hyh) so TitleCase natural ecotypes (Borky1, Zdarec3, Est1, Lag1-4) stay ecotypes.
+    gene_allele = species.gene_names_mean_mutant and (
+        (
+            bool(mutant_check)
+            and (
+                (
+                    bool(GENE_ALLELE.search(mutant_check))
+                    and not re.search(r"\bcol\d|wild[- ]?type|\bwt\b", mutant_check, re.I)
+                )
+                or bool(LOWER_ALLELE.search(mutant_check))
+                or bool(SHORT_MUTANT_PAIR.search(mutant_check))
+            )
+        )
+        or (
+            bool(accession_source)
+            and (
+                (
+                    bool(LOWER_GENE_ALLELE.search(accession_source))
+                    and not re.search(r"\bcol\d|wild[- ]?type|\bwt\b", accession_source, re.I)
+                )
+                or bool(LOWER_ALLELE.search(accession_source))
+                or bool(SHORT_MUTANT_PAIR.search(accession_source))
+            )
+        )
     )
     isolate = a.get("isolate") or ""
     mutant = (
         bool(MUTANT.search(mutant_check))
         or bool(EXPLICIT_MUTANT.search(accession_source))
-        or any(term.search(mutant_check) for term in species.mutant_terms)
+        or any(term.search(clean_genotype_text) for term in species.mutant_terms)
         or (bool(ISOLATE_MUTANT.search(isolate)) and not ISOLATE_WILD_TYPE.search(isolate))
     )
     # a bare "MT" or "mut" in the genotype field, beside "WT" samples of the same study
@@ -966,12 +1044,25 @@ _MUTANT_NOTE_BOILERPLATE = re.compile(
 
 def neutral_reporter_label(text: str) -> str:
     """Return the neutral reporter construct name if `text` describes a reporter-only line in
-    a reference/WT background (no mutant allele, functional gene OE, inducible TF, or INTACT
-    tag), else ''."""
-    if not text or REPORTER_DISQUALIFIER.search(text):
+    a reference/WT background (no mutant allele, functional gene OE, inducible TF, non-reference
+    background, or unexplained residual gene/mutant tokens), else ''."""
+    if not text:
         return ""
-    match = NEUTRAL_REPORTER_CONSTRUCT.search(text)
-    return match.group(0).strip() if match else ""
+    cleaned = " | ".join(
+        _MUTANT_FIELD_PREFIX.sub("", part.strip()) for part in text.split("|") if part.strip()
+    )
+    if not cleaned or REPORTER_DISQUALIFIER.search(cleaned):
+        return ""
+    matches = list(NEUTRAL_REPORTER_CONSTRUCT.finditer(cleaned))
+    if not matches:
+        return ""
+    residual = NEUTRAL_REPORTER_CONSTRUCT.sub(" ", cleaned)
+    residual = _REPORTER_ALLOWED_RESIDUAL.sub(" ", residual)
+    # Reject if any extra gene, mutant, accession, or construct token remains (e.g. "hy5 35S:GFP",
+    # "rhd6 WER::GFP", "PDLP1:YFP | Kitaake", "pATML1::GFP+CSLD5-csld5").
+    if re.search(r"[a-zA-Z0-9]", residual):
+        return ""
+    return matches[0].group(0).strip()
 
 
 def normalize_mutant_key(text: str) -> str:
@@ -1062,7 +1153,6 @@ def filter_ecotypes(candidates: Iterable[Any], *, exclude: bool = True) -> int:
 
 def _biosample_signature(
     *,
-    study: str,
     genotype_class: str,
     genotype: str,
     genotype_text: str,
@@ -1070,8 +1160,8 @@ def _biosample_signature(
     tissue: str,
     treatment: str,
     treatment_canonical: str,
-) -> tuple[str, tuple[str, ...], str, tuple[str, str]]:
-    """Comparable `(study, genotype, tissue, treatment)` signature for BioSample consistency."""
+) -> tuple[tuple[str, ...], str, tuple[str, str]]:
+    """Comparable `(genotype, tissue, treatment)` signature for BioSample consistency."""
     gcls = (genotype_class or genotype or "").strip()
     if gcls.startswith("reference"):
         geno_sig: tuple[str, ...] = ("reference",)
@@ -1095,11 +1185,11 @@ def _biosample_signature(
     else:
         tr_sig = (tr, can)
 
-    return ((study or "").strip(), geno_sig, (tissue or "").strip().lower(), tr_sig)
+    return (geno_sig, (tissue or "").strip().lower(), tr_sig)
 
 
 def _find_conflicts(
-    by_biosample: dict[str, list[tuple[str, tuple[str, ...], str, tuple[str, str]]]],
+    by_biosample: dict[str, list[tuple[tuple[str, ...], str, tuple[str, str]]]],
 ) -> dict[str, list[str]]:
     conflicts: dict[str, list[str]] = {}
     for bs in sorted(by_biosample):
@@ -1107,13 +1197,11 @@ def _find_conflicts(
         if len(sigs) < 2:
             continue
         diffs: list[str] = []
-        if len({s[0] for s in sigs if s[0]}) > 1:
-            diffs.append("study")
-        if len({s[1] for s in sigs}) > 1:
+        if len({s[0] for s in sigs}) > 1:
             diffs.append("genotype")
-        if len({s[2] for s in sigs}) > 1:
+        if len({s[1] for s in sigs}) > 1:
             diffs.append("tissue")
-        if len({s[3] for s in sigs}) > 1:
+        if len({s[2] for s in sigs}) > 1:
             diffs.append("treatment")
         if diffs:
             conflicts[bs] = diffs
@@ -1122,8 +1210,9 @@ def _find_conflicts(
 
 def biosample_conflicts(rows: Iterable[Mapping[str, str]]) -> dict[str, list[str]]:
     """Return `{biosample: [conflicting_fields]}` for runs-qc rows sharing a BioSample whose
-    runs disagree on study, genotype, tissue, or treatment."""
-    by_bs: dict[str, list[tuple[str, tuple[str, ...], str, tuple[str, str]]]] = defaultdict(list)
+    runs disagree on genotype, tissue, or treatment (reusing one BioSample across BioProjects
+    with consistent metadata is not a conflict)."""
+    by_bs: dict[str, list[tuple[tuple[str, ...], str, tuple[str, str]]]] = defaultdict(list)
     for row in rows:
         bs = (row.get("sample") or "").strip()
         if not bs:
@@ -1141,7 +1230,6 @@ def biosample_conflicts(rows: Iterable[Mapping[str, str]]) -> dict[str, list[str
             can = ""
         by_bs[bs].append(
             _biosample_signature(
-                study=row.get("study", ""),
                 genotype_class=row.get("genotype_class", ""),
                 genotype=row.get("genotype", ""),
                 genotype_text=row.get("genotype_text", ""),
@@ -1157,11 +1245,11 @@ def biosample_conflicts(rows: Iterable[Mapping[str, str]]) -> dict[str, list[str
 def filter_conflicting_biosamples(
     candidates: Iterable[Any], *, exclude: bool = True
 ) -> tuple[dict[str, list[str]], int]:
-    """Detect BioSamples whose assay-valid runs disagree on study, genotype, tissue, or
-    treatment, and mark any still-kept runs of those BioSamples as left out when `exclude` is
-    True. Returns `(conflicts, excluded_run_count)`."""
+    """Detect BioSamples whose assay-valid runs disagree on genotype, tissue, or treatment,
+    and mark any still-kept runs of those BioSamples as left out when `exclude` is True.
+    Returns `(conflicts, excluded_run_count)`."""
     items = list(candidates)
-    by_bs: dict[str, list[tuple[str, tuple[str, ...], str, tuple[str, str]]]] = defaultdict(list)
+    by_bs: dict[str, list[tuple[tuple[str, ...], str, tuple[str, str]]]] = defaultdict(list)
     for item in items:
         sample = getattr(item, "sample", None)
         if sample is None:
@@ -1173,10 +1261,8 @@ def filter_conflicting_biosamples(
         bs = (run.get("sample_accession") or "").strip()
         if not bs:
             continue
-        study = getattr(item, "study", "") or run.get("study_accession", "")
         by_bs[bs].append(
             _biosample_signature(
-                study=study,
                 genotype_class=getattr(item, "genotype_class", ""),
                 genotype=getattr(sample, "genotype", ""),
                 genotype_text=getattr(sample, "genotype_text", ""),

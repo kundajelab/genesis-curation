@@ -232,10 +232,60 @@ def check_classes() -> None:
     assert classify.assay_flag(run(sample_title="Grid-seq spatial transcriptomics")) == (
         "not standard RNA-seq (spatial transcriptomics)"
     )
-    # Natural ecotypes in cultivar/ecotype fields must not be misclassified as mutant/transgenic.
+    # Natural ecotypes in cultivar/ecotype fields must not be misclassified as mutant/transgenic,
+    # while lowercase mutants filed in ecotype/cultivar stay mutant/transgenic, bare species names
+    # are not ecotypes, and -/- zygosity markers survive cleanup.
     for acc in ("Borky1", "Zdarec3", "Draha2", "Ko-2", "Lag1-4", "UKNW06-481", "Lerik2-6"):
         eco = classify.classify_sample(AT, Sample("S", attributes={"cultivar": acc}), run())
         assert eco.genotype == "other accession / cultivar", (acc, eco.genotype)
+    for field, val in (
+        ("ecotype", "tcp14-1"),
+        ("cultivar", "pif3"),
+        ("ecotype", "npr1"),
+        ("ecotype", "tpst-1"),
+        ("ecotype", "hy5/hyh"),
+        ("genotype", "syd-/-"),
+        ("genotype", "brm-/-"),
+        ("genotype", "pif1pif3pif4pif5 -/-/-/-"),
+    ):
+        mut_res = classify.classify_sample(AT, Sample("S", attributes={field: val}), run())
+        assert mut_res.genotype == "mutant / transgenic", (field, val, mut_res.genotype)
+    for sp_label in ("Arabidopsis thaliana", "Arabidopsis", "A. thaliana"):
+        sp_res = classify.classify_sample(AT, Sample("S", attributes={"ecotype": sp_label}), run())
+        assert sp_res.genotype == "not stated", (sp_label, sp_res.genotype)
+    # Tissue edge cases: maize ear leaf -> leaf (not flower); shoot-borne roots and stem cell
+    # niche must not trigger multi-organ pool -> whole plant.
+    assert classify.classify_tissue(["ear leaf"]) == "leaf"
+    assert classify.classify_tissue(["Ear-leaf blade"]) == "leaf"
+    assert classify.classify_tissue(["young ear"]) == "flower"
+    assert classify.classify_tissue(["shoot-borne roots"]) == "root"
+    assert classify.classify_tissue(["root tip | stem cell niche (SCN)"]) == "root"
+    assert classify.classify_tissue(["Arabidopsis_stem_Col-0"]) == "stem"
+    assert classify.classify_tissue(["R3_apex"]) == "shoot"
+    assert classify.classify_tissue(["root and leaf"]) == "whole plant"
+    assert classify.classify_tissue(["leaf, stem, root"]) == "whole plant"
+    assert (
+        classify.classify_sample(
+            AT, Sample("S", attributes={"ecotype": "RPS5A>>ATML1"}), run()
+        ).genotype
+        == "mutant / transgenic"
+    )
+    assert (
+        classify.classify_sample(
+            species.load("Oryza_sativa"),
+            Sample("S", attributes={"cultivar": "osgelp77"}),
+            run(),
+        ).genotype
+        == "mutant / transgenic"
+    )
+    assert (
+        classify.classify_sample(
+            species.load("Sorghum_bicolor"),
+            Sample("S", attributes={"cultivar": "Bmr12_OE"}),
+            run(),
+        ).genotype
+        == "mutant / transgenic"
+    )
     # Neutral reporter-only lines in reference background merge into reference with a note;
     # mutants, inducible TFs, and functional gene fusions stay mutant / transgenic.
     for attrs, expected_reporter in (
@@ -268,6 +318,12 @@ def check_classes() -> None:
         "wox5 x pCYCD6:GUS-GFP (CEI marker)",
         "pUBI10::GFP:IDD4:SRDX | Columbia",
         "35S::Mlp72983:GFP",
+        "phyA-GFP",
+        "hy5 35S:GFP",
+        "rhd6 WER::GFP | Columbia | Columbia",
+        "ColO, pUBI10::IDD4-AA:RFP",
+        "pATML1::GFP+CSLD5-csld5",
+        "pC2-YFP",
     ):
         mut_val = classify.classify_sample(
             AT, Sample("S", attributes={"genotype": non_neutral}), run()
@@ -809,8 +865,8 @@ def check_build() -> None:
         sheet = load_sheet(root / "out" / "rna-seq.tsv", "rna-seq")
         qc = load_runs_qc(root / "out" / "rna-seq.runs-qc.tsv")
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
-        # SRR8294703 ("whole plant 35") is excluded by default as whole plant tissue.
-        assert set(sheet.by_run) == {"DRR031752", "SRR29139257"}, reasons
+        # Default build keeps whole plant tissue (SRR8294703); opt-in exclude_whole_plant drops it.
+        assert set(sheet.by_run) == {"DRR031752", "SRR8294703", "SRR29139257"}, reasons
         assert sheet.fields("SRR29139257")["strandedness"] == "reverse"
         assert sheet.fields("DRR031752")["layout"] == "paired"
         expected = {
@@ -821,7 +877,6 @@ def check_build() -> None:
             "SRR28843394": "not standard RNA-seq (polysome)",
             "SRR10742663": "not standard RNA-seq (IP)",
             "SRR17332297": "too few reads on genes",
-            "SRR8294703": "excluded tissue (whole plant)",
             "DRR031755": "strandedness not measured",
         }
         for accession, reason in expected.items():
@@ -837,6 +892,18 @@ def check_build() -> None:
         assert (root / "again" / "rna-seq.tsv").read_text() == (
             root / "out" / "rna-seq.tsv"
         ).read_text()
+        # Opt-in exclude_whole_plant=True drops SRR8294703 ("whole plant 35").
+        wp_opts = rna.Options(
+            cache=root / "cache",
+            measure=False,
+            strandedness_from=reused,
+            probe_duplicates=False,
+            exclude_whole_plant=True,
+        )
+        rna.build(AT, offline, root / "no-wp", wp_opts, log=lambda _: None)
+        wp_qc = load_runs_qc(root / "no-wp" / "rna-seq.runs-qc.tsv")
+        assert wp_qc["SRR8294703"]["reason_left_out"] == "excluded tissue (whole plant)"
+        assert wp_qc["DRR031752"]["in_sheet"] == "yes"
     print("PASS offline build from recorded ENA responses with reused strandedness")
 
 

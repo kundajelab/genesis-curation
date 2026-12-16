@@ -207,8 +207,8 @@ def check_units() -> None:
         "rna-seq", sheet_of(pair), pair, limit=3, exclude_conflicting_biosamples=False
     )
     assert counts["samples"] == 2 and counts["kept_samples"] == 2 and len(kept) == 2, counts
-    # BioSample conflict detector catches study, genotype, tissue, and treatment disagreements
-    # while allowing legitimate technical replicates of the same condition.
+    # BioSample conflict detector catches genotype, tissue, and treatment disagreements while
+    # allowing technical replicates and samples legitimately reused across BioProjects.
     conflict_rows = [
         qc("SRR1", "A", "BS_OK", treatment="treated", treatment_text="100 mM NaCl"),
         qc("SRR2", "A", "BS_OK", treatment="treated", treatment_text="0.1 M NaCl"),
@@ -230,7 +230,6 @@ def check_units() -> None:
     ]
     assert classify.biosample_conflicts(conflict_rows) == {
         "BS_GENO": ["genotype"],
-        "BS_STUDY": ["study"],
         "BS_TISSUE": ["tissue"],
         "BS_TR": ["treatment"],
     }
@@ -730,6 +729,8 @@ def check_canonical_treatments() -> None:
             "--exclude-unhelpful-treatment",
             "--exclude-weird-treatment",
             "--exclude-ecotypes",
+            "--exclude-whole-plant",
+            "--exclude-unstated-tissue",
         ]
     )
     l_default = parser.parse_args(
@@ -757,15 +758,21 @@ def check_canonical_treatments() -> None:
             "--out",
             "o.tsv",
             "--no-exclude-weird-treatment",
+            "--no-exclude-whole-plant",
         ]
     )
     assert b_default.exclude_unhelpful_treatment is False
     assert b_default.exclude_weird_treatment is False
     assert b_default.exclude_ecotypes is False
+    assert b_default.exclude_whole_plant is False
+    assert b_default.exclude_unstated_tissue is False
     assert b_excl.exclude_unhelpful_treatment is True
     assert b_excl.exclude_weird_treatment is True
     assert b_excl.exclude_ecotypes is True
+    assert b_excl.exclude_whole_plant is True
+    assert b_excl.exclude_unstated_tissue is True
     assert l_default.exclude_weird_treatment is True and l_no.exclude_weird_treatment is False
+    assert l_default.exclude_whole_plant is True and l_no.exclude_whole_plant is False
 
     # Paper-reported peak_effect="yes" on a good-quality multi-run BioSample beats a non-peak
     # single-run BioSample when collapsing treatments.

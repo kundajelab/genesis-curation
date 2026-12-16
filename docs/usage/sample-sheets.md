@@ -255,12 +255,14 @@ stimulus's biological peak response window in `treatment_ontology.yaml` (avoidin
 pre-response and chronic/senescent timepoints); pass `timepoint` or `none` to keep doses and/or
 timepoints as separate conditions. Unhelpful treatment buckets (`other`, `inducible_chemical`,
 `selection_marker`, `circadian_photoperiod`), `--exclude-weird-treatment` (`microgravity_spaceflight`),
-and `--exclude-ecotypes` (`other accession / cultivar`) are excluded by default in `low-replicate`
-(pass `--no-exclude-weird-treatment` / `--no-exclude-ecotypes` to opt back in) and kept by default
-in full `build` sheets (pass `--exclude-unhelpful-treatment`, `--exclude-weird-treatment`, or
-`--exclude-ecotypes` to exclude them at build time). Named mutant keys strip background/zygosity/stock-ID
-noise while preserving allele numbers, neutral reporter-only lines merge into `reference`, and
-unnamed mutants plus `whole plant` / `not stated` tissues are excluded.
+and `--exclude-ecotypes` (`other accession / cultivar`), plus `whole plant` (`--exclude-whole-plant`)
+and `not stated` tissues, are excluded by default in `low-replicate` (pass
+`--no-exclude-weird-treatment`, `--no-exclude-ecotypes`, `--no-exclude-whole-plant`, or
+`--allow-unstated-metadata` to opt back in) and kept by default in full `build` sheets (pass
+`--exclude-unhelpful-treatment`, `--exclude-weird-treatment`, `--exclude-ecotypes`,
+`--exclude-whole-plant`, or `--exclude-unstated-tissue` to exclude them at build time). Named
+mutant keys strip background/zygosity/stock-ID noise while preserving allele numbers, neutral
+reporter-only lines merge into `reference`, and unnamed mutants are excluded.
 
 The subset has the sheet's columns and rows in the same order. A sample is a BioSample for
 RNA-seq, bulk ATAC and TSS (all runs of a chosen BioSample stay), a sheet row for scATAC, and
