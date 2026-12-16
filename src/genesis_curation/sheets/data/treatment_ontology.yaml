@@ -1,0 +1,613 @@
+# PECO-aligned canonical plant treatment ontology (species- and modality-agnostic).
+# Each entry maps a canonical slug to a PECO term ID, broad category, and regex patterns
+# matched against normalized treatment / sample / study text (after stripping routine
+# photoperiod clauses like "16h light / 8h dark").
+#
+# Optional `subterms` refine broad biotic categories when a well-known pathogen genus or
+# species is named (e.g., bacterial_pathogen:pseudomonas_syringae).
+
+terms:
+  # --- Abiotic stress ---
+  - id: drought
+    peco: PECO:0007404
+    category: abiotic
+    patterns:
+      - '\bdrought\b'
+      - '\bwater[- ]?(deficit|stress|withhold\w*|withheld|limit\w*|depriv\w*|restrict\w*|shortage)\b'
+      - '\bdehydrat\w*\b'
+      - '\bdesiccat\w*\b'
+      - '\bdry[- ]?down\b'
+      - '\bsoil dry\w*\b'
+      - '\blow water\b'
+
+  - id: salt
+    peco: PECO:0007185
+    category: abiotic
+    patterns:
+      - '\bsalt(?:[- ]?stress|[- ]?treat\w*|ed)?\b'
+      - '\bsalin\w*\b'
+      - '\bnacl\b'
+      - '\bsodium chloride\b'
+
+  - id: heat
+    peco: PECO:0007174
+    category: abiotic
+    patterns:
+      - '\bheat(?:[- ]?(?:stress|shock|treat\w*|wave|acclimat\w*))?\b'
+      - '\bthermal[- ]?(stress|shock)\b'
+      - '\bhigh[- ]?temp(?:erature)?\b'
+      - '\belevated[- ]?temp(?:erature)?\b'
+      - '\bwarm(?:ing|[- ]?temp(?:erature)?)\b'
+      - '\bthermomorphogenesis\b'
+      - '(?<![a-z0-9.])(?<!\w-)(?:2[7-9]|[3-5]\d)(?:\s*(?:°|deg(?:rees?)?\.?)\s*c|\s+c|(?-i:C))\b'
+
+  - id: cold
+    peco: PECO:0007173
+    category: abiotic
+    patterns:
+      - '\bcold(?:[- ]?(?:stress|shock|treat\w*|acclimat\w*))?\b'
+      - '\bchill(?:ing|ed)\b'
+      - '\bfreez(?:ing|e)\b'
+      - '\bfrost\b'
+      - '\blow[- ]?temp(?:erature)?\b'
+      - '\bsubzero\b'
+      - '(?<![a-z0-9.])(?<!\w-)(?:-[1-9]\d?|[0-9]|1[0-5])(?:\s*(?:°|deg(?:rees?)?\.?)\s*c|\s+c)\b'
+      - '(?<![a-z0-9.])(?<!\w-)(?:-[1-9]\d?|[0135679]|1[0-5])(?-i:C)(?!\s*(?:nuclei|nucleus|ploidy|dna|cells?|chromatin))\b'
+      - '\b(?:at|to|cold|chill\w*|freez\w*|temp\w*)\s+(?:2|4|8)(?-i:C)\b'
+
+  - id: osmotic
+    peco: PECO:0007049
+    category: abiotic
+    patterns:
+      - '\bosmotic(?:[- ]?stress)?\b'
+      - '\bmannitol\b'
+      - '\bsorbitol\b'
+      - '\bpeg[- ]?\d*\b'
+      - '\bpolyethylene glycol\b'
+
+  - id: hypoxia_flooding
+    peco: PECO:0007197
+    category: abiotic
+    patterns:
+      - '\bhypoxi\w*\b'
+      - '\banoxi\w*\b'
+      - '\bflood(?:ing|ed)?\b'
+      - '\bsubmerg\w*\b'
+      - '\bwaterlogg\w*\b'
+      - '\blow[- ]?(?:o2|oxygen)\b'
+      - '\boxygen[- ]?(?:depriv\w*|deficien\w*|limit\w*)\b'
+
+  - id: oxidative
+    peco: PECO:0007232
+    category: abiotic
+    patterns:
+      - '\boxidative[- ]?stress\b'
+      - '\bh2o2\b'
+      - '\bhydrogen peroxide\b'
+      - '\bparaquat\b'
+      - '\bmethyl viologen\b'
+      - '\bozone\b'
+      - '\b(?:rose bengal|singlet oxygen)\b'
+      - '\b3-?at\b'
+
+  - id: wounding
+    peco: PECO:0007339
+    category: abiotic
+    patterns:
+      - '\bwound(?:ing|ed|s)?\b'
+      - '\bmechanical[- ]?(?:damage|injury|wounding)\b'
+      - '\b(?:leaf[- ]?crush|clipping|incision|pricking)\b'
+
+  - id: mechanical_touch
+    peco: PECO:0007152
+    category: abiotic
+    patterns:
+      - '\bthigmo\w*\b'
+      - '\bmechanical[- ]?(?:stimulat\w*|stress|touch)\b'
+      - '\btouch(?:ed|ing)?[- ]?(?:treat\w*|stimul\w*|stress)\b'
+      - '^\s*touch\s*$'
+
+  - id: microgravity_spaceflight
+    peco: PECO:0007290
+    category: abiotic
+    patterns:
+      - '\bspace[- ]?flight\b'
+      - '\bmicrogravity\b'
+      - '\bhypergravity\b'
+      - '\bclinostat\b'
+      - '\bclinorotat\w*\b'
+      - '\binternational space station\b'
+      - '(?<!-)\biss\b(?!\s*(?:-\d|environment(?:al)?\s+(?:simulator|conditions?)))'
+
+  - id: uv_radiation
+    peco: PECO:0007075
+    category: abiotic
+    patterns:
+      - '\buv(?!\s*[-_ ]?steriliz)[-_ ]?[abc]?\b'
+      - '\b(?:low|high)[-_ ]?uv\b'
+      - '\bultraviolet\b'
+
+  - id: ionizing_radiation
+    peco: PECO:0007150
+    category: abiotic
+    patterns:
+      - '\bgamma[- ]?(?:ray|radiat\w*|irradiat\w*)\b'
+      - '\bx[- ]?ray\b'
+      - '\bionizing[- ]?radiat\w*\b'
+      - '\b\d+(?:\.\d+)?\s*gy\b'
+
+  - id: high_light
+    peco: PECO:0007224
+    category: abiotic
+    patterns:
+      - '\bhigh[- ]?light\b'
+      - '\bhighlight\b'
+      - '\bexcess[- ]?light\b'
+      - '\bstrong[- ]?light\b'
+      - '\bphotoinhibit\w*\b'
+      - '\b(?:[5-9]\d{2}|[1-9]\d{3})\s*[uµμ]mol\b'
+
+  - id: low_light_shade
+    peco: PECO:0007198
+    category: abiotic
+    patterns:
+      - '\bshad(?:e|ing|ed)\b'
+      - '\blow[- ]?light\b'
+      - '\bdim[- ]?light\b'
+      - '\blow[- ]?r[/:\-]fr\b'
+      - '\blrfr\b'
+      - '\bcanopy[- ]?shade\b'
+
+  - id: darkness
+    peco: PECO:0007223
+    category: abiotic
+    patterns:
+      - '\bextended[- ]?dark\w*\b'
+      - '\bdark[- ]?(?:treat\w*|induc\w*|adapt\w*|stress|shift|grown|incubat\w*)\b'
+      - '\bcontinuous[- ]?dark\w*\b'
+      - '\betiolat\w*\b'
+      - '\bde[- ]?etiolat\w*\b'
+      - '\bblack[- ]?out\s+cloth\b'
+      - '^\s*dark(?:ness)?\s*$'
+
+  - id: light_quality
+    peco: PECO:0007221
+    category: abiotic
+    patterns:
+      - '\b(?:far[- ]?red|red|blue|green)[- ]?light\b'
+      - '\bhigh[- ]?r[/:\-]fr\b'
+      - '\bhrfr\b'
+      - '\br[/:\-]fr\b'
+      - '\bmonochromatic[- ]?light\b'
+
+  - id: circadian_photoperiod
+    peco: PECO:0007193
+    category: abiotic
+    patterns:
+      - '\bcircadian\b'
+      - '\bphotoperiod[- ]?(?:shift|transfer|change|stress)\b'
+      - '\bextended[- ]?(?:light|night|day)\b'
+      - '\bcontinuous[- ]?light\b'
+      - '\b(?:short|long)[- ]?day[- ]?(?:shift|transfer)\b'
+
+  - id: heavy_metal
+    peco: PECO:0007067
+    category: abiotic
+    patterns:
+      - '\bheavy[- ]?metal\b'
+      - '\bcadmium\b'
+      - '\bcd(?:cl2|so4)?[- ]?(?:stress|treat\w*)\b'
+      - '^\s*cd\s*$'
+      - '\b(?:arsenic|arsenite|arsenate)\b'
+      - '\balumin(?:um|ium)[- ]?(?:stress|toxic\w*|treat\w*)?\b'
+      - '\balcl3\b'
+      - '\b(?:copper|cuso4|cucl2)[- ]?(?:stress|excess|toxic\w*|treat\w*)\b'
+      - '\b(?:lead|pb|mercury|hgcl2|nickel|chromium|selenium|selenate|selenite)[- ]?(?:stress|toxic\w*|treat\w*)\b'
+      - '\bzinc[- ]?(?:excess|toxic\w*|stress)\b'
+
+  - id: ph_stress
+    peco: PECO:0007058
+    category: abiotic
+    patterns:
+      - '\b(?:low|high|acid|alkali\w*)[- ]?ph\b'
+      - '\b(?:acid|alkali\w*|saline[- ]?alkali)[- ]?stress\b'
+      - '\bph\s*[3489](?:\.\d+)?\b'
+      - '\b(?:nahco3|na2co3|bicarbonate|carbonate)[- ]?(?:stress|treat\w*)?\b'
+
+  - id: co2_elevation
+    peco: PECO:0007153
+    category: abiotic
+    patterns:
+      - '\b(?:elevated|high|low)[- ]?co2\b'
+      - '\beco2\b'
+      - '\b\d+\s*ppm\s*(?:co2|carbon\s+dioxide)\b'
+
+  - id: humidity
+    peco: PECO:0007196
+    category: abiotic
+    patterns:
+      - '\b(?:high|low)[- ]?humidity\b'
+      - '\bvpd\b'
+      - '\bvapor[- ]?pressure[- ]?deficit\b'
+
+  # --- Nutrients ---
+  - id: nitrogen_deficiency
+    peco: PECO:0007102
+    category: nutrient
+    patterns:
+      - '\bnitrogen[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|deplet\w*|stress)\b'
+      - '\blow[- ]?(?:nitrogen|nitrate|ammonium|\bn\b)\b'
+      - '\b(?:no|zero|minus|without)[- ]?(?:nitrogen|nitrate)\b'
+      - '\b(?:no|zero|minus)[- ]+n\b'
+      - '\bminusn\b'
+      - '\bn[- ]?0\s*%'
+      - '\b0\s*(?:[muµμ])?m\s*(?:kno3|nh4no3|no3-?|nitrate|nitrogen)\b'
+      - '\bn[- ]?(?:deficien\w*|deficit|starv\w*|limit\w*|depriv\w*|free)\b'
+      - '(?:^|\s)-n(?:\b|\s)'
+
+  - id: nitrogen_supply
+    peco: PECO:0007102
+    category: nutrient
+    patterns:
+      - '\bnitrate\b'
+      - '\bammonium\b'
+      - '\bkno3\b'
+      - '\bnh4(?:no3|cl|2so4)?\b'
+      - '\bnitrogen[- ]?(?:resupply|supply|addition|treat\w*|fertiliz\w*|replete)\b'
+      - '\bhigh[- ]?(?:nitrogen|nitrate|ammonium)\b'
+      - '\burea\b'
+
+  - id: phosphate_deficiency
+    peco: PECO:0007104
+    category: nutrient
+    patterns:
+      - '\bphosph(?:ate|orus|orous)[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|deplet\w*|stress)\b'
+      - '\blow[- ]?(?:phosphate|phosphorus|phosphorous|pi|\bp\b)\b'
+      - '\b(?:no|zero|minus|without)[- ]?(?:phosphate|phosphorus|phosphorous|pi)\b'
+      - '\b0\s*(?:[muµμ])?m\s*(?:pi|kh2po4|phosphate|phosphorus)\b'
+      - '\bminusp\b'
+      - '\bpi?[-_ ]?(?:deficien\w*|deficit|starv\w*|limit\w*|depriv\w*)\b'
+      - '(?:^|\s)-pi?(?:\b|\s)'
+
+  - id: phosphate_supply
+    peco: PECO:0007104
+    category: nutrient
+    patterns:
+      - '\bphosph(?:ate|orus)[- ]?(?:resupply|resupplied|supply|addition|treat\w*|replete|excess)\b'
+      - '\bpi?[-_ ]?(?:replete|resuppl\w*)\b'
+      - '\bhigh[- ]?(?:phosphate|phosphorus|pi)\b'
+
+  - id: iron_deficiency
+    peco: PECO:0007072
+    category: nutrient
+    patterns:
+      - '\biron[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress)\b'
+      - '\bfe[- ]?(?:deficien\w*|deficit|starv\w*|limit\w*|depriv\w*)\b'
+      - '\blow[- ]?(?:iron|fe)\b'
+      - '(?:^|\s)-fe(?:\b|\s)'
+
+  - id: potassium_deficiency
+    peco: PECO:0007089
+    category: nutrient
+    patterns:
+      - '\bpotassium[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress)\b'
+      - '\blow[- ]?(?:potassium|k\+?)\b'
+      - '(?:^|\s)-k(?:\b|\s)'
+
+  - id: sulfur_deficiency
+    peco: PECO:0007106
+    category: nutrient
+    patterns:
+      - '\bsulf(?:ur|ate)[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress)\b'
+      - '\blow[- ]?(?:sulfur|sulfate)\b'
+      - '(?:^|\s)-s(?:\b|\s)'
+
+  - id: carbon_sugar
+    peco: PECO:0007215
+    category: nutrient
+    patterns:
+      - '\b(?:sucrose|glucose|fructose|trehalose)[- ]?(?:treat\w*|starv\w*|supply|addition|stress|fed|medium)?\b'
+      - '\b(?:sugar|carbon)[- ]?(?:starvat\w*|depriv\w*|deplet\w*|supply|treat\w*)\b'
+
+  - id: nutrient_stress
+    peco: PECO:0007241
+    category: nutrient
+    patterns:
+      - '\b(?:magnesium|calcium|boron|manganese|zinc|copper|micronutrient)[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress|supply|treat\w*)\b'
+      - '\bminusmg\b'
+      - '\bnutrient[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress)\b'
+      - '\b(?:low|high)[- ]?(?:mg|ca|boron|zn)\b'
+
+  # --- Hormones & chemicals ---
+  - id: aba
+    peco: PECO:0007105
+    category: hormone
+    patterns:
+      - '\baba\b'
+      - '\babscisic[- ]?acid\b'
+
+  - id: auxin
+    peco: PECO:0007077
+    category: hormone
+    patterns:
+      - '\bauxin\b'
+      - '\biaa\b'
+      - '\bindole[- ]?3[- ]?acetic[- ]?acid\b'
+      - '\bnaa\b'
+      - '\b2,?4-?d\b'
+      - '\bpicloram\b'
+      - '\biba\b'
+      - '\bnpa\b'
+
+  - id: jasmonate
+    peco: PECO:0007081
+    category: hormone
+    patterns:
+      - '\bjasmon\w*\b'
+      - '\bmeja\b'
+      - '\bmethyl[- ]?jasmonate\b'
+      - '\bja[- ]?(?:treat\w*|induc\w*|stress)?\b'
+      - '\bopda\b'
+      - '\bcoronatine\b'
+
+  - id: salicylic_acid
+    peco: PECO:0007082
+    category: hormone
+    patterns:
+      - '\bsalicylic[- ]?acid\b'
+      - '\bsalicylate\b'
+      - '\bsa[- ]?(?:treat\w*|induc\w*)\b'
+      - '^\s*sa\s*$'
+      - '\bbth\b'
+      - '\bbenzothiadiazole\b'
+      - '\bina\b'
+
+  - id: ethylene
+    peco: PECO:0007078
+    category: hormone
+    patterns:
+      - '\bethylene\b'
+      - '\bacc\b'
+      - '\bethephon\b'
+      - '\b1-?aminocyclopropane\b'
+
+  - id: cytokinin
+    peco: PECO:0007079
+    category: hormone
+    patterns:
+      - '\bcytokinin\b'
+      - '\b(?:6-?)?ba(?:p)?\b'
+      - '\bbenzyladenine\b'
+      - '\b(?:trans[- ]?)?zeatin\b'
+      - '\bkinetin\b'
+      - '\bthidiazuron\b'
+      - '\btdz\b'
+
+  - id: gibberellin
+    peco: PECO:0007080
+    category: hormone
+    patterns:
+      - '\bgibberell\w*\b'
+      - '\bga[1347]?\b'
+      - '\bpaclobutrazol\b'
+      - '\bpac\b'
+
+  - id: brassinosteroid
+    peco: PECO:0007083
+    category: hormone
+    patterns:
+      - '\bbrassinosteroid\w*\b'
+      - '\b(?:epi)?brassinolide\b'
+      - '\bebl\b'
+      - '\bbl[- ]?(?:treat\w*|induc\w*)\b'
+      - '\bbrassinazole\b'
+      - '\bbrz\b'
+      - '\bbikinin\b'
+
+  - id: strigolactone
+    peco: PECO:0007268
+    category: hormone
+    patterns:
+      - '\bstrigolactone\w*\b'
+      - '\bgr24\b'
+      - '\bkarrikin\w*\b'
+      - '\bkar[12]\b'
+
+  - id: melatonin_polyamine
+    peco: PECO:0007052
+    category: chemical
+    patterns:
+      - '\bmelatonin\b'
+      - '\b(?:putrescine|spermidine|spermine|polyamine)\b'
+      - '\b(?:nitric[- ]?oxide|gsno|sodium nitroprusside|h2s)\b'
+
+  - id: peptide_hormone
+    peco: PECO:0007052
+    category: hormone
+    patterns:
+      - '\bpsy[1-9]\b'
+      - '\bcle\d*\b'
+      - '\bralf\d*\b'
+      - '\bcep\d+\b'
+      - '\bphytosulfokine\b'
+      - '\bpsk\b'
+      - '\bsystemin\b'
+
+  - id: inducible_chemical
+    peco: PECO:0007052
+    category: chemical
+    patterns:
+      - '\bdexamethasone\b'
+      - '\bdex\b'
+      - '\b(?:beta[- ]?|β[- ]?|17-?β-?)?estradiol\b'
+
+  - id: chemical_inhibitor
+    peco: PECO:0007189
+    category: chemical
+    patterns:
+      - '\bcycloheximide\b'
+      - '\bchx\b'
+      - '\bantimycin[- ]?a\b'
+      - '\btunicamycin\b'
+      - '\bdtt\b'
+      - '\bbrefeldin[- ]?a\b'
+      - '\bbfa\b'
+      - '\bcordycepin\b'
+      - '\bactinomycin[- ]?d\b'
+      - '\bmg132\b'
+      - '\b(?:oryzalin|latrunculin|dcmu|azd8055|torin|rapamycin|wortmannin|staurosporine)\b'
+      - '\b(?:herbicide|glyphosate|atrazine|mesotrione|acifluorfen|imazethapyr|etoposide|t-?chalcone|fluridone|norflurazon|lincomycin|spectinomycin|kanamycin|hygromycin|basta|glufosinate)\b'
+      - '\binhibitor\b'
+
+  # --- Biotic & elicitors ---
+  - id: pamp_elicitor
+    peco: PECO:0007160
+    category: biotic
+    patterns:
+      - '\bflg22\b'
+      - '\belf18\b'
+      - '\belf26\b'
+      - '\bchitin\b'
+      - '\bchitosan\b'
+      - '\bpep[123]\b'
+      - '\bnlp20\b'
+      - '\boligogalacturonid\w*\b'
+      - '\b(?:pamp|mamp|damp|elicitor)\b'
+
+  - id: bacterial_pathogen
+    peco: PECO:0007115
+    category: biotic
+    patterns:
+      - '\bbacteri(?:al|um)[- ]?(?:pathogen|infect\w*|inocul\w*|blight|wilt|spot)\b'
+      - '\bpst\b'
+      - '\bdc3000\b'
+    subterms:
+      pseudomonas_syringae:
+        - '\bpseudomonas(?:[- ]?syringae)?\b'
+        - '\bp\.?\s*syringae\b'
+        - '\bpst\b'
+        - '\bdc3000\b'
+        - '\bavr(?:rpt2|rpm1|rps4|pto|rpp4)\b'
+        - '\bhrcc\b'
+      xanthomonas:
+        - '\bxanthomonas\b'
+        - '\bx\.?\s*(?:oryzae|campestris|axonopodis)\b'
+        - '\bxoo\b'
+      ralstonia:
+        - '\bralstonia\b'
+        - '\br\.?\s*solanacearum\b'
+      agrobacterium:
+        - '\bagrobacterium\b'
+      pectobacterium_dickeya:
+        - '\b(?:pectobacterium|erwinia|dickeya)\b'
+
+  - id: fungal_pathogen
+    peco: PECO:0007269
+    category: biotic
+    patterns:
+      - '\bfung(?:al|us)[- ]?(?:pathogen|infect\w*|inocul\w*)?\b'
+      - '\b(?:blast|blight|wilt|rot|smut|mildew|rust)[- ]?(?:infect\w*|inocul\w*|fung\w*)?\b'
+    subterms:
+      botrytis_cinerea:
+        - '\bbotrytis(?:[- ]?cinerea)?\b'
+        - '\bb\.?\s*cinerea\b'
+      sclerotinia:
+        - '\bsclerotinia(?:[- ]?sclerotiorum)?\b'
+        - '\bs\.?\s*sclerotiorum\b'
+      fusarium:
+        - '\bfusarium\b'
+        - '\bf\.?\s*(?:oxysporum|graminearum|verticillioides)\b'
+      magnaporthe:
+        - '\b(?:magnaporthe|pyricularia)\b'
+        - '\bm\.?\s*oryzae\b'
+      alternaria:
+        - '\balternaria\b'
+        - '\ba\.?\s*brassicicola\b'
+      verticillium:
+        - '\bverticillium\b'
+        - '\bv\.?\s*dahliae\b'
+      colletotrichum:
+        - '\bcolletotrichum\b'
+      powdery_mildew:
+        - '\bpowdery[- ]?mildew\b'
+        - '\b(?:golovinomyces|erysiphe|blumeria)\b'
+      rust:
+        - '\b(?:puccinia|uromyces|melampsora)\b'
+        - '\b(?:stripe|leaf|stem)[- ]?rust\b'
+      rhizoctonia:
+        - '\brhizoctonia\b'
+      ustilago:
+        - '\bustilago\b'
+
+  - id: oomycete_pathogen
+    peco: PECO:0007119
+    category: biotic
+    patterns:
+      - '\boomycete\b'
+      - '\bdowny[- ]?mildew\b'
+    subterms:
+      hyaloperonospora:
+        - '\bhyaloperonospora\b'
+        - '\bhpa\b'
+      phytophthora:
+        - '\bphytophthora\b'
+        - '\bp\.?\s*(?:infestans|parasitica|capsici|sojae)\b'
+      pythium:
+        - '\bpythium\b'
+      albugo:
+        - '\balbugo\b'
+
+  - id: viral_pathogen
+    peco: PECO:0007116
+    category: biotic
+    patterns:
+      - '\b(?:virus|viral)[- ]?(?:infect\w*|inocul\w*)?\b'
+      - '\b(?:tumv|cmv|tmv|camv|tylcv|trv|ormv|tcv|pvx|pvy|bmv)\b'
+      - '\b(?:geminivirus|potyvirus|tobamovirus|mosaic[- ]?virus)\b'
+
+  - id: insect_herbivory
+    peco: PECO:0007332
+    category: biotic
+    patterns:
+      - '\b(?:aphid|myzus|caterpillar|pieris|spodoptera|plutella|manduca|helicoverpa)\b'
+      - '\b(?:whitefly|bemisia|thrips|spider[- ]?mite|tetranychus|planthopper|nilaparvata)\b'
+      - '\b(?:nematode|heterodera|meloidogyne)\b'
+      - '\b(?:herbivor\w*|insect[- ]?(?:infest\w*|feeding|attack))\b'
+
+  - id: parasitic_plant
+    peco: PECO:0007285
+    category: biotic
+    patterns:
+      - '\b(?:striga|cuscuta|orobanche|phtheirospermum|phelipanche)\b'
+      - '\bparasitic[- ]?plant\b'
+
+  - id: beneficial_microbe
+    peco: PECO:0007120
+    category: biotic
+    patterns:
+      - '\b(?:rhizobi\w*|sinorhizobium|bradyrhizobium|mesorhizobium)\b'
+      - '\b(?:mycorrhiz\w*|rhizophagus|glomus|amf)\b'
+      - '\b(?:trichoderma|serendipita|piriformospora|bacillus|pgpr|syncom|endophyt\w*|microbiome)\b'
+
+  # --- Developmental / regeneration ---
+  - id: tissue_regeneration
+    peco: PECO:0007271
+    category: regeneration
+    patterns:
+      - '\b(?:cim|sim|rim)\b'
+      - '\b(?:callus|shoot|root)[- ]?induc(?:ing|tion)\b'
+      - '\bregenerat\w*\b'
+      - '\b(?:hypocotyl|root|leaf)[- ]?explant\b'
+
+  - id: vernalization
+    peco: PECO:0007200
+    category: developmental
+    patterns:
+      - '\bvernaliz\w*\b'
+
+  - id: grafting
+    peco: PECO:0007272
+    category: developmental
+    patterns:
+      - '\bgraft(?:ing|ed)?\b'
+      - '\b(?:scion|rootstock)\b'

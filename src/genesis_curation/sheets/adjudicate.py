@@ -21,6 +21,7 @@ from typing import Any, Protocol
 
 from ..contracts.records import canonical, fingerprint
 from ..llm import providers
+from . import treatment_ontology
 from .archives import Run, Sample
 from .species import Species
 
@@ -185,6 +186,9 @@ SCHEMA: dict[str, Any] = {
                     "tissue": {"enum": list(TISSUE_CLASSES)},
                     "treatment": {"enum": list(TREATMENT_CLASSES)},
                     "treatment_detail": {"type": "string"},
+                    "treatment_canonical": {"type": "string"},
+                    "treatment_dose": {"type": "string"},
+                    "treatment_timepoint": {"type": "string"},
                     "reason": {"type": "string"},
                     "quotes": {"type": "array", "items": {"type": "string"}},
                 },
@@ -196,6 +200,9 @@ SCHEMA: dict[str, Any] = {
                     "tissue",
                     "treatment",
                     "treatment_detail",
+                    "treatment_canonical",
+                    "treatment_dose",
+                    "treatment_timepoint",
                     "reason",
                     "quotes",
                 ],
@@ -228,7 +235,18 @@ INSTRUCTION = (
     "standard growth such as soil, greenhouse, or standard MS agar with no experimental "
     "perturbation), treated (abiotic/biotic stress, hormone, chemical, pathogen, elicitor, "
     "nutrient deficiency, or other perturbation), other condition, not stated, or uncertain; "
-    "put a brief stimulus name in treatment_detail when treated or other condition ('' otherwise)."
+    "put a brief stimulus name in treatment_detail when treated or other condition ('' otherwise), "
+    "a canonical ontology slug in treatment_canonical ('control' for untreated, a PECO-aligned "
+    "slug such as drought, salt, heat, cold, osmotic, hypoxia_flooding, oxidative, wounding, "
+    "uv_radiation, high_light, low_light_shade, darkness, light_quality, heavy_metal, "
+    "nitrogen_deficiency, nitrogen_supply, phosphate_deficiency, iron_deficiency, aba, auxin, "
+    "jasmonate, salicylic_acid, ethylene, cytokinin, gibberellin, brassinosteroid, "
+    "inducible_chemical, chemical_inhibitor, pamp_elicitor, bacterial_pathogen, fungal_pathogen, "
+    "oomycete_pathogen, viral_pathogen, insect_herbivory, beneficial_microbe, "
+    "tissue_regeneration, sorted '+' combinations like drought+heat, 'other' if a specific "
+    "stimulus is outside this list, or 'not stated'/'uncertain' if unknown), and normalized "
+    "concentration/intensity in treatment_dose (e.g. '150 mM', '10 uM', '37 C', '' if none) "
+    "and duration/timepoint in treatment_timepoint (e.g. '6 h', '24 hpi', '' if none)."
 )
 
 
@@ -270,6 +288,9 @@ def trimmed(answer: dict[str, Any]) -> dict[str, Any]:
     }
     if "treatment_detail" in out:
         out["treatment_detail"] = str(out["treatment_detail"] or "").strip()[:160]
+    for key in ("treatment_canonical", "treatment_dose", "treatment_timepoint"):
+        if key in out:
+            out[key] = str(out[key] or "").strip()[:120]
     return out
 
 
@@ -316,6 +337,12 @@ def verified(decision: dict[str, Any], texts: list[str]) -> dict[str, Any]:
             downgraded["treatment"] = "uncertain"
         if "treatment_detail" in decision:
             downgraded["treatment_detail"] = ""
+        if "treatment_canonical" in decision:
+            downgraded["treatment_canonical"] = "uncertain"
+        if "treatment_dose" in decision:
+            downgraded["treatment_dose"] = ""
+        if "treatment_timepoint" in decision:
+            downgraded["treatment_timepoint"] = ""
         return downgraded
     return decision
 
@@ -383,6 +410,9 @@ def adjudicate_study(
                     "tissue": "uncertain",
                     "treatment": "uncertain",
                     "treatment_detail": "",
+                    "treatment_canonical": "uncertain",
+                    "treatment_dose": "",
+                    "treatment_timepoint": "",
                     "reason": "mock",
                     "quotes": [],
                 }
@@ -424,6 +454,9 @@ def adjudicate_study(
                     "tissue": "uncertain",
                     "treatment": "uncertain",
                     "treatment_detail": "",
+                    "treatment_canonical": "uncertain",
+                    "treatment_dose": "",
+                    "treatment_timepoint": "",
                     "reason": failure or "the model returned no decision for this run",
                     "quotes": [],
                 }
@@ -453,8 +486,14 @@ def needs_escalation(answer: dict[str, Any], workflow: str = "") -> bool:
         return True
     if workflow == "dap-seq":
         return False
-    return ("tissue" in answer and answer["tissue"] in UNRESOLVED_METADATA) or (
-        "treatment" in answer and answer["treatment"] in UNRESOLVED_METADATA
+    if "tissue" in answer and answer["tissue"] in UNRESOLVED_METADATA:
+        return True
+    if "treatment" in answer and answer["treatment"] in UNRESOLVED_METADATA:
+        return True
+    return (
+        answer.get("treatment") in ("treated", "other condition")
+        and "treatment_canonical" in answer
+        and answer["treatment_canonical"] in UNRESOLVED_METADATA
     )
 
 
@@ -574,6 +613,9 @@ def adjudicate_with_escalation(
                     ):
                         merged["treatment"] = old["treatment"]
                         merged["treatment_detail"] = old.get("treatment_detail", "")
+                        for k in ("treatment_canonical", "treatment_dose", "treatment_timepoint"):
+                            if k in old:
+                                merged[k] = old[k]
                     elif (
                         "treatment" in new
                         and merged.get("treatment", "") in UNRESOLVED_METADATA
@@ -581,8 +623,23 @@ def adjudicate_with_escalation(
                     ):
                         merged["treatment"] = new["treatment"]
                         merged["treatment_detail"] = new.get("treatment_detail", "")
+                        for k in ("treatment_canonical", "treatment_dose", "treatment_timepoint"):
+                            if k in new:
+                                merged[k] = new[k]
+                    elif (
+                        "treatment_canonical" in new
+                        and merged.get("treatment_canonical", "") in UNRESOLVED_METADATA
+                        and new["treatment_canonical"] not in UNRESOLVED_METADATA
+                    ):
+                        merged["treatment_canonical"] = new["treatment_canonical"]
+                        if new.get("treatment_detail"):
+                            merged["treatment_detail"] = new["treatment_detail"]
+                        if new.get("treatment_dose"):
+                            merged["treatment_dose"] = new["treatment_dose"]
+                        if new.get("treatment_timepoint"):
+                            merged["treatment_timepoint"] = new["treatment_timepoint"]
                     answers[run_id] = merged
-                    if not needs_escalation(answers[run_id]):
+                    if not needs_escalation(answers[run_id], workflow):
                         stats["glossary_resolved"] += 1
     return [answers[r["run_accession"]] for r, _ in pairs], usage, stats
 
@@ -640,6 +697,7 @@ def recorded_decisions(path: Path) -> dict[str, tuple[str, ...]]:
         reader = csv.DictReader(handle, delimiter="\t")
         fields = set(reader.fieldnames or ())
         has_tt = "tissue" in fields or "treatment" in fields
+        has_canon = "treatment_canonical" in fields
         for row in reader:
             adjudication = row.get("adjudication", "")
             if not adjudication:
@@ -670,15 +728,29 @@ def recorded_decisions(path: Path) -> dict[str, tuple[str, ...]]:
                     else ""
                 )
                 treatment_detail = row.get("treatment_text", "")
-                decisions[row["run"]] = (
-                    adjudication,
-                    row["adjudication_reason"],
-                    kind,
-                    genotype,
-                    tissue,
-                    treatment,
-                    treatment_detail,
-                )
+                if has_canon:
+                    decisions[row["run"]] = (
+                        adjudication,
+                        row["adjudication_reason"],
+                        kind,
+                        genotype,
+                        tissue,
+                        treatment,
+                        treatment_detail,
+                        row.get("treatment_canonical", ""),
+                        row.get("treatment_dose", ""),
+                        row.get("treatment_timepoint", ""),
+                    )
+                else:
+                    decisions[row["run"]] = (
+                        adjudication,
+                        row["adjudication_reason"],
+                        kind,
+                        genotype,
+                        tissue,
+                        treatment,
+                        treatment_detail,
+                    )
             else:
                 decisions[row["run"]] = (
                     adjudication,
@@ -708,6 +780,9 @@ def decide(
     tissue: str = "",
     treatment: str = "",
     treatment_detail: str = "",
+    treatment_canonical: str = "",
+    treatment_dose: str = "",
+    treatment_timepoint: str = "",
     *,
     require_stated_metadata: bool = False,
     replay_unstated: bool = False,
@@ -717,9 +792,10 @@ def decide(
     decision, and verified genotype/tissue/treatment labels fill unresolved fields without
     overwriting already-stated rule or curated tissue/treatment (except excluding `cell culture`).
     When `require_stated_metadata` is True (live review), runs whose genotype, tissue or
-    treatment remains unresolved after review are left out (and uncertain genotypes are cleared
-    from `genotype_class`). When `replay_unstated` is True (replaying `--adjudication-from`),
-    only runs whose recorded `reason_left_out` was an unstated-metadata drop are left out."""
+    treatment remains unresolved after review — including generic 'treated' runs with no
+    identifiable canonical stimulus — are left out (and uncertain genotypes are cleared from
+    `genotype_class`). When `replay_unstated` is True (replaying `--adjudication-from`), only
+    runs whose recorded `reason_left_out` was an unstated-metadata drop are left out."""
     from . import classify
 
     item.adjudication = (decision, reason)
@@ -754,8 +830,9 @@ def decide(
                 new_tok = f"_{classify.tissue_label(tissue)}_"
                 if sample_id and old_tok in sample_id:
                     item.sample_id = sample_id.replace(old_tok, new_tok, 1)
+        was_unstated_treatment = sample.treatment in UNRESOLVED_METADATA
         if treatment and treatment not in UNRESOLVED_METADATA:
-            if sample.treatment in UNRESOLVED_METADATA:
+            if was_unstated_treatment:
                 new_text = (
                     ""
                     if treatment == "control / untreated"
@@ -768,6 +845,61 @@ def decide(
                 and treatment_detail
             ):
                 sample = replace(sample, treatment_text=treatment_detail)
+        # Canonicalize unresolved stimulus, dose, and timepoint without overwriting stated fields.
+        norm_canon = treatment_ontology.normalize_canonical_label(treatment_canonical)
+        derived = treatment_ontology.canonicalize(
+            sample.treatment,
+            treatment_detail or sample.treatment_text,
+        )
+        if sample.treatment == "control / untreated" or (
+            norm_canon == "control"
+            and (was_unstated_treatment or sample.treatment_canonical in UNRESOLVED_METADATA)
+        ):
+            sample = replace(
+                sample,
+                treatment="control / untreated",
+                treatment_canonical="control",
+                treatment_dose="",
+                treatment_timepoint="",
+            )
+        elif sample.treatment in ("treated", "other condition"):
+            final_canon = sample.treatment_canonical
+            if final_canon in UNRESOLVED_METADATA:
+                if norm_canon and norm_canon not in UNRESOLVED_METADATA:
+                    # Prefer specific ontology slug over generic "other" when deterministic matched.
+                    if norm_canon == "other" and derived.canonical not in ("", "other", "control"):
+                        final_canon = derived.canonical
+                    else:
+                        final_canon = norm_canon
+                elif derived.canonical and derived.canonical not in UNRESOLVED_METADATA:
+                    final_canon = derived.canonical
+            final_dose = sample.treatment_dose
+            if not final_dose:
+                if treatment_dose:
+                    norm_dose, _ = treatment_ontology.normalize_dose(
+                        treatment_dose, include_ambient_temp=True
+                    )
+                    final_dose = norm_dose or treatment_dose
+                elif derived.dose:
+                    final_dose = derived.dose
+            final_tp = sample.treatment_timepoint
+            if not final_tp:
+                if treatment_timepoint:
+                    norm_tp, _ = treatment_ontology.normalize_timepoint(treatment_timepoint)
+                    final_tp = norm_tp or treatment_timepoint
+                elif derived.timepoint:
+                    final_tp = derived.timepoint
+            if (
+                final_canon != sample.treatment_canonical
+                or final_dose != sample.treatment_dose
+                or final_tp != sample.treatment_timepoint
+            ):
+                sample = replace(
+                    sample,
+                    treatment_canonical=final_canon,
+                    treatment_dose=final_dose,
+                    treatment_timepoint=final_tp,
+                )
         item.sample = sample
     if (
         hasattr(item, "genotype_class")
@@ -791,7 +923,13 @@ def decide(
     elif require_stated_metadata and not item.reason:
         miss_geno = hasattr(item, "genotype_class") and item.genotype_class in UNRESOLVED_GENOTYPES
         miss_tissue = sample is not None and sample.tissue in UNRESOLVED_METADATA
-        miss_treat = sample is not None and sample.treatment in UNRESOLVED_METADATA
+        miss_treat = sample is not None and (
+            sample.treatment in UNRESOLVED_METADATA
+            or (
+                sample.treatment in ("treated", "other condition")
+                and sample.treatment_canonical in UNRESOLVED_METADATA
+            )
+        )
         if miss_geno:
             item.genotype_class = ""
         missing = [
@@ -837,7 +975,9 @@ def alias_pool(species: Species, candidates: Sequence[Any]) -> set[str]:
 
 
 def unstated_pool(candidates: Sequence[Any]) -> set[str]:
-    """Kept runs whose archive metadata left genotype, tissue or treatment unresolved."""
+    """Kept runs whose archive metadata left genotype, tissue or treatment unresolved
+    (including generic 'treated' / 'other condition' runs with no identifiable canonical
+    stimulus)."""
     found: set[str] = set()
     for item in candidates:
         if item.reason:
@@ -845,7 +985,14 @@ def unstated_pool(candidates: Sequence[Any]) -> set[str]:
         sample = getattr(item, "sample", None)
         if getattr(item, "genotype_class", "") in UNRESOLVED_GENOTYPES or (
             sample is not None
-            and (sample.tissue in UNRESOLVED_METADATA or sample.treatment in UNRESOLVED_METADATA)
+            and (
+                sample.tissue in UNRESOLVED_METADATA
+                or sample.treatment in UNRESOLVED_METADATA
+                or (
+                    sample.treatment in ("treated", "other condition")
+                    and sample.treatment_canonical in UNRESOLVED_METADATA
+                )
+            )
         ):
             found.add(item.run["run_accession"])
     return found
@@ -898,6 +1045,9 @@ def apply(
         tissue = entry[4] if len(entry) > 4 else ""
         treatment = entry[5] if len(entry) > 5 else ""
         treatment_detail = entry[6] if len(entry) > 6 else ""
+        treatment_canonical = entry[7] if len(entry) > 7 else ""
+        treatment_dose = entry[8] if len(entry) > 8 else ""
+        treatment_timepoint = entry[9] if len(entry) > 9 else ""
         decide(
             item,
             decision,
@@ -908,6 +1058,9 @@ def apply(
             tissue,
             treatment,
             treatment_detail,
+            treatment_canonical,
+            treatment_dose,
+            treatment_timepoint,
             require_stated_metadata=False,
             replay_unstated=settings.require_stated_metadata,
         )
@@ -974,6 +1127,9 @@ def apply(
                 answer.get("tissue", ""),
                 answer.get("treatment", ""),
                 answer.get("treatment_detail", ""),
+                answer.get("treatment_canonical", ""),
+                answer.get("treatment_dose", ""),
+                answer.get("treatment_timepoint", ""),
                 require_stated_metadata=settings.require_stated_metadata and has_meta,
             )
         if number % 20 == 0:

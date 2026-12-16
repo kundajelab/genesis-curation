@@ -653,6 +653,9 @@ def sheet_rows(
                 "genotype_note": item.genotype_note,
                 "genotype": value.genotype if value else "",
                 "treatment": value.treatment if value else "",
+                "treatment_canonical": value.treatment_canonical if value else "",
+                "treatment_dose": value.treatment_dose if value else "",
+                "treatment_timepoint": value.treatment_timepoint if value else "",
                 "tissue": value.tissue if value else "",
                 "title": run_text(run, species)[:200],
                 **(

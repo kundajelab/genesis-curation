@@ -34,6 +34,7 @@ import re
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
 
+from . import treatment_ontology
 from .tables import Sheet
 
 LIMIT = 3
@@ -85,8 +86,28 @@ def treatment_key(row: dict[str, str]) -> tuple[str, ...]:
         return ("control",)
     raw = row.get("treatment_text", "")
     text = normalize(raw)
+    if "treatment_canonical" in row:
+        canonical = row.get("treatment_canonical", "").strip()
+        dose = row.get("treatment_dose", "").strip()
+        timepoint = row.get("treatment_timepoint", "").strip()
+    elif label in ("treated", "other condition"):
+        # Older runs-qc tables without canonical columns: derive on the fly.
+        derived = treatment_ontology.canonicalize(
+            label,
+            raw,
+            study_text=row.get("ena_study_title", ""),
+        )
+        canonical = derived.canonical
+        dose = derived.dose
+        timepoint = derived.timepoint
+    else:
+        canonical, dose, timepoint = "", "", ""
+    if canonical == "control":
+        return ("control",)
+    if canonical and canonical not in ("other", "not stated", "uncertain"):
+        return ("canonical", canonical, dose, timepoint)
     if label in ("treated", "other condition") and text and not raw.startswith("title"):
-        return (label, text)
+        return ("other", text, dose, timepoint)
     return (label or "not stated", row.get("study", ""), text)
 
 

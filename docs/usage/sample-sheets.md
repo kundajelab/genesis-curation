@@ -168,11 +168,15 @@ genesis sheets build --workflow rna-seq --species Sorghum_bicolor --out sb-rna-r
 - Known genotypes (`reference`, `mutant / transgenic`, `other accession / cultivar`) are
   retained as a label in `genotype_class`. Independently of keep/leave and `genotype_class`,
   the model also returns `tissue`, `treatment` (classifying accepted standard growth with no
-  experimental perturbation as `control / untreated`), and `treatment_detail`. Verified values
-  update the candidate's `sample` fields and `sample_id` (replacing `_not-stated_`). Runs whose
-  `genotype`, `tissue`, or `treatment` remains unresolved (`not stated`, `uncertain`, or
-  `wild type, accession not stated`) after paper lookup are left out with
-  `metadata review: <fields> not stated`, and uncertain genotypes are cleared from
+  experimental perturbation as `control / untreated`), `treatment_detail`, and PECO-aligned
+  canonical treatment fields (`treatment_canonical`, SI-normalized `treatment_dose`, and
+  normalized `treatment_timepoint`, shared across `rna-seq`, `atac-seq`, `tss-seq`, and
+  `scatac-reads` and used by `lowrep` to merge spelling/unit variants while keeping distinct
+  doses and timepoints separate). Verified values update the candidate's `sample` fields and
+  `sample_id` (replacing `_not-stated_`). Runs whose `genotype`, `tissue`, or `treatment`
+  remains unresolved (`not stated`, `uncertain`, `wild type, accession not stated`, or a
+  generic `treated` run with no identifiable canonical stimulus) after paper lookup are left
+  out with `metadata review: <fields> not stated`, and uncertain genotypes are cleared from
   `genotype_class` (unlabeled and excluded), unless `--allow-unstated-metadata` is passed.
 - By default, if archive-only adjudication leaves any run in a study `uncertain` or with an
   unresolved `genotype_class`, `tissue`, or `treatment`, the build fetches the originating paper

@@ -100,7 +100,8 @@ CONTROL_WORD = re.compile(r"(?<![a-z])(mock|control|untreated)(?![a-z])", re.I)
 QC_FIELDS = (
     "run", "study", "sample_id", "in_sheet", "reason_left_out", "experiments", "sra_runs",
     "biosample", "spots", "read_lengths", "chemistry", "strategy", "source", "instruments",
-    "genotype_class", "genotype_note", "genotype", "treatment", "tissue", "genotype_text",
+    "genotype_class", "genotype_note", "genotype", "treatment", "treatment_canonical",
+    "treatment_dose", "treatment_timepoint", "tissue", "genotype_text",
     "treatment_text", "titles", "submitted_files",
 )  # fmt: skip
 
@@ -677,6 +678,9 @@ def sheet_rows(
                     "genotype_note": library.genotype_note,
                     "genotype": value.genotype if value else "",
                     "treatment": value.treatment if value else "",
+                    "treatment_canonical": value.treatment_canonical if value else "",
+                    "treatment_dose": value.treatment_dose if value else "",
+                    "treatment_timepoint": value.treatment_timepoint if value else "",
                     "tissue": value.tissue if value else "",
                     "genotype_text": value.genotype_text if value else "",
                     "treatment_text": value.treatment_text if value else "",

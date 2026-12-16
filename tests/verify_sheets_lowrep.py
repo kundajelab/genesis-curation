@@ -3,7 +3,7 @@ spread across studies, and DAP-seq controls; and the sheet row order (good sampl
 
 from __future__ import annotations
 
-from genesis_curation.sheets import lowrep, merging, order
+from genesis_curation.sheets import lowrep, merging, order, treatment_ontology
 
 
 def qc(run: str, study: str, sample: str, **values: str) -> dict[str, str]:
@@ -200,12 +200,264 @@ def check_merge_groups() -> None:
     print("PASS merge-groups: replicates share a group, every other row is its own")
 
 
+def check_canonical_treatments() -> None:
+    # Spelling and SI unit variants merge; distinct doses and timepoints stay separate.
+    a = treatment_ontology.canonicalize("treated", "100mM NaCl 60 min")
+    b = treatment_ontology.canonicalize("treated", "0.1 M sodium chloride 1 hour")
+    c = treatment_ontology.canonicalize("treated", "200 mM NaCl 1 h")
+    d = treatment_ontology.canonicalize("treated", "100 mM NaCl 24 h")
+    assert a == b == treatment_ontology.CanonicalTreatment("salt", "100 mM", "1 h"), (a, b)
+    assert c == treatment_ontology.CanonicalTreatment("salt", "200 mM", "1 h"), c
+    assert d == treatment_ontology.CanonicalTreatment("salt", "100 mM", "24 h"), d
+
+    # Unicode micro variants merge; zero doses and zero hpi map to control.
+    assert treatment_ontology.canonicalize("treated", "10 µM ABA 3h") == (
+        treatment_ontology.CanonicalTreatment("aba", "10 uM", "3 h")
+    )
+    assert treatment_ontology.canonicalize("treated", "10um abscisic acid 3 hours") == (
+        treatment_ontology.CanonicalTreatment("aba", "10 uM", "3 h")
+    )
+    assert treatment_ontology.canonicalize("treated", "0 mM NaCl").is_control
+    assert treatment_ontology.canonicalize("treated", "title: 0hpi").is_control
+    assert treatment_ontology.canonicalize("other condition", "DMSO").is_control
+    assert treatment_ontology.canonicalize("other condition", "CK").is_control
+    assert treatment_ontology.canonicalize(
+        "other condition", "full day time course, 16h light, 8h dark, 20C"
+    ).is_control
+    # Additional baseline/control phrases, MS-agar sucrose, zero-nutrient, and effector checks.
+    for ctrl_text, study_t in (
+        ("Unwounded", "Mechanical wounding response"),
+        ("not inoculated", "Botrytis cinerea infection"),
+        ("Ground", "Spaceflight transcriptome on ISS"),
+        ("plusMg", "Magnesium deficiency response"),
+        ("1/2 MS", ""),
+        ("pi-sufficient, 200 uM Pi", ""),
+        ("SCDY1-treated seedlings under non-saline condition", "Salt stress"),
+    ):
+        assert treatment_ontology.canonicalize(
+            "treated", ctrl_text, study_text=study_t
+        ).is_control, (ctrl_text, study_t)
+    assert treatment_ontology.canonicalize(
+        "treated", "0.5 MS / 0.8% agar / 0.3% sucrose, flg22 1 uM 1 h"
+    ) == treatment_ontology.CanonicalTreatment("pamp_elicitor", "1 uM", "1 h")
+    assert treatment_ontology.canonicalize("treated", "5 days 0 mM KNO3") == (
+        treatment_ontology.CanonicalTreatment("nitrogen_deficiency", "", "120 h")
+    )
+    # Timepoint unit normalization: 1 d == 24 h, 1 wk == 7 d == 168 h, 1 dpi == 24 hpi.
+    assert treatment_ontology.normalize_timepoint("1 d") == ("24 h", False)
+    assert treatment_ontology.normalize_timepoint("1.5 days") == ("36 h", False)
+    assert treatment_ontology.normalize_timepoint("1 week") == ("168 h", False)
+    assert treatment_ontology.normalize_timepoint("1 dpi") == ("24 hpi", False)
+    assert lowrep.group_of(
+        "rna-seq", qc("SRR1", "A", "S1", treatment="treated", treatment_text="drought 1 d")
+    ) == lowrep.group_of(
+        "rna-seq", qc("SRR2", "B", "S2", treatment="treated", treatment_text="drought 24 h")
+    )
+    # Negated stress/treatment phrases map to control, while nutrient deficiencies stay treated.
+    for neg in (
+        "non-inoculated",
+        "no heat",
+        "no stress",
+        "without salt",
+        "not heat-treated",
+        "unheated",
+        "Col-0 no heat stress",
+    ):
+        assert treatment_ontology.canonicalize("other condition", neg).is_control, neg
+    assert (
+        treatment_ontology.canonicalize("treated", "no nitrogen").canonical == "nitrogen_deficiency"
+    )
+    assert (
+        treatment_ontology.canonicalize("treated", "without phosphate").canonical
+        == "phosphate_deficiency"
+    )
+    # Mock/Control fallback titles stay control even when the title also names the study stimulus,
+    # while "vs control" or "under the control of" does not flip treated samples to control.
+    for fb in ("Mock_heat_rep1", "Control_drought_rep1", "Col-0 mock Pst DC3000"):
+        assert treatment_ontology.canonicalize("not stated", "", fallback_text=fb).is_control, fb
+    assert (
+        treatment_ontology.canonicalize(
+            "treated", "", fallback_text="salt-treated vs control"
+        ).canonical
+        == "salt"
+    )
+    # Ploidy (2C, 4C nuclei, 8C) and hyphenated alleles (abi1-1C) must not match cold / -1 C.
+    for non_temp in ("4C nuclei", "2C nuclei", "8C ploidy", "abi1-1C", "Col-4C"):
+        c_nt = treatment_ontology.canonicalize("other condition", non_temp)
+        assert c_nt.canonical != "cold" and "-1 C" not in c_nt.dose and "4 C" not in c_nt.dose, (
+            non_temp,
+            c_nt,
+        )
+    for real_temp, exp_can, exp_dose in (
+        ("4 °C cold", "cold", "4 C"),
+        ("at 4C", "cold", "4 C"),
+        ("-4C freezing", "cold", "-4 C"),
+        ("37C heat", "heat", "37 C"),
+    ):
+        c_rt = treatment_ontology.canonicalize("treated", real_temp)
+        assert (c_rt.canonical, c_rt.dose) == (exp_can, exp_dose), (real_temp, c_rt)
+    assert treatment_ontology.canonicalize("treated", "0 mM Pi") == (
+        treatment_ontology.CanonicalTreatment("phosphate_deficiency", "", "")
+    )
+    assert treatment_ontology.canonicalize("treated", "title: 4h | avrRps4") == (
+        treatment_ontology.CanonicalTreatment("bacterial_pathogen:pseudomonas_syringae", "", "4 h")
+    )
+    assert treatment_ontology.canonicalize("other condition", "low_uv").canonical == "uv_radiation"
+
+    # Spaceflight ground controls (KSC ISSES chamber, ecotype ISS-20, UV-sterilized hardware)
+    # must not be misclassified as microgravity_spaceflight or uv_radiation.
+    assert treatment_ontology.canonicalize(
+        "other condition",
+        "Col-0 grown for 11 days at Kennedy Space Center (KSC) within the "
+        "ISS Environment Simulator (ISSES) Chamber imitating ISS environmental conditions",
+    ).is_control
+    assert (
+        treatment_ontology.canonicalize(
+            "other condition",
+            "Ws germinated when Black-Out cloth was removed for 4 hours, then re-wrapped in "
+            "Black-Out cloth at Kennedy Space Center (KSC) within the ISS Environment Simulator",
+        ).canonical
+        == "darkness"
+    )
+    assert (
+        treatment_ontology.canonicalize(
+            "treated",
+            "Col-0 grown for 11 days on the ISS in ambient light",
+        ).canonical
+        == "microgravity_spaceflight"
+    )
+    assert (
+        treatment_ontology.canonicalize(
+            "other condition",
+            "Ws wrapped in Black-Out cloth for 11-day growth period on the ISS",
+        ).canonical
+        == "darkness+microgravity_spaceflight"
+    )
+    assert (
+        treatment_ontology.canonicalize("not stated", "", fallback_text="ISS-20 (9929)").canonical
+        == ""
+    )
+    assert (
+        treatment_ontology.canonicalize(
+            "treated", "2D clinorotation on UV-sterilized hardware"
+        ).canonical
+        == "microgravity_spaceflight"
+    )
+    # Internal title_rules marker ("title lacks the control marker...") must NOT flip to control.
+    assert not treatment_ontology.canonicalize(
+        "treated", "title lacks the control marker of the study's other titles"
+    ).is_control
+    assert (
+        treatment_ontology.canonicalize(
+            "treated", "title lacks the control marker of the study's other titles | HNT"
+        ).canonical
+        == "other"
+    )
+    assert treatment_ontology.canonicalize(
+        "treated", "title lacks the control marker of the study's other titles | well-watered"
+    ).is_control
+    # Explicit "control for ..." overrides listed stimuli; 0 uM AlCl3 does not trigger heavy_metal.
+    assert treatment_ontology.canonicalize(
+        "treated", "title: ABA | control for 3AT, ABA, MV and SA treatments"
+    ).is_control
+    assert (
+        treatment_ontology.canonicalize(
+            "treated", "0.5 mM CaCl2 solution (pH 4.5) containing 0 µM AlCl3 for 8 h."
+        ).canonical
+        == "ph_stress"
+    )
+    # Underscore-separated terms, ATAC-seq / scATAC / rice / sorghum cases.
+    for ctrl in (
+        "control_10d",
+        "day5_Uninfested",
+        "transposase treatment for ATAC-seq",
+        "WT",
+        "Field grown",
+    ):
+        assert treatment_ontology.canonicalize("other condition", ctrl).is_control, ctrl
+    assert treatment_ontology.canonicalize("other condition", "N-0%").canonical == (
+        "nitrogen_deficiency"
+    )
+    assert treatment_ontology.canonicalize("other condition", "minusP").canonical == (
+        "phosphate_deficiency"
+    )
+    assert treatment_ontology.canonicalize("other condition", "title: 1h | LRFR 1h") == (
+        treatment_ontology.CanonicalTreatment("low_light_shade", "", "1 h")
+    )
+    assert treatment_ontology.canonicalize("other condition", "Striga").canonical == (
+        "parasitic_plant"
+    )
+    assert treatment_ontology.canonicalize(
+        "treated",
+        "title lacks the control marker of the study's other titles | 1000 ppm carbon dioxide",
+    ) == treatment_ontology.CanonicalTreatment("co2_elevation", "1000 ppm", "")
+
+    # Plant age ("14-day-old") is ignored as a treatment timepoint.
+    age_salt = treatment_ontology.canonicalize("treated", "14-day-old seedlings, 150mM NaCl 6h")
+    assert age_salt == treatment_ontology.CanonicalTreatment("salt", "150 mM", "6 h"), age_salt
+
+    # Non-treatment dose false positives (read counts, buffers, RH%, agar/DMSO) are ignored.
+    for noise in (
+        "generating 20M clean paired-end reads",
+        "sample 17M leaf",
+        "8 M LiCl and 1 M Tris buffer",
+        "50-70% relative humidity, 1% agar, 0.1% (v/v) DMSO",
+    ):
+        assert treatment_ontology.normalize_dose(noise) == ("", False), noise
+    assert treatment_ontology.normalize_dose("0.3 M sorbitol") == ("300 mM", False)
+    assert treatment_ontology.normalize_dose("10% PEG-6000") == ("10%", False)
+
+    # Multi-stress combines deterministically in sorted order; pathogen subterms refine parent.
+    m1 = treatment_ontology.canonicalize("treated", "heat stress and drought")
+    m2 = treatment_ontology.canonicalize("treated", "drought + high temperature")
+    assert m1.canonical == m2.canonical == "drought+heat", (m1, m2)
+    pst = treatment_ontology.canonicalize("treated", "Pst DC3000 24hpi")
+    assert pst == treatment_ontology.CanonicalTreatment(
+        "bacterial_pathogen:pseudomonas_syringae", "", "24 hpi"
+    ), pst
+
+    # Single-stress study title resolves a timepoint-only run; multi-stress title does not.
+    single = treatment_ontology.canonicalize(
+        "treated", "title: 24hpi", study_text="Botrytis cinerea infection of leaves"
+    )
+    assert single == treatment_ontology.CanonicalTreatment(
+        "fungal_pathogen:botrytis_cinerea", "", "24 hpi"
+    ), single
+    multi = treatment_ontology.canonicalize(
+        "treated", "title: 6h", study_text="Response to cold, heat and salt stress"
+    )
+    assert multi.canonical == "" and multi.timepoint == "6 h", multi
+
+    # lowrep merges canonical spelling/unit variants across studies, keeps doses & timepoints apart.
+    r1 = qc("SRR1", "A", "S1", treatment="treated", treatment_text="100mM NaCl 1h")
+    r2 = qc("SRR2", "B", "S2", treatment="treated", treatment_text="0.1 M sodium chloride 60 min")
+    r3 = qc("SRR3", "A", "S3", treatment="treated", treatment_text="200 mM NaCl 1h")
+    r4 = qc("SRR4", "A", "S4", treatment="treated", treatment_text="100 mM NaCl 24h")
+    assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r2)
+    assert lowrep.group_of("rna-seq", r1) != lowrep.group_of("rna-seq", r3)
+    assert lowrep.group_of("rna-seq", r1) != lowrep.group_of("rna-seq", r4)
+    # Explicit canonical columns in runs-qc take precedence.
+    r5 = qc(
+        "SRR5",
+        "C",
+        "S5",
+        treatment="treated",
+        treatment_text="salt",
+        treatment_canonical="salt",
+        treatment_dose="100 mM",
+        treatment_timepoint="1 h",
+    )
+    assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r5)
+    print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
+
+
 def main() -> None:
     check_order()
     check_groups()
     check_units()
     check_dap()
     check_merge_groups()
+    check_canonical_treatments()
 
 
 if __name__ == "__main__":

@@ -150,6 +150,68 @@ def check_classes() -> None:
     assert genotype(SB, "Tx623*SV") == "other accession / cultivar"
     bare = Sample("S", attributes={"cultivar": "BTx623", "genotype": "MT"})
     assert classify.classify_sample(SB, bare, run()).genotype == "mutant / transgenic"
+    # ArrayExpress `stimulus` attribute and title-level Ground Control are recognized.
+    stim_ctrl = Sample(
+        "S",
+        title="ctl-15-1",
+        description="UV-sterilized hardware; 2D clinorotation or darkness control",
+        attributes={"stimulus": "control"},
+    )
+    sc = classify.classify_sample(AT, stim_ctrl, run())
+    assert (sc.treatment, sc.treatment_canonical) == ("control / untreated", "control"), sc
+    stim_mg = Sample("S", title="mg-15-1", attributes={"stimulus": "microgravity"})
+    sc_mg = classify.classify_sample(AT, stim_mg, run())
+    assert sc_mg.treatment_canonical == "microgravity_spaceflight", sc_mg
+    gc = Sample("S", title="Ground Control, 4 days old, Col-0 Rep1")
+    sc_gc = classify.classify_sample(
+        AT, gc, run(study_title="Plant development on ISS differs from ground")
+    )
+    assert (sc_gc.treatment, sc_gc.treatment_canonical) == ("control / untreated", "control"), sc_gc
+    # Structural protocol exclusion: Protocols: dumps and multi-sentence methods/abstracts in
+    # sample.description do not leak stimuli, while short single-line sample labels still work.
+    proto_dump = Sample(
+        "S",
+        title="Col-0_rep1",
+        description="Protocols: Seeds were heat sterilized, stratified at 4°C, grown at 28 C, "
+        "wrapped in aluminium foil, stored at -80°C, and RNA checked on NanoDrop UV.",
+    )
+    sc_pd = classify.classify_sample(AT, proto_dump, run())
+    assert (sc_pd.treatment, sc_pd.treatment_canonical) == ("not stated", ""), sc_pd
+    prose_abs = Sample(
+        "S",
+        title="Plant sample from Arabidopsis thaliana",
+        description="Auxin signaling controls root growth. Plants were grown at 28 C in soil.",
+    )
+    sc_pa = classify.classify_sample(AT, prose_abs, run())
+    assert (sc_pa.treatment, sc_pa.treatment_canonical) == ("not stated", ""), sc_pa
+    short_lbl = Sample("S", title="AL1", description="acs7_lowK_biorep1")
+    assert classify.classify_sample(AT, short_lbl, run()).treatment_canonical == (
+        "potassium_deficiency"
+    )
+    binom_lbl = Sample(
+        "S",
+        title="Pst_L_24h_1",
+        description="Leaves collected at 24 h from plants infected with P. syringae",
+    )
+    assert (
+        classify.classify_sample(AT, binom_lbl, run()).treatment_canonical
+        == "bacterial_pathogen:pseudomonas_syringae"
+    )
+    # Sentence-scoped growth_protocol: only the stress sentence enters treatment_text.
+    gp_sample = Sample(
+        "S",
+        title="Col-0_drought_1",
+        attributes={
+            "growth_protocol": "Seeds stratified at 4°C. Grown at 28 C. Plants exposed to drought."
+        },
+    )
+    assert classify.classify_sample(AT, gp_sample, run()).treatment_canonical == "drought"
+    gp_routine = Sample(
+        "S",
+        title="Col-0_1",
+        attributes={"growth protocol": "grown at 28 C under 16h light/8h dark"},
+    )
+    assert classify.classify_sample(AT, gp_routine, run()).treatment_canonical == ""
     print("PASS genotype, treatment and tissue classes")
 
 
