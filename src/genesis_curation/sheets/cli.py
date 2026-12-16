@@ -142,8 +142,9 @@ def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
         tools=tools,
         pairs=args.pairs,
         adjudicate=adjudication_settings(args),
-        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
-        exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
+        exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
+        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
     )
 
 
@@ -169,8 +170,9 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
                 vdb_dump=args.vdb_dump,
                 extra_runs=args.extra_runs,
                 adjudicate=review,
-                exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
-                exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
+                exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
+                exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
+                exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
             ),
             log=log,
         )
@@ -199,8 +201,9 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         tools=tools,
         probe_duplicates=not args.no_probe,
         adjudicate=review,
-        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
-        exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
+        exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
+        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
     )
     summary = rna.build(chosen, archive, args.out, options, log=log)
     (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -240,8 +243,9 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "adjudication_from": None,
         "no_papers": False,
         "allow_unstated_metadata": False,
-        "exclude_weird_treatment": True,
-        "exclude_ecotypes": True,
+        "exclude_unhelpful_treatment": False,
+        "exclude_weird_treatment": False,
+        "exclude_ecotypes": False,
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
@@ -489,18 +493,26 @@ def configure(parser: argparse.ArgumentParser) -> None:
         help="Keep reviewed runs even when genotype, tissue or treatment remains unresolved",
     )
     build.add_argument(
+        "--exclude-unhelpful-treatment",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Exclude unhelpful treatment buckets (inducible_chemical, selection_marker, "
+        "circadian_photoperiod, and post-adjudication other; default: keep in full sheets)",
+    )
+    build.add_argument(
         "--exclude-weird-treatment",
         action=argparse.BooleanOptionalAction,
-        default=True,
-        help="Exclude niche/unusual treatments such as microgravity_spaceflight (default: exclude; "
-        "pass --no-exclude-weird-treatment to keep them)",
+        default=False,
+        help="Exclude niche/unusual treatments such as microgravity_spaceflight "
+        "(default: keep in full sheets; excluded by default in low-replicate)",
     )
     build.add_argument(
         "--exclude-ecotypes",
         action=argparse.BooleanOptionalAction,
-        default=True,
+        default=False,
         help="Exclude non-reference ecotypes, accessions, and cultivars "
-        "('other accession / cultivar'; default: exclude; pass --no-exclude-ecotypes to keep them)",
+        "('other accession / cultivar'; default: keep in full sheets; excluded by default in "
+        "low-replicate)",
     )
     build.add_argument(
         "--extra-runs",

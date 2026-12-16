@@ -313,12 +313,65 @@ def pick(
             return False
         return not (weak and any(weak(row) for row in rows))
 
-    singles = {unit: rows for unit, rows in units.items() if len(rows) == 1 and good(rows)}
-    chosen = _round_robin(
-        singles, limit, fewest_first=False, prefer_peak=prefer_peak, rank_dose=rank_dose
-    )
+    def is_peak_unit(rows: list[dict[str, str]]) -> bool:
+        return any((row.get("peak_effect") or "").strip().lower() == "yes" for row in rows)
+
+    chosen: list[str] = []
+    # Paper-reported peak_effect samples meeting depth/signal quality rank ahead of non-peak
+    # single-run samples (still preferring single-run over multi-run among peak units).
+    if prefer_peak:
+        peak_singles = {
+            unit: rows
+            for unit, rows in units.items()
+            if len(rows) == 1 and good(rows) and is_peak_unit(rows)
+        }
+        chosen.extend(
+            _round_robin(
+                peak_singles,
+                limit - len(chosen),
+                fewest_first=False,
+                prefer_peak=True,
+                rank_dose=rank_dose,
+            )
+        )
+        if len(chosen) < limit:
+            peak_multis = {
+                unit: rows
+                for unit, rows in units.items()
+                if len(rows) > 1 and good(rows) and is_peak_unit(rows)
+            }
+            chosen.extend(
+                _round_robin(
+                    peak_multis,
+                    limit - len(chosen),
+                    fewest_first=True,
+                    prefer_peak=True,
+                    rank_dose=rank_dose,
+                )
+            )
     if len(chosen) < limit:
-        multis = {unit: rows for unit, rows in units.items() if len(rows) > 1 and good(rows)}
+        picked = set(chosen)
+        singles = {
+            unit: rows
+            for unit, rows in units.items()
+            if unit not in picked and len(rows) == 1 and good(rows)
+        }
+        chosen.extend(
+            _round_robin(
+                singles,
+                limit - len(chosen),
+                fewest_first=False,
+                prefer_peak=prefer_peak,
+                rank_dose=rank_dose,
+            )
+        )
+    if len(chosen) < limit:
+        picked = set(chosen)
+        multis = {
+            unit: rows
+            for unit, rows in units.items()
+            if unit not in picked and len(rows) > 1 and good(rows)
+        }
         chosen.extend(
             _round_robin(
                 multis,

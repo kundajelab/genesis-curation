@@ -671,13 +671,14 @@ def check_canonical_treatments() -> None:
     ]
     assert treatment_ontology.filter_candidates(cands_keep_weird, exclude_weird=False) == 0
 
-    # CLI flags --exclude-weird-treatment / --no-exclude-weird-treatment default to True.
+    # CLI flags: treatment/ecotype exclusions default to False in build (preserve full sheets)
+    # and True in low-replicate.
     parser = argparse.ArgumentParser()
     sheets_cli.configure(parser)
     b_default = parser.parse_args(
         ["build", "--workflow", "rna-seq", "--species", "Arabidopsis_thaliana", "--out", "o"]
     )
-    b_no = parser.parse_args(
+    b_excl = parser.parse_args(
         [
             "build",
             "--workflow",
@@ -686,7 +687,9 @@ def check_canonical_treatments() -> None:
             "Arabidopsis_thaliana",
             "--out",
             "o",
-            "--no-exclude-weird-treatment",
+            "--exclude-unhelpful-treatment",
+            "--exclude-weird-treatment",
+            "--exclude-ecotypes",
         ]
     )
     l_default = parser.parse_args(
@@ -716,8 +719,50 @@ def check_canonical_treatments() -> None:
             "--no-exclude-weird-treatment",
         ]
     )
-    assert b_default.exclude_weird_treatment is True and b_no.exclude_weird_treatment is False
+    assert b_default.exclude_unhelpful_treatment is False
+    assert b_default.exclude_weird_treatment is False
+    assert b_default.exclude_ecotypes is False
+    assert b_excl.exclude_unhelpful_treatment is True
+    assert b_excl.exclude_weird_treatment is True
+    assert b_excl.exclude_ecotypes is True
     assert l_default.exclude_weird_treatment is True and l_no.exclude_weird_treatment is False
+
+    # Paper-reported peak_effect="yes" on a good-quality multi-run BioSample beats a non-peak
+    # single-run BioSample when collapsing treatments.
+    peak_tier_rows = [
+        qc(
+            "SRR1",
+            "A",
+            "S1",
+            treatment="treated",
+            treatment_text="50 mM NaCl 6 h",
+            base_count="1200000000",
+            gene_fraction="0.9",
+        ),
+        qc(
+            "SRR2",
+            "B",
+            "S2",
+            treatment="treated",
+            treatment_text="100 mM NaCl 3 h",
+            base_count="600000000",
+            gene_fraction="0.9",
+            peak_effect="yes",
+        ),
+        qc(
+            "SRR3",
+            "B",
+            "S2",
+            treatment="treated",
+            treatment_text="100 mM NaCl 3 h",
+            base_count="600000000",
+            gene_fraction="0.9",
+            peak_effect="yes",
+        ),
+    ]
+    peak_sheet = [{**row, "species": "Arabidopsis_thaliana"} for row in sheet_of(peak_tier_rows)]
+    kept_pk, _ = lowrep.subset("rna-seq", peak_sheet, peak_tier_rows, limit=1)
+    assert {r["sample_id"] for r in kept_pk} == {"B_SRR2", "B_SRR3"}, kept_pk
 
     # --exclude-ecotypes / --no-exclude-ecotypes defaults to True across build and low-replicate.
     eco_rows = [
@@ -754,18 +799,6 @@ def check_canonical_treatments() -> None:
     ]
     assert classify.filter_ecotypes(eco_cands, exclude=True) == 1
     assert eco_cands[0].reason == "" and "ecotype" in eco_cands[1].reason
-    b_no_eco = parser.parse_args(
-        [
-            "build",
-            "--workflow",
-            "rna-seq",
-            "--species",
-            "Arabidopsis_thaliana",
-            "--out",
-            "o",
-            "--no-exclude-ecotypes",
-        ]
-    )
     l_no_eco = parser.parse_args(
         [
             "low-replicate",
@@ -780,7 +813,6 @@ def check_canonical_treatments() -> None:
             "--no-exclude-ecotypes",
         ]
     )
-    assert b_default.exclude_ecotypes is True and b_no_eco.exclude_ecotypes is False
     assert l_default.exclude_ecotypes is True and l_no_eco.exclude_ecotypes is False
     print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
 

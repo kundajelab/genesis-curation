@@ -320,7 +320,6 @@ def check_build() -> None:
             measure=False,
             measure_from=FIXTURES / "metrics.tsv",
             extra_runs=FIXTURES / "tab.tsv",
-            exclude_ecotypes=False,
         )
         summary = atac.build(SB, archive, root / "out", options, log=lambda _: None)
         # SRR9900001 is ATAC labelled ChIP-Seq; "Atacyr1" (a gene name) is not a candidate.
@@ -367,19 +366,20 @@ def check_build() -> None:
         assert not (root / "bare" / "atac-seq.tsv").exists()  # no sheet with no runs
         qc = load_runs_qc(root / "bare" / "atac-seq.runs-qc.tsv")
         assert qc["SRR5748780"]["reason_left_out"] == "not measured"
-        # Default exclude_ecotypes=True drops non-reference cultivars (SRP308654).
-        default_opts = atac.Options(
+        # Opt-in exclude_ecotypes=True drops non-reference cultivars (SRP308654).
+        eco_opts = atac.Options(
             cache=root / "cache",
             measure=False,
             measure_from=FIXTURES / "metrics.tsv",
             extra_runs=FIXTURES / "tab.tsv",
+            exclude_ecotypes=True,
         )
-        atac.build(SB, offline, root / "default", default_opts, log=lambda _: None)
-        default_qc = load_runs_qc(root / "default" / "atac-seq.runs-qc.tsv")
-        assert default_qc["SRR13810444"]["reason_left_out"] == (
+        atac.build(SB, offline, root / "no-eco", eco_opts, log=lambda _: None)
+        eco_qc = load_runs_qc(root / "no-eco" / "atac-seq.runs-qc.tsv")
+        assert eco_qc["SRR13810444"]["reason_left_out"] == (
             "excluded ecotype / cultivar (other accession / cultivar)"
         )
-        assert default_qc["SRR5748780"]["in_sheet"] == "yes"
+        assert eco_qc["SRR5748780"]["in_sheet"] == "yes"
         rejects(
             lambda: atac.build(
                 SB, offline, root / "x", atac.Options(cache=root / "cache"), log=lambda _: None

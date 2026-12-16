@@ -144,8 +144,9 @@ class Options:
     probe_duplicates: bool = True
     extra_runs: Path | None = None
     adjudicate: adjudication.Settings | None = None
-    exclude_weird_treatment: bool = True
-    exclude_ecotypes: bool = True
+    exclude_unhelpful_treatment: bool = False
+    exclude_weird_treatment: bool = False
+    exclude_ecotypes: bool = False
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -540,7 +541,9 @@ def build(
 
     treatment_ontology.filter_candidates(
         candidates,
-        exclude_other=bool(options.adjudicate and options.adjudicate.require_stated_metadata),
+        exclude_unhelpful=options.exclude_unhelpful_treatment,
+        exclude_other=options.exclude_unhelpful_treatment
+        and bool(options.adjudicate and options.adjudicate.require_stated_metadata),
         exclude_weird=options.exclude_weird_treatment,
     )
     classify.filter_ecotypes(candidates, exclude=options.exclude_ecotypes)
@@ -699,6 +702,7 @@ def options(
         probe_duplicates=not args.no_probe,
         extra_runs=args.extra_runs,
         adjudicate=adjudicate,
-        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", True),
-        exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
+        exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
+        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
     )

@@ -240,15 +240,16 @@ Optional flags: `--min-depth X` overrides the per-modality naive genome-coverage
 (`base_count / genome_size`, default `5.0x` for RNA-seq/ATAC-seq, `1.0x` for TSS-seq, `10.0x`
 for scATAC) used to prefer good-quality single-run BioSamples over multi-run BioSamples;
 `--collapse-treatment` defaults to `dose-timepoint`, collapsing doses and timepoints per
-canonical stimulus while prioritizing paper-reported `peak_effect` samples first and then
-samples closest to each stimulus's biological peak response window in `treatment_ontology.yaml`
-(avoiding premature pre-response and chronic/senescent timepoints); pass `timepoint` or `none`
-to keep doses and/or timepoints as separate conditions. Unhelpful treatment buckets (`other`,
-`inducible_chemical`, `selection_marker`, `circadian_photoperiod`) are dropped automatically,
-and `--exclude-weird-treatment` (default; pass `--no-exclude-weird-treatment` to opt back in)
-gates niche treatments such as `microgravity_spaceflight`. `--exclude-ecotypes` (default; pass
-`--no-exclude-ecotypes` to opt back in) drops non-reference accessions and cultivars
-(`other accession / cultivar`).
+canonical stimulus while prioritizing paper-reported `peak_effect` samples first (ahead of
+non-peak single-run samples when meeting depth/signal quality) and then samples closest to each
+stimulus's biological peak response window in `treatment_ontology.yaml` (avoiding premature
+pre-response and chronic/senescent timepoints); pass `timepoint` or `none` to keep doses and/or
+timepoints as separate conditions. Unhelpful treatment buckets (`other`, `inducible_chemical`,
+`selection_marker`, `circadian_photoperiod`), `--exclude-weird-treatment` (`microgravity_spaceflight`),
+and `--exclude-ecotypes` (`other accession / cultivar`) are excluded by default in `low-replicate`
+(pass `--no-exclude-weird-treatment` / `--no-exclude-ecotypes` to opt back in) and kept by default
+in full `build` sheets (pass `--exclude-unhelpful-treatment`, `--exclude-weird-treatment`, or
+`--exclude-ecotypes` to exclude them at build time).
 
 The subset has the sheet's columns and rows in the same order. A sample is a BioSample for
 RNA-seq, bulk ATAC and TSS (all runs of a chosen BioSample stay), a sheet row for scATAC, and

@@ -114,8 +114,9 @@ class Options:
     extra_runs: Path | None = None
     dump: instruments.Dump | None = None  # replaces vdb-dump in tests
     adjudicate: adjudication.Settings | None = None
-    exclude_weird_treatment: bool = True
-    exclude_ecotypes: bool = True
+    exclude_unhelpful_treatment: bool = False
+    exclude_weird_treatment: bool = False
+    exclude_ecotypes: bool = False
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -600,7 +601,9 @@ def build(
 
     treatment_ontology.filter_candidates(
         libraries,
-        exclude_other=bool(options.adjudicate and options.adjudicate.require_stated_metadata),
+        exclude_unhelpful=options.exclude_unhelpful_treatment,
+        exclude_other=options.exclude_unhelpful_treatment
+        and bool(options.adjudicate and options.adjudicate.require_stated_metadata),
         exclude_weird=options.exclude_weird_treatment,
     )
     classify.filter_ecotypes(libraries, exclude=options.exclude_ecotypes)
