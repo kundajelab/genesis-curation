@@ -5,12 +5,15 @@
 #
 # Optional `subterms` refine broad biotic categories when a well-known pathogen genus or
 # species is named (e.g., bacterial_pathogen:pseudomonas_syringae).
+# `peak_hours: [low, high]` gives the canonical peak transcriptional/chromatin response window
+# (in hours) before adaptation or senescence, used when collapsing timepoints in lowrep.
 
 terms:
   # --- Abiotic stress ---
   - id: drought
     peco: PECO:0007404
     category: abiotic
+    peak_hours: [24, 72]
     patterns:
       - '\bdrought\b'
       - '\bwater[- ]?(deficit|stress|withhold\w*|withheld|limit\w*|depriv\w*|restrict\w*|shortage)\b'
@@ -23,6 +26,7 @@ terms:
   - id: salt
     peco: PECO:0007185
     category: abiotic
+    peak_hours: [3, 24]
     patterns:
       - '\bsalt(?:[- ]?stress|[- ]?treat\w*|ed)?\b'
       - '\bsalin\w*\b'
@@ -32,6 +36,7 @@ terms:
   - id: heat
     peco: PECO:0007174
     category: abiotic
+    peak_hours: [1, 6]
     patterns:
       - '\bheat(?:[- ]?(?:stress|shock|treat\w*|wave|acclimat\w*))?\b'
       - '\bthermal[- ]?(stress|shock)\b'
@@ -44,6 +49,7 @@ terms:
   - id: cold
     peco: PECO:0007173
     category: abiotic
+    peak_hours: [3, 24]
     patterns:
       - '\bcold(?:[- ]?(?:stress|shock|treat\w*|acclimat\w*))?\b'
       - '\bchill(?:ing|ed)\b'
@@ -58,6 +64,7 @@ terms:
   - id: osmotic
     peco: PECO:0007049
     category: abiotic
+    peak_hours: [3, 24]
     patterns:
       - '\bosmotic(?:[- ]?stress)?\b'
       - '\bmannitol\b'
@@ -68,6 +75,7 @@ terms:
   - id: hypoxia_flooding
     peco: PECO:0007197
     category: abiotic
+    peak_hours: [3, 24]
     patterns:
       - '\bhypoxi\w*\b'
       - '\banoxi\w*\b'
@@ -80,6 +88,7 @@ terms:
   - id: oxidative
     peco: PECO:0007232
     category: abiotic
+    peak_hours: [1, 6]
     patterns:
       - '\boxidative[- ]?stress\b'
       - '\bh2o2\b'
@@ -93,6 +102,7 @@ terms:
   - id: wounding
     peco: PECO:0007339
     category: abiotic
+    peak_hours: [1, 6]
     patterns:
       - '\bwound(?:ing|ed|s)?\b'
       - '\bmechanical[- ]?(?:damage|injury|wounding)\b'
@@ -101,6 +111,7 @@ terms:
   - id: mechanical_touch
     peco: PECO:0007152
     category: abiotic
+    peak_hours: [0.5, 4]
     patterns:
       - '\bthigmo\w*\b'
       - '\bmechanical[- ]?(?:stimulat\w*|stress|touch)\b'
@@ -110,6 +121,7 @@ terms:
   - id: microgravity_spaceflight
     peco: PECO:0007290
     category: abiotic
+    peak_hours: [48, 168]
     patterns:
       - '\bspace[- ]?flight\b'
       - '\bmicrogravity\b'
@@ -122,6 +134,7 @@ terms:
   - id: uv_radiation
     peco: PECO:0007075
     category: abiotic
+    peak_hours: [1, 6]
     patterns:
       - '\buv(?!\s*[-_ ]?steriliz)[-_ ]?[abc]?\b'
       - '\b(?:low|high)[-_ ]?uv\b'
@@ -130,6 +143,7 @@ terms:
   - id: ionizing_radiation
     peco: PECO:0007150
     category: abiotic
+    peak_hours: [1, 6]
     patterns:
       - '\bgamma[- ]?(?:ray|radiat\w*|irradiat\w*)\b'
       - '\bx[- ]?ray\b'
@@ -139,6 +153,7 @@ terms:
   - id: high_light
     peco: PECO:0007224
     category: abiotic
+    peak_hours: [1, 6]
     patterns:
       - '\bhigh[- ]?light\b'
       - '\bhighlight\b'
@@ -150,6 +165,7 @@ terms:
   - id: low_light_shade
     peco: PECO:0007198
     category: abiotic
+    peak_hours: [3, 24]
     patterns:
       - '\bshad(?:e|ing|ed)\b'
       - '\blow[- ]?light\b'
@@ -161,6 +177,7 @@ terms:
   - id: darkness
     peco: PECO:0007223
     category: abiotic
+    peak_hours: [3, 24]
     patterns:
       - '\bextended[- ]?dark\w*\b'
       - '\bdark[- ]?(?:treat\w*|induc\w*|adapt\w*|stress|shift|grown|incubat\w*)\b'
@@ -173,6 +190,7 @@ terms:
   - id: light_quality
     peco: PECO:0007221
     category: abiotic
+    peak_hours: [1, 6]
     patterns:
       - '\b(?:far[- ]?red|red|blue|green)[- ]?light\b'
       - '\bhigh[- ]?r[/:\-]fr\b'
@@ -183,6 +201,7 @@ terms:
   - id: circadian_photoperiod
     peco: PECO:0007193
     category: abiotic
+    peak_hours: [3, 24]
     patterns:
       - '\bcircadian\b'
       - '\bphotoperiod[- ]?(?:shift|transfer|change|stress)\b'
@@ -193,6 +212,7 @@ terms:
   - id: heavy_metal
     peco: PECO:0007067
     category: abiotic
+    peak_hours: [12, 48]
     patterns:
       - '\bheavy[- ]?metal\b'
       - '\bcadmium\b'
@@ -208,6 +228,7 @@ terms:
   - id: ph_stress
     peco: PECO:0007058
     category: abiotic
+    peak_hours: [12, 48]
     patterns:
       - '\b(?:low|high|acid|alkali\w*)[- ]?ph\b'
       - '\b(?:acid|alkali\w*|saline[- ]?alkali)[- ]?stress\b'
@@ -217,6 +238,7 @@ terms:
   - id: co2_elevation
     peco: PECO:0007153
     category: abiotic
+    peak_hours: [6, 48]
     patterns:
       - '\b(?:elevated|high|low)[- ]?co2\b'
       - '\beco2\b'
@@ -225,6 +247,7 @@ terms:
   - id: humidity
     peco: PECO:0007196
     category: abiotic
+    peak_hours: [3, 24]
     patterns:
       - '\b(?:high|low)[- ]?humidity\b'
       - '\bvpd\b'
@@ -234,6 +257,7 @@ terms:
   - id: nitrogen_deficiency
     peco: PECO:0007102
     category: nutrient
+    peak_hours: [24, 72]
     patterns:
       - '\bnitrogen[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|deplet\w*|stress)\b'
       - '\blow[- ]?(?:nitrogen|nitrate|ammonium|\bn\b)\b'
@@ -248,6 +272,7 @@ terms:
   - id: nitrogen_supply
     peco: PECO:0007102
     category: nutrient
+    peak_hours: [1, 12]
     patterns:
       - '\bnitrate\b'
       - '\bammonium\b'
@@ -260,6 +285,7 @@ terms:
   - id: phosphate_deficiency
     peco: PECO:0007104
     category: nutrient
+    peak_hours: [24, 72]
     patterns:
       - '\bphosph(?:ate|orus|orous)[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|deplet\w*|stress)\b'
       - '\blow[- ]?(?:phosphate|phosphorus|phosphorous|pi|\bp\b)\b'
@@ -272,6 +298,7 @@ terms:
   - id: phosphate_supply
     peco: PECO:0007104
     category: nutrient
+    peak_hours: [3, 24]
     patterns:
       - '\bphosph(?:ate|orus)[- ]?(?:resupply|resupplied|supply|addition|treat\w*|replete|excess)\b'
       - '\bpi?[-_ ]?(?:replete|resuppl\w*)\b'
@@ -280,6 +307,7 @@ terms:
   - id: iron_deficiency
     peco: PECO:0007072
     category: nutrient
+    peak_hours: [24, 72]
     patterns:
       - '\biron[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress)\b'
       - '\bfe[- ]?(?:deficien\w*|deficit|starv\w*|limit\w*|depriv\w*)\b'
@@ -289,6 +317,7 @@ terms:
   - id: potassium_deficiency
     peco: PECO:0007089
     category: nutrient
+    peak_hours: [24, 72]
     patterns:
       - '\bpotassium[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress)\b'
       - '\blow[- ]?(?:potassium|k\+?)\b'
@@ -297,6 +326,7 @@ terms:
   - id: sulfur_deficiency
     peco: PECO:0007106
     category: nutrient
+    peak_hours: [24, 72]
     patterns:
       - '\bsulf(?:ur|ate)[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress)\b'
       - '\blow[- ]?(?:sulfur|sulfate)\b'
@@ -305,13 +335,15 @@ terms:
   - id: carbon_sugar
     peco: PECO:0007215
     category: nutrient
+    peak_hours: [3, 24]
     patterns:
-      - '\b(?:sucrose|glucose|fructose|trehalose)[- ]?(?:treat\w*|starv\w*|supply|addition|stress|fed|medium)?\b'
+      - '\b(?:sucrose|glucose|fructose|trehalose(?!\s*[- ]?6[- ]?phosphate))[- ]?(?:treat\w*|starv\w*|supply|addition|stress|fed|medium)?\b'
       - '\b(?:sugar|carbon)[- ]?(?:starvat\w*|depriv\w*|deplet\w*|supply|treat\w*)\b'
 
   - id: nutrient_stress
     peco: PECO:0007241
     category: nutrient
+    peak_hours: [24, 72]
     patterns:
       - '\b(?:magnesium|calcium|boron|manganese|zinc|copper|micronutrient)[- ]?(?:deficien\w*|deficit|starvat\w*|limit\w*|depriv\w*|stress|supply|treat\w*)\b'
       - '\bminusmg\b'
@@ -322,6 +354,7 @@ terms:
   - id: aba
     peco: PECO:0007105
     category: hormone
+    peak_hours: [3, 24]
     patterns:
       - '\baba\b'
       - '\babscisic[- ]?acid\b'
@@ -329,6 +362,7 @@ terms:
   - id: auxin
     peco: PECO:0007077
     category: hormone
+    peak_hours: [1, 6]
     patterns:
       - '\bauxin\b'
       - '\biaa\b'
@@ -342,6 +376,7 @@ terms:
   - id: jasmonate
     peco: PECO:0007081
     category: hormone
+    peak_hours: [1, 6]
     patterns:
       - '\bjasmon\w*\b'
       - '\bmeja\b'
@@ -353,6 +388,7 @@ terms:
   - id: salicylic_acid
     peco: PECO:0007082
     category: hormone
+    peak_hours: [3, 24]
     patterns:
       - '\bsalicylic[- ]?acid\b'
       - '\bsalicylate\b'
@@ -365,6 +401,7 @@ terms:
   - id: ethylene
     peco: PECO:0007078
     category: hormone
+    peak_hours: [1, 6]
     patterns:
       - '\bethylene\b'
       - '\bacc\b'
@@ -374,6 +411,7 @@ terms:
   - id: cytokinin
     peco: PECO:0007079
     category: hormone
+    peak_hours: [1, 6]
     patterns:
       - '\bcytokinin\b'
       - '\b(?:6-?)?ba(?:p)?\b'
@@ -386,6 +424,7 @@ terms:
   - id: gibberellin
     peco: PECO:0007080
     category: hormone
+    peak_hours: [1, 6]
     patterns:
       - '\bgibberell\w*\b'
       - '\bga[1347]?\b'
@@ -395,6 +434,7 @@ terms:
   - id: brassinosteroid
     peco: PECO:0007083
     category: hormone
+    peak_hours: [1, 6]
     patterns:
       - '\bbrassinosteroid\w*\b'
       - '\b(?:epi)?brassinolide\b'
@@ -407,6 +447,7 @@ terms:
   - id: strigolactone
     peco: PECO:0007268
     category: hormone
+    peak_hours: [1, 6]
     patterns:
       - '\bstrigolactone\w*\b'
       - '\bgr24\b'
@@ -416,6 +457,7 @@ terms:
   - id: melatonin_polyamine
     peco: PECO:0007052
     category: chemical
+    peak_hours: [3, 24]
     patterns:
       - '\bmelatonin\b'
       - '\b(?:putrescine|spermidine|spermine|polyamine)\b'
@@ -424,6 +466,7 @@ terms:
   - id: peptide_hormone
     peco: PECO:0007052
     category: hormone
+    peak_hours: [1, 6]
     patterns:
       - '\bpsy[1-9]\b'
       - '\bcle\d*\b'
@@ -436,14 +479,32 @@ terms:
   - id: inducible_chemical
     peco: PECO:0007052
     category: chemical
+    peak_hours: [2, 12]
     patterns:
       - '\bdexamethasone\b'
       - '\bdex\b'
       - '\b(?:beta[- ]?|β[- ]?|17-?β-?)?estradiol\b'
 
+  - id: selection_marker
+    peco: PECO:0007052
+    category: chemical
+    peak_hours: [24, 72]
+    patterns:
+      - '\b(?:kanamycin|hygromycin)\b'
+
+  - id: herbicide
+    peco: PECO:0007183
+    category: chemical
+    peak_hours: [4, 24]
+    patterns:
+      - '\bherbicide\w*\b'
+      - '\b(?:glyphosate|atrazine|mesotrione|acifluorfen|imazethapyr|glufosinate|fluridone|norflurazon)\b'
+      - '\bbasta\b(?!\s*-\d)'
+
   - id: chemical_inhibitor
     peco: PECO:0007189
     category: chemical
+    peak_hours: [2, 12]
     patterns:
       - '\bcycloheximide\b'
       - '\bchx\b'
@@ -456,13 +517,14 @@ terms:
       - '\bactinomycin[- ]?d\b'
       - '\bmg132\b'
       - '\b(?:oryzalin|latrunculin|dcmu|azd8055|torin|rapamycin|wortmannin|staurosporine)\b'
-      - '\b(?:herbicide|glyphosate|atrazine|mesotrione|acifluorfen|imazethapyr|etoposide|t-?chalcone|fluridone|norflurazon|lincomycin|spectinomycin|kanamycin|hygromycin|basta|glufosinate)\b'
+      - '\b(?:etoposide|t-?chalcone|lincomycin|spectinomycin)\b'
       - '\binhibitor\b'
 
   # --- Biotic & elicitors ---
   - id: pamp_elicitor
     peco: PECO:0007160
     category: biotic
+    peak_hours: [1, 6]
     patterns:
       - '\bflg22\b'
       - '\belf18\b'
@@ -477,6 +539,7 @@ terms:
   - id: bacterial_pathogen
     peco: PECO:0007115
     category: biotic
+    peak_hours: [12, 48]
     patterns:
       - '\bbacteri(?:al|um)[- ]?(?:pathogen|infect\w*|inocul\w*|blight|wilt|spot)\b'
       - '\bpst\b'
@@ -504,6 +567,7 @@ terms:
   - id: fungal_pathogen
     peco: PECO:0007269
     category: biotic
+    peak_hours: [24, 72]
     patterns:
       - '\bfung(?:al|us)[- ]?(?:pathogen|infect\w*|inocul\w*)?\b'
       - '\b(?:blast|blight|wilt|rot|smut|mildew|rust)[- ]?(?:infect\w*|inocul\w*|fung\w*)?\b'
@@ -542,6 +606,7 @@ terms:
   - id: oomycete_pathogen
     peco: PECO:0007119
     category: biotic
+    peak_hours: [24, 72]
     patterns:
       - '\boomycete\b'
       - '\bdowny[- ]?mildew\b'
@@ -560,6 +625,7 @@ terms:
   - id: viral_pathogen
     peco: PECO:0007116
     category: biotic
+    peak_hours: [48, 168]
     patterns:
       - '\b(?:virus|viral)[- ]?(?:infect\w*|inocul\w*)?\b'
       - '\b(?:tumv|cmv|tmv|camv|tylcv|trv|ormv|tcv|pvx|pvy|bmv)\b'
@@ -568,6 +634,7 @@ terms:
   - id: insect_herbivory
     peco: PECO:0007332
     category: biotic
+    peak_hours: [6, 48]
     patterns:
       - '\b(?:aphid|myzus|caterpillar|pieris|spodoptera|plutella|manduca|helicoverpa)\b'
       - '\b(?:whitefly|bemisia|thrips|spider[- ]?mite|tetranychus|planthopper|nilaparvata)\b'
@@ -577,6 +644,7 @@ terms:
   - id: parasitic_plant
     peco: PECO:0007285
     category: biotic
+    peak_hours: [24, 168]
     patterns:
       - '\b(?:striga|cuscuta|orobanche|phtheirospermum|phelipanche)\b'
       - '\bparasitic[- ]?plant\b'
@@ -584,6 +652,7 @@ terms:
   - id: beneficial_microbe
     peco: PECO:0007120
     category: biotic
+    peak_hours: [24, 72]
     patterns:
       - '\b(?:rhizobi\w*|sinorhizobium|bradyrhizobium|mesorhizobium)\b'
       - '\b(?:mycorrhiz\w*|rhizophagus|glomus|amf)\b'
@@ -593,6 +662,7 @@ terms:
   - id: tissue_regeneration
     peco: PECO:0007271
     category: regeneration
+    peak_hours: [48, 168]
     patterns:
       - '\b(?:cim|sim|rim)\b'
       - '\b(?:callus|shoot|root)[- ]?induc(?:ing|tion)\b'
@@ -602,12 +672,14 @@ terms:
   - id: vernalization
     peco: PECO:0007200
     category: developmental
+    peak_hours: [168, 672]
     patterns:
       - '\bvernaliz\w*\b'
 
   - id: grafting
     peco: PECO:0007272
     category: developmental
+    peak_hours: [48, 168]
     patterns:
       - '\bgraft(?:ing|ed)?\b'
       - '\b(?:scion|rootstock)\b'

@@ -43,7 +43,7 @@ from typing import Any
 import yaml
 
 from . import adjudicate as adjudication
-from . import classify, files, processed, writers
+from . import classify, files, processed, treatment_ontology, writers
 from .archives import RUN_FIELDS, Archive, Run, Sample
 from .measure import duplicates
 from .measure import tss as signal
@@ -144,6 +144,9 @@ class Options:
     probe_duplicates: bool = True
     extra_runs: Path | None = None
     adjudicate: adjudication.Settings | None = None
+    exclude_unhelpful_treatment: bool = False
+    exclude_weird_treatment: bool = False
+    exclude_ecotypes: bool = False
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -536,6 +539,15 @@ def build(
         )
         options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
 
+    treatment_ontology.filter_candidates(
+        candidates,
+        exclude_unhelpful=options.exclude_unhelpful_treatment,
+        exclude_other=options.exclude_unhelpful_treatment
+        and bool(options.adjudicate and options.adjudicate.require_stated_metadata),
+        exclude_weird=options.exclude_weird_treatment,
+    )
+    classify.filter_ecotypes(candidates, exclude=options.exclude_ecotypes)
+
     started = time.monotonic()
     kept = [c for c in kept if not c.reason]
     signals = reused_signals(options.measure_from) if options.measure_from else {}
@@ -657,6 +669,7 @@ def sheet_rows(
                 "treatment_canonical": value.treatment_canonical if value else "",
                 "treatment_dose": value.treatment_dose if value else "",
                 "treatment_timepoint": value.treatment_timepoint if value else "",
+                "peak_effect": value.peak_effect if value else "",
                 "tissue": value.tissue if value else "",
                 "title": run_text(run, species)[:200],
                 **(
@@ -689,4 +702,7 @@ def options(
         probe_duplicates=not args.no_probe,
         extra_runs=args.extra_runs,
         adjudicate=adjudicate,
+        exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
+        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
     )

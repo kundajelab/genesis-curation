@@ -39,7 +39,7 @@ from typing import Any
 import yaml
 
 from . import adjudicate as adjudication
-from . import classify, files, processed, writers
+from . import classify, files, processed, treatment_ontology, writers
 from .archives import Archive, Run, Sample
 from .measure import atac as checks
 from .species import DATA, Species
@@ -79,6 +79,9 @@ class Options:
     tools: checks.Tools | None = None
     pairs: int = checks.PAIRS
     adjudicate: adjudication.Settings | None = None
+    exclude_unhelpful_treatment: bool = False
+    exclude_weird_treatment: bool = False
+    exclude_ecotypes: bool = False
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -391,7 +394,16 @@ def build(
             pool, species, WORKFLOW, archive, options.adjudicate, log, only=only
         )
         options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
-        kept = [c for c in candidates if not c.reason]
+
+    treatment_ontology.filter_candidates(
+        candidates,
+        exclude_unhelpful=options.exclude_unhelpful_treatment,
+        exclude_other=options.exclude_unhelpful_treatment
+        and bool(options.adjudicate and options.adjudicate.require_stated_metadata),
+        exclude_weird=options.exclude_weird_treatment,
+    )
+    classify.filter_ecotypes(candidates, exclude=options.exclude_ecotypes)
+    kept = [c for c in candidates if not c.reason]
 
     started = time.monotonic()
     found = measure(species, kept, options, log)
@@ -467,6 +479,7 @@ def sheet_rows(
                 "treatment_canonical": value.treatment_canonical if value else "",
                 "treatment_dose": value.treatment_dose if value else "",
                 "treatment_timepoint": value.treatment_timepoint if value else "",
+                "peak_effect": value.peak_effect if value else "",
                 "tissue": value.tissue if value else "",
                 "genotype_text": value.genotype_text if value else "",
                 "treatment_text": value.treatment_text if value else "",

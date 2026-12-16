@@ -190,6 +190,7 @@ SCHEMA: dict[str, Any] = {
                     "treatment_canonical": {"type": "string"},
                     "treatment_dose": {"type": "string"},
                     "treatment_timepoint": {"type": "string"},
+                    "peak_effect": {"type": "boolean"},
                     "reason": {"type": "string"},
                     "quotes": {"type": "array", "items": {"type": "string"}},
                 },
@@ -204,6 +205,7 @@ SCHEMA: dict[str, Any] = {
                     "treatment_canonical",
                     "treatment_dose",
                     "treatment_timepoint",
+                    "peak_effect",
                     "reason",
                     "quotes",
                 ],
@@ -247,7 +249,10 @@ INSTRUCTION = (
     "tissue_regeneration, sorted '+' combinations like drought+heat, 'other' if a specific "
     "stimulus is outside this list, or 'not stated'/'uncertain' if unknown), and normalized "
     "concentration/intensity in treatment_dose (e.g. '150 mM', '10 uM', '37 C', '' if none) "
-    "and duration/timepoint in treatment_timepoint (e.g. '6 h', '24 hpi', '' if none)."
+    "and duration/timepoint in treatment_timepoint (e.g. '6 h', '24 hpi', '' if none). "
+    "Set peak_effect to true only when paper_glossary or study text explicitly identifies this "
+    "run's timepoint or dose as having the largest/peak transcriptional or chromatin response "
+    "(false otherwise)."
 )
 
 
@@ -344,6 +349,8 @@ def verified(decision: dict[str, Any], texts: list[str]) -> dict[str, Any]:
             downgraded["treatment_dose"] = ""
         if "treatment_timepoint" in decision:
             downgraded["treatment_timepoint"] = ""
+        if "peak_effect" in decision:
+            downgraded["peak_effect"] = False
         return downgraded
     return decision
 
@@ -414,6 +421,7 @@ def adjudicate_study(
                     "treatment_canonical": "uncertain",
                     "treatment_dose": "",
                     "treatment_timepoint": "",
+                    "peak_effect": False,
                     "reason": "mock",
                     "quotes": [],
                 }
@@ -458,6 +466,7 @@ def adjudicate_study(
                     "treatment_canonical": "uncertain",
                     "treatment_dose": "",
                     "treatment_timepoint": "",
+                    "peak_effect": False,
                     "reason": failure or "the model returned no decision for this run",
                     "quotes": [],
                 }
@@ -639,6 +648,8 @@ def adjudicate_with_escalation(
                             merged["treatment_dose"] = new["treatment_dose"]
                         if new.get("treatment_timepoint"):
                             merged["treatment_timepoint"] = new["treatment_timepoint"]
+                    if old.get("peak_effect") or new.get("peak_effect"):
+                        merged["peak_effect"] = True
                     answers[run_id] = merged
                     if not needs_escalation(answers[run_id], workflow):
                         stats["glossary_resolved"] += 1
@@ -699,6 +710,7 @@ def recorded_decisions(path: Path) -> dict[str, tuple[str, ...]]:
         fields = set(reader.fieldnames or ())
         has_tt = "tissue" in fields or "treatment" in fields
         has_canon = "treatment_canonical" in fields
+        has_peak = "peak_effect" in fields
         for row in reader:
             adjudication = row.get("adjudication", "")
             if not adjudication:
@@ -730,7 +742,7 @@ def recorded_decisions(path: Path) -> dict[str, tuple[str, ...]]:
                 )
                 treatment_detail = row.get("treatment_text", "")
                 if has_canon:
-                    decisions[row["run"]] = (
+                    base_entry: tuple[str, ...] = (
                         adjudication,
                         row["adjudication_reason"],
                         kind,
@@ -742,6 +754,9 @@ def recorded_decisions(path: Path) -> dict[str, tuple[str, ...]]:
                         row.get("treatment_dose", ""),
                         row.get("treatment_timepoint", ""),
                     )
+                    if has_peak:
+                        base_entry = (*base_entry, row.get("peak_effect", ""))
+                    decisions[row["run"]] = base_entry
                 else:
                     decisions[row["run"]] = (
                         adjudication,
@@ -784,6 +799,7 @@ def decide(
     treatment_canonical: str = "",
     treatment_dose: str = "",
     treatment_timepoint: str = "",
+    peak_effect: bool = False,
     *,
     require_stated_metadata: bool = False,
     replay_unstated: bool = False,
@@ -901,6 +917,8 @@ def decide(
                     treatment_dose=final_dose,
                     treatment_timepoint=final_tp,
                 )
+        if peak_effect and sample.peak_effect != "yes":
+            sample = replace(sample, peak_effect="yes")
         item.sample = sample
     if (
         hasattr(item, "genotype_class")
@@ -1049,6 +1067,7 @@ def apply(
         treatment_canonical = entry[7] if len(entry) > 7 else ""
         treatment_dose = entry[8] if len(entry) > 8 else ""
         treatment_timepoint = entry[9] if len(entry) > 9 else ""
+        peak_effect = (entry[10] if len(entry) > 10 else "").lower() in {"yes", "true", "1"}
         decide(
             item,
             decision,
@@ -1062,6 +1081,7 @@ def apply(
             treatment_canonical,
             treatment_dose,
             treatment_timepoint,
+            peak_effect,
             require_stated_metadata=False,
             replay_unstated=settings.require_stated_metadata,
         )
@@ -1131,6 +1151,7 @@ def apply(
                 answer.get("treatment_canonical", ""),
                 answer.get("treatment_dose", ""),
                 answer.get("treatment_timepoint", ""),
+                bool(answer.get("peak_effect", False)),
                 require_stated_metadata=settings.require_stated_metadata and has_meta,
             )
         if number % 20 == 0:

@@ -311,6 +311,7 @@ def run_adjudicate(
                     "predicted_treatment_canonical": answer.get("treatment_canonical", ""),
                     "predicted_treatment_dose": answer.get("treatment_dose", ""),
                     "predicted_treatment_timepoint": answer.get("treatment_timepoint", ""),
+                    "predicted_peak_effect": bool(answer.get("peak_effect", False)),
                     "paper_escalated": c["run"] in escalated,
                     "reason": answer["reason"],
                     "quotes": answer["quotes"],

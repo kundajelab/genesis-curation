@@ -142,6 +142,9 @@ def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
         tools=tools,
         pairs=args.pairs,
         adjudicate=adjudication_settings(args),
+        exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
+        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
     )
 
 
@@ -167,6 +170,9 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
                 vdb_dump=args.vdb_dump,
                 extra_runs=args.extra_runs,
                 adjudicate=review,
+                exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
+                exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
+                exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
             ),
             log=log,
         )
@@ -195,6 +201,9 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         tools=tools,
         probe_duplicates=not args.no_probe,
         adjudicate=review,
+        exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
+        exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
     )
     summary = rna.build(chosen, archive, args.out, options, log=log)
     (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -234,6 +243,9 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "adjudication_from": None,
         "no_papers": False,
         "allow_unstated_metadata": False,
+        "exclude_unhelpful_treatment": False,
+        "exclude_weird_treatment": False,
+        "exclude_ecotypes": False,
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
@@ -344,6 +356,9 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         read_tsv(args.runs_qc),
         args.limit,
         min_depth=getattr(args, "min_depth", None),
+        collapse_treatment=getattr(args, "collapse_treatment", lowrep.DEFAULT_COLLAPSE),
+        exclude_weird=getattr(args, "exclude_weird_treatment", True),
+        exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
     )
     lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -478,6 +493,28 @@ def configure(parser: argparse.ArgumentParser) -> None:
         help="Keep reviewed runs even when genotype, tissue or treatment remains unresolved",
     )
     build.add_argument(
+        "--exclude-unhelpful-treatment",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Exclude unhelpful treatment buckets (inducible_chemical, selection_marker, "
+        "circadian_photoperiod, and post-adjudication other; default: keep in full sheets)",
+    )
+    build.add_argument(
+        "--exclude-weird-treatment",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Exclude niche/unusual treatments such as microgravity_spaceflight "
+        "(default: keep in full sheets; excluded by default in low-replicate)",
+    )
+    build.add_argument(
+        "--exclude-ecotypes",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Exclude non-reference ecotypes, accessions, and cultivars "
+        "('other accession / cultivar'; default: keep in full sheets; excluded by default in "
+        "low-replicate)",
+    )
+    build.add_argument(
         "--extra-runs",
         type=Path,
         help="atac-seq, tss-seq, scatac-seq: more candidate runs, from a metadata-sheet tab "
@@ -557,6 +594,28 @@ def configure(parser: argparse.ArgumentParser) -> None:
         type=float,
         help="Minimum naive genome depth (bases / genome_size) for preferred single-run samples "
         "(defaults to per-modality floor in lowrep.MIN_GENOME_DEPTH)",
+    )
+    low.add_argument(
+        "--collapse-treatment",
+        choices=lowrep.COLLAPSE_MODES,
+        default=lowrep.DEFAULT_COLLAPSE,
+        help="Collapse doses and timepoints per canonical treatment (default: dose-timepoint), "
+        "selecting paper-reported peak_effect first, then closest to the stimulus peak window; "
+        "pass timepoint or none to keep doses and/or timepoints separate",
+    )
+    low.add_argument(
+        "--exclude-weird-treatment",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Exclude niche/unusual treatments such as microgravity_spaceflight (default: exclude; "
+        "pass --no-exclude-weird-treatment to keep them)",
+    )
+    low.add_argument(
+        "--exclude-ecotypes",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Exclude non-reference ecotypes, accessions, and cultivars "
+        "('other accession / cultivar'; default: exclude; pass --no-exclude-ecotypes to keep them)",
     )
     low.set_defaults(curation_handler=run_low_replicate)
 

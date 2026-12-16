@@ -53,7 +53,7 @@ from typing import Any
 import yaml
 
 from . import adjudicate as adjudication
-from . import classify, writers
+from . import classify, treatment_ontology, writers
 from .archives import Archive, Run, Sample, SraExperiment, SraRun, sra_experiments, sra_search
 from .classify import L, R
 from .measure import instruments
@@ -101,7 +101,7 @@ QC_FIELDS = (
     "run", "study", "sample_id", "in_sheet", "reason_left_out", "experiments", "sra_runs",
     "biosample", "spots", "read_lengths", "chemistry", "strategy", "source", "instruments",
     "genotype_class", "genotype_note", "genotype", "treatment", "treatment_canonical",
-    "treatment_dose", "treatment_timepoint", "tissue", "genotype_text",
+    "treatment_dose", "treatment_timepoint", "peak_effect", "tissue", "genotype_text",
     "treatment_text", "titles", "submitted_files",
 )  # fmt: skip
 
@@ -114,6 +114,9 @@ class Options:
     extra_runs: Path | None = None
     dump: instruments.Dump | None = None  # replaces vdb-dump in tests
     adjudicate: adjudication.Settings | None = None
+    exclude_unhelpful_treatment: bool = False
+    exclude_weird_treatment: bool = False
+    exclude_ecotypes: bool = False
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -596,6 +599,15 @@ def build(
         sample_ids(libraries)
         options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
 
+    treatment_ontology.filter_candidates(
+        libraries,
+        exclude_unhelpful=options.exclude_unhelpful_treatment,
+        exclude_other=options.exclude_unhelpful_treatment
+        and bool(options.adjudicate and options.adjudicate.require_stated_metadata),
+        exclude_weird=options.exclude_weird_treatment,
+    )
+    classify.filter_ecotypes(libraries, exclude=options.exclude_ecotypes)
+
     started = time.monotonic()
     if options.probe:
         probe_instruments(libraries, options, log)
@@ -681,6 +693,7 @@ def sheet_rows(
                     "treatment_canonical": value.treatment_canonical if value else "",
                     "treatment_dose": value.treatment_dose if value else "",
                     "treatment_timepoint": value.treatment_timepoint if value else "",
+                    "peak_effect": value.peak_effect if value else "",
                     "tissue": value.tissue if value else "",
                     "genotype_text": value.genotype_text if value else "",
                     "treatment_text": value.treatment_text if value else "",

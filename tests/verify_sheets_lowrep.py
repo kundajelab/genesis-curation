@@ -3,7 +3,11 @@ spread across studies, and DAP-seq controls; and the sheet row order (good sampl
 
 from __future__ import annotations
 
-from genesis_curation.sheets import lowrep, merging, order, treatment_ontology
+import argparse
+from types import SimpleNamespace
+
+from genesis_curation.sheets import classify, lowrep, merging, order, treatment_ontology
+from genesis_curation.sheets import cli as sheets_cli
 
 
 def qc(run: str, study: str, sample: str, **values: str) -> dict[str, str]:
@@ -519,14 +523,22 @@ def check_canonical_treatments() -> None:
     )
     assert multi.canonical == "" and multi.timepoint == "6 h", multi
 
-    # lowrep merges canonical spelling/unit variants across studies, keeps doses & timepoints apart.
+    # lowrep merges canonical spelling/unit variants across studies; collapse='none' keeps doses
+    # and timepoints apart, while default collapse='dose-timepoint' merges them per stimulus.
     r1 = qc("SRR1", "A", "S1", treatment="treated", treatment_text="100mM NaCl 1h")
     r2 = qc("SRR2", "B", "S2", treatment="treated", treatment_text="0.1 M sodium chloride 60 min")
     r3 = qc("SRR3", "A", "S3", treatment="treated", treatment_text="200 mM NaCl 1h")
     r4 = qc("SRR4", "A", "S4", treatment="treated", treatment_text="100 mM NaCl 24h")
-    assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r2)
-    assert lowrep.group_of("rna-seq", r1) != lowrep.group_of("rna-seq", r3)
-    assert lowrep.group_of("rna-seq", r1) != lowrep.group_of("rna-seq", r4)
+    assert lowrep.group_of("rna-seq", r1, collapse="none") == lowrep.group_of(
+        "rna-seq", r2, collapse="none"
+    )
+    assert lowrep.group_of("rna-seq", r1, collapse="none") != lowrep.group_of(
+        "rna-seq", r3, collapse="none"
+    )
+    assert lowrep.group_of("rna-seq", r1, collapse="none") != lowrep.group_of(
+        "rna-seq", r4, collapse="none"
+    )
+    assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r3)
     # Explicit canonical columns in runs-qc take precedence.
     r5 = qc(
         "SRR5",
@@ -538,7 +550,270 @@ def check_canonical_treatments() -> None:
         treatment_dose="100 mM",
         treatment_timepoint="1 h",
     )
-    assert lowrep.group_of("rna-seq", r1) == lowrep.group_of("rna-seq", r5)
+    assert lowrep.group_of("rna-seq", r1, collapse="none") == lowrep.group_of(
+        "rna-seq", r5, collapse="none"
+    )
+
+    # Stimulus-specific peak windows avoid both premature and chronic/senescent timepoints:
+    # flg22 (pamp_elicitor) peaks at [1, 6] h, whereas drought peaks at [24, 72] h.
+    assert treatment_ontology.peak_window("pamp_elicitor") == (1.0, 6.0)
+    assert treatment_ontology.peak_window("drought") == (24.0, 72.0)
+    assert treatment_ontology.peak_distance("pamp_elicitor", "3 h") == 0.0
+    assert treatment_ontology.peak_distance("pamp_elicitor", "14 d") > 2.0
+    assert treatment_ontology.peak_distance("drought", "48 h") == 0.0
+    assert treatment_ontology.peak_distance("drought", "1 h") > 2.0
+
+    # --collapse-treatment timepoint selects the stimulus peak window (6h over 15min & 14d),
+    # and paper-reported peak_effect="yes" overrides the heuristic peak window.
+    tc_rows = [
+        qc("SRR1", "A", "S1", treatment="treated", treatment_text="flg22 15 min"),
+        qc("SRR2", "A", "S2", treatment="treated", treatment_text="flg22 3 h"),
+        qc("SRR3", "A", "S3", treatment="treated", treatment_text="flg22 6 h"),
+        qc("SRR4", "A", "S4", treatment="treated", treatment_text="flg22 14 d"),
+    ]
+    kept_tp, _ = lowrep.subset(
+        "rna-seq", sheet_of(tc_rows), tc_rows, limit=1, collapse_treatment="timepoint"
+    )
+    assert [r["sample_id"] for r in kept_tp] == ["A_SRR3"], kept_tp  # 6 h beats 14 d senescence
+    tc_paper = [dict(r) for r in tc_rows]
+    tc_paper[1]["peak_effect"] = "yes"  # paper explicitly reported 3 h as peak DEG count
+    kept_paper, _ = lowrep.subset(
+        "rna-seq", sheet_of(tc_paper), tc_paper, limit=1, collapse_treatment="timepoint"
+    )
+    assert [r["sample_id"] for r in kept_paper] == ["A_SRR2"], kept_paper
+
+    # Default collapse_treatment='dose-timepoint' picks highest dose within the peak window
+    # (200 mM 6h beats both 50 mM 6h and 200 mM 14d chronic/senescent).
+    dt_rows = [
+        qc("SRR1", "A", "S1", treatment="treated", treatment_text="50 mM NaCl 6 h"),
+        qc("SRR2", "A", "S2", treatment="treated", treatment_text="200 mM NaCl 6 h"),
+        qc("SRR3", "A", "S3", treatment="treated", treatment_text="200 mM NaCl 14 d"),
+    ]
+    kept_dt, _ = lowrep.subset("rna-seq", sheet_of(dt_rows), dt_rows, limit=1)
+    assert [r["sample_id"] for r in kept_dt] == ["A_SRR2"], kept_dt
+
+    # Herbicide split, bioactive chemical_inhibitor retention, selection_marker, and
+    # unhelpful / weird treatment exclusion (with --exclude-weird-treatment default True).
+    assert treatment_ontology.canonicalize("treated", "Glyphosate").canonical == "herbicide"
+    assert treatment_ontology.canonicalize("treated", "Mesotrione").canonical == "herbicide"
+    assert treatment_ontology.canonicalize("treated", "Basta").canonical == "herbicide"
+    assert (
+        treatment_ontology.canonicalize("not stated", "", fallback_text="Basta-1 (9619)").canonical
+        == ""
+    )
+    assert (
+        treatment_ontology.canonicalize("treated", "50 uM antimycin A").canonical
+        == "chemical_inhibitor"
+    )
+    assert (
+        treatment_ontology.canonicalize("treated", "kanamycin selection").canonical
+        == "selection_marker"
+    )
+    assert (
+        treatment_ontology.canonicalize(
+            "not stated", "", study_text="Arabidopsis trehalose-6-phosphate synthase1 (tps1) mutant"
+        ).canonical
+        == ""
+    )
+
+    filt_rows = [
+        qc("SRR1", "A", "S1", treatment="treated", treatment_text="Glyphosate 1 mM"),
+        qc("SRR2", "A", "S2", treatment="treated", treatment_text="50 uM antimycin A"),
+        qc("SRR3", "A", "S3", treatment="treated", treatment_text="10 uM Dexamethasone"),
+        qc("SRR4", "A", "S4", treatment="treated", treatment_text="kanamycin"),
+        qc("SRR5", "A", "S5", treatment="treated", treatment_text="circadian time course"),
+        qc("SRR6", "A", "S6", treatment="treated", treatment_text="opaque_code_XYZ"),
+        qc("SRR7", "A", "S7", treatment="treated", treatment_text="Spaceflight on ISS"),
+        qc("SRR8", "A", "S8", treatment="treated", treatment_text="Dark grown, Spaceflight"),
+    ]
+    kept_default, counts_default = lowrep.subset("rna-seq", sheet_of(filt_rows), filt_rows)
+    assert {r["sample_id"] for r in kept_default} == {"A_SRR1", "A_SRR2"}, kept_default
+    assert counts_default["excluded_treatment_rows"] == 6, counts_default
+
+    kept_weird, counts_weird = lowrep.subset(
+        "rna-seq", sheet_of(filt_rows), filt_rows, exclude_weird=False
+    )
+    assert {r["sample_id"] for r in kept_weird} == {
+        "A_SRR1",
+        "A_SRR2",
+        "A_SRR7",
+        "A_SRR8",
+    }, kept_weird
+    assert counts_weird["excluded_treatment_rows"] == 4, counts_weird
+
+    # filter_candidates marks builder candidates identically and respects exclude_weird.
+    cands = [
+        SimpleNamespace(
+            reason="",
+            sample=SimpleNamespace(treatment_canonical="herbicide"),
+        ),
+        SimpleNamespace(
+            reason="",
+            sample=SimpleNamespace(treatment_canonical="chemical_inhibitor"),
+        ),
+        SimpleNamespace(
+            reason="",
+            sample=SimpleNamespace(treatment_canonical="inducible_chemical"),
+        ),
+        SimpleNamespace(
+            reason="",
+            sample=SimpleNamespace(treatment_canonical="microgravity_spaceflight"),
+        ),
+    ]
+    dropped = treatment_ontology.filter_candidates(cands, exclude_weird=True)
+    assert dropped == 2 and cands[0].reason == "" and cands[1].reason == ""
+    assert "unhelpful" in cands[2].reason and "weird" in cands[3].reason
+    cands_keep_weird = [
+        SimpleNamespace(
+            reason="",
+            sample=SimpleNamespace(treatment_canonical="microgravity_spaceflight"),
+        ),
+    ]
+    assert treatment_ontology.filter_candidates(cands_keep_weird, exclude_weird=False) == 0
+
+    # CLI flags: treatment/ecotype exclusions default to False in build (preserve full sheets)
+    # and True in low-replicate.
+    parser = argparse.ArgumentParser()
+    sheets_cli.configure(parser)
+    b_default = parser.parse_args(
+        ["build", "--workflow", "rna-seq", "--species", "Arabidopsis_thaliana", "--out", "o"]
+    )
+    b_excl = parser.parse_args(
+        [
+            "build",
+            "--workflow",
+            "rna-seq",
+            "--species",
+            "Arabidopsis_thaliana",
+            "--out",
+            "o",
+            "--exclude-unhelpful-treatment",
+            "--exclude-weird-treatment",
+            "--exclude-ecotypes",
+        ]
+    )
+    l_default = parser.parse_args(
+        [
+            "low-replicate",
+            "--workflow",
+            "rna-seq",
+            "--sheet",
+            "s.tsv",
+            "--runs-qc",
+            "q.tsv",
+            "--out",
+            "o.tsv",
+        ]
+    )
+    l_no = parser.parse_args(
+        [
+            "low-replicate",
+            "--workflow",
+            "rna-seq",
+            "--sheet",
+            "s.tsv",
+            "--runs-qc",
+            "q.tsv",
+            "--out",
+            "o.tsv",
+            "--no-exclude-weird-treatment",
+        ]
+    )
+    assert b_default.exclude_unhelpful_treatment is False
+    assert b_default.exclude_weird_treatment is False
+    assert b_default.exclude_ecotypes is False
+    assert b_excl.exclude_unhelpful_treatment is True
+    assert b_excl.exclude_weird_treatment is True
+    assert b_excl.exclude_ecotypes is True
+    assert l_default.exclude_weird_treatment is True and l_no.exclude_weird_treatment is False
+
+    # Paper-reported peak_effect="yes" on a good-quality multi-run BioSample beats a non-peak
+    # single-run BioSample when collapsing treatments.
+    peak_tier_rows = [
+        qc(
+            "SRR1",
+            "A",
+            "S1",
+            treatment="treated",
+            treatment_text="50 mM NaCl 6 h",
+            base_count="1200000000",
+            gene_fraction="0.9",
+        ),
+        qc(
+            "SRR2",
+            "B",
+            "S2",
+            treatment="treated",
+            treatment_text="100 mM NaCl 3 h",
+            base_count="600000000",
+            gene_fraction="0.9",
+            peak_effect="yes",
+        ),
+        qc(
+            "SRR3",
+            "B",
+            "S2",
+            treatment="treated",
+            treatment_text="100 mM NaCl 3 h",
+            base_count="600000000",
+            gene_fraction="0.9",
+            peak_effect="yes",
+        ),
+    ]
+    peak_sheet = [{**row, "species": "Arabidopsis_thaliana"} for row in sheet_of(peak_tier_rows)]
+    kept_pk, _ = lowrep.subset("rna-seq", peak_sheet, peak_tier_rows, limit=1)
+    assert {r["sample_id"] for r in kept_pk} == {"B_SRR2", "B_SRR3"}, kept_pk
+
+    # --exclude-ecotypes / --no-exclude-ecotypes defaults to True across build and low-replicate.
+    eco_rows = [
+        qc("SRR1", "A", "S1"),  # reference
+        qc(
+            "SRR2",
+            "A",
+            "S2",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="abi5-1",
+        ),
+        qc(
+            "SRR3",
+            "A",
+            "S3",
+            genotype="other accession / cultivar",
+            genotype_class="other accession / cultivar",
+            genotype_text="Ler-0",
+        ),
+    ]
+    kept_eco_def, counts_eco_def = lowrep.subset("rna-seq", sheet_of(eco_rows), eco_rows)
+    assert {r["sample_id"] for r in kept_eco_def} == {"A_SRR1", "A_SRR2"}, kept_eco_def
+    assert counts_eco_def["excluded_ecotype_rows"] == 1, counts_eco_def
+    kept_eco_all, counts_eco_all = lowrep.subset(
+        "rna-seq", sheet_of(eco_rows), eco_rows, exclude_ecotypes=False
+    )
+    assert {r["sample_id"] for r in kept_eco_all} == {"A_SRR1", "A_SRR2", "A_SRR3"}, kept_eco_all
+    assert counts_eco_all["excluded_ecotype_rows"] == 0, counts_eco_all
+
+    eco_cands = [
+        SimpleNamespace(reason="", genotype_class="reference", sample=None),
+        SimpleNamespace(reason="", genotype_class="other accession / cultivar", sample=None),
+    ]
+    assert classify.filter_ecotypes(eco_cands, exclude=True) == 1
+    assert eco_cands[0].reason == "" and "ecotype" in eco_cands[1].reason
+    l_no_eco = parser.parse_args(
+        [
+            "low-replicate",
+            "--workflow",
+            "rna-seq",
+            "--sheet",
+            "s.tsv",
+            "--runs-qc",
+            "q.tsv",
+            "--out",
+            "o.tsv",
+            "--no-exclude-ecotypes",
+        ]
+    )
+    assert l_default.exclude_ecotypes is True and l_no_eco.exclude_ecotypes is False
     print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
 
 

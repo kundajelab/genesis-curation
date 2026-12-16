@@ -96,6 +96,13 @@ Useful options for every workflow:
   a rebuild fast; `--offline` uses only the cache.
 - `--no-probe`: skip the cheap read probes (duplicate reads, instruments, read lengths).
 - `--threads N`: threads for read measurement.
+- `--exclude-weird-treatment` / `--no-exclude-weird-treatment`: exclude niche/unusual treatments
+  (currently `microgravity_spaceflight`; default: exclude). Unhelpful treatment buckets
+  (`other`, `inducible_chemical`, `selection_marker`, `circadian_photoperiod`) are always excluded
+  from non-DAP-seq sheets, while herbicides (`herbicide`) and bioactive pharmacological probes
+  (`chemical_inhibitor`) are kept.
+- `--exclude-ecotypes` / `--no-exclude-ecotypes`: exclude non-reference ecotypes, accessions, and
+  cultivars (`other accession / cultivar`; default: exclude) from non-DAP-seq sheets.
 
 Run `genesis sheets build --help` for the full list.
 
@@ -228,6 +235,21 @@ sheet with at most one sample for `rna-seq` and at most three samples for other 
 genesis sheets low-replicate --workflow rna-seq --sheet rna-seq.tsv \
   --runs-qc rna-seq.runs-qc.tsv --out rna-seq-low-replicate.tsv   # --limit 1 for rna-seq, 3 otherwise
 ```
+
+Optional flags: `--min-depth X` overrides the per-modality naive genome-coverage floor
+(`base_count / genome_size`, default `5.0x` for RNA-seq/ATAC-seq, `1.0x` for TSS-seq, `10.0x`
+for scATAC) used to prefer good-quality single-run BioSamples over multi-run BioSamples;
+`--collapse-treatment` defaults to `dose-timepoint`, collapsing doses and timepoints per
+canonical stimulus while prioritizing paper-reported `peak_effect` samples first (ahead of
+non-peak single-run samples when meeting depth/signal quality) and then samples closest to each
+stimulus's biological peak response window in `treatment_ontology.yaml` (avoiding premature
+pre-response and chronic/senescent timepoints); pass `timepoint` or `none` to keep doses and/or
+timepoints as separate conditions. Unhelpful treatment buckets (`other`, `inducible_chemical`,
+`selection_marker`, `circadian_photoperiod`), `--exclude-weird-treatment` (`microgravity_spaceflight`),
+and `--exclude-ecotypes` (`other accession / cultivar`) are excluded by default in `low-replicate`
+(pass `--no-exclude-weird-treatment` / `--no-exclude-ecotypes` to opt back in) and kept by default
+in full `build` sheets (pass `--exclude-unhelpful-treatment`, `--exclude-weird-treatment`, or
+`--exclude-ecotypes` to exclude them at build time).
 
 The subset has the sheet's columns and rows in the same order. A sample is a BioSample for
 RNA-seq, bulk ATAC and TSS (all runs of a chosen BioSample stay), a sheet row for scATAC, and
