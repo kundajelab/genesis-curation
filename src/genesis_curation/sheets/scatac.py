@@ -117,6 +117,9 @@ class Options:
     exclude_unhelpful_treatment: bool = False
     exclude_weird_treatment: bool = False
     exclude_ecotypes: bool = False
+    exclude_whole_plant: bool = False
+    exclude_unstated_tissue: bool = False
+    exclude_unnamed_mutants: bool = False
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -607,6 +610,12 @@ def build(
         exclude_weird=options.exclude_weird_treatment,
     )
     classify.filter_ecotypes(libraries, exclude=options.exclude_ecotypes)
+    classify.filter_tissues(
+        libraries,
+        exclude_whole_plant=options.exclude_whole_plant,
+        exclude_not_stated=options.exclude_unstated_tissue,
+    )
+    classify.filter_unnamed_mutants(libraries, exclude=options.exclude_unnamed_mutants)
 
     started = time.monotonic()
     if options.probe:

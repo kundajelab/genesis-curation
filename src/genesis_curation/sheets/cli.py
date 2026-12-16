@@ -17,7 +17,19 @@ from typing import Any
 
 import yaml
 
-from . import adjudicate, atac, dap, lowrep, merging, order, rna, scatac, species, tss
+from . import (
+    adjudicate,
+    atac,
+    classify,
+    dap,
+    lowrep,
+    merging,
+    order,
+    rna,
+    scatac,
+    species,
+    tss,
+)
 from . import score as scoring
 from .archives import Archive
 from .measure import atac as atac_checks
@@ -145,6 +157,9 @@ def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
         exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
         exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
         exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
+        exclude_whole_plant=getattr(args, "exclude_whole_plant", False),
+        exclude_unstated_tissue=getattr(args, "exclude_unstated_tissue", False),
+        exclude_unnamed_mutants=getattr(args, "exclude_unnamed_mutants", False),
     )
 
 
@@ -173,6 +188,9 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
                 exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
                 exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
                 exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
+                exclude_whole_plant=getattr(args, "exclude_whole_plant", False),
+                exclude_unstated_tissue=getattr(args, "exclude_unstated_tissue", False),
+                exclude_unnamed_mutants=getattr(args, "exclude_unnamed_mutants", False),
             ),
             log=log,
         )
@@ -204,6 +222,9 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         exclude_unhelpful_treatment=getattr(args, "exclude_unhelpful_treatment", False),
         exclude_weird_treatment=getattr(args, "exclude_weird_treatment", False),
         exclude_ecotypes=getattr(args, "exclude_ecotypes", False),
+        exclude_whole_plant=getattr(args, "exclude_whole_plant", False),
+        exclude_unstated_tissue=getattr(args, "exclude_unstated_tissue", False),
+        exclude_unnamed_mutants=getattr(args, "exclude_unnamed_mutants", False),
     )
     summary = rna.build(chosen, archive, args.out, options, log=log)
     (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -246,6 +267,9 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "exclude_unhelpful_treatment": False,
         "exclude_weird_treatment": False,
         "exclude_ecotypes": False,
+        "exclude_whole_plant": False,
+        "exclude_unstated_tissue": False,
+        "exclude_unnamed_mutants": False,
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
@@ -350,20 +374,42 @@ def tsv_header(path: Path) -> list[str]:
 
 def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     columns = tsv_header(args.sheet)
+    allow_unstated = getattr(args, "allow_unstated_metadata", False)
+    runs_qc = read_tsv(args.runs_qc)
+    conflicts = (
+        classify.biosample_conflicts(row for row in runs_qc if row.get("in_sheet") == "yes")
+        if args.workflow in lowrep.BIOSAMPLE_WORKFLOWS
+        else {}
+    )
     kept, counts = lowrep.subset(
         args.workflow,
         read_tsv(args.sheet),
-        read_tsv(args.runs_qc),
+        runs_qc,
         args.limit,
         min_depth=getattr(args, "min_depth", None),
         collapse_treatment=getattr(args, "collapse_treatment", lowrep.DEFAULT_COLLAPSE),
         exclude_weird=getattr(args, "exclude_weird_treatment", True),
         exclude_ecotypes=getattr(args, "exclude_ecotypes", True),
+        exclude_whole_plant=getattr(args, "exclude_whole_plant", True),
+        exclude_unstated_tissue=not allow_unstated,
+        exclude_unstated_genotype=not allow_unstated,
+        exclude_unstated_treatment=not allow_unstated,
+        exclude_unnamed_mutants=getattr(args, "exclude_unnamed_mutants", True),
     )
+    if conflicts:
+        preview = ", ".join(list(conflicts)[:10])
+        more = f" (+{len(conflicts) - 10} more)" if len(conflicts) > 10 else ""
+        log(
+            f"low-replicate: {len(conflicts)} BioSamples have conflicting runs "
+            f"({counts['excluded_conflicting_biosample_rows']} rows excluded): {preview}{more}"
+        )
     lines = ["\t".join(columns)] + ["\t".join(row[name] for name in columns) for row in kept]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(lines) + "\n")
-    return {"sheet": str(args.out), **counts}, 0
+    report: dict[str, Any] = {"sheet": str(args.out), **counts}
+    if conflicts:
+        report["conflicting_biosample_details"] = conflicts
+    return report, 0
 
 
 def run_merge_groups(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
@@ -515,6 +561,27 @@ def configure(parser: argparse.ArgumentParser) -> None:
         "low-replicate)",
     )
     build.add_argument(
+        "--exclude-whole-plant",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Exclude samples with 'whole plant' tissue (default: keep in full sheets; excluded "
+        "by default in low-replicate)",
+    )
+    build.add_argument(
+        "--exclude-unstated-tissue",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Exclude samples whose tissue is 'not stated' (default: keep in full sheets; "
+        "excluded by default in low-replicate)",
+    )
+    build.add_argument(
+        "--exclude-unnamed-mutants",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Exclude 'mutant / transgenic' samples with no identifiable gene, allele, or "
+        "construct name (default: keep in full sheets; excluded by default in low-replicate)",
+    )
+    build.add_argument(
         "--extra-runs",
         type=Path,
         help="atac-seq, tss-seq, scatac-seq: more candidate runs, from a metadata-sheet tab "
@@ -616,6 +683,26 @@ def configure(parser: argparse.ArgumentParser) -> None:
         default=True,
         help="Exclude non-reference ecotypes, accessions, and cultivars "
         "('other accession / cultivar'; default: exclude; pass --no-exclude-ecotypes to keep them)",
+    )
+    low.add_argument(
+        "--exclude-whole-plant",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Exclude samples with 'whole plant' tissue (default: exclude; pass "
+        "--no-exclude-whole-plant to keep them)",
+    )
+    low.add_argument(
+        "--exclude-unnamed-mutants",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Exclude 'mutant / transgenic' samples with no identifiable gene, allele, or "
+        "construct name (default: exclude; pass --no-exclude-unnamed-mutants to keep them)",
+    )
+    low.add_argument(
+        "--allow-unstated-metadata",
+        action="store_true",
+        help="Keep rows whose genotype, tissue, or treatment is unresolved ('not stated', "
+        "'uncertain', or 'wild type, accession not stated')",
     )
     low.set_defaults(curation_handler=run_low_replicate)
 

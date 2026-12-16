@@ -276,8 +276,12 @@ def check_build() -> None:
         reused = root / "signals.tsv"
         reused.write_text(REUSED)
         archive = Archive(root / "cache", fetcher=fixture_fetch)
+        # Default build keeps unstated tissues (DRR098884); opt-in exclude_unstated_tissue drops it.
         options = tss.Options(
-            cache=root / "cache", measure=False, measure_from=reused, probe_duplicates=False
+            cache=root / "cache",
+            measure=False,
+            measure_from=reused,
+            probe_duplicates=False,
         )
         summary = tss.build(AT, archive, root / "out", options, log=lambda _: None)
         assert summary["runs"] == 13 and summary["reused_signals"] == 5, summary
@@ -315,6 +319,19 @@ def check_build() -> None:
         assert (root / "again" / "tss-seq.tsv").read_text() == (
             root / "out" / "tss-seq.tsv"
         ).read_text()
+        # Opt-in exclude_unstated_tissue=True leaves out runs with tissue == 'not stated'.
+        strict = tss.Options(
+            cache=root / "cache",
+            measure=False,
+            measure_from=reused,
+            probe_duplicates=False,
+            exclude_unstated_tissue=True,
+        )
+        tss.build(AT, offline, root / "strict", strict, log=lambda _: None)
+        strict_qc = load_runs_qc(root / "strict" / "tss-seq.runs-qc.tsv")
+        assert strict_qc["DRR098884"]["reason_left_out"] == "excluded tissue (not stated)"
+        assert strict_qc["SRR10045003"]["in_sheet"] == "yes"
+        assert strict_qc["SRR7064004"]["in_sheet"] == "yes"
     rejects(
         lambda: tss.build(
             AT,

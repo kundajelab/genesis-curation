@@ -21,7 +21,7 @@ from typing import Any, Protocol
 
 from ..contracts.records import canonical, fingerprint
 from ..llm import providers
-from . import treatment_ontology
+from . import classify, treatment_ontology
 from .archives import Run, Sample
 from .species import Species
 
@@ -65,7 +65,7 @@ TREATMENT_CLASSES = (
     "not stated",
     "uncertain",
 )
-UNRESOLVED_METADATA = {"", "not stated", "uncertain"}
+UNRESOLVED_METADATA = set(classify.UNRESOLVED_METADATA)
 RUN_KEYS = (
     "experiment_title",
     "sample_title",
@@ -228,10 +228,13 @@ INSTRUCTION = (
     "A keep or any specific genotype_class, tissue, or treatment needs a quote showing the "
     "supporting metadata. Use reason_class '' for keep and uncertain. "
     "Classify genotype_class independently of decision: reference (wild-type reference "
-    "genotype), mutant / transgenic (mutant, knockout, knockdown, transgenic, overexpression, "
-    "reporter or edited line, even in another cultivar), other accession / cultivar (wild-type "
-    "line of another accession, ecotype, cultivar, hybrid, near-isogenic line or ploidy variant), "
-    "wild type, accession not stated, not stated, or uncertain. "
+    "genotype, including neutral reporter-only lines such as promoter:GFP/mCherry/LUC or empty "
+    "vector in the reference background — note the reporter name in reason), mutant / transgenic "
+    "(mutant, knockout, knockdown, transgenic, overexpression, or edited line, even in another "
+    "cultivar — always name the specific mutated gene, allele, or construct in reason when known), "
+    "other accession / cultivar (wild-type line of another accession, ecotype, cultivar, hybrid, "
+    "near-isogenic line or ploidy variant), wild type, accession not stated, not stated, or "
+    "uncertain. "
     "Classify tissue into leaf, seedling, root, shoot, seed, flower, stem, pollen, whole plant, "
     "cell culture, not stated, or uncertain. "
     "Classify treatment into control / untreated (explicit mock/untreated control, or accepted "
@@ -476,22 +479,20 @@ def adjudicate_study(
     return decisions, usage
 
 
-UNRESOLVED_GENOTYPES = {
-    "",
-    "uncertain",
-    "not stated",
-    "wild type, accession not stated",
-    "uncertain (title suggests mutant)",
-}
+UNRESOLVED_GENOTYPES = set(classify.UNRESOLVED_GENOTYPES)
 
 
 def needs_escalation(answer: dict[str, Any], workflow: str = "") -> bool:
-    """True when archive-only adjudication left decision, genotype, tissue, or treatment
-    unresolved. DAP-seq has no plant tissue or treatment, so only decision and genotype
-    escalate there."""
-    if (
-        answer["decision"] == "uncertain"
-        or answer.get("genotype_class", "uncertain") in UNRESOLVED_GENOTYPES
+    """True when archive-only adjudication left decision, genotype (including an unnamed
+    mutant/transgenic with no gene/allele in reason), tissue, or treatment unresolved.
+    DAP-seq has no plant tissue or treatment, so only decision and genotype escalate there."""
+    from . import classify
+
+    geno = answer.get("genotype_class", "uncertain")
+    if answer["decision"] == "uncertain" or geno in UNRESOLVED_GENOTYPES:
+        return True
+    if geno == "mutant / transgenic" and classify.is_unnamed_mutant(
+        geno, "", answer.get("reason", "")
     ):
         return True
     if workflow == "dap-seq":
@@ -604,6 +605,18 @@ def adjudicate_with_escalation(
                         and new.get("genotype_class", "uncertain") not in UNRESOLVED_GENOTYPES
                     ):
                         merged["genotype_class"] = new["genotype_class"]
+                    elif (
+                        merged.get("genotype_class") == "mutant / transgenic"
+                        and old.get("genotype_class") == "mutant / transgenic"
+                    ):
+                        from . import classify
+
+                        if classify.is_unnamed_mutant(
+                            "mutant / transgenic", "", merged.get("reason", "")
+                        ) and not classify.is_unnamed_mutant(
+                            "mutant / transgenic", "", old.get("reason", "")
+                        ):
+                            merged["reason"] = old["reason"]
                     if (
                         "tissue" in merged
                         and merged["tissue"] in UNRESOLVED_METADATA
@@ -920,6 +933,8 @@ def decide(
         if peak_effect and sample.peak_effect != "yes":
             sample = replace(sample, peak_effect="yes")
         item.sample = sample
+    from . import classify
+
     if (
         hasattr(item, "genotype_class")
         and genotype
@@ -929,6 +944,17 @@ def decide(
         # A curated genotype exception (data/exceptions.yaml) wins over the model.
         if genotype in SPECIFIC_GENOTYPES and item.genotype_class != genotype:
             item.genotype_class = genotype
+            item.genotype_note = f"metadata review: {reason}"
+        elif (
+            genotype == "mutant / transgenic"
+            and classify.is_unnamed_mutant(
+                item.genotype_class,
+                sample.genotype_text if sample is not None else "",
+                item.genotype_note,
+            )
+            and not classify.is_unnamed_mutant("mutant / transgenic", "", reason)
+        ):
+            # Paper lookup or review resolved the specific gene/allele of an unnamed mutant.
             item.genotype_note = f"metadata review: {reason}"
         elif genotype in UNSTATED_GENOTYPES and not item.genotype_class:
             item.genotype_class = genotype
@@ -940,7 +966,14 @@ def decide(
         item.reason = f"metadata review: {kind}"
         counts[f"left_out:unstated_{'_'.join(missing) or 'metadata'}"] += 1
     elif require_stated_metadata and not item.reason:
-        miss_geno = hasattr(item, "genotype_class") and item.genotype_class in UNRESOLVED_GENOTYPES
+        unnamed_mut = hasattr(item, "genotype_class") and classify.is_unnamed_mutant(
+            item.genotype_class,
+            sample.genotype_text if sample is not None else "",
+            item.genotype_note,
+        )
+        miss_geno = (
+            hasattr(item, "genotype_class") and item.genotype_class in UNRESOLVED_GENOTYPES
+        ) or unnamed_mut
         miss_tissue = sample is not None and sample.tissue in UNRESOLVED_METADATA
         miss_treat = sample is not None and (
             sample.treatment in UNRESOLVED_METADATA
@@ -994,22 +1027,31 @@ def alias_pool(species: Species, candidates: Sequence[Any]) -> set[str]:
 
 
 def unstated_pool(candidates: Sequence[Any]) -> set[str]:
-    """Kept runs whose archive metadata left genotype, tissue or treatment unresolved
-    (including generic 'treated' / 'other condition' runs with no identifiable canonical
-    stimulus)."""
+    """Kept runs whose archive metadata left genotype (including unnamed mutants), tissue or
+    treatment unresolved (including generic 'treated' / 'other condition' runs with no
+    identifiable canonical stimulus)."""
+    from . import classify
+
     found: set[str] = set()
     for item in candidates:
         if item.reason:
             continue
         sample = getattr(item, "sample", None)
-        if getattr(item, "genotype_class", "") in UNRESOLVED_GENOTYPES or (
-            sample is not None
-            and (
-                sample.tissue in UNRESOLVED_METADATA
-                or sample.treatment in UNRESOLVED_METADATA
-                or (
-                    sample.treatment in ("treated", "other condition")
-                    and sample.treatment_canonical in UNRESOLVED_METADATA
+        geno_class = getattr(item, "genotype_class", "")
+        geno_text = sample.genotype_text if sample is not None else ""
+        geno_note = getattr(item, "genotype_note", "")
+        if (
+            geno_class in UNRESOLVED_GENOTYPES
+            or classify.is_unnamed_mutant(geno_class, geno_text, geno_note)
+            or (
+                sample is not None
+                and (
+                    sample.tissue in UNRESOLVED_METADATA
+                    or sample.treatment in UNRESOLVED_METADATA
+                    or (
+                        sample.treatment in ("treated", "other condition")
+                        and sample.treatment_canonical in UNRESOLVED_METADATA
+                    )
                 )
             )
         ):

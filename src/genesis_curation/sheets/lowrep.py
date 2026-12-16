@@ -55,6 +55,7 @@ DEFAULT_LIMIT: dict[str, int] = {
     "dap-seq": 3,
     "scatac-reads": 3,
 }
+BIOSAMPLE_WORKFLOWS = ("rna-seq", "atac-seq", "tss-seq")
 COLLAPSE_MODES = ("none", "timepoint", "dose-timepoint")
 DEFAULT_COLLAPSE = "dose-timepoint"
 
@@ -113,14 +114,31 @@ def genotype_key(row: dict[str, str]) -> tuple[str, ...]:
     label = row.get("genotype_class", "") or row.get("genotype", "")
     if label.startswith("reference"):
         return ("reference",)
+    raw_text = row.get("genotype_text", "")
+    note = row.get("genotype_note", "")
+    if label == "mutant / transgenic" and (
+        classify.neutral_reporter_label(raw_text) or classify.neutral_reporter_label(note)
+    ):
+        return ("reference",)
     overridden = bool(
         row.get("genotype_class") and row.get("genotype") and row["genotype"] != label
     )
-    text = "" if overridden else normalize(row.get("genotype_text", ""))
-    if label in ("mutant / transgenic", "other accession / cultivar") and text:
+    if label == "mutant / transgenic":
+        canon_mut = "" if overridden else classify.normalize_mutant_key(raw_text)
+        if not canon_mut and note:
+            canon_mut = classify.normalize_mutant_key(classify.clean_mutant_note(note))
+        if not canon_mut and not raw_text and not note:
+            inferred = classify.extract_named_mutant_from_text(row.get("tissue_text", ""))
+            if inferred:
+                canon_mut = classify.normalize_mutant_key(inferred)
+        if canon_mut:
+            return (label, canon_mut)
+        return (label, row.get("study", ""), note)
+    text = "" if overridden else normalize(raw_text)
+    if label == "other accession / cultivar" and text:
         return (label, text)
     # Not stated, wild type of an unnamed accession, overridden background, or title-only flag.
-    return (label or "not stated", row.get("study", ""), text or row.get("genotype_note", ""))
+    return (label or "not stated", row.get("study", ""), text or note)
 
 
 def _resolved_treatment(row: dict[str, str]) -> tuple[str, str, str]:
@@ -397,7 +415,7 @@ def pick(
 
 
 def unit_of(workflow: str, sample_id: str, qc: dict[str, str]) -> str:
-    if workflow in ("rna-seq", "atac-seq", "tss-seq") and qc.get("sample"):
+    if workflow in BIOSAMPLE_WORKFLOWS and qc.get("sample"):
         return qc["sample"]
     if workflow == "dap-seq" and qc.get("merge_group"):
         return qc["merge_group"]
@@ -424,6 +442,12 @@ def subset(
     exclude_unhelpful: bool = True,
     exclude_weird: bool = True,
     exclude_ecotypes: bool = True,
+    exclude_whole_plant: bool = True,
+    exclude_unstated_tissue: bool = True,
+    exclude_unstated_genotype: bool = True,
+    exclude_unstated_treatment: bool = True,
+    exclude_unnamed_mutants: bool = True,
+    exclude_conflicting_biosamples: bool = True,
 ) -> tuple[list[dict[str, str]], dict[str, int]]:
     """The rows of `sheet` kept in its low-replicate subset, and counts for the log.
 
@@ -448,23 +472,80 @@ def subset(
     missing = [sample for sample, rows in qc_by_sample.items() if not rows]
     if missing:
         raise ValueError(f"{len(missing)} sheet rows have no runs-qc row, e.g. {missing[0]}")
+    conflicts = (
+        classify.biosample_conflicts(qc_by_run.values()) if workflow in BIOSAMPLE_WORKFLOWS else {}
+    )
     groups: dict[tuple[str, ...], dict[str, list[dict[str, str]]]] = defaultdict(dict)
     group_unit_rows: dict[tuple[tuple[str, ...], str], list[str]] = defaultdict(list)
     controls: set[str] = set()
     excluded_rows = 0
     excluded_ecotypes = 0
+    excluded_tissues = 0
+    excluded_unstated_genotypes = 0
+    excluded_unstated_treatments = 0
+    excluded_unnamed_mutants = 0
+    excluded_conflicting_biosamples = 0
     for row in sheet:
         qc = qc_by_sample[row["sample_id"]]
         if workflow == "dap-seq" and qc[0].get("role") == "control":
             controls.add(row["sample_id"])
             continue
+        if (
+            exclude_conflicting_biosamples
+            and conflicts
+            and (qc[0].get("sample") or "").strip() in conflicts
+        ):
+            excluded_conflicting_biosamples += 1
+            continue
         if workflow != "dap-seq":
+            if classify.tissue_exclusion_reason(
+                qc[0].get("tissue", ""),
+                exclude_whole_plant=exclude_whole_plant,
+                exclude_not_stated=exclude_unstated_tissue,
+            ):
+                excluded_tissues += 1
+                continue
             if exclude_ecotypes and classify.is_ecotype(
                 qc[0].get("genotype_class", ""), qc[0].get("genotype", "")
             ):
                 excluded_ecotypes += 1
                 continue
+            geno_class = (qc[0].get("genotype_class", "") or qc[0].get("genotype", "")).strip()
+            if exclude_unstated_genotype and geno_class in classify.UNRESOLVED_GENOTYPES:
+                excluded_unstated_genotypes += 1
+                continue
+            geno_text = qc[0].get("genotype_text", "")
+            geno_note = qc[0].get("genotype_note", "")
+            is_reporter = bool(
+                classify.neutral_reporter_label(geno_text)
+                or classify.neutral_reporter_label(geno_note)
+            )
+            if (
+                exclude_unnamed_mutants
+                and not is_reporter
+                and classify.is_unnamed_mutant(
+                    geno_class,
+                    geno_text,
+                    geno_note,
+                    fallback_text=qc[0].get("tissue_text", ""),
+                )
+            ):
+                excluded_unnamed_mutants += 1
+                continue
+            tr_label = qc[0].get("treatment", "").strip()
             canonical, _, _ = _resolved_treatment(qc[0])
+            if exclude_unstated_treatment and (
+                (
+                    tr_label in classify.UNRESOLVED_METADATA
+                    and canonical in classify.UNRESOLVED_METADATA
+                )
+                or (
+                    tr_label in ("treated", "other condition")
+                    and canonical in classify.UNRESOLVED_METADATA
+                )
+            ):
+                excluded_unstated_treatments += 1
+                continue
             if treatment_ontology.exclusion_reason(
                 canonical,
                 exclude_unhelpful=exclude_unhelpful,
@@ -509,5 +590,11 @@ def subset(
         "groups_over_limit": sum(len(units) > cap for units in groups.values()),
         "excluded_treatment_rows": excluded_rows,
         "excluded_ecotype_rows": excluded_ecotypes,
+        "excluded_tissue_rows": excluded_tissues,
+        "excluded_unstated_genotype_rows": excluded_unstated_genotypes,
+        "excluded_unstated_treatment_rows": excluded_unstated_treatments,
+        "excluded_unnamed_mutant_rows": excluded_unnamed_mutants,
+        "conflicting_biosamples": len(conflicts),
+        "excluded_conflicting_biosample_rows": excluded_conflicting_biosamples,
     }
     return kept, counts

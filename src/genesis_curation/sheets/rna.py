@@ -58,6 +58,10 @@ class Options:
     exclude_unhelpful_treatment: bool = False
     exclude_weird_treatment: bool = False
     exclude_ecotypes: bool = False
+    exclude_whole_plant: bool = False
+    exclude_unstated_tissue: bool = False
+    exclude_unnamed_mutants: bool = False
+    exclude_conflicting_biosamples: bool = True
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -170,6 +174,9 @@ def metadata(species: Species, archive: Archive, log: Callable[[str], None]) -> 
                     for reason in (
                         "sample under 1M reads" if depth < MIN_SAMPLE_READS else "",
                         classify.assay_flag(run),
+                        "not standard RNA-seq (subcellular fraction)"
+                        if classify.nuclei_tissue_flag(sample, run)
+                        else "",
                         "" if exception.startswith("genotype: ") else exception,
                         item.reads.reason,
                         # Protoplasts, callus and cultured cells are not plant tissue (policy
@@ -230,6 +237,16 @@ def build(
         )
         options.timings["adjudication_seconds"] = round(time.monotonic() - started, 1)
 
+    biosample_conflicts, excluded_conflict_runs = classify.filter_conflicting_biosamples(
+        candidates, exclude=options.exclude_conflicting_biosamples
+    )
+    if biosample_conflicts:
+        preview = ", ".join(list(biosample_conflicts)[:10])
+        more = f" (+{len(biosample_conflicts) - 10} more)" if len(biosample_conflicts) > 10 else ""
+        log(
+            f"{species.folder}: {len(biosample_conflicts)} BioSamples have conflicting runs "
+            f"({excluded_conflict_runs} runs left out): {preview}{more}"
+        )
     treatment_ontology.filter_candidates(
         candidates,
         exclude_unhelpful=options.exclude_unhelpful_treatment,
@@ -238,6 +255,12 @@ def build(
         exclude_weird=options.exclude_weird_treatment,
     )
     classify.filter_ecotypes(candidates, exclude=options.exclude_ecotypes)
+    classify.filter_tissues(
+        candidates,
+        exclude_whole_plant=options.exclude_whole_plant,
+        exclude_not_stated=options.exclude_unstated_tissue,
+    )
+    classify.filter_unnamed_mutants(candidates, exclude=options.exclude_unnamed_mutants)
 
     started = time.monotonic()
     kept = [c for c in candidates if c.sample and not c.reason]
@@ -280,6 +303,17 @@ def build(
         "strandedness": dict(Counter(row["strandedness"] for row in rows)),
         "reasons": dict(reasons.most_common()),
         "reused_strandedness": len(calls) if options.strandedness_from else 0,
+        **(
+            {
+                "conflicting_biosamples": {
+                    "count": len(biosample_conflicts),
+                    "excluded_runs": excluded_conflict_runs,
+                    "samples": biosample_conflicts,
+                }
+            }
+            if biosample_conflicts
+            else {}
+        ),
         **({"adjudication": reviewed} if reviewed else {}),
         "ena_requests": archive.requests,
         "timings": options.timings,

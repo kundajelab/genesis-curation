@@ -102,9 +102,24 @@ def check_classes() -> None:
         ("root protoplasts", "cell culture"),
         ("hypocotyl explant-derived callus", "cell culture"),
         ("Cell suspension culture", "cell culture"),
-        ("Total mRNAs from callus, leaf, panicle, root, seed, and shoot", "seed"),
-        ("a mixture of 22 organs (Sheath, Blade, Callus)", "leaf"),
+        ("Total mRNAs from callus, leaf, panicle, root, seed, and shoot", "whole plant"),
+        ("a mixture of 22 organs (Sheath, Blade, Callus)", "whole plant"),
         ("leaves infiltrated with a bacterial suspension", "leaf"),
+        # Refined tissue classification rules:
+        ("Plant sample from Oryza sativa", "not stated"),
+        ("plant structure development stage", "not stated"),
+        ("root and leaf", "whole plant"),
+        ("Whole seedling (root and shoot)", "seedling"),
+        ("Rice axillary bud", "shoot"),
+        ("tillering bud and basal part", "shoot"),
+        ("whole plant flowering stage", "whole plant"),
+        ("stem cells", "not stated"),
+        ("apical (= distal) leaf halves of fully expanded leaves", "leaf"),
+        ("apical part", "shoot"),
+        ("SAM", "shoot"),
+        ("unfertilized ovules (Ov)", "flower"),
+        ("lemma", "flower"),
+        ("spikelet", "flower"),
     ):
         found = classify.classify_sample(AT, Sample("S", attributes={"tissue": tissue}), run())
         assert found.tissue == expected, (tissue, found.tissue)
@@ -212,6 +227,257 @@ def check_classes() -> None:
         attributes={"growth protocol": "grown at 28 C under 16h light/8h dark"},
     )
     assert classify.classify_sample(AT, gp_routine, run()).treatment_canonical == ""
+    assert classify.nuclei_tissue_flag(Sample("S", attributes={"tissue": "seed nuclei"}), run())
+    assert not classify.nuclei_tissue_flag(Sample("S", attributes={"tissue": "seed"}), run())
+    assert classify.assay_flag(run(sample_title="Grid-seq spatial transcriptomics")) == (
+        "not standard RNA-seq (spatial transcriptomics)"
+    )
+    # Natural ecotypes in cultivar/ecotype fields must not be misclassified as mutant/transgenic,
+    # while lowercase mutants filed in ecotype/cultivar stay mutant/transgenic, bare species names
+    # are not ecotypes, and -/- zygosity markers survive cleanup.
+    for acc in ("Borky1", "Zdarec3", "Draha2", "Ko-2", "Lag1-4", "UKNW06-481", "Lerik2-6"):
+        eco = classify.classify_sample(AT, Sample("S", attributes={"cultivar": acc}), run())
+        assert eco.genotype == "other accession / cultivar", (acc, eco.genotype)
+    for field, val in (
+        ("ecotype", "tcp14-1"),
+        ("cultivar", "pif3"),
+        ("ecotype", "npr1"),
+        ("ecotype", "tpst-1"),
+        ("ecotype", "hy5/hyh"),
+        ("genotype", "syd-/-"),
+        ("genotype", "brm-/-"),
+        ("genotype", "pif1pif3pif4pif5 -/-/-/-"),
+    ):
+        mut_res = classify.classify_sample(AT, Sample("S", attributes={field: val}), run())
+        assert mut_res.genotype == "mutant / transgenic", (field, val, mut_res.genotype)
+    for sp_label in ("Arabidopsis thaliana", "Arabidopsis", "A. thaliana"):
+        sp_res = classify.classify_sample(AT, Sample("S", attributes={"ecotype": sp_label}), run())
+        assert sp_res.genotype == "not stated", (sp_label, sp_res.genotype)
+    # Tissue edge cases: maize ear leaf -> leaf (not flower); shoot-borne roots and stem cell
+    # niche must not trigger multi-organ pool -> whole plant.
+    assert classify.classify_tissue(["ear leaf"]) == "leaf"
+    assert classify.classify_tissue(["Ear-leaf blade"]) == "leaf"
+    assert classify.classify_tissue(["young ear"]) == "flower"
+    assert classify.classify_tissue(["shoot-borne roots"]) == "root"
+    assert classify.classify_tissue(["root tip | stem cell niche (SCN)"]) == "root"
+    assert classify.classify_tissue(["Arabidopsis_stem_Col-0"]) == "stem"
+    assert classify.classify_tissue(["R3_apex"]) == "shoot"
+    assert classify.classify_tissue(["root and leaf"]) == "whole plant"
+    assert classify.classify_tissue(["leaf, stem, root"]) == "whole plant"
+    assert (
+        classify.classify_sample(
+            AT, Sample("S", attributes={"ecotype": "RPS5A>>ATML1"}), run()
+        ).genotype
+        == "mutant / transgenic"
+    )
+    assert (
+        classify.classify_sample(
+            species.load("Oryza_sativa"),
+            Sample("S", attributes={"cultivar": "osgelp77"}),
+            run(),
+        ).genotype
+        == "mutant / transgenic"
+    )
+    assert (
+        classify.classify_sample(
+            species.load("Sorghum_bicolor"),
+            Sample("S", attributes={"cultivar": "Bmr12_OE"}),
+            run(),
+        ).genotype
+        == "mutant / transgenic"
+    )
+    # Neutral reporter-only lines in reference background merge into reference with a note;
+    # mutants, inducible TFs, and functional gene fusions stay mutant / transgenic.
+    for attrs, expected_reporter in (
+        ({"genotype": "PET111:GFP", "ecotype": "Col-0"}, "PET111:GFP"),
+        ({"genotype": "CLV3:H2B-mCherry", "ecotype": "Col-0"}, "CLV3:H2B-mCherry"),
+        ({"ecotype": "Col-0", "isolate": "pWRKY33-LUC"}, "pWRKY33-LUC"),
+        ({"genotype": "35spro:EYFP (transgenic control)", "ecotype": "Col-0"}, "35spro:EYFP"),
+        ({"genotype": "proQRT2::nlsGFP-GUS"}, "proQRT2::nlsGFP-GUS"),
+        ({"genotype": "Col-0/pER-GUS"}, "pER-GUS"),
+    ):
+        rep_val = classify.classify_sample(
+            AT, Sample("S", attributes=attrs), run(sample_title=expected_reporter)
+        )
+        cls, note = classify.genotype_label(rep_val, flags=("title mentions GFP",))
+        assert cls == "reference" and note == f"neutral reporter line ({expected_reporter})", (
+            attrs,
+            cls,
+            note,
+        )
+    for non_neutral in (
+        "pCASP1::FLS2-GFP fls2",
+        "XVE:ROS1-YFP line 5",
+        "UBQ10::YFP-TCP14-4",
+        "pUBI10::mCherry-GR-linker-WUS",
+        "pTPR1:TPR1-GFP sid2-1",
+        "35S:ANT-GR in a Ler background",
+        "PIN1::PIN1-GFP in Col-0",
+        "auxin resistant pIAA26::IAA26-P108H-GFP transgenic | Shahdara",
+        "Transgenes pCLV::H2BmCherry and pAGO9::GFP-AGO9 in Col-0 ecotype",
+        "wox5 x pCYCD6:GUS-GFP (CEI marker)",
+        "pUBI10::GFP:IDD4:SRDX | Columbia",
+        "35S::Mlp72983:GFP",
+        "phyA-GFP",
+        "hy5 35S:GFP",
+        "rhd6 WER::GFP | Columbia | Columbia",
+        "ColO, pUBI10::IDD4-AA:RFP",
+        "pATML1::GFP+CSLD5-csld5",
+        "pC2-YFP",
+    ):
+        mut_val = classify.classify_sample(
+            AT, Sample("S", attributes={"genotype": non_neutral}), run()
+        )
+        assert mut_val.genotype == "mutant / transgenic", (non_neutral, mut_val.genotype)
+    assert classify.is_unnamed_mutant("mutant / transgenic", "", "")
+    assert classify.is_unnamed_mutant("mutant / transgenic", "mutant | Col-0", "mutant | Col-0")
+    assert classify.is_unnamed_mutant(
+        "mutant / transgenic", "mutant | mutant | isolate: Arabidopsis sample", ""
+    )
+    assert not classify.is_unnamed_mutant(
+        "mutant / transgenic", "Col-0", "metadata review: Osatg7-1 autophagy mutant."
+    )
+    assert not classify.is_unnamed_mutant(
+        "mutant / transgenic",
+        "Col-0 | Col-0",
+        "genotype: mutant / transgenic (named in the sample alias)",
+    )
+    assert not classify.is_unnamed_mutant(
+        "mutant / transgenic", "", "", fallback_text="Est_P2_3 | met1 mutant | Est_P2_3"
+    )
+    assert classify.is_unnamed_mutant(
+        "mutant / transgenic", "", "", fallback_text="A. thaliana Col-0 Transgenic line"
+    )
+    # Wild-type / reference runs whose study-wide experiment_title mentions mutants (PRJEB33339
+    # WT_CON_A, PRJEB47979 Col_018D1, PRJEB53354 Est_WT) or whose Treatment mentions a pathogen
+    # mutant (PRJEB34959 wt_kv_4h_1) stay wild type / reference instead of unnamed mutant;
+    # companion mutant samples extract their mutant gene name into genotype_text.
+    exp_33339 = (
+        "Illumina HiSeq 2500 sequencing: Single-end sequencing of Arabidopsis thaliana leaf "
+        "before and during heat or cold or salt stress in four mediator mutants and WT plants"
+    )
+    wt_con = classify.classify_sample(
+        AT,
+        Sample("S", "P6960_101", "WT_CON_A"),
+        run(sample_title="P6960_101", experiment_title=exp_33339),
+    )
+    assert wt_con.genotype == "wild type, accession not stated", wt_con
+    med9 = classify.classify_sample(
+        AT,
+        Sample("S", "P6960_105", "med9_CON_A"),
+        run(sample_title="P6960_105", experiment_title=exp_33339),
+    )
+    assert med9.genotype == "mutant / transgenic" and med9.genotype_text == "med9", med9
+    assert not classify.is_unnamed_mutant(med9.genotype, med9.genotype_text)
+    est_wt = classify.classify_sample(
+        AT,
+        Sample("S", "Est_WT_3", "wildtype"),
+        run(
+            sample_title="Est_WT_3",
+            experiment_title="Illumina HiSeq 3000 sequencing: met1 mutants across accessions",
+        ),
+    )
+    assert est_wt.genotype == "wild type, accession not stated", est_wt
+    est_p2 = classify.classify_sample(
+        AT,
+        Sample("S", "Est_P2_3", "met1 mutant"),
+        run(sample_title="Est_P2_3", experiment_title="Illumina HiSeq 3000 sequencing"),
+    )
+    assert est_p2.genotype == "mutant / transgenic" and est_p2.genotype_text == "met1", est_p2
+    col0_18d = classify.classify_sample(
+        AT,
+        Sample("S", "Col_018D1", "Replicate 1 of the genotype Col_0 collected at 18D"),
+        run(
+            sample_title="Col_018D1",
+            experiment_title=(
+                "Illumina NovaSeq 6000 sequencing: trehalose 6-phosphate synthase 1 mutant"
+            ),
+        ),
+    )
+    assert col0_18d.genotype == "reference (Col-0)", col0_18d
+    atac_wt = classify.classify_sample(
+        AT,
+        Sample(
+            "S",
+            "wt_kv_4h_1",
+            "22 degree, short-day light. Genotype: wt=Col-0. Replicate: 1st biological replicate. "
+            "Treatment: Infiltration leaves with Pf0-1:AvrRps4(KRVY135-138AAAA mutant).",
+        ),
+        run(sample_title="wt_kv_4h_1"),
+    )
+    assert atac_wt.genotype == "reference (Col-0)", atac_wt
+    # "control for <mutant/OE/KO>" names a wild-type control, not a mutant; "under the control of"
+    # names a transgenic promoter and stays mutant / transgenic.
+    for attrs, expected_geno in (
+        (
+            {"genotype/variation": "control for KO", "ecotype/background": "Col0"},
+            "reference (Col-0)",
+        ),
+        (
+            {"genotype/variation": "control for overexpression", "ecotype/background": "Col0"},
+            "reference (Col-0)",
+        ),
+        (
+            {"genotype/variation": "control for induction", "ecotype/background": "Col0"},
+            "reference (Col-0)",
+        ),
+        (
+            {"genotype": "Wild type (control for lsm4 mutant)", "ecotype": "Columbia"},
+            "reference (Col-0)",
+        ),
+        (
+            {"genotype": "Wild type (control for lsm5/sad1 mutant)", "ecotype": "C24"},
+            "other accession / cultivar",
+        ),
+        (
+            {
+                "genotype": "Col-0 transformed with PRPL4 CDS under the control of "
+                "dexamethasone-inducible promoter"
+            },
+            "mutant / transgenic",
+        ),
+    ):
+        ctrl_val = classify.classify_sample(AT, Sample("S", attributes=attrs), run())
+        assert ctrl_val.genotype == expected_geno, (attrs, ctrl_val.genotype)
+    # filter_conflicting_biosamples catches conflicts even when half of a reused BioSample's runs
+    # were already marked unresolved, while ignoring non-assay exclusions.
+    c_keep_ref = rna.Candidate(
+        run=run(run_accession="SRR1", sample_accession="SAMN_BAD", study_accession="PRJ1"),
+        sample=classify.SampleClass(
+            "reference (Col-0)", "control / untreated", "leaf", treatment_canonical="control"
+        ),
+        genotype_class="reference",
+    )
+    c_unres_mut = rna.Candidate(
+        run=run(run_accession="SRR2", sample_accession="SAMN_BAD", study_accession="PRJ1"),
+        sample=classify.SampleClass(
+            "mutant / transgenic", "not stated", "leaf", genotype_text="npr1-1"
+        ),
+        genotype_class="mutant / transgenic",
+        reason="unresolved treatment (not stated)",
+    )
+    c_non_assay = rna.Candidate(
+        run=run(run_accession="SRR3", sample_accession="SAMN_OK", study_accession="PRJ1"),
+        sample=classify.SampleClass("mutant / transgenic", "treated", "root"),
+        genotype_class="mutant / transgenic",
+        reason="not standard RNA-seq (ChIP)",
+    )
+    c_ok = rna.Candidate(
+        run=run(run_accession="SRR4", sample_accession="SAMN_OK", study_accession="PRJ1"),
+        sample=classify.SampleClass(
+            "reference (Col-0)", "control / untreated", "leaf", treatment_canonical="control"
+        ),
+        genotype_class="reference",
+    )
+    conflicts, dropped = classify.filter_conflicting_biosamples(
+        [c_keep_ref, c_unres_mut, c_non_assay, c_ok]
+    )
+    assert conflicts == {"SAMN_BAD": ["genotype", "treatment"]} and dropped == 1, (
+        conflicts,
+        dropped,
+    )
+    assert c_keep_ref.reason == "conflicting runs share one BioSample (genotype, treatment)"
+    assert c_ok.reason == ""
     print("PASS genotype, treatment and tissue classes")
 
 
@@ -225,6 +491,8 @@ def check_assays() -> None:
         ("Sorghum Root smar2C2", "TSS"),
         ("scRNA-seq of cotyledon", "single-cell"),
         ("TRAP_seq in 35S_LD", "translatome"),
+        ("hyl1_p35S_HF-RPL18-IP Rep1", "translatome"),
+        ("Control GMUCT Rep1 Arabidopsis thaliana", "degradome"),
         ("icSHAPE library", "RNA structure"),
     ):
         flag = classify.assay_flag(run(experiment_title=title))
@@ -248,6 +516,24 @@ def check_assays() -> None:
             )
         )
         == "not standard RNA-seq (spatial transcriptomics)"
+    )
+    assert (
+        classify.assay_flag(
+            run(
+                experiment_title="dcp5-1 T15 poly rep3 Arabidopsis thaliana RNA-Seq",
+                study_title="Polysome profiling of Arabidopsis translatome upon hypertonic stress",
+            )
+        )
+        == "not standard RNA-seq (polysome)"
+    )
+    assert (
+        classify.assay_flag(
+            run(
+                experiment_title="dcp5-1 T15 input rep3 Arabidopsis thaliana RNA-Seq",
+                study_title="Polysome profiling of Arabidopsis translatome upon hypertonic stress",
+            )
+        )
+        == ""
     )
     assert classify.assay_flag(run(library_selection="CAGE")).endswith("(selection CAGE)")
     reference = classify.StudyTitles(AT, []).wild_type
@@ -648,6 +934,7 @@ def check_build() -> None:
         sheet = load_sheet(root / "out" / "rna-seq.tsv", "rna-seq")
         qc = load_runs_qc(root / "out" / "rna-seq.runs-qc.tsv")
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
+        # Default build keeps whole plant tissue (SRR8294703); opt-in exclude_whole_plant drops it.
         assert set(sheet.by_run) == {"DRR031752", "SRR8294703", "SRR29139257"}, reasons
         assert sheet.fields("SRR29139257")["strandedness"] == "reverse"
         assert sheet.fields("DRR031752")["layout"] == "paired"
@@ -674,6 +961,18 @@ def check_build() -> None:
         assert (root / "again" / "rna-seq.tsv").read_text() == (
             root / "out" / "rna-seq.tsv"
         ).read_text()
+        # Opt-in exclude_whole_plant=True drops SRR8294703 ("whole plant 35").
+        wp_opts = rna.Options(
+            cache=root / "cache",
+            measure=False,
+            strandedness_from=reused,
+            probe_duplicates=False,
+            exclude_whole_plant=True,
+        )
+        rna.build(AT, offline, root / "no-wp", wp_opts, log=lambda _: None)
+        wp_qc = load_runs_qc(root / "no-wp" / "rna-seq.runs-qc.tsv")
+        assert wp_qc["SRR8294703"]["reason_left_out"] == "excluded tissue (whole plant)"
+        assert wp_qc["DRR031752"]["in_sheet"] == "yes"
     print("PASS offline build from recorded ENA responses with reused strandedness")
 
 

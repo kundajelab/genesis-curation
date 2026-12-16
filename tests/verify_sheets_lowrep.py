@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 from types import SimpleNamespace
 
-from genesis_curation.sheets import classify, lowrep, merging, order, treatment_ontology
+from genesis_curation.sheets import adjudicate, classify, lowrep, merging, order, treatment_ontology
 from genesis_curation.sheets import cli as sheets_cli
 
 
@@ -55,9 +55,13 @@ def check_groups() -> None:
     assert counts["groups"] == 1 and len(kept) == 3, counts
     assert "B_SRR4" in kept_ids  # deepest of study B
     assert {row.split("_")[0] for row in kept_ids} == {"A", "B"}
-    # A treatment not stated is matched only within its study.
+    # A treatment not stated is excluded by default, and matched only within its study when kept.
     rows = [qc(f"SRR{i}", "A" if i < 4 else "B", f"S{i}", treatment="not stated") for i in range(8)]
-    kept, counts = lowrep.subset("rna-seq", sheet_of(rows), rows, limit=3)
+    kept_def, counts_def = lowrep.subset("rna-seq", sheet_of(rows), rows)
+    assert len(kept_def) == 0 and counts_def["excluded_unstated_treatment_rows"] == 8, counts_def
+    kept, counts = lowrep.subset(
+        "rna-seq", sheet_of(rows), rows, limit=3, exclude_unstated_treatment=False
+    )
     assert counts["groups"] == 2 and len(kept) == 6, counts
     # The same mutant line in two studies is one group; different lines are not.
     mutant = {"genotype": "mutant / transgenic", "genotype_class": "mutant / transgenic"}
@@ -178,7 +182,8 @@ def check_units() -> None:
     assert {row["sample_id"] for row in kept_tss} == {"A_SRR1"}, kept_tss
     # SRA spots * read_lengths fallback works when base_count is absent (scATAC).
     assert lowrep.bases([{"spots": "1000000", "read_lengths": "50,16,50"}]) == 116_000_000
-    # A BioSample shared across different conditions (e.g. control + cold) stays isolated per group.
+    # A BioSample shared across conflicting conditions (e.g. control + cold) is detected and
+    # excluded by default; when opted out, it stays isolated per group.
     shared = [
         qc("SRR1", "A", "S1", read_count="1000000"),
         qc("SRR2", "A", "S1", read_count="9000000", treatment="treated", treatment_text="cold"),
@@ -186,15 +191,49 @@ def check_units() -> None:
         qc("SRR4", "A", "S3", read_count="5000000"),
         qc("SRR5", "A", "S4", read_count="5000000"),
     ]
-    kept, counts = lowrep.subset("rna-seq", sheet_of(shared), shared, limit=3)
+    kept_clean, counts_clean = lowrep.subset("rna-seq", sheet_of(shared), shared, limit=3)
+    assert {row["sample_id"] for row in kept_clean} == {"A_SRR3", "A_SRR4", "A_SRR5"}, kept_clean
+    assert counts_clean["conflicting_biosamples"] == 1, counts_clean
+    assert counts_clean["excluded_conflicting_biosample_rows"] == 2, counts_clean
+    kept, counts = lowrep.subset(
+        "rna-seq", sheet_of(shared), shared, limit=3, exclude_conflicting_biosamples=False
+    )
     kept_ids = {row["sample_id"] for row in kept}
     assert "A_SRR2" in kept_ids and "A_SRR1" not in kept_ids, kept_ids
     assert counts["samples"] == 5 and counts["kept_samples"] == 4 and len(kept) == 4, counts
     # When both conditions pick the same shared BioSample, counts stay consistent (no overcount).
     pair = shared[:2]
-    kept, counts = lowrep.subset("rna-seq", sheet_of(pair), pair, limit=3)
+    kept, counts = lowrep.subset(
+        "rna-seq", sheet_of(pair), pair, limit=3, exclude_conflicting_biosamples=False
+    )
     assert counts["samples"] == 2 and counts["kept_samples"] == 2 and len(kept) == 2, counts
-    print("PASS units: a BioSample's runs are kept together")
+    # BioSample conflict detector catches genotype, tissue, and treatment disagreements while
+    # allowing technical replicates and samples legitimately reused across BioProjects.
+    conflict_rows = [
+        qc("SRR1", "A", "BS_OK", treatment="treated", treatment_text="100 mM NaCl"),
+        qc("SRR2", "A", "BS_OK", treatment="treated", treatment_text="0.1 M NaCl"),
+        qc("SRR3", "A", "BS_STUDY"),
+        qc("SRR4", "B", "BS_STUDY"),
+        qc("SRR5", "A", "BS_GENO"),
+        qc(
+            "SRR6",
+            "A",
+            "BS_GENO",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="abi5-1",
+        ),
+        qc("SRR7", "A", "BS_TISSUE", tissue="leaf"),
+        qc("SRR8", "A", "BS_TISSUE", tissue="root"),
+        qc("SRR9", "A", "BS_TR", treatment="treated", treatment_text="cold"),
+        qc("SRR10", "A", "BS_TR", treatment="treated", treatment_text="salt"),
+    ]
+    assert classify.biosample_conflicts(conflict_rows) == {
+        "BS_GENO": ["genotype"],
+        "BS_TISSUE": ["tissue"],
+        "BS_TR": ["treatment"],
+    }
+    print("PASS units: a BioSample's runs are kept together and conflicting BioSamples excluded")
 
 
 def check_dap() -> None:
@@ -690,6 +729,9 @@ def check_canonical_treatments() -> None:
             "--exclude-unhelpful-treatment",
             "--exclude-weird-treatment",
             "--exclude-ecotypes",
+            "--exclude-whole-plant",
+            "--exclude-unstated-tissue",
+            "--exclude-unnamed-mutants",
         ]
     )
     l_default = parser.parse_args(
@@ -717,15 +759,25 @@ def check_canonical_treatments() -> None:
             "--out",
             "o.tsv",
             "--no-exclude-weird-treatment",
+            "--no-exclude-whole-plant",
+            "--no-exclude-unnamed-mutants",
         ]
     )
     assert b_default.exclude_unhelpful_treatment is False
     assert b_default.exclude_weird_treatment is False
     assert b_default.exclude_ecotypes is False
+    assert b_default.exclude_whole_plant is False
+    assert b_default.exclude_unstated_tissue is False
+    assert b_default.exclude_unnamed_mutants is False
     assert b_excl.exclude_unhelpful_treatment is True
     assert b_excl.exclude_weird_treatment is True
     assert b_excl.exclude_ecotypes is True
+    assert b_excl.exclude_whole_plant is True
+    assert b_excl.exclude_unstated_tissue is True
+    assert b_excl.exclude_unnamed_mutants is True
     assert l_default.exclude_weird_treatment is True and l_no.exclude_weird_treatment is False
+    assert l_default.exclude_whole_plant is True and l_no.exclude_whole_plant is False
+    assert l_default.exclude_unnamed_mutants is True and l_no.exclude_unnamed_mutants is False
 
     # Paper-reported peak_effect="yes" on a good-quality multi-run BioSample beats a non-peak
     # single-run BioSample when collapsing treatments.
@@ -814,6 +866,203 @@ def check_canonical_treatments() -> None:
         ]
     )
     assert l_default.exclude_ecotypes is True and l_no_eco.exclude_ecotypes is False
+
+    # Tissue exclusion: 'whole plant' and 'not stated' are excluded by default in lowrep & build.
+    tis_rows = [
+        qc("SRR1", "A", "S1", tissue="leaf"),
+        qc("SRR2", "A", "S2", tissue="seedling"),
+        qc("SRR3", "A", "S3", tissue="whole plant"),
+        qc("SRR4", "A", "S4", tissue="not stated"),
+    ]
+    kept_tis, counts_tis = lowrep.subset("rna-seq", sheet_of(tis_rows), tis_rows)
+    assert {r["sample_id"] for r in kept_tis} == {"A_SRR1", "A_SRR2"}, kept_tis
+    assert counts_tis["excluded_tissue_rows"] == 2, counts_tis
+    tis_cands = [
+        SimpleNamespace(reason="", sample=SimpleNamespace(tissue="leaf")),
+        SimpleNamespace(reason="", sample=SimpleNamespace(tissue="whole plant")),
+        SimpleNamespace(reason="", sample=SimpleNamespace(tissue="not stated")),
+    ]
+    assert classify.filter_tissues(tis_cands) == 2
+    assert tis_cands[0].reason == ""
+    assert tis_cands[1].reason == "excluded tissue (whole plant)"
+    assert tis_cands[2].reason == "excluded tissue (not stated)"
+
+    # Mutant key normalization merges fragmented spellings while preserving allele numbers.
+    assert classify.normalize_mutant_key("ddm1 mutant | Col-0") == "ddm1"
+    assert classify.normalize_mutant_key("ddm1-/-") == "ddm1"
+    assert classify.normalize_mutant_key("hda9-1(SALK_007123)") == "hda9-1"
+    assert classify.normalize_mutant_key("hda9-1 | Columbia") == "hda9-1"
+    assert classify.normalize_mutant_key("atxr5/atxr6 mutant | Col0") == "atxr5 atxr6"
+    assert classify.normalize_mutant_key("atxr5; atxr6") == "atxr5 atxr6"
+    assert classify.normalize_mutant_key("npr1-1") != classify.normalize_mutant_key("npr1-2")
+    assert classify.normalize_mutant_key("LYK4 OE") == "lyk4 oe"
+    assert classify.normalize_mutant_key("LYK4 overexpression | Col-0") == "lyk4 oe"
+    assert classify.normalize_mutant_key("LYK4-OX") == "lyk4 oe"
+    assert classify.normalize_mutant_key("lyk4 mutant | Col-0") == "lyk4"
+    assert classify.normalize_mutant_key("overexpression line | Col-0") == ""
+    assert classify.normalize_mutant_key("spx4-2 | Col-4 | Col-4") == "spx4-2"
+    assert classify.normalize_mutant_key("var1-1 | Columbia (Col) | Columbia (Col)") == "var1-1"
+    assert classify.normalize_mutant_key("VaNAC17-OE | Arabidopsis thaliana") == "vanac17 oe"
+    assert classify.normalize_mutant_key("col3-1 | Col-0") == "col3-1"
+    assert classify.normalize_mutant_key("mutant | isolate: Arabidopsis sample") == ""
+    # Overridden mutant notes normalize across studies while boilerplate-only notes stay per-study.
+    ov_a = qc(
+        "SRR1",
+        "A",
+        "S1",
+        genotype_class="mutant / transgenic",
+        genotype_note="metadata review: npr1-1 mutant",
+    )
+    ov_b = qc(
+        "SRR2",
+        "B",
+        "S2",
+        genotype_class="mutant / transgenic",
+        genotype_note="genotype: mutant / transgenic (npr1-1 mutant)",
+    )
+    assert (
+        lowrep.genotype_key(ov_a)
+        == lowrep.genotype_key(ov_b)
+        == (
+            "mutant / transgenic",
+            "npr1-1",
+        )
+    )
+    alias_a = qc(
+        "SRR3",
+        "A",
+        "S3",
+        genotype_class="mutant / transgenic",
+        genotype_note="genotype: mutant / transgenic (named in the sample alias)",
+    )
+    alias_b = qc(
+        "SRR4",
+        "B",
+        "S4",
+        genotype_class="mutant / transgenic",
+        genotype_note="genotype: mutant / transgenic (named in the sample alias)",
+    )
+    assert lowrep.genotype_key(alias_a) != lowrep.genotype_key(alias_b)
+
+    # Standalone lowrep excludes unresolved genotypes & treatments by default; opt-in via flag.
+    unres_rows = [
+        qc("SRR1", "A", "S1"),  # clean reference + control
+        qc("SRR2", "A", "S2", genotype_class="not stated", genotype="not stated"),
+        qc(
+            "SRR3",
+            "A",
+            "S3",
+            genotype_class="wild type, accession not stated",
+            genotype="wild type, accession not stated",
+        ),
+        qc(
+            "SRR4",
+            "A",
+            "S4",
+            genotype_class=classify.UNCERTAIN,
+            genotype_note="title suggests mutant",
+        ),
+        qc("SRR5", "A", "S5", treatment="not stated", treatment_text=""),
+        qc("SRR6", "A", "S6", treatment="treated", treatment_text="title: 6h"),
+    ]
+    kept_u, counts_u = lowrep.subset("rna-seq", sheet_of(unres_rows), unres_rows)
+    assert [r["sample_id"] for r in kept_u] == ["A_SRR1"], kept_u
+    assert counts_u["excluded_unstated_genotype_rows"] == 3, counts_u
+    assert counts_u["excluded_unstated_treatment_rows"] == 2, counts_u
+    l_allow = parser.parse_args(
+        [
+            "low-replicate",
+            "--workflow",
+            "rna-seq",
+            "--sheet",
+            "s.tsv",
+            "--runs-qc",
+            "q.tsv",
+            "--out",
+            "o.tsv",
+            "--allow-unstated-metadata",
+        ]
+    )
+    assert l_default.allow_unstated_metadata is False and l_allow.allow_unstated_metadata is True
+
+    # Neutral reporter lines merge into reference in lowrep; unnamed mutants are excluded.
+    mut_rows = [
+        qc(
+            "SRR1",
+            "A",
+            "S1",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="ddm1 mutant | Col-0",
+        ),
+        qc(
+            "SRR2",
+            "B",
+            "S2",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="ddm1-/-",
+        ),
+        qc(
+            "SRR3",
+            "C",
+            "S3",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="PET111:GFP | Col-0",
+        ),
+        qc(
+            "SRR4",
+            "D",
+            "S4",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="",
+        ),
+        qc(
+            "SRR5",
+            "E",
+            "S5",
+            genotype="mutant / transgenic",
+            genotype_class="mutant / transgenic",
+            genotype_text="mutant",
+        ),
+    ]
+    assert (
+        lowrep.genotype_key(mut_rows[0])
+        == lowrep.genotype_key(mut_rows[1])
+        == (
+            "mutant / transgenic",
+            "ddm1",
+        )
+    )
+    assert lowrep.genotype_key(mut_rows[2]) == ("reference",)
+    kept_mut, counts_mut = lowrep.subset("rna-seq", sheet_of(mut_rows), mut_rows, limit=3)
+    assert {r["sample_id"] for r in kept_mut} == {"A_SRR1", "B_SRR2", "C_SRR3"}, kept_mut
+    assert counts_mut["excluded_unnamed_mutant_rows"] == 2, counts_mut
+
+    # Unnamed mutants escalate to paper lookup (unstated_pool & needs_escalation).
+    unnamed_cand = SimpleNamespace(
+        run={"run_accession": "SRR99"},
+        reason="",
+        genotype_class="mutant / transgenic",
+        genotype_note="",
+        sample=SimpleNamespace(
+            genotype_text="",
+            tissue="leaf",
+            treatment="control / untreated",
+            treatment_canonical="control",
+        ),
+    )
+    assert adjudicate.unstated_pool([unnamed_cand]) == {"SRR99"}
+    assert adjudicate.needs_escalation(
+        {"decision": "keep", "genotype_class": "mutant / transgenic", "reason": "mutant line"},
+        "rna-seq",
+    )
+    assert not adjudicate.needs_escalation(
+        {"decision": "keep", "genotype_class": "mutant / transgenic", "reason": "abi5-7 mutant"},
+        "rna-seq",
+    )
     print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
 
 
