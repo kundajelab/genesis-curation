@@ -315,14 +315,14 @@ def check_merge_groups() -> None:
     groups = {"SRR1": "P_MYC2", "SRR2": "P_MYC3", "SRR3": "P_MYC3", "SRR8": "", "SRR9": ""}
     qc = [{"run": run, "in_sheet": "yes", "merge_group": group} for run, group in groups.items()]
     rows, counts = merging.with_groups("dap-seq", sheet, qc)
-    assert [r["merge_group"] for r in rows] == ["SRR1", "P_MYC3", "P_MYC3", "SRR8", "SRR9"], rows
+    assert [r["merge_group"] for r in rows] == ["", "P_MYC3", "P_MYC3", "", ""], rows
     assert counts["groups"] == 4 and counts["merged_groups"] == 1, counts
     assert counts["merged_rows"] == 2 and counts["mixed_layout_groups"] == 0, counts
     sheet[2]["read2_url"] = "-"
     assert merging.with_groups("dap-seq", sheet, qc)[1]["mixed_layout_groups"] == 1
     # Other workflows: every row is its own group; the runs-qc is not needed.
     rows, counts = merging.with_groups("rna-seq", sheet, [])
-    assert [r["merge_group"] for r in rows] == [r["sample_id"] for r in sheet], rows
+    assert [r["merge_group"] for r in rows] == [""] * len(sheet), rows
     assert counts["merged_groups"] == 0, counts
     qc[0]["merge_group"] = ""
     try:
@@ -331,7 +331,7 @@ def check_merge_groups() -> None:
         assert "SRR1" in str(error), error
     else:
         raise AssertionError("a treatment without a merge_group must fail")
-    print("PASS merge-groups: replicates share a group, every other row is its own")
+    print("PASS merge-groups: replicates share a group, every other row is blank")
 
 
 def check_canonical_treatments() -> None:

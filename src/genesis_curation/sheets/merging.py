@@ -2,7 +2,8 @@
 
 Every curated sheet, and its low-replicate subset, carries a `merge_group` column (added by
 `with_groups`, after `order` and before `low-replicate`). A row that is merged with no other
-has its own `sample_id`, so a workflow can always group rows by the column.
+has a blank `merge_group`, which genesis-preprocessing reads as the row's own `sample_id`;
+a blank keeps the sheets smaller than repeating the name.
 
 - dap-seq: an experiment is one TF in one study (runs-qc `merge_group`: the label without read
   lengths, lanes or replicate numbers). Its replicates and the runs that sequence one replicate
@@ -51,8 +52,7 @@ def with_groups(
     sizes = Counter(found.values())
     merged = {group for group, size in sizes.items() if size > 1}
     rows = [
-        row
-        | {COLUMN: group if (group := found.get(row["sample_id"])) in merged else row["sample_id"]}
+        row | {COLUMN: group if (group := found.get(row["sample_id"])) in merged else ""}
         for row in sheet
     ]
     layouts = {
@@ -61,7 +61,7 @@ def with_groups(
     }
     counts = {
         "rows": len(rows),
-        "groups": len({row[COLUMN] for row in rows}),
+        "groups": len({row[COLUMN] or row["sample_id"] for row in rows}),
         "merged_groups": len(merged),
         "merged_rows": sum(sizes[group] for group in merged),
         "mixed_layout_groups": sum(len(kinds) > 1 for kinds in layouts.values()),
