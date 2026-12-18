@@ -49,6 +49,12 @@ def check_merge_group() -> None:
     assert group("PRJ1", "PLT3_DAP_IM_rep2") != group("PRJ1", "PLT3_DAP_SAM_rep2")
     assert group("PRJ1", "SbBES1 rep1") != group("PRJ2", "SbBES1 rep1")
     assert group("PRJ1", "1301_WOX11_2") == "PRJ1_1301_WOX11"
+    # Brackets split words too (PRJNA739488), so replicates still merge and names stay safe.
+    wt = {group("PRJ1", f"ZmO2_DAP_Seq_endosperm_from_WT_(replicate_{r})") for r in (1, 2)}
+    assert wt == {"PRJ1_ZmO2_DAP_Seq_endosperm_from_WT"}, wt
+    assert group("PRJ1", "GST_OsHSFA4d_DAPseq_(CRX1621361_CRA024613)") == (
+        "PRJ1_GST_OsHSFA4d_DAPseq_CRX1621361_CRA024613"
+    )
     print("PASS merge_group joins an experiment's replicates and re-sequenced runs")
 
 
