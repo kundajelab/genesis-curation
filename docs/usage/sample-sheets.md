@@ -289,7 +289,9 @@ genesis sheets merge-groups --workflow dap-seq --sheet dap-seq.tsv --runs-qc dap
 
 For DAP-seq, the treatments of an experiment of more than one row share the experiment's name;
 the controls merged with it are the ones those rows name in `control_sample`. Every other row,
-and every row of the other workflows, has its own `sample_id`. The log counts groups whose rows
+and every row of the other workflows, has a blank `merge_group`, which genesis-preprocessing
+reads as the row's own `sample_id`. Names keep only letters and digits between underscores, as
+genesis-preprocessing requires (`[A-Za-z0-9_][A-Za-z0-9_.-]*`). The log counts groups whose rows
 mix single-end and paired-end reads (`mixed_layout_groups`), which cannot be merged as they are.
 
 ## Curated decisions

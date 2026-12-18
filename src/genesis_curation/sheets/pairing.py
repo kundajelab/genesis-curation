@@ -260,10 +260,12 @@ def replicate_group(study: str, label: str) -> str:
 def merge_group(study: str, label: str) -> str:
     """`<study>_<label>` with read lengths, lanes and replicate numbers removed: one experiment
     (a TF in a study) whose runs are merged before peak calling, so PRJNA550273's six
-    `GST-MSD1_<75|100>bp_rep<1-3>` runs share `PRJNA550273_GST_MSD1`."""
+    `GST-MSD1_<75|100>bp_rep<1-3>` runs share `PRJNA550273_GST_MSD1`. Words are split at
+    anything but a letter or digit, so `WT_(replicate_2)` drops its replicate and the name
+    stays within genesis-preprocessing's `[A-Za-z0-9_][A-Za-z0-9_.-]*`."""
     words = [
         w
-        for w in re.split(r"[-_.,;: ]+", SEQUENCING.sub(" ", label))
+        for w in re.split(r"[^A-Za-z0-9]+", SEQUENCING.sub(" ", label))
         if w
         and not REPLICATE.fullmatch(w)
         and not (w.isdigit() and len(w) == 1)
