@@ -1,0 +1,33 @@
+# Strandedness measured on a run's full data where the 20,000-read measurement
+# (measure/strand.py) called it wrong. Each entry overrides the call for its runs, both when
+# measured and when reused from a runs-qc table. `forward_fraction` is the full-data value:
+# the share of gene-assigned reads on the forward strand, from genesis-preprocessing's RNA QC
+# (rna_qc_mqc.tsv) of the run processed as first called. Same thresholds as strand.py: above
+# 0.8 forward, below 0.2 reverse, 0.35-0.65 unstranded.
+rna-seq:
+  Arabidopsis_thaliana:
+    - study: PRJNA343549
+      runs: [SRR4300699, SRR4300749, SRR4300867]
+      strandedness: unstranded
+      forward_fraction: [0.465, 0.475, 0.476]
+      why: >-
+        Called forward from 20,000 reads; the full runs have forward fractions 0.465-0.476
+        (17.8-23.9M reads), so counting them as forward kept only about 40% of reads
+        (Perlmutter runs of 2026-12-19, found in the CFS manifest audit of 2026-12-20).
+  Oryza_sativa:
+    - study: PRJEB70308
+      runs: [ERR12307826]
+      strandedness: reverse
+      forward_fraction: [0.154]
+      why: >-
+        Called forward from 20,000 reads; the full run (38.1M reads) has forward fraction 0.154,
+        and counting it as forward assigned only 12.8% of reads (CFS manifest audit of
+        2026-12-20).
+    - study: PRJEB76065
+      runs: [ERR13160516]
+      strandedness: reverse
+      forward_fraction: [0.153]
+      why: >-
+        Called forward from 20,000 reads; the full run (35.5M reads) has forward fraction 0.153,
+        and counting it as forward assigned only 7.2% of reads (CFS manifest audit of
+        2026-12-20).

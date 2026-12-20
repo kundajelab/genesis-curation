@@ -1167,11 +1167,40 @@ def check_reused_calls() -> None:
     print("PASS reused strandedness calls skip failed downloads")
 
 
+def check_strandedness_overrides() -> None:
+    """Full-data strandedness corrects a wrong 20,000-read call, measured or reused."""
+    rice = species.load("Oryza_sativa")
+    overrides = rna.strandedness_overrides(rice)
+    assert overrides["ERR12307826"] == ("reverse", "0.154"), overrides
+    athal = rna.strandedness_overrides(species.load("Arabidopsis_thaliana"))
+    assert {athal[r][0] for r in ("SRR4300699", "SRR4300749", "SRR4300867")} == {"unstranded"}
+    calls = {
+        "ERR12307826": strand.StrandCall(
+            run="ERR12307826", strandedness="forward", reads_sampled=20000, forward_fraction="0.9"
+        ),
+        "SRR9": strand.StrandCall(run="SRR9", strandedness="forward", reads_sampled=20000),
+    }
+    fixed = rna.corrected(calls, overrides)
+    assert fixed["ERR12307826"].strandedness == "reverse"
+    assert fixed["ERR12307826"].forward_fraction == "0.154"
+    assert fixed["ERR12307826"].reads_sampled == 20000
+    assert fixed["SRR9"] == calls["SRR9"]
+    assert fixed["ERR13160516"].strandedness == "reverse"  # no call of its own: one is made
+    data = yaml.safe_load((DATA / "strandedness.yaml").read_text())
+    for folder, entries in data["rna-seq"].items():
+        for entry in entries:
+            assert entry["why"] and entry["study"], entry
+            for run in entry["runs"]:
+                assert run in rna.strandedness_overrides(species.load(folder)), run
+    print("PASS full-data strandedness overrides wrong 20,000-read calls")
+
+
 def main() -> None:
     check_species()
     check_classes()
     check_genotype_label()
     check_reused_calls()
+    check_strandedness_overrides()
     check_assays()
     check_files()
     check_strand()

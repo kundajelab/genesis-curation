@@ -9,6 +9,7 @@ Reasons are checked in this order; the first that applies is recorded:
  6. tissue: cell culture (protoplasts, callus or cultured cells);
  7. duplicate submission of another kept run (same first reads);
  8. strandedness: download failed, too few reads on genes, unclear, or not measured.
+    Calls that full-data processing showed wrong are corrected first (data/strandedness.yaml).
 
 Genotype labels runs and does not leave them out (classify.genotype_label, runs-qc
 `genotype_class` and `genotype_note`): mutants, transgenics, other accessions and genotypes
@@ -25,7 +26,7 @@ import re
 import time
 from collections import Counter, defaultdict
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -85,6 +86,35 @@ def exceptions(species: Species) -> dict[str, str]:
     data = yaml.safe_load((DATA / "exceptions.yaml").read_text()) or {}
     entries = (data.get(WORKFLOW) or {}).get(species.folder) or []
     return {run: entry["reason"] for entry in entries for run in entry["runs"]}
+
+
+def strandedness_overrides(species: Species) -> dict[str, tuple[str, str]]:
+    """Run -> (strandedness, forward fraction) measured on the full data
+    (data/strandedness.yaml), for runs whose 20,000-read call was wrong."""
+    data = yaml.safe_load((DATA / "strandedness.yaml").read_text()) or {}
+    entries = (data.get(WORKFLOW) or {}).get(species.folder) or []
+    out: dict[str, tuple[str, str]] = {}
+    for entry in entries:
+        value = entry["strandedness"]
+        if value not in strand.CALLS:
+            raise ValueError(f"strandedness.yaml: {value!r} for {entry['runs']}")
+        fractions = entry["forward_fraction"]
+        if len(fractions) != len(entry["runs"]):
+            raise ValueError(f"strandedness.yaml: one forward_fraction per run of {entry['study']}")
+        for run, fraction in zip(entry["runs"], fractions, strict=True):
+            out[run] = (value, str(fraction))
+    return out
+
+
+def corrected(
+    calls: dict[str, strand.StrandCall], overrides: dict[str, tuple[str, str]]
+) -> dict[str, strand.StrandCall]:
+    """The calls with full-data corrections applied (a run with no call gets one)."""
+    out = dict(calls)
+    for run, (value, fraction) in overrides.items():
+        call = out.get(run) or strand.StrandCall(run=run, strandedness=value)
+        out[run] = replace(call, strandedness=value, forward_fraction=fraction)
+    return out
 
 
 def reused_calls(path: Path) -> dict[str, strand.StrandCall]:
@@ -266,7 +296,10 @@ def build(
     kept = [c for c in candidates if c.sample and not c.reason]
     calls = reused_calls(options.strandedness_from) if options.strandedness_from else {}
     unmeasured = {c.run["run_accession"]: c.reads.read1 for c in kept}
-    unmeasured = {run: url for run, url in unmeasured.items() if run not in calls}
+    overrides = strandedness_overrides(species)
+    unmeasured = {
+        run: url for run, url in unmeasured.items() if run not in calls and run not in overrides
+    }
     if unmeasured and options.measure:
         if not (options.references and options.tools):
             raise ValueError("Measuring strandedness needs --references and the tool paths")
@@ -281,6 +314,7 @@ def build(
             log=log,
         )
     options.timings["strandedness_seconds"] = round(time.monotonic() - started, 1)
+    calls = corrected(calls, overrides)
     for item in kept:
         item.call = calls.get(item.run["run_accession"])
         value = item.call.strandedness if item.call else "strandedness not measured"
