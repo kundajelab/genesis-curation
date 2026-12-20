@@ -29,3 +29,16 @@ Sorghum_bicolor:
       why: >-
         SRA and GEO (GSE248919) give no genotype; the paper's Methods (Swift 2024,
         de-etiolation multiome) use BTx623.
+Zea_mays:
+  exclude:
+    - experiments: [SRX21062772, SRX21062773, SRX21062774, SRX21062775, SRX21062776,
+                    SRX21062777, SRX21062778]
+      reason: >-
+        scifi-ATAC-seq: nuclei are indexed by a Tn5 barcode before 10x droplets, so a cell is
+        the Tn5 barcode plus the bead barcode, not a 10x ATAC layout the workflow reads; pooled
+        B73 and Mo17 nuclei
+      why: >-
+        SRP450109's titles and BioSample say scifi-ATAC-seq with 100k pooled B73 and Mo17
+        nuclei. The reads look like 10x ATAC (8, 151, 16, 151 bases), but genesis-preprocessing
+        mapped 9,158 of 115,006,460 reads of SRR25320545 (0.008%) and found no barcode with
+        1,000 nuclear fragments (2026-12-19, Perlmutter).
