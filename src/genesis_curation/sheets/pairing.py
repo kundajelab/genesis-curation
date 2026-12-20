@@ -257,15 +257,24 @@ def replicate_group(study: str, label: str) -> str:
     return f"{study}_{'_'.join(words)}" if words else study
 
 
+# A JGI multiDAP library's plate well (PRJNA1177481, PRJNA1177473):
+# `DAPi<i7 index><well>-ORGi<i5 index>-<n>P<plate>`, optionally `-repool`. One TF on one gDNA is
+# assayed on several plates; each plate's library is a replicate of the same experiment.
+PLATE_WELL = re.compile(
+    r"(?<![A-Za-z0-9])DAPi\d+[A-H]\d+-ORGi\d+-\d+P\d+(?:-repool)?(?![A-Za-z0-9])", re.I
+)
+
+
 def merge_group(study: str, label: str) -> str:
-    """`<study>_<label>` with read lengths, lanes and replicate numbers removed: one experiment
-    (a TF in a study) whose runs are merged before peak calling, so PRJNA550273's six
-    `GST-MSD1_<75|100>bp_rep<1-3>` runs share `PRJNA550273_GST_MSD1`. Words are split at
+    """`<study>_<label>` with read lengths, lanes, replicate numbers and JGI plate wells
+    removed: one experiment (a TF in a study) whose runs are merged before peak calling, so
+    PRJNA550273's six `GST-MSD1_<75|100>bp_rep<1-3>` runs share `PRJNA550273_GST_MSD1`, and a
+    multiDAP TF's libraries on plates 96P247 and 96P354 share one name. Words are split at
     anything but a letter or digit, so `WT_(replicate_2)` drops its replicate and the name
     stays within genesis-preprocessing's `[A-Za-z0-9_][A-Za-z0-9_.-]*`."""
     words = [
         w
-        for w in re.split(r"[^A-Za-z0-9]+", SEQUENCING.sub(" ", label))
+        for w in re.split(r"[^A-Za-z0-9]+", SEQUENCING.sub(" ", PLATE_WELL.sub(" ", label)))
         if w
         and not REPLICATE.fullmatch(w)
         and not (w.isdigit() and len(w) == 1)

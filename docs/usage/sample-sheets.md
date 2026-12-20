@@ -133,7 +133,9 @@ other kept run is a group of its own. The sheet still has one row per run.
 **DAP-seq merge groups.** The runs-qc column `merge_group` names each kept treatment's
 experiment, one TF in one study: `<study>_<label>` with read lengths, lanes and replicate
 numbers removed, so PRJNA550273's six MSD1 runs (three replicates, each at 75 bp and 100 bp)
-share `PRJNA550273_GST_MSD1`. An experiment's runs that pass QC are to be merged, with the
+share `PRJNA550273_GST_MSD1`. JGI multiDAP plate wells (`DAPi…-ORGi…-96P…`, PRJNA1177481 and
+PRJNA1177473) are removed too: the same TF on the same gDNA assayed on several plates is one
+experiment. An experiment's runs that pass QC are to be merged, with the
 controls they use, before peaks are called once (see Merge groups below). A number that is part
 of a name or a condition stays (`HSFA1b_37` is not `HSFA1b`).
 

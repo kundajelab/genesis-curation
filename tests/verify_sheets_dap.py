@@ -55,6 +55,27 @@ def check_merge_group() -> None:
     assert group("PRJ1", "GST_OsHSFA4d_DAPseq_(CRX1621361_CRA024613)") == (
         "PRJ1_GST_OsHSFA4d_DAPseq_CRX1621361_CRA024613"
     )
+    # JGI multiDAP: one TF on one gDNA on several plates (and a re-pooled well) is one
+    # experiment; another TF, or the same TF on another genotype, is not.
+    plates = {
+        group("PRJNA1177481", f"AL1G11460.t1_A_thaliana_Col-0_{well}")
+        for well in (
+            "DAPi712A10-ORGi5005-96P247",
+            "DAPi709A10-ORGi5005-96P354",
+            "DAPi710A10-ORGi5005-96P151-repool",
+        )
+    }
+    assert plates == {"PRJNA1177481_AL1G11460_t1_A_thaliana_Col"}, plates
+    assert group("PRJ1", "AL1G11460.t1_A_thaliana_Col-0_DAPi712A10-ORGi5005-96P247") != group(
+        "PRJ1", "AL1G23550.t1_A_thaliana_Col-0_DAPi712A10-ORGi5005-96P247"
+    )
+    assert group("PRJ1", "X.t1_O_sativa_Nipponbare_DAPi712A10-ORGi5010-96P247") != group(
+        "PRJ1", "X.t1_O_sativa_Kitaake_DAPi712A10-ORGi5010-96P247"
+    )
+    # replicate_group still keeps each plate's library apart.
+    assert pairing.replicate_group(
+        "PRJ1", "X_DAPi712A10-ORGi5005-96P247"
+    ) != pairing.replicate_group("PRJ1", "X_DAPi709A10-ORGi5005-96P354")
     print("PASS merge_group joins an experiment's replicates and re-sequenced runs")
 
 
