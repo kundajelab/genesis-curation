@@ -1,0 +1,34 @@
+# Paired-end studies whose read 2 is too poor to align: their runs are processed from read 1
+# alone (read2_url "-"). STAR aligns a pair only when the pair as a whole aligns well, so a bad
+# read 2 makes most pairs "too short" and leaves them out. Evidence for each study: FastQC of
+# read 2 fails per-base quality (mean of the last 10 bases' qualities given) while read 1
+# passes, and processing two of its runs from read 1 alone counted far more reads on genes
+# (Perlmutter test runs of 2026-12-20; genesis-preprocessing 0a94871). Reads counted on genes,
+# as a share of input reads, are given as paired -> read 1 only.
+rna-seq:
+  Oryza_sativa:
+    - study: PRJDB10729
+      why: >-
+        All 187 runs had about 71% of pairs too short; read 2 fails per-base quality (last
+        bases Q14) while read 1 passes. Read 1 only: unique 19-27% -> 50-58%; reads on genes
+        3-7% -> 10-17% (DRR258029, DRR258030). Few reads reach annotated genes either way.
+    - study: PRJDB11867
+      why: >-
+        All 77 runs had about 70% of pairs too short; read 2 fails per-base quality (Q19).
+        Read 1 only: unique 29-47% -> 49-76%; reads on genes 24-39% -> 43-67% (DRR302374,
+        DRR302375).
+  Zea_mays:
+    - study: PRJNA1078323
+      why: >-
+        All 24 runs had about 81% of pairs too short; read 2 fails per-base quality (Q23).
+        Read 1 only: unique 13-16% -> 72%; reads on genes 7% -> 52% (SRR28013827,
+        SRR28013828).
+  Arabidopsis_thaliana:
+    - study: PRJNA391475
+      why: >-
+        Every run processed had about 72% of pairs too short; read 2 fails per-base quality
+        (Q15). Read 1 only: unique 82-83%, reads on genes 78% (SRR5742205, SRR5742204).
+    - study: PRJNA245833
+      why: >-
+        The run processed had all pairs too short (0% unique); read 2 fails per-base quality
+        (Q15). Read 1 only: unique 57-62%, reads on genes 43-48% (SRR1575179, SRR1575204).

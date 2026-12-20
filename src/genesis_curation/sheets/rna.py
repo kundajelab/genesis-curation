@@ -6,6 +6,7 @@ Reasons are checked in this order; the first that applies is recorded:
  3. the run's titles or library selection name another assay (classify.ASSAYS);
  4. a curated exception (data/exceptions.yaml) other than a genotype;
  5. read files: paired run served as one file, no files, FASTQ under 1 MB (files.py);
+    a study whose read 2 cannot be aligned is used from read 1 alone (data/read1_only.yaml);
  6. tissue: cell culture (protoplasts, callus or cultured cells);
  7. duplicate submission of another kept run (same first reads);
  8. strandedness: download failed, too few reads on genes, unclear, or not measured.
@@ -88,6 +89,24 @@ def exceptions(species: Species) -> dict[str, str]:
     return {run: entry["reason"] for entry in entries for run in entry["runs"]}
 
 
+def read1_only_studies(species: Species) -> set[str]:
+    """Paired-end studies processed from read 1 alone, as their read 2 cannot be aligned
+    (data/read1_only.yaml)."""
+    data = yaml.safe_load((DATA / "read1_only.yaml").read_text()) or {}
+    entries = (data.get(WORKFLOW) or {}).get(species.folder) or []
+    for entry in entries:
+        if not entry.get("why"):
+            raise ValueError(f"read1_only.yaml: {entry.get('study')} has no evidence")
+    return {entry["study"] for entry in entries}
+
+
+def read1_only(reads: files.ReadFiles, study: str, studies: set[str]) -> files.ReadFiles:
+    """A run's read files, without read 2 if its study is processed from read 1 alone."""
+    if study in studies and not reads.reason and reads.read2 != "-":
+        return replace(reads, read2="-")
+    return reads
+
+
 def strandedness_overrides(species: Species) -> dict[str, tuple[str, str]]:
     """Run -> (strandedness, forward fraction) measured on the full data
     (data/strandedness.yaml), for runs whose 20,000-read call was wrong."""
@@ -154,6 +173,7 @@ def metadata(species: Species, archive: Archive, log: Callable[[str], None]) -> 
         by_study[run["study_accession"]].append(run)
     titles = {study: classify.StudyTitles(species, rows) for study, rows in by_study.items()}
     curated = exceptions(species)
+    read1_studies = read1_only_studies(species)
     # A sample's own genotype field outweighs title words only where it tells the study's
     # samples apart (WT next to pgdh3-1); a study whose every sample says "WT" may be
     # stating the background of a transgenic line (PRJNA684618).
@@ -182,7 +202,7 @@ def metadata(species: Species, archive: Archive, log: Callable[[str], None]) -> 
             item.sample_id = (
                 f"{study}_{classify.tissue_label(value.tissue)}_{accession}_{run['run_accession']}"
             )
-            item.reads = files.resolve(run)
+            item.reads = read1_only(files.resolve(run), study, read1_studies)
             exception = curated.get(run["run_accession"], "")
             study_titles = titles[run["study_accession"]]
             item.genotype_class, item.genotype_note = classify.genotype_label(

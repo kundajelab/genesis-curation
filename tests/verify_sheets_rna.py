@@ -1195,12 +1195,29 @@ def check_strandedness_overrides() -> None:
     print("PASS full-data strandedness overrides wrong 20,000-read calls")
 
 
+def check_read1_only() -> None:
+    """Studies whose read 2 cannot be aligned are used from read 1 alone."""
+    rice = rna.read1_only_studies(species.load("Oryza_sativa"))
+    assert {"PRJDB10729", "PRJDB11867"} <= rice, rice
+    assert "PRJNA1078323" in rna.read1_only_studies(species.load("Zea_mays"))
+    paired = files.ReadFiles(read1="https://x/R_1.fastq.gz", read2="https://x/R_2.fastq.gz")
+    single = rna.read1_only(paired, "PRJDB10729", rice)
+    assert (single.read1, single.read2, single.layout) == (paired.read1, "-", "single"), single
+    assert rna.read1_only(paired, "PRJNA1", rice) == paired
+    failed = files.ReadFiles(reason="no files")
+    assert rna.read1_only(failed, "PRJDB10729", rice) == failed
+    data = yaml.safe_load((DATA / "read1_only.yaml").read_text())
+    assert all(e["why"] for entries in data["rna-seq"].values() for e in entries)
+    print("PASS studies with an unalignable read 2 are used from read 1 alone")
+
+
 def main() -> None:
     check_species()
     check_classes()
     check_genotype_label()
     check_reused_calls()
     check_strandedness_overrides()
+    check_read1_only()
     check_assays()
     check_files()
     check_strand()
