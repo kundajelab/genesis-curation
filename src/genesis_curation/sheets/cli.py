@@ -465,8 +465,11 @@ def run_long_reads(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
 
 
 def run_normalize(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
-    """Send the tissue texts of --runs-qc that nothing places, and that the cache lacks, to the
-    model once; merge the answers into data/normalized/tissue.tsv."""
+    """Send the tissue texts of --runs-qc that nothing places (or, with --field treatment, the
+    treatment texts no model answer decided), and that the cache lacks, to the model once;
+    merge the answers into data/normalized/<field>.tsv."""
+    if getattr(args, "field", "tissue") == "treatment":
+        return _normalize_treatments(args)
     path = normalize.cache_path("tissue", args.cache_dir)
     existing = normalize.read_cache(path)
     known = {row["text"] for row in existing if row["species"] == args.species}
@@ -491,7 +494,41 @@ def run_normalize(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     normalize.write_cache(path, normalize.merge(existing, args.species, answers, config["model"]))
     summary |= {
         "classified": len(answers),
-        "values": dict(Counter(answers.values())),
+        "values": dict(Counter(value for value, _ in answers.values())),
+        "model": config["model"],
+        **usage,
+    }
+    return summary, 0
+
+
+def _normalize_treatments(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    path = normalize.cache_path("treatment", args.cache_dir)
+    existing = normalize.read_cache(path)
+    known = {row["text"] for row in existing}
+    rows = [row for table in args.runs_qc for row in read_tsv(table)]
+    texts = [text for text in normalize.unresolved_treatments(rows) if text not in known]
+    summary: dict[str, Any] = {
+        "species": args.species,
+        "field": "treatment",
+        "unresolved_texts": len(texts),
+        "cached_before": len(known),
+        "batches": -(-len(texts) // normalize.BATCH),
+        "cache": str(path),
+    }
+    if args.runtime is None or not texts:
+        return summary, 0
+    if len(texts) > args.limit:
+        raise ValueError(f"{len(texts)} strings to classify is over --limit {args.limit}")
+    providers_path = args.runtime / "config/providers.json"
+    config = providers.select(
+        providers_path, args.provider or providers.default_id(providers_path) or ""
+    )
+    answers, usage = normalize.classify_treatments(args.runtime, config, texts, log=log)
+    merged = normalize.merge_treatments(existing, answers, config["model"])
+    normalize.write_cache(path, merged, normalize.TREATMENT_COLUMNS)
+    summary |= {
+        "classified": len(answers),
+        "kinds": dict(Counter(kind for kind, _ in answers.values())),
         "model": config["model"],
         **usage,
     }
@@ -861,8 +898,14 @@ def configure(parser: argparse.ArgumentParser) -> None:
 
     norm = commands.add_parser(
         "normalize",
-        help="Classify the tissue texts no rule places, once, with the model; answers are "
-        "cached in data/normalized/ so builds make no model calls",
+        help="Classify the tissue texts no ontology term places, or the treatment texts, once, "
+        "with the model; answers are cached in data/normalized/ so builds make no model calls",
+    )
+    norm.add_argument(
+        "--field",
+        choices=normalize.FIELDS,
+        default="tissue",
+        help="tissue (default): class and Plant Ontology term; treatment: kind and stimuli",
     )
     norm.add_argument("--species", required=True, help="Species folder name, e.g. Zea_mays")
     norm.add_argument(

@@ -21,8 +21,8 @@ from __future__ import annotations
 import math
 import re
 from collections.abc import Iterable
-from dataclasses import dataclass
-from functools import cache, lru_cache
+from dataclasses import dataclass, field, replace
+from functools import cache, lru_cache, partial
 from typing import Any
 
 import yaml
@@ -30,6 +30,11 @@ import yaml
 from .species import DATA
 
 ONTOLOGY_PATH = DATA / "treatment_ontology.yaml"
+NORMALIZED_PATH = DATA / "normalized" / "treatment.tsv"
+BASIS_MODEL = "model"
+BASIS_PATTERN = "pattern"
+# The kinds of treatment text the model tells apart (`normalize`).
+KIND_CONTROL, KIND_TREATMENT, KIND_NONE = "control", "treatment", "none"
 PECO_PATH = DATA / "peco_terms.tsv"
 # PECO "control exposure": the untreated baseline a study compares a treatment with.
 PECO_CONTROL = "PECO:0001062"
@@ -249,6 +254,11 @@ class CanonicalTreatment:
     dose: str = ""
     timepoint: str = ""
     is_control: bool = False
+    # What decided `canonical` (runs-qc `treatment_basis`): "model" for the cached model answer
+    # for the treatment text (`genesis sheets normalize --field treatment`), "pattern" for the
+    # patterns of treatment_ontology.yaml, "" when unresolved. Provenance only: two values
+    # with the same treatment are equal whatever decided them.
+    basis: str = field(default="", compare=False)
 
 
 def _combine(patterns: list[str]) -> re.Pattern[str]:
@@ -634,7 +644,79 @@ def normalize_canonical_label(label: str) -> str:
     return ""
 
 
+def text_key(text: str) -> str:
+    """The comparable form of a treatment text: lower case, single spaces, at most 200 chars."""
+    return " ".join(text[:200].lower().split())
+
+
+@cache
+def normalized() -> dict[str, tuple[str, tuple[str, ...]]]:
+    """text key -> (kind, stimulus slugs) from data/normalized/treatment.tsv (issue #50)."""
+    if not NORMALIZED_PATH.exists():
+        return {}
+    known = term_ids()
+    rows: dict[str, tuple[str, tuple[str, ...]]] = {}
+    for line in NORMALIZED_PATH.read_text().splitlines()[1:]:
+        text, kind, stimuli = line.split("\t")[:3]
+        slugs = tuple(slug for slug in stimuli.split("+") if slug in known)
+        rows[text] = (kind, slugs)
+    return rows
+
+
+def _with_subterms(slug: str, cleaned: str) -> str:
+    """'bacterial_pathogen' -> 'bacterial_pathogen:pseudomonas_syringae' when the text names it."""
+    rule = _rules_by_id().get(slug)
+    if rule is None:
+        return slug
+    hits = [f"{slug}:{sub_id}" for sub_id, pattern in rule.subterms if pattern.search(cleaned)]
+    return "+".join(hits) if hits else slug
+
+
+def _from_model(primary: str, answer: tuple[str, tuple[str, ...]]) -> CanonicalTreatment:
+    kind, slugs = answer
+    if kind == KIND_CONTROL:
+        return CanonicalTreatment("control", "", "", is_control=True, basis=BASIS_MODEL)
+    cleaned = _clean_for_match(primary)
+    timepoint, _ = normalize_timepoint(cleaned)
+    dose, _ = normalize_dose(cleaned, include_ambient_temp=bool(set(slugs) & _TEMP_STIMULI))
+    parts = sorted({part for slug in slugs for part in _with_subterms(slug, cleaned).split("+")})
+    return CanonicalTreatment("+".join(parts) or "other", dose, timepoint, basis=BASIS_MODEL)
+
+
 def canonicalize(
+    treatment: str,
+    text: str = "",
+    *,
+    fallback_text: str = "",
+    study_text: str = "",
+) -> CanonicalTreatment:
+    """The cached model answer for the treatment text when there is one (issue #50), else the
+    patterns of treatment_ontology.yaml (`by_patterns`). Where the model names no stimulus the
+    patterns still may: a treatment it gives no slug takes one the patterns read in the text,
+    sample title or study title; a text it finds no condition in keeps a control the patterns
+    read there (routine growth such as "16h light, 8h dark, 20C", "plusMg"), and otherwise only
+    the sample and study titles are read."""
+    primary = text.strip()
+    answer = normalized().get(text_key(primary)) if primary else None
+    rules = partial(by_patterns, treatment, fallback_text=fallback_text, study_text=study_text)
+    if answer is None:
+        found = rules(text)
+    elif answer[0] == KIND_NONE:
+        found = rules(text)
+        if not found.is_control:
+            found = rules("")
+    else:
+        found = _from_model(primary, answer)
+        if found.canonical == "other":
+            named = rules(text)
+            if named.canonical not in ("", "other", "control"):
+                found = named
+        if found.basis == BASIS_MODEL:
+            return found
+    return replace(found, basis=BASIS_PATTERN) if found.canonical else found
+
+
+def by_patterns(
     treatment: str,
     text: str = "",
     *,

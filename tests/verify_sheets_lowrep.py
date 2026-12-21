@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from types import SimpleNamespace
+from unittest import mock
 
 from genesis_curation.sheets import adjudicate, classify, lowrep, merging, order, treatment_ontology
 from genesis_curation.sheets import cli as sheets_cli
@@ -1146,7 +1147,16 @@ def main() -> None:
     check_units()
     check_dap()
     check_merge_groups()
-    check_canonical_treatments()
+    # The treatment patterns themselves, without the cached model answers that come first in
+    # builds (data/normalized/treatment.tsv; checked in verify_sheets_rna).
+    with mock.patch.object(
+        treatment_ontology, "NORMALIZED_PATH", treatment_ontology.NORMALIZED_PATH.with_name("none")
+    ):
+        treatment_ontology.normalized.cache_clear()
+        try:
+            check_canonical_treatments()
+        finally:
+            treatment_ontology.normalized.cache_clear()
 
 
 if __name__ == "__main__":

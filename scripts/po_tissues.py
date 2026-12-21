@@ -40,7 +40,22 @@ ANCHORS = {
     "PO:0020148": "shoot",  # shoot apical meristem
     "PO:0000004": "cell culture",  # in vitro plant structure
     "PO:0005052": "cell culture",  # plant callus
+    # Terms whose nearest anchor is not the class a sample of them belongs to (checked on the
+    # Dec 2026 RNA-seq sheets, issue #50): a flower bud and a flower meristem are a kind of bud
+    # and meristem (shoot), but sampled for flower development; an embryo's leaf and node are
+    # part of the embryo (seed); a shoot apex is a shoot, not the stem its axis belongs to;
+    # guard cells are sampled from leaves.
+    "PO:0000056": "flower",  # flower bud
+    "PO:0000229": "flower",  # flower meristem
+    "PO:0006338": "seed",  # embryo leaf
+    "PO:0004708": "seed",  # scutellar node
+    "PO:0000037": "shoot",  # shoot axis apex
+    "PO:0025223": "shoot",  # vegetative shoot apex
+    "PO:0000293": "leaf",  # guard cell
 }
+# Terms whose class depends on the species: a bare "bud" is a flower bud in Arabidopsis
+# sheets and a tiller or axillary bud in grasses. Left out, so the model reads the text.
+AMBIGUOUS = {"PO:0000055"}  # bud
 RELATIONS = re.compile(r"^relationship: part_of (PO:\d{7})")
 SYNONYM = re.compile(r'^synonym: "([^"]+)" EXACT')
 # "achene (exact)", "squamellae (exact, plural)": annotations inside the synonym text
@@ -112,7 +127,7 @@ def main() -> None:
     rows: dict[str, tuple[str, str, str]] = {}
     for term_id, term in sorted(found.items()):
         value = tissue(term_id, found)
-        if not value:
+        if not value or term_id in AMBIGUOUS:
             continue
         for name in term["names"]:
             key = ANNOTATION.sub("", name).lower().strip()

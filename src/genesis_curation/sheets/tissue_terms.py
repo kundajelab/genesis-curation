@@ -41,6 +41,25 @@ CLASSES = (
     "cell culture",
 )
 NOT_STATED = "not stated"
+# The Plant Ontology term each class stands for, given when a text names the class but no more
+# specific term: a curated word, a tissue pattern or a model class without a PO term.
+CLASS_PO = {
+    "leaf": "PO:0025034",
+    "seedling": "PO:0008037",
+    "root": "PO:0009005",
+    "shoot": "PO:0009006",  # shoot system
+    "seed": "PO:0009010",
+    "flower": "PO:0009046",
+    "stem": "PO:0009047",
+    "pollen": "PO:0025281",
+    "whole plant": "PO:0000003",
+    "cell culture": "PO:0000004",  # in vitro plant structure
+}
+# What placed a tissue (runs-qc `tissue_basis`), in the order the builder tries them.
+BASIS_ONTOLOGY = "ontology"  # a Plant Ontology name or synonym, or a curated word
+BASIS_MODEL = "model"  # the cached model answer for the field value
+BASIS_PATTERN = "pattern"  # a tissue pattern in classify.py (until the text is normalized)
+BASIS_POOL = "pool"  # a field naming roots with above-ground organs: whole plant
 SEEDLING_MAX_DAYS = 14
 
 _SPLIT = re.compile(r"\s*(?:\||,|;|&|\+|\band\b|\bor\b|/)\s*", re.I)
@@ -93,32 +112,57 @@ def curated_terms() -> dict[str, str]:
 
 
 @cache
-def ontology_terms() -> dict[str, str]:
+def ontology_rows() -> dict[str, tuple[str, str]]:
+    """term -> (class, PO id) for every name and exact synonym in data/po_tissues.tsv."""
     with (DATA / "po_tissues.tsv").open() as handle:
         rows = csv.DictReader((line for line in handle if not line.startswith("#")), delimiter="\t")
-        return {row["term"]: row["tissue"] for row in rows}
+        return {row["term"]: (row["tissue"], row["po_id"]) for row in rows}
+
+
+def ontology_terms() -> dict[str, str]:
+    return {term: value for term, (value, _) in ontology_rows().items()}
 
 
 @cache
-def normalized(field: str) -> dict[tuple[str, str], str]:
-    """(species, key) -> value from data/normalized/<field>.tsv."""
+def normalized(field: str) -> dict[tuple[str, str], tuple[str, str]]:
+    """(species, key) -> (value, PO id) from data/normalized/<field>.tsv; a row without a PO id
+    has its class's term."""
     path = NORMALIZED / f"{field}.tsv"
     if not path.exists():
         return {}
     with path.open() as handle:
         rows = csv.DictReader(handle, delimiter="\t")
-        return {(row["species"], row["text"]): row["value"] for row in rows}
+        return {
+            (row["species"], row["text"]): (
+                row["value"],
+                row.get("po_id") or CLASS_PO.get(row["value"], ""),
+            )
+            for row in rows
+        }
 
 
-def _lookup(term: str) -> str:
-    return curated_terms().get(term) or ontology_terms().get(term, "")
+def _lookup(term: str) -> tuple[str, str]:
+    if found := curated_terms().get(term):
+        return found, CLASS_PO[found]
+    return ontology_rows().get(term, ("", ""))
 
 
-def _part_class(part: str) -> str:
-    """The class of one part of a field: whole, without prefixes, singular, then its head."""
+# Words that make a part say more than the term it names: "seedlings with roots", "whole
+# seedling (except the root)", "leaves removed", "cotyledons only". Such a part is no exact
+# term; the model reads it (issue #50).
+_RELATIONAL = re.compile(
+    r"\b(?:with|without|except|excluding|including|includes?|removed|no|not|only|minus|free"
+    r"|devoid|lacking)\b",
+    re.I,
+)
+
+
+def _part_match(part: str, head: bool = True) -> tuple[str, str]:
+    """The class of one part of a field: whole, without prefixes, singular, then (with `head`)
+    its last word or two."""
     part = key(part).strip(" .:()[]\"'")
     if not part:
-        return ""
+        return "", ""
     candidates = [part]
     bare = _TRAILING.sub("", _PREFIX.sub("", part)).strip(" .:()-_")
     if bare and bare != part:
@@ -131,31 +175,53 @@ def _part_class(part: str) -> str:
         if word.endswith("s") and not word.endswith("ss"):
             candidates.append(word[:-1])
     for candidate in candidates:
-        if found := _lookup(candidate):
+        if (found := _lookup(candidate))[0]:
             return found
     # The head noun of a short phrase: "0 dap silk", "7d first node", "maize mesocotyl".
     words = (bare or part).replace("_", " ").split()
-    if 1 < len(words) <= 4:
+    if head and 1 < len(words) <= 4:
         for size in (2, 1):
             tail = " ".join(words[-size:])
             for candidate in (tail, tail[:-1] if tail.endswith("s") else ""):
                 # "Wild Arabidopsis thaliana plant": a last word never makes a whole plant.
-                found = _lookup(candidate) if candidate else ""
-                if found and found != "whole plant":
+                found = _lookup(candidate) if candidate else ("", "")
+                if found[0] and found[0] != "whole plant":
                     return found
-    return ""
+    return "", ""
+
+
+def term_match(text: str, *, exact: bool = False) -> tuple[str, str]:
+    """The one class the parts of `text` name in tissues.yaml or the Plant Ontology, with the
+    PO term they share (or the class's term when they name different terms), or ('', '').
+    `exact`: every part must be a term (after ages, stages and plurals), none read by its last
+    words, and no part may qualify its organs ("with roots", "leaves removed")."""
+    parts = [part for part in _SPLIT.split(text or "") if part.strip(" .:()[]\"'")]
+    if exact and (not parts or _RELATIONAL.search(text)):
+        return "", ""
+    found = [match for part in parts if (match := _part_match(part, head=not exact))[0]]
+    if exact and len(found) != len(parts):
+        return "", ""
+    classes = {value for value, _ in found}
+    if len(classes) != 1:
+        return "", ""
+    value = classes.pop()
+    terms = {term for _, term in found}
+    return value, terms.pop() if len(terms) == 1 else CLASS_PO[value]
 
 
 def term_class(text: str) -> str:
-    """The one class the parts of `text` name in tissues.yaml or the Plant Ontology, or ''."""
-    found = {value for part in _SPLIT.split(text or "") if (value := _part_class(part))}
-    return next(iter(found)) if len(found) == 1 else ""
+    return term_match(text)[0]
+
+
+def model_match(species: str, text: str) -> tuple[str, str]:
+    """The class and PO term a model gave this field value (data/normalized/tissue.tsv), or
+    ('', '') when it has none or named no tissue."""
+    value, term = normalized(FIELD_TISSUE).get((species, key(text)), ("", ""))
+    return (value, term) if value in CLASSES else ("", "")
 
 
 def model_class(species: str, text: str) -> str:
-    """The class a model gave this field value (data/normalized/tissue.tsv), or ''."""
-    value = normalized(FIELD_TISSUE).get((species, key(text)), "")
-    return value if value in CLASSES else ""
+    return model_match(species, text)[0]
 
 
 def young_plant_days(texts: Iterable[str]) -> int | None:

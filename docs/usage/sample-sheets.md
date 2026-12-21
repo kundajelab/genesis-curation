@@ -237,11 +237,14 @@ agrees with hand-checked answers is measured by `genesis eval llm` (see
 ### Tissue texts no rule places (issue #50)
 
 `genesis sheets normalize --species SP --runs-qc RUNS_QC... --runtime RUNTIME` sends the
-distinct `tissue_text` values of kept runs whose tissue is still `not stated`, and that the
-word lists cannot place, to the model once, 100 strings per call, and merges the answers into
-`src/genesis_curation/sheets/data/normalized/tissue.tsv` (species, text, value, model, date).
-Builds read that table and make no model calls; a later run sends only strings the table lacks.
-Without `--runtime` it only counts the strings and batches. Commit the updated table.
+distinct `tissue_text` values of kept runs that no Plant Ontology term, curated word or earlier
+model answer placed (`tissue_basis` empty or `pattern`), to the model once, 100 strings per
+call. The model gives the tissue class and the name of the most specific Plant Ontology term
+the text states; the name is kept only when `data/po_tissues.tsv` has it with that class.
+Answers are merged into `src/genesis_curation/sheets/data/normalized/tissue.tsv` (species,
+text, value, po_id, model, date). Builds read that table and make no model calls; a later run
+sends only strings the table lacks. Without `--runtime` it only counts the strings and
+batches. Commit the updated table.
 
 ### Ontology terms
 
@@ -251,6 +254,32 @@ The runs-qc gives each canonical treatment its Plant Experimental Conditions Ont
 term for (strigolactone, PAMP elicitors, grafting) gives its nearest broader term, marked
 `peco_match: broader`. The ids are checked against `data/peco_terms.tsv`, made from a PECO
 release by `scripts/peco_terms.py`.
+
+Each placed tissue has a Plant Ontology term in `tissue_po`, and `tissue_basis` says what
+placed it. For each field (tissue, then source, stage and titles) the builder tries, in order:
+
+| `tissue_basis` | Source | `tissue_po` |
+| --- | --- | --- |
+| `pool` | a field naming roots with above-ground organs | whole plant |
+| `ontology` | a PO name or exact synonym, or a word in `data/tissues.yaml` | the PO term |
+| `model` | the cached model answer for the field value (`genesis sheets normalize`) | its PO term |
+| `pattern` | a tissue pattern in `classify.py` | the class's term |
+| `review` | the metadata review (`--adjudicate`) | the class's term |
+| `age` | a whole plant or no tissue, at most 14 days old: a seedling | seedling |
+
+The class's term is the anchor PO term of the sheet class (leaf `PO:0025034`, shoot system
+`PO:0009006`, …; `tissue_terms.CLASS_PO`). `pattern` marks texts not yet normalized: the next
+`genesis sheets normalize` sends them to the model.
+
+Treatments follow the same order. `genesis sheets normalize --field treatment` sends each
+distinct `treatment_text` of kept runs that no model answer or review decided to the model once
+(cached by text alone in `data/normalized/treatment.tsv`: text, kind, stimuli, model, date).
+The model gives a kind (`control`, `treatment`, or `none` for a text that states no condition)
+and the stimulus slugs of `data/treatment_ontology.yaml`, each standing for its PECO term. A
+build takes the cached answer first (`treatment_basis` `model`; dose and timepoint are still
+parsed from the text), and the patterns of `treatment_ontology.yaml` only for texts the model
+has not seen or found no condition in (`treatment_basis` `pattern`). `review` marks a
+treatment the metadata review gave.
 
 ### Reads too long for STAR
 

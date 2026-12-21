@@ -21,7 +21,7 @@ from typing import Any, Protocol
 
 from ..contracts.records import canonical, fingerprint
 from ..llm import providers
-from . import classify, treatment_ontology
+from . import classify, tissue_terms, treatment_ontology
 from .archives import Run, Sample
 from .species import Species
 
@@ -66,6 +66,8 @@ TREATMENT_CLASSES = (
     "uncertain",
 )
 UNRESOLVED_METADATA = set(classify.UNRESOLVED_METADATA)
+# runs-qc `tissue_basis` of a tissue the metadata review gave.
+REVIEW_BASIS = "review"
 RUN_KEYS = (
     "experiment_title",
     "sample_title",
@@ -851,11 +853,21 @@ def decide(
         if tissue and tissue not in UNRESOLVED_METADATA:
             old_tissue = sample.tissue
             if tissue == "cell culture":
-                sample = replace(sample, tissue="cell culture")
+                sample = replace(
+                    sample,
+                    tissue="cell culture",
+                    tissue_po=tissue_terms.CLASS_PO["cell culture"],
+                    tissue_basis=REVIEW_BASIS,
+                )
                 if not item.reason:
                     item.reason = "metadata review: tissue"
             elif old_tissue in UNRESOLVED_METADATA:
-                sample = replace(sample, tissue=tissue)
+                sample = replace(
+                    sample,
+                    tissue=tissue,
+                    tissue_po=tissue_terms.CLASS_PO.get(tissue, ""),
+                    tissue_basis=REVIEW_BASIS,
+                )
                 sample_id = getattr(item, "sample_id", "")
                 old_tok = f"_{classify.tissue_label(old_tissue)}_"
                 new_tok = f"_{classify.tissue_label(tissue)}_"
@@ -890,6 +902,11 @@ def decide(
                 sample,
                 treatment="control / untreated",
                 treatment_canonical="control",
+                treatment_basis=(
+                    sample.treatment_basis
+                    if sample.treatment_canonical == "control"
+                    else REVIEW_BASIS
+                ),
                 treatment_dose="",
                 treatment_timepoint="",
             )
@@ -928,6 +945,11 @@ def decide(
                 sample = replace(
                     sample,
                     treatment_canonical=final_canon,
+                    treatment_basis=(
+                        REVIEW_BASIS
+                        if final_canon != sample.treatment_canonical
+                        else sample.treatment_basis
+                    ),
                     treatment_dose=final_dose,
                     treatment_timepoint=final_tp,
                 )

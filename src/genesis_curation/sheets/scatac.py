@@ -101,8 +101,9 @@ QC_FIELDS = (
     "run", "study", "sample_id", "in_sheet", "reason_left_out", "experiments", "sra_runs",
     "biosample", "spots", "read_lengths", "chemistry", "strategy", "source", "instruments",
     "genotype_class", "genotype_note", "genotype", "treatment", "treatment_canonical",
-    "treatment_peco", "treatment_dose", "treatment_timepoint", "peak_effect", "tissue",
-    "genotype_text", "treatment_text", "titles", "submitted_files",
+    "treatment_peco", "treatment_basis", "treatment_dose", "treatment_timepoint", "peak_effect",
+    "tissue", "tissue_po", "tissue_basis", "genotype_text", "treatment_text", "titles",
+    "submitted_files",
 )  # fmt: skip
 
 
@@ -704,10 +705,13 @@ def sheet_rows(
                     "treatment_peco": (
                         treatment_ontology.peco(value.treatment_canonical) if value else ""
                     ),
+                    "treatment_basis": value.treatment_basis if value else "",
                     "treatment_dose": value.treatment_dose if value else "",
                     "treatment_timepoint": value.treatment_timepoint if value else "",
                     "peak_effect": value.peak_effect if value else "",
                     "tissue": value.tissue if value else "",
+                    "tissue_po": value.tissue_po if value else "",
+                    "tissue_basis": value.tissue_basis if value else "",
                     "genotype_text": value.genotype_text if value else "",
                     "treatment_text": value.treatment_text if value else "",
                     "titles": " | ".join(

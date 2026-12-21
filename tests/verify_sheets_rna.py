@@ -1298,7 +1298,10 @@ def check_normalize_cache() -> None:
             "format_repair": False,
             "capabilities": {"json_schema": True, "tools": False, "streaming": False},
             "mock_response": {
-                "answers": [{"id": 0, "value": "leaf"}, {"id": 1, "value": "not stated"}]
+                "answers": [
+                    {"id": 0, "value": "leaf", "po_term": "Flag leaf"},
+                    {"id": 1, "value": "not stated", "po_term": ""},
+                ]
             },
         }
         (runtime / "config/providers.json").write_text(
@@ -1324,9 +1327,9 @@ def check_normalize_cache() -> None:
         )
         assert done["classified"] == 2 and done["calls"] == 1, done
         cached = normalize.read_cache(cache_dir / "tissue.tsv")
-        assert {(r["text"], r["value"]) for r in cached} == {
-            ("gall tissue | gall tissue", "leaf"),
-            ("rnaseq", "not stated"),
+        assert {(r["text"], r["value"], r["po_id"]) for r in cached} == {
+            ("gall tissue | gall tissue", "leaf", "PO:0020103"),
+            ("rnaseq", "not stated", ""),
         }
         # a second run sends only strings the cache lacks: none
         again, _ = cli.run_normalize(
@@ -1348,7 +1351,11 @@ def check_normalize_cache() -> None:
         with mock.patch.object(tissue_terms, "NORMALIZED", cache_dir):
             tissue_terms.normalized.cache_clear()
             try:
-                assert classify.classify_tissue(["Gall tissue | Gall tissue"], "Zea_mays") == "leaf"
+                assert classify.tissue_match(["Gall tissue | Gall tissue"], "Zea_mays") == (
+                    "leaf",
+                    "PO:0020103",
+                    "model",
+                )
                 assert (
                     classify.classify_tissue(["Gall tissue | Gall tissue"], "Oryza_sativa")
                     == "not stated"
@@ -1356,7 +1363,195 @@ def check_normalize_cache() -> None:
                 assert classify.classify_tissue(["RNAseq"], "Zea_mays") == "not stated"
             finally:
                 tissue_terms.normalized.cache_clear()
+    # A PO term the table lacks, or gives another class, falls back to the class's term.
+    assert normalize.po_id("leaf", "no such term") == tissue_terms.CLASS_PO["leaf"]
+    assert normalize.po_id("root", "flag leaf") == tissue_terms.CLASS_PO["root"]
+    assert normalize.po_id("not stated", "") == ""
+    # With a tissue_basis column, texts a pattern placed are sent too; ontology, model and
+    # review placements are not.
+    based = [
+        {"in_sheet": "yes", "tissue": "leaf", "tissue_basis": basis, "tissue_text": text}
+        for basis, text in (
+            ("pattern", "Total mRNAs from callus, leaf, panicle"),
+            ("", "sample 12"),
+            ("ontology", "flag leaf"),
+            ("model", "gall tissue"),
+            ("review", "xyz"),
+        )
+    ]
+    assert normalize.unresolved_tissues(based) == [
+        "sample 12",
+        "total mrnas from callus, leaf, panicle",
+    ], normalize.unresolved_tissues(based)
     print("PASS normalize: unplaced texts once, cached by species, read by builds, limit")
+
+
+def check_treatment_normalizer() -> None:
+    """Issue #50: treatment texts go to the model once, cached by text; builds take the cached
+    kind and stimuli before the treatment patterns, and parse dose and timepoint as before."""
+    from genesis_curation.sheets import cli, normalize, treatment_ontology
+
+    rows = [
+        {"in_sheet": "yes", "treatment_text": "100 mM NaCl, 6 h", "treatment_basis": "pattern"},
+        {"in_sheet": "yes", "treatment_text": "100 mM  NaCl, 6 h", "treatment_basis": "pattern"},
+        {"in_sheet": "yes", "treatment_text": "Mock vs flg22 | mock", "treatment_basis": ""},
+        {"in_sheet": "yes", "treatment_text": "replicate 2", "treatment_basis": ""},
+        {"in_sheet": "yes", "treatment_text": "decided", "treatment_basis": "model"},
+        {"in_sheet": "yes", "treatment_text": "reviewed", "treatment_basis": "review"},
+        {"in_sheet": "no", "treatment_text": "left out", "treatment_basis": ""},
+        {"in_sheet": "yes", "treatment_text": "", "treatment_basis": ""},
+    ]
+    texts = normalize.unresolved_treatments(rows)
+    assert texts == ["100 mm nacl, 6 h", "mock vs flg22 | mock", "replicate 2"], texts
+    # every slug in the instruction, with its PECO name
+    assert "salt (sodium chloride exposure)" in normalize.treatment_instruction()
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        runtime = root / "runtime"
+        (runtime / "config").mkdir(parents=True)
+        store.initialize(runtime / "state" / "catalog")
+        config = {
+            "id": "test",
+            "mode": "mock",
+            "endpoint": None,
+            "model": "test-model",
+            "model_revision": None,
+            "serving_revision": None,
+            "external": False,
+            "credential": None,
+            "allowed_tasks": ["probe", "metadata", "diagnose", "ask"],
+            "allowed_classifications": ["public"],
+            "context_chars": 100000,
+            "max_tokens": 512,
+            "timeout_seconds": 1,
+            "max_retries": 1,
+            "concurrency": 1,
+            "format_repair": False,
+            "capabilities": {"json_schema": True, "tools": False, "streaming": False},
+            "mock_response": {
+                "answers": [
+                    {"id": 0, "kind": "treatment", "stimuli": ["salt"]},
+                    {"id": 1, "kind": "treatment", "stimuli": ["pamp_elicitor"]},
+                    {"id": 2, "kind": "none", "stimuli": ["salt"]},
+                ]
+            },
+        }
+        (runtime / "config/providers.json").write_text(
+            json.dumps({"schema_version": 1, "default_provider": "test", "providers": [config]})
+        )
+        table = root / "rna-seq.runs-qc.tsv"
+        header = ["run", "in_sheet", "treatment_text", "treatment_basis"]
+        table.write_text(
+            "\t".join(header)
+            + "\n"
+            + "".join(
+                f"R{n}\t" + "\t".join(r[k] for k in header[1:]) + "\n" for n, r in enumerate(rows)
+            )
+        )
+        cache_dir = root / "normalized"
+        base = {
+            "species": "Arabidopsis_thaliana",
+            "runs_qc": [table],
+            "provider": None,
+            "limit": 10,
+            "field": "treatment",
+        }
+        done, _ = cli.run_normalize(
+            argparse_namespace(**base, runtime=runtime, cache_dir=cache_dir)
+        )
+        assert done["classified"] == 3 and done["calls"] == 1, done
+        cached = normalize.read_cache(cache_dir / "treatment.tsv")
+        # 'none' keeps no stimuli (the schema allows only known slugs)
+        assert {(r["text"], r["kind"], r["stimuli"]) for r in cached} == {
+            ("100 mm nacl, 6 h", "treatment", "salt"),
+            ("mock vs flg22 | mock", "treatment", "pamp_elicitor"),
+            ("replicate 2", "none", ""),
+        }, cached
+        again, _ = cli.run_normalize(
+            argparse_namespace(**base, runtime=runtime, cache_dir=cache_dir)
+        )
+        assert again["unresolved_texts"] == 0
+        canonicalize = treatment_ontology.canonicalize
+        with mock.patch.object(treatment_ontology, "NORMALIZED_PATH", cache_dir / "treatment.tsv"):
+            treatment_ontology.normalized.cache_clear()
+            try:
+                salt = canonicalize("treated", "100 mM NaCl, 6 h")
+                assert (salt.canonical, salt.dose, salt.timepoint, salt.basis) == (
+                    "salt",
+                    "100 mM",
+                    "6 h",
+                    "model",
+                ), salt
+                # The model reads the stimulus where a control word ruled before.
+                pamp = canonicalize("control / untreated", "Mock vs flg22 | mock")
+                assert (pamp.canonical, pamp.is_control, pamp.basis) == (
+                    "pamp_elicitor",
+                    False,
+                    "model",
+                ), pamp
+                # 'none': the fallbacks decide, by the patterns.
+                fallback = canonicalize("treated", "replicate 2", fallback_text="heat stress 2 h")
+                assert (fallback.canonical, fallback.basis) == ("heat", "pattern"), fallback
+                # A text the model has not seen: the patterns.
+                drought = canonicalize("treated", "drought stress")
+                assert (drought.canonical, drought.basis) == ("drought", "pattern"), drought
+                assert canonicalize("not stated", "").basis == ""
+                # Where the model names no stimulus the patterns may (Dec 21 rebuild): routine
+                # growth it finds no condition in stays a control; a bare 'Treated' in a drought
+                # study takes the study's stimulus.
+                with (cache_dir / "treatment.tsv").open("a") as handle:
+                    handle.write("field grown\tnone\t\tm\td\n")
+                    handle.write("treated\ttreatment\t\tm\td\n")
+                    handle.write("sterilized seeds\tnone\t\tm\td\n")
+                treatment_ontology.normalized.cache_clear()
+                grown = canonicalize("treated", "Field grown")
+                assert (grown.canonical, grown.is_control, grown.basis) == (
+                    "control",
+                    True,
+                    "pattern",
+                ), grown
+                study = canonicalize("treated", "Treated", study_text="Sorghum drought response")
+                assert (study.canonical, study.basis) == ("drought", "pattern"), study
+                bare = canonicalize("treated", "Treated", study_text="Sorghum time course")
+                assert (bare.canonical, bare.basis) == ("other", "model"), bare
+                assert canonicalize("treated", "sterilized seeds").canonical == ""
+            finally:
+                treatment_ontology.normalized.cache_clear()
+    print("PASS treatment normalizer: texts once, cached by text, before the patterns")
+
+
+def check_tissue_ontology() -> None:
+    """Each placed tissue has a Plant Ontology term and the basis that placed it (issue #50):
+    a PO name or synonym before a tissue pattern, which keeps only its class's term."""
+    from genesis_curation.sheets import tissue_terms
+
+    match = classify.tissue_match
+    assert match(["flag leaf"]) == ("leaf", "PO:0020103", "ontology"), match(["flag leaf"])
+    assert match(["root tip"])[1:] == ("PO:0000025", "ontology"), match(["root tip"])
+    # Parts naming different terms of one class keep the class's term.
+    assert match(["flag leaf, leaf lamina"]) == ("leaf", "PO:0025034", "ontology")
+    # Only a pattern places this one: the class's term, basis 'pattern'.
+    assert match(["Arabidopsis_stem_Col-0"]) == ("stem", "PO:0009047", "pattern")
+    assert match(["root and leaf"]) == ("whole plant", "PO:0000003", "pool")
+    assert match(["", "", "", "RNA-seq library 4"]) == ("not stated", "", "")
+    assert match(["whole plant", "", "7-day-old"])[:2] == ("seedling", "PO:0008037")
+    # Found when the ontology first went first (Dec 21 RNA-seq rebuild): a part qualifying its
+    # organs is no exact term, and PO terms sampled as another organ have their own anchor.
+    assert match(["7-day-old seedlings with roots"])[0] == "seedling", match(
+        ["7-day-old seedlings with roots"]
+    )
+    assert match(["whole seedling (except the root)"])[0] == "seedling"
+    assert match(["14 day seedlings without of roots"])[0] != "root"
+    assert match(["flower bud"])[:2] == ("flower", "PO:0000056")
+    assert match(["unopened flower bud"])[0] == "flower"
+    assert match(["Floral Meristem"])[:2] == ("flower", "PO:0000229")
+    assert match(["vegetative shoot apex"])[:2] == ("shoot", "PO:0025223")
+    assert match(["embryo sac"])[0] == "flower"
+    assert match(["Embryo scutellar node tissue"])[0] == "seed"
+    assert tissue_terms.term_match("seedlings with roots", exact=True) == ("", "")
+    for value, term in tissue_terms.CLASS_PO.items():
+        assert value in tissue_terms.CLASSES and term.startswith("PO:"), (value, term)
+    print("PASS tissue ontology: PO term and basis for every placed tissue")
 
 
 def argparse_namespace(**values: object) -> argparse.Namespace:
@@ -1510,6 +1705,8 @@ def main() -> None:
     check_alias_candidates()
     check_tissue_terms()
     check_normalize_cache()
+    check_tissue_ontology()
+    check_treatment_normalizer()
     check_unnamed_mutants()
     check_released_ids()
     check_long_reads()

@@ -479,7 +479,10 @@ class SampleClass:
     genotype_text: str = ""
     treatment_text: str = ""
     tissue_text: str = ""
+    tissue_po: str = ""
+    tissue_basis: str = ""
     treatment_canonical: str = ""
+    treatment_basis: str = ""
     treatment_dose: str = ""
     treatment_timepoint: str = ""
     peak_effect: str = ""
@@ -710,7 +713,7 @@ def classify_sample(
         joined(a.get("dev_stage"), a.get("development stage"), run.get("dev_stage")),
         descriptive,
     ]
-    tissue = classify_tissue(sources, species.folder)
+    tissue, tissue_po, tissue_basis = tissue_match(sources, species.folder)
     curated = curated_treatment(species.folder, run)
     if curated:
         treatment = "treated"
@@ -723,6 +726,9 @@ def classify_sample(
     )
     if canon.is_control and not curated:
         treatment = "control / untreated"
+    elif canon.basis == treatment_ontology.BASIS_MODEL and treatment == "control / untreated":
+        # The model read a stimulus in a text a control word matched ("mock vs. NaCl").
+        treatment = "treated"
     elif treatment == "treated" and not treatment_text and canon.canonical:
         treatment_text = treatment_ontology.describe(canon)
     return SampleClass(
@@ -732,7 +738,10 @@ def classify_sample(
         genotype_text=joined(genotype_text, isolate and f"isolate: {isolate}")[:200],
         treatment_text=treatment_text[:200],
         tissue_text=next((s for s in sources if s), "")[:200],
+        tissue_po=tissue_po,
+        tissue_basis=tissue_basis,
         treatment_canonical=canon.canonical,
+        treatment_basis=canon.basis,
         treatment_dose=canon.dose,
         treatment_timepoint=canon.timepoint,
     )
@@ -1033,6 +1042,7 @@ class StudyTitles:
             treatment=new_treatment,
             treatment_text=new_text,
             treatment_canonical=canon.canonical,
+            treatment_basis=canon.basis,
             treatment_dose=canon.dose,
             treatment_timepoint=canon.timepoint,
         )
@@ -1078,24 +1088,30 @@ def tissue_label(tissue: str) -> str:
 
 
 def classify_tissue(sources: Sequence[str], species: str = "") -> str:
-    """Resolve tissue class from prioritized metadata sources (tissue, source, stage, titles).
+    return tissue_match(sources, species)[0]
 
-    Each structured field (the first three sources) is read by the tissue patterns, then by
-    the curated and Plant Ontology terms and the cached model classes of
-    `tissue_terms` (issue #50), before the next field. A plant at most 14 days old that would
-    be 'whole plant' or 'not stated' is a seedling (issue #49)."""
-    tissue = _source_tissue(sources, species)
+
+def tissue_match(sources: Sequence[str], species: str = "") -> tuple[str, str, str]:
+    """Tissue class, Plant Ontology term and basis from prioritized metadata sources (tissue,
+    source, stage, titles).
+
+    Each field is read, before the next, by (issue #50) the Plant Ontology names and synonyms
+    and curated words of `tissue_terms` (structured fields only), then the cached model answer
+    for the field value, then the tissue patterns below, which place only texts not yet
+    normalized. A plant at most 14 days old that would be 'whole plant' or 'not stated' is a
+    seedling (issue #49)."""
+    tissue, term, basis = _source_tissue(sources, species)
     if tissue in ("whole plant", "not stated"):
         days = tissue_terms.young_plant_days(sources)
         if days is not None and days <= tissue_terms.SEEDLING_MAX_DAYS:
-            return "seedling"
-    return tissue
+            return "seedling", tissue_terms.CLASS_PO["seedling"], basis or "age"
+    return tissue, term, basis
 
 
-def _source_tissue(sources: Sequence[str], species: str) -> str:
-    # A word list's 'whole plant' ("plant", "whole organism") yields to a later field that
-    # names a tissue ("plant | ... seedlings").
-    weak = ""
+def _source_tissue(sources: Sequence[str], species: str) -> tuple[str, str, str]:
+    # A 'whole plant' ("plant", "whole organism") yields to a later field that names a tissue
+    # ("plant | ... seedlings").
+    weak: tuple[str, str, str] | None = None
     for idx, raw in enumerate(sources):
         if not raw:
             continue
@@ -1109,23 +1125,28 @@ def _source_tissue(sources: Sequence[str], species: str) -> str:
             and MULTI_ORGAN_POOL.search(source)
             and not re.search(r"seedling|seeding\b", source, re.I)
         ):
-            return "whole plant"
+            return "whole plant", tissue_terms.CLASS_PO["whole plant"], tissue_terms.BASIS_POOL
+        found = (idx < 3 and tissue_terms.term_match(source, exact=True)) or ("", "")
+        basis = tissue_terms.BASIS_ONTOLOGY
+        if not found[0]:
+            found, basis = tissue_terms.model_match(species, raw), tissue_terms.BASIS_MODEL
+        if found[0] and found[0] != "whole plant":
+            return found[0], found[1], basis
         for name, pattern in TISSUES:
             if pattern.search(source) and not (
                 name == "cell culture" and ORGAN_POOL.search(source)
             ):
-                return name
+                return name, tissue_terms.CLASS_PO[name], tissue_terms.BASIS_PATTERN
         if idx < 2 and SAM_TISSUE.search(source):
-            return "shoot"
-        # Curated and ontology words in the structured fields; a cached model class for any
-        # field value that was sent to the model (`genesis sheets normalize`).
-        if found := (idx < 3 and tissue_terms.term_class(source)) or tissue_terms.model_class(
-            species, raw
-        ):
-            if found != "whole plant":
-                return found
-            weak = weak or found
-    return weak or "not stated"
+            return "shoot", "PO:0020148", tissue_terms.BASIS_PATTERN  # shoot apical meristem
+        # Terms read by a phrase's last words: a guess until the model reads the text.
+        if not found[0] and idx < 3:
+            found, basis = tissue_terms.term_match(source), tissue_terms.BASIS_PATTERN
+            if found[0] and found[0] != "whole plant":
+                return found[0], found[1], basis
+        if found[0]:
+            weak = weak or (found[0], found[1], basis)
+    return weak or ("not stated", "", "")
 
 
 def nuclei_tissue_flag(sample: Sample, run: Run) -> bool:
