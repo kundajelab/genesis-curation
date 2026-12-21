@@ -3,6 +3,7 @@ writers and an end-to-end build from recorded ENA responses (tests/fixtures/shee
 
 from __future__ import annotations
 
+import argparse
 import gzip
 import hashlib
 import json
@@ -13,6 +14,7 @@ from collections import Counter
 from collections.abc import Iterator
 from email.message import Message
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, cast
 from unittest import mock
 from urllib.error import HTTPError
@@ -20,6 +22,7 @@ from urllib.error import HTTPError
 import yaml
 from helpers import rejects
 
+from genesis_curation.registry import store
 from genesis_curation.sheets import adjudicate, classify, files, rna, species, writers
 from genesis_curation.sheets.archives import Archive, Sample
 from genesis_curation.sheets.measure import duplicates, strand
@@ -1211,6 +1214,237 @@ def check_read1_only() -> None:
     print("PASS studies with an unalignable read 2 are used from read 1 alone")
 
 
+def check_tissue_terms() -> None:
+    """Issues #49/#50: tissues the patterns miss come from tissues.yaml, the Plant Ontology
+    and cached model classes; a young plant is a seedling, never a whole plant."""
+    tissue = classify.classify_tissue
+    # Plant Ontology names (po_tissues.tsv) and our own additions (tissues.yaml)
+    assert tissue(["mesocotyl"]) == "stem"
+    assert tissue(["Pericarp"]) == "seed"
+    assert tissue(["Lodicule | Lodicule"]) == "flower"
+    assert tissue(["Microspore"]) == "pollen"
+    assert tissue(["Petiole | Petiole | fer-4"]) == "leaf"
+    assert tissue(["coleoptile_tip"]) == "shoot"
+    assert tissue(["0 DAP silk"]) == "flower"
+    assert tissue(["7d first node"]) == "stem"
+    assert tissue(["egg cell"]) == "flower"
+    assert tissue(["zygote"]) == "seed"
+    # archive spellings
+    assert tissue(["leave | leave"]) == "leaf"
+    assert tissue(["panical"]) == "flower"
+    assert tissue(["seedings"]) == "seedling"
+    # whole organisms; a last word alone never makes a whole plant
+    assert tissue(["whole organism"]) == "whole plant"
+    assert tissue(["Arabidopsis plant"]) == "whole plant"
+    assert tissue(["Natural occurring/Wild Arabidopsis thaliana plant"]) == "not stated"
+    assert tissue(["infected plant material, 2 days post infection"]) == "not stated"
+    # a word list's whole plant yields to a later field naming a tissue
+    assert tissue(["plant", "", "", "7-day-old seedlings"]) == "seedling"
+    assert tissue(["plant", "leaf blades"]) == "leaf"
+    # parts naming different classes resolve to nothing
+    assert tissue(["mesocotyl and coleoptile"]) == "not stated"
+    # titles (the fourth source) are not read for ontology words
+    assert tissue(["", "", "", "Mesocotyl"]) == "not stated"
+    # issue #49: an adult whole plant only; a plant at most 14 days old is a seedling
+    assert tissue(["Seven-day-old plants"]) == "seedling"
+    assert tissue(["6 day-old aerial parts"]) == "seedling"
+    assert tissue(["two-week-old plants"]) == "seedling"
+    assert tissue(["whole plant", "", "21 days old"]) == "whole plant"
+    assert tissue(["aerial part", "", "three-week-old"]) == "whole plant"
+    # the ontology table is externally curated: generated, labelled, every value a class
+    from genesis_curation.sheets import tissue_terms
+
+    header = (DATA / "po_tissues.tsv").read_text().splitlines()[0]
+    assert header.startswith("# Plant Ontology") and "CC BY 4.0" in header
+    assert set(tissue_terms.ontology_terms().values()) <= set(tissue_terms.CLASSES)
+    assert set(tissue_terms.curated_terms().values()) <= set(tissue_terms.CLASSES)
+    assert set(tissue_terms.CLASSES) == set(adjudicate.TISSUE_CLASSES) - {"uncertain", "not stated"}
+    print("PASS tissue terms: Plant Ontology, tissues.yaml, seedling age, weak whole plant")
+
+
+def check_normalize_cache() -> None:
+    """Issue #50 tier 2: unplaced tissue texts go to the model once; builds read the cache."""
+    from genesis_curation.sheets import cli, normalize, tissue_terms
+
+    rows = [
+        {"in_sheet": "yes", "tissue": "not stated", "tissue_text": "Gall tissue | Gall tissue"},
+        {"in_sheet": "yes", "tissue": "not stated", "tissue_text": "gall tissue | gall tissue"},
+        {"in_sheet": "yes", "tissue": "not stated", "tissue_text": "mesocotyl"},
+        {"in_sheet": "no", "tissue": "not stated", "tissue_text": "xylem"},
+        {"in_sheet": "yes", "tissue": "leaf", "tissue_text": "phloem"},
+        {"in_sheet": "yes", "tissue": "not stated", "tissue_text": "RNAseq"},
+    ]
+    # case and spacing fold into one key; placed, left-out and named-tissue rows are skipped
+    assert normalize.unresolved_tissues(rows) == ["gall tissue | gall tissue", "rnaseq"]
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        runtime = root / "runtime"
+        (runtime / "config").mkdir(parents=True)
+        store.initialize(runtime / "state" / "catalog")
+        config = {
+            "id": "test",
+            "mode": "mock",
+            "endpoint": None,
+            "model": "test-model",
+            "model_revision": None,
+            "serving_revision": None,
+            "external": False,
+            "credential": None,
+            "allowed_tasks": ["probe", "metadata", "diagnose", "ask"],
+            "allowed_classifications": ["public"],
+            "context_chars": 100000,
+            "max_tokens": 512,
+            "timeout_seconds": 1,
+            "max_retries": 1,
+            "concurrency": 1,
+            "format_repair": False,
+            "capabilities": {"json_schema": True, "tools": False, "streaming": False},
+            "mock_response": {
+                "answers": [{"id": 0, "value": "leaf"}, {"id": 1, "value": "not stated"}]
+            },
+        }
+        (runtime / "config/providers.json").write_text(
+            json.dumps({"schema_version": 1, "default_provider": "test", "providers": [config]})
+        )
+        table = root / "rna-seq.runs-qc.tsv"
+        header = ["run", "in_sheet", "tissue", "tissue_text"]
+        table.write_text(
+            "\t".join(header)
+            + "\n"
+            + "".join(
+                f"R{n}\t" + "\t".join(r[k] for k in header[1:]) + "\n" for n, r in enumerate(rows)
+            )
+        )
+        cache_dir = root / "normalized"
+        base = {"species": "Zea_mays", "runs_qc": [table], "provider": None, "limit": 10}
+        counted, _ = cli.run_normalize(
+            argparse_namespace(**base, runtime=None, cache_dir=cache_dir)
+        )
+        assert counted["unresolved_texts"] == 2 and not (cache_dir / "tissue.tsv").exists()
+        done, _ = cli.run_normalize(
+            argparse_namespace(**base, runtime=runtime, cache_dir=cache_dir)
+        )
+        assert done["classified"] == 2 and done["calls"] == 1, done
+        cached = normalize.read_cache(cache_dir / "tissue.tsv")
+        assert {(r["text"], r["value"]) for r in cached} == {
+            ("gall tissue | gall tissue", "leaf"),
+            ("rnaseq", "not stated"),
+        }
+        # a second run sends only strings the cache lacks: none
+        again, _ = cli.run_normalize(
+            argparse_namespace(**base, runtime=runtime, cache_dir=cache_dir)
+        )
+        assert again["unresolved_texts"] == 0
+        # over the limit: refused before any call
+        rejects(
+            lambda: cli.run_normalize(
+                argparse_namespace(
+                    **(base | {"limit": 1, "species": "Oryza_sativa"}),
+                    runtime=runtime,
+                    cache_dir=cache_dir,
+                )
+            ),
+            "over --limit",
+        )
+        # builds read the cache for that species only
+        with mock.patch.object(tissue_terms, "NORMALIZED", cache_dir):
+            tissue_terms.normalized.cache_clear()
+            try:
+                assert classify.classify_tissue(["Gall tissue | Gall tissue"], "Zea_mays") == "leaf"
+                assert (
+                    classify.classify_tissue(["Gall tissue | Gall tissue"], "Oryza_sativa")
+                    == "not stated"
+                )
+                assert classify.classify_tissue(["RNAseq"], "Zea_mays") == "not stated"
+            finally:
+                tissue_terms.normalized.cache_clear()
+    print("PASS normalize: unplaced texts once, cached by species, read by builds, limit")
+
+
+def argparse_namespace(**values: object) -> argparse.Namespace:
+    return argparse.Namespace(**values)
+
+
+def check_unnamed_mutants() -> None:
+    """Issue #51: an unnamed mutant is one no field or title names; full sheets keep and
+    label it (runs-qc `unnamed_mutant`)."""
+    unnamed = classify.is_unnamed_mutant
+    mt = "mutant / transgenic"
+    # names in titles, after the word mutant, and species-prefixed gene symbols
+    assert not unnamed(mt, "mutant", "", fallback_text="Mutant ZmNFYA1, replicate 3")
+    assert not unnamed(mt, "", "", fallback_text="RNA-Seq of SAM from par1 mutant (replicate 3)")
+    assert not unnamed(mt, "", "", fallback_text="RNAseq for mutant o2")
+    assert not unnamed(mt, "CRISPR", "", fallback_text="ZmWRKY53-KO CK, 7 days, rep3")
+    assert not unnamed(mt, "", "", fallback_text="14DAP endosperm from zmros1ab mutant")
+    assert not unnamed(mt, "", "", fallback_text="PtrpC:GLS1")
+    # the study title counts by gene symbol only
+    assert not unnamed(mt, "Mutant", "", study_text="Zm-Prx5 confers resistance to stalk rot")
+    assert unnamed(mt, "Mutant", "", study_text="Leaf angle mutant of maize")
+    # stock lines, reporters, upper-case and other-species gene symbols in titles
+    for named in (
+        "SALK_98205 phase 3",
+        "Mock-treated Col-0 seedlings harboring DR5:GFP",
+        "overexpression RBP45A rep 1",
+        "HYP1ox_5P_1",
+        "SiLRL1-OX-5-1",
+    ):
+        assert not unnamed(mt, "", "", fallback_text=named), named
+    assert not unnamed(mt, "", "", study_text="Expression of Dendrobium catenatum DcCIPK24")
+    assert not unnamed(mt, "", "", study_text="Sorted pWER::GFP Marker Line")
+    # counters and generic words are not names
+    assert unnamed(mt, "mutant", "", fallback_text="sample REP2 DAP14 HPI24")
+    assert unnamed(mt, "", "", fallback_text="Illumina NovaSeq 6000 sequencing")
+    assert unnamed(mt, "mutant", "", fallback_text="mutant rep1")
+    assert unnamed(mt, "mutant", "", fallback_text="osmotic stress mutant")
+    assert unnamed(mt, "", "", fallback_text="Mutant_JA-treatment, replicate 3")
+    # "Wisc" is a maize panel, not a WiscDsLox T-DNA line
+    wisc = Sample("S", title="Wisc maize leaf 14 Transcriptome (full plate)")
+    zea = species.load("Zea_mays")
+    assert classify.classify_sample(zea, wisc, run()).genotype != mt
+    assert classify.MUTANT.search("WiscDsLox461-464")
+    # the runs-qc label
+    item = SimpleNamespace(
+        genotype_class=mt,
+        genotype_note="",
+        sample=SimpleNamespace(genotype_text="mutant", tissue_text=""),
+        run={"sample_title": "Mutant ZmNFYA1", "study_title": ""},
+    )
+    assert classify.unnamed_mutant_label(item) == ""
+    item.run = {"sample_title": "mutant rep1", "study_title": ""}
+    assert classify.unnamed_mutant_label(item) == "yes"
+    print("PASS unnamed mutants: titles, gene symbols, study gene, Wisconsin panel, label")
+
+
+def check_released_ids() -> None:
+    """A rebuild keeps released sample ids even when a better tissue label changes them."""
+    from genesis_curation.sheets import cli
+
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder)
+        released = out / "released.tsv"
+        released.write_text(
+            "run\tsample_id\tin_sheet\n"
+            "R1\tP_not-stated_S1_R1\tyes\nR2\tP_leaf_S2_R2\tyes\nR3\tP_root_S3_R3\tno\n"
+        )
+        (out / "rna-seq.tsv").write_text(
+            "sample_id\tspecies\nP_stem_S1_R1\tZea_mays\nP_leaf_S2_R2\tZea_mays\n"
+            "P_seed_S3_R3\tZea_mays\n"
+        )
+        (out / "rna-seq.runs-qc.tsv").write_text(
+            "run\tsample_id\tin_sheet\ttissue\nR1\tP_stem_S1_R1\tyes\tstem\n"
+            "R2\tP_leaf_S2_R2\tyes\tleaf\nR3\tP_seed_S3_R3\tyes\tseed\n"
+        )
+        assert cli.keep_released_ids(out, "rna-seq", released) == 1
+        assert (out / "rna-seq.tsv").read_text().splitlines()[1:] == [
+            "P_not-stated_S1_R1\tZea_mays",
+            "P_leaf_S2_R2\tZea_mays",
+            "P_seed_S3_R3\tZea_mays",
+        ]
+        qc = (out / "rna-seq.runs-qc.tsv").read_text().splitlines()
+        assert qc[1] == "R1\tP_not-stated_S1_R1\tyes\tstem", qc
+    print("PASS released sample ids are kept; the tissue column carries the new label")
+
+
 def main() -> None:
     check_species()
     check_classes()
@@ -1226,6 +1460,10 @@ def main() -> None:
     check_archive_retries()
     check_build()
     check_alias_candidates()
+    check_tissue_terms()
+    check_normalize_cache()
+    check_unnamed_mutants()
+    check_released_ids()
 
 
 if __name__ == "__main__":

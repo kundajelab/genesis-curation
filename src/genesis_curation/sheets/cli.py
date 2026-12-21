@@ -17,6 +17,7 @@ from typing import Any
 
 import yaml
 
+from ..llm import providers
 from . import (
     adjudicate,
     atac,
@@ -24,6 +25,7 @@ from . import (
     dap,
     lowrep,
     merging,
+    normalize,
     order,
     rna,
     scatac,
@@ -164,6 +166,50 @@ def atac_options(args: argparse.Namespace, cache: Path) -> atac.Options:
 
 
 def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    summary, code = build_sheets(args)
+    released = getattr(args, "keep_ids_from", None)
+    if released is not None and code == 0:
+        summary["kept_released_ids"] = keep_released_ids(args.out, args.workflow, released)
+        (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary, code
+
+
+def keep_released_ids(out: Path, workflow: str, released: Path) -> int:
+    """Give each kept run the sample_id it had in the `released` runs-qc table, in the built
+    sheet (`sample_id`, and DAP-seq `control`) and runs-qc. Returns the number of ids kept."""
+    before = {
+        row["run"]: row["sample_id"]
+        for row in read_tsv(released)
+        if row.get("in_sheet") == "yes" and row.get("sample_id")
+    }
+    qc_path = out / f"{workflow}.runs-qc.tsv"
+    renamed = {
+        row["sample_id"]: before[row["run"]]
+        for row in read_tsv(qc_path)
+        if row.get("in_sheet") == "yes"
+        and row["run"] in before
+        and row["sample_id"] != before[row["run"]]
+    }
+    if not renamed:
+        return 0
+    for path, columns in (
+        (out / f"{workflow}.tsv", ("sample_id", "control")),
+        (qc_path, ("sample_id",)),
+    ):
+        lines = path.read_text().splitlines(keepends=True)
+        header = lines[0].rstrip("\n").split("\t")
+        indexes = [header.index(name) for name in columns if name in header]
+        for number, line in enumerate(lines[1:], 1):
+            cells = line.rstrip("\n").split("\t")
+            for index in indexes:
+                if index < len(cells) and cells[index] in renamed:
+                    cells[index] = renamed[cells[index]]
+            lines[number] = "\t".join(cells) + "\n"
+        path.write_text("".join(lines))
+    return len(renamed)
+
+
+def build_sheets(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     chosen = species.load(args.species)
     cache = args.cache or args.out / "cache"
     archive = Archive(cache / "ena", offline=args.offline)
@@ -270,6 +316,7 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "exclude_whole_plant": False,
         "exclude_unstated_tissue": False,
         "exclude_unnamed_mutants": False,
+        "keep_ids_from": None,
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
@@ -370,6 +417,40 @@ def tsv_header(path: Path) -> list[str]:
     """Column names from the first TSV row, parsed the same way `read_tsv` does."""
     with path.open(newline="") as handle:
         return next(csv.reader(handle, delimiter="\t"), [])
+
+
+def run_normalize(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    """Send the tissue texts of --runs-qc that nothing places, and that the cache lacks, to the
+    model once; merge the answers into data/normalized/tissue.tsv."""
+    path = normalize.cache_path("tissue", args.cache_dir)
+    existing = normalize.read_cache(path)
+    known = {row["text"] for row in existing if row["species"] == args.species}
+    rows = [row for table in args.runs_qc for row in read_tsv(table)]
+    texts = [text for text in normalize.unresolved_tissues(rows) if text not in known]
+    summary: dict[str, Any] = {
+        "species": args.species,
+        "unresolved_texts": len(texts),
+        "cached_before": len(known),
+        "batches": -(-len(texts) // normalize.BATCH),
+        "cache": str(path),
+    }
+    if args.runtime is None or not texts:
+        return summary, 0
+    if len(texts) > args.limit:
+        raise ValueError(f"{len(texts)} strings to classify is over --limit {args.limit}")
+    providers_path = args.runtime / "config/providers.json"
+    config = providers.select(
+        providers_path, args.provider or providers.default_id(providers_path) or ""
+    )
+    answers, usage = normalize.classify(args.runtime, config, args.species, texts, log=log)
+    normalize.write_cache(path, normalize.merge(existing, args.species, answers, config["model"]))
+    summary |= {
+        "classified": len(answers),
+        "values": dict(Counter(answers.values())),
+        "model": config["model"],
+        **usage,
+    }
+    return summary, 0
 
 
 def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
@@ -593,6 +674,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
     atac_group.add_argument(
         "--pairs", type=int, default=atac_checks.PAIRS, help="Read pairs sampled per run"
     )
+    build.add_argument(
+        "--keep-ids-from",
+        type=Path,
+        metavar="RUNS_QC",
+        help="A released runs-qc table: runs kept in both keep their released sample_id, even "
+        "when a better tissue label would change it (processed results are named by it)",
+    )
     build.set_defaults(curation_handler=run_build)
 
     campaign = commands.add_parser(
@@ -724,6 +812,27 @@ def configure(parser: argparse.ArgumentParser) -> None:
     reorder.add_argument("--runs-qc", type=Path, required=True, help="Its runs-qc table (TSV)")
     reorder.add_argument("--out", type=Path, help="Default: rewrite --sheet in place")
     reorder.set_defaults(curation_handler=run_order)
+
+    norm = commands.add_parser(
+        "normalize",
+        help="Classify the tissue texts no rule places, once, with the model; answers are "
+        "cached in data/normalized/ so builds make no model calls",
+    )
+    norm.add_argument("--species", required=True, help="Species folder name, e.g. Zea_mays")
+    norm.add_argument(
+        "--runs-qc", type=Path, nargs="+", required=True, help="Built runs-qc tables (TSV)"
+    )
+    norm.add_argument(
+        "--runtime", type=Path, help="Runtime with the model provider; without it, only count"
+    )
+    norm.add_argument("--provider", help="Provider ID (default: the runtime's default)")
+    norm.add_argument(
+        "--limit", type=int, default=20000, help="Refuse to send more strings than this"
+    )
+    norm.add_argument(
+        "--cache-dir", type=Path, help="Default: the package's sheets/data/normalized"
+    )
+    norm.set_defaults(curation_handler=run_normalize)
 
     run = commands.add_parser("score", help="Score a candidate sheet against gold and traps")
     run.add_argument("--workflow", required=True, choices=sorted(FIELDS))
