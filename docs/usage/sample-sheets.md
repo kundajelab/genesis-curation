@@ -243,6 +243,15 @@ word lists cannot place, to the model once, 100 strings per call, and merges the
 Builds read that table and make no model calls; a later run sends only strings the table lacks.
 Without `--runtime` it only counts the strings and batches. Commit the updated table.
 
+### Ontology terms
+
+The runs-qc gives each canonical treatment its Plant Experimental Conditions Ontology term in
+`treatment_peco` (`+`-joined for combined stresses, `PECO:0001062` control exposure for
+`control`). `data/treatment_ontology.yaml` names the term of each slug; a slug PECO has no own
+term for (strigolactone, PAMP elicitors, grafting) gives its nearest broader term, marked
+`peco_match: broader`. The ids are checked against `data/peco_terms.tsv`, made from a PECO
+release by `scripts/peco_terms.py`.
+
 ### Reads too long for STAR
 
 STAR stops on a read longer than 650 bases, and ENA gives only a run's mean read length.

@@ -1115,7 +1115,32 @@ def check_canonical_treatments() -> None:
     print("PASS canonical treatments: ontology, SI doses, timepoints, and dose-aware lowrep")
 
 
+def check_peco_terms() -> None:
+    """Every treatment slug names a current PECO term (issue #50: the ids were unchecked, and
+    51 of 56 named other or obsolete terms, e.g. heat -> cold temperature exposure)."""
+    terms = treatment_ontology.peco_terms()
+    assert len(terms) > 400, len(terms)
+    for rule in treatment_ontology.load_rules():
+        assert rule.peco in terms, (rule.id, rule.peco)
+    names = {rule.id: terms[rule.peco] for rule in treatment_ontology.load_rules()}
+    assert names["heat"] == "high temperature exposure", names["heat"]
+    assert names["cold"] == "cold temperature exposure", names["cold"]
+    assert names["salt"] == "sodium chloride exposure", names["salt"]
+    assert names["auxin"] == "auxin exposure", names["auxin"]
+    broader = {rule.id for rule in treatment_ontology.load_rules() if rule.peco_broader}
+    assert "strigolactone" in broader and "heat" not in broader, broader
+    peco = treatment_ontology.peco
+    assert peco("drought+heat") == "PECO:0007404+PECO:0007173", peco("drought+heat")
+    assert peco("bacterial_pathogen:pseudomonas_syringae") == "PECO:0007246"
+    assert peco("control") == treatment_ontology.PECO_CONTROL
+    assert terms[treatment_ontology.PECO_CONTROL] == "control exposure"
+    for value in ("", "other", "not stated", "uncertain", "drought+unknown_slug"):
+        assert peco(value) == "", (value, peco(value))
+    print("PASS peco terms")
+
+
 def main() -> None:
+    check_peco_terms()
     check_order()
     check_groups()
     check_units()

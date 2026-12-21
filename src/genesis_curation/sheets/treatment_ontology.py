@@ -30,6 +30,9 @@ import yaml
 from .species import DATA
 
 ONTOLOGY_PATH = DATA / "treatment_ontology.yaml"
+PECO_PATH = DATA / "peco_terms.tsv"
+# PECO "control exposure": the untreated baseline a study compares a treatment with.
+PECO_CONTROL = "PECO:0001062"
 UNRESOLVED = {"", "not stated", "uncertain"}
 
 # Known unhelpful treatment buckets excluded from all curated and low-replicate sheets:
@@ -232,6 +235,7 @@ class TermRule:
     id: str
     peco: str
     category: str
+    peco_broader: bool
     pattern: re.Pattern[str]
     peak_hours: tuple[float, float] = DEFAULT_PEAK_HOURS
     subterms: tuple[tuple[str, re.Pattern[str]], ...] = ()
@@ -273,6 +277,7 @@ def load_rules() -> tuple[TermRule, ...]:
                 id=str(entry["id"]),
                 peco=str(entry.get("peco", "")),
                 category=str(entry.get("category", "")),
+                peco_broader=entry.get("peco_match") == "broader",
                 pattern=_combine(pats),
                 peak_hours=peak,
                 subterms=subterms,
@@ -360,6 +365,27 @@ def dose_magnitude(dose: str) -> tuple[int, float]:
     if unit == "C":
         return (1, abs(val - 22.0))
     return (1, abs(val))
+
+
+@cache
+def peco_terms() -> dict[str, str]:
+    """PECO id -> name for every current term of the release in data/peco_terms.tsv."""
+    lines = (line for line in PECO_PATH.read_text().splitlines()[2:] if line)
+    return dict(line.split("\t", 1) for line in lines)
+
+
+def peco(canonical: str) -> str:
+    """The PECO term(s) of a canonical treatment, '+'-joined like the slugs ('drought+heat'):
+    'control' is PECO control exposure; 'other', '' and unresolved values have none."""
+    if canonical == "control":
+        return PECO_CONTROL
+    rules = _rules_by_id()
+    found = [
+        rules[part.split(":", 1)[0]].peco
+        for part in canonical.split("+")
+        if part.split(":", 1)[0] in rules
+    ]
+    return "+".join(found) if found and len(found) == len(canonical.split("+")) else ""
 
 
 @cache

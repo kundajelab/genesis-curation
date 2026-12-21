@@ -509,6 +509,9 @@ def sheet_rows(
                 "genotype": value.genotype if value else "",
                 "treatment": value.treatment if value else "",
                 "treatment_canonical": value.treatment_canonical if value else "",
+                "treatment_peco": (
+                    treatment_ontology.peco(value.treatment_canonical) if value else ""
+                ),
                 "treatment_dose": value.treatment_dose if value else "",
                 "treatment_timepoint": value.treatment_timepoint if value else "",
                 "peak_effect": value.peak_effect if value else "",
