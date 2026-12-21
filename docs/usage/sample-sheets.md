@@ -243,6 +243,16 @@ word lists cannot place, to the model once, 100 strings per call, and merges the
 Builds read that table and make no model calls; a later run sends only strings the table lacks.
 Without `--runtime` it only counts the strings and batches. Commit the updated table.
 
+### Reads too long for STAR
+
+STAR stops on a read longer than 650 bases, and ENA gives only a run's mean read length.
+`genesis sheets long-reads --runs-qc RUNS_QC... --cache LENGTHS.tsv` asks SRA (sra-tools on
+PATH, or `--sra-stat`/`--vdb-dump`) whether it stores each kept run as alignments, a submitted
+BAM whose rebuilt reads can be long (about a second a run), and reads every read length of
+those runs only (about a minute a run). It lists runs with any read over 650 bases; add them,
+with the evidence, to `data/exceptions.yaml` (PRJNA560045 is the first). The cache keeps each
+run's result, so a later screen asks only for new runs.
+
 ## Outputs
 
 Each build writes three files to `--out`:

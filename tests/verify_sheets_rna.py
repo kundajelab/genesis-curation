@@ -1458,6 +1458,41 @@ def check_released_ids() -> None:
     print("PASS released sample ids are kept; the tissue column carries the new label")
 
 
+def check_long_reads() -> None:
+    from genesis_curation.sheets.measure import readlength
+
+    stats = {
+        "SRR1": "<AlignInfo>\n</AlignInfo>",
+        "SRR2": '<Ref seqId="NC_003070.9"/>',
+        "SRR3": '<Ref seqId="NC_003070.9"/>',
+    }
+    lens = {"SRR2": ["76, 61", "75, 828", "742, 76"], "SRR3": ["150, 150"]}
+    asked: list[str] = []
+
+    def stat(run: str) -> str:
+        asked.append(run)
+        if run == "SRR4":
+            raise OSError("timeout")
+        return stats[run]
+
+    def lengths(run: str) -> list[str]:
+        assert run in ("SRR2", "SRR3"), run  # read lengths only for runs stored as alignments
+        return lens[run]
+
+    with tempfile.TemporaryDirectory() as tmp:
+        cache = Path(tmp) / "lengths.tsv"
+        runs = ["SRR1", "SRR2", "SRR3", "SRR4"]
+        found = readlength.screen_runs(runs, cache, stat, lengths, workers=2)
+        assert found["SRR1"] == readlength.Screen("SRR1", "reads"), found["SRR1"]
+        assert found["SRR2"] == readlength.Screen("SRR2", "alignments", 3, 828, 2), found
+        assert not found["SRR3"].too_long and found["SRR2"].too_long
+        assert found["SRR4"].stored == "error: timeout"
+        asked.clear()
+        again = readlength.screen_runs(runs, cache, stat, lengths, workers=2)
+        assert asked == ["SRR4"] and again["SRR2"] == found["SRR2"], asked  # errors asked again
+    print("PASS long reads: only runs stored as alignments are read; cached, errors retried")
+
+
 def main() -> None:
     check_species()
     check_classes()
@@ -1477,6 +1512,7 @@ def main() -> None:
     check_normalize_cache()
     check_unnamed_mutants()
     check_released_ids()
+    check_long_reads()
 
 
 if __name__ == "__main__":

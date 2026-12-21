@@ -849,6 +849,13 @@ rna-seq:
       runs: [SRR22967615, SRR22967616, SRR22967617]
       reason: "genotype: mutant / transgenic (clf mutant)"
       why: 'sample titles: "Col-clf_replicate1"; same reads as mRNA-seq_C24_clf (SRR1618892). Checked 2026-11-25.'
+    - study: PRJNA560045
+      runs: [SRR9961191, SRR9961192, SRR9961193, SRR9961194]
+      reason: reads longer than STAR's 650-base limit
+      why: >-
+        SRA stores these 2x76 bp runs as alignments (submitted BAM) and rebuilds 2-6 reads of
+        742-828 bases in each (SRR9961193: 6 reads, longest 828); STAR stopped on SRR9961193
+        (Ted Brookings, 2026-12-21). Found by `genesis sheets long-reads`.
   Sorghum_bicolor:
     - study: PRJNA302593
       runs: [SRR2924917, SRR2924918]

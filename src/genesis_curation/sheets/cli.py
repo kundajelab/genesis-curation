@@ -35,6 +35,7 @@ from . import (
 from . import score as scoring
 from .archives import Archive
 from .measure import atac as atac_checks
+from .measure import readlength
 from .measure.strand import Tools
 from .tables import FIELDS, Sheet, load_runs_qc, load_sheet, read_tsv
 
@@ -418,6 +419,49 @@ def tsv_header(path: Path) -> list[str]:
     """Column names from the first TSV row, parsed the same way `read_tsv` does."""
     with path.open(newline="") as handle:
         return next(csv.reader(handle, delimiter="\t"), [])
+
+
+def run_long_reads(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    import shutil
+
+    tools = {
+        name: getattr(args, name.replace("-", "_")) or shutil.which(name)
+        for name in ("sra-stat", "vdb-dump")
+    }
+    missing = [name for name, path in tools.items() if not path]
+    if missing:
+        raise ValueError(f"The read-length screen needs {', '.join(missing)} (sra-tools)")
+    rows = [row for path in args.runs_qc for row in read_tsv(path)]
+    study = {row["run"]: row.get("study", "") for row in rows}
+    wanted = {row["run"] for row in rows if args.all_runs or row.get("in_sheet") == "yes"}
+    found = readlength.screen_runs(
+        wanted,
+        args.cache,
+        readlength.sra_stat(str(tools["sra-stat"])),
+        readlength.read_lengths(str(tools["vdb-dump"])),
+        workers=args.workers,
+        log=lambda message: print(message, file=sys.stderr, flush=True),
+    )
+    results = [found[run] for run in sorted(wanted) if run in found]
+    long = [
+        {
+            "run": r.run,
+            "study": study.get(r.run, ""),
+            "longest": r.longest,
+            "reads_over_limit": r.reads_over_limit,
+            "spots": r.spots,
+        }
+        for r in results
+        if r.too_long
+    ]
+    errors = sorted(r.run for r in results if r.stored.startswith("error"))
+    return {
+        "runs": len(wanted),
+        "stored_as_alignments": sum(r.stored == "alignments" for r in results),
+        "limit": readlength.STAR_MAX_READ,
+        "too_long": long,
+        "errors": errors,
+    }, 0
 
 
 def run_normalize(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
@@ -835,6 +879,25 @@ def configure(parser: argparse.ArgumentParser) -> None:
         "--cache-dir", type=Path, help="Default: the package's sheets/data/normalized"
     )
     norm.set_defaults(curation_handler=run_normalize)
+
+    long_reads = commands.add_parser(
+        "long-reads",
+        help="Find runs with reads longer than STAR's 650-base limit; list them, with the "
+        "evidence, in data/exceptions.yaml",
+    )
+    long_reads.add_argument(
+        "--runs-qc", type=Path, nargs="+", required=True, help="Built runs-qc tables (TSV)"
+    )
+    long_reads.add_argument(
+        "--cache", type=Path, required=True, help="Per-run results (TSV), kept between screens"
+    )
+    long_reads.add_argument("--workers", type=int, default=8, help="Runs screened at once")
+    long_reads.add_argument(
+        "--all-runs", action="store_true", help="Screen every run, not only those in the sheet"
+    )
+    long_reads.add_argument("--sra-stat", help="sra-stat path (default: on PATH)")
+    long_reads.add_argument("--vdb-dump", help="vdb-dump path (default: on PATH)")
+    long_reads.set_defaults(curation_handler=run_long_reads)
 
     run = commands.add_parser("score", help="Score a candidate sheet against gold and traps")
     run.add_argument("--workflow", required=True, choices=sorted(FIELDS))
