@@ -72,3 +72,31 @@ Zea_mays:
     annotation: Zea_mays.Zm-B73-REFERENCE-NAM-5.0.63_PtMt.gff3.gz
     genes: Zea_mays.Zm-B73-REFERENCE-NAM-5.0.63_PtMt.genes.bed
     organelle_contigs: Pt,Mt
+Solanum_lycopersicum:
+  scientific_name: Solanum lycopersicum
+  taxon: 4081
+  genome_size: 781560875
+  reference_genotype: Heinz 1706
+  reference_pattern: '(?<![a-z0-9])(heinz[-_ ]?1706|h1706)(?![0-9])'
+  title_marker: '(?<![a-z])(heinz[-_ ]?1706|h1706)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])sl[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])', '(?<![a-z])(rin|cnr)(?![a-z])']
+  references:
+    fasta: Solanum_lycopersicum.SL4.0_PtMt.fa.gz
+    annotation: Solanum_lycopersicum.SL4.0.63_PtMt.gff3.gz
+    genes: Solanum_lycopersicum.SL4.0.63_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Glycine_max:
+  scientific_name: Glycine max
+  taxon: 3847
+  genome_size: 979042893
+  reference_genotype: Williams 82
+  reference_pattern: '(?<![a-z0-9])(williams[-_ ]?82|wm[-_ ]?82|w82)(?![0-9])'
+  title_marker: '(?<![a-z])(williams[-_ ]?82|wm[-_ ]?82|w82)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])gm[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Glycine_max.Glycine_max_v2.1_PtMt.fa.gz
+    annotation: Glycine_max.Glycine_max_v2.1.63_PtMt.gff3.gz
+    genes: Glycine_max.Glycine_max_v2.1.63_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
