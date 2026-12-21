@@ -37,8 +37,8 @@ def configure(parser: argparse.ArgumentParser) -> None:
     provider.add_argument("id")
     provider.add_argument(
         "--model",
-        default=providers.DEFAULT_MODEL,
-        help=f"{providers.DEFAULT_MODEL} (default), claude-opus-5-5, or a dated snapshot of either",
+        required=True,
+        help="Model id exactly as the API names it (any model the API serves)",
     )
     provider.add_argument(
         "--protocol",
@@ -244,7 +244,7 @@ def execute(args: argparse.Namespace) -> tuple[Any, int]:
     from .llm.security import endpoint as validate_endpoint
 
     check(value, schema("providers-v1"))
-    providers.supported(item)
+    providers.hosted(item)
     validate_endpoint(endpoint, external=True)
     descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
     with os.fdopen(descriptor, "w") as output:

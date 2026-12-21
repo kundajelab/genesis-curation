@@ -132,7 +132,7 @@ uv run --frozen --extra web python examples/curation/rna_pilot.py report --root 
 The selected manifest targets 10 records for each of 17 species plus 30 records with
 non-poly(A)/unknown selection. This is a deterministic convenience sample, not an
 expert-labelled or random accuracy set. Retrieval failures remain recorded. Annotation
-is checkpointed and uses the configured Claude API provider (Sonnet 5.5 by default, or Opus 5.5). Live accuracy and larger-corpus throughput need separate evaluation.
+is checkpointed and uses the configured API provider. Live accuracy and larger-corpus throughput need separate evaluation.
 
 `tests/verify_rna_scale.py` exercises 15,000 synthetic rows, compact selection submission,
 pagination and restart recovery. `tests/verify_qc.py` checks measured-QC safety, while

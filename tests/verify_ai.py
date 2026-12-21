@@ -263,11 +263,11 @@ def provider_checks(directory: Path) -> None:
     print("PASS provider fake HTTP, budgets, retries, refusal, redaction, cache, cancellation")
 
 
-def supported_models(directory: Path) -> None:
-    """Live inference runs only on Claude Sonnet 5.5 or Opus 5.5 through a hosted API."""
-    opus = {
+def hosted_models(directory: Path) -> None:
+    """Live inference goes through a hosted API; any model the API serves is accepted."""
+    base = {
         **configuration("live"),
-        "id": "opus",
+        "id": "claude",
         "endpoint": "https://api.anthropic.com/v1",
         "model": "claude-opus-5-5",
         "protocol": "anthropic-messages",
@@ -275,18 +275,15 @@ def supported_models(directory: Path) -> None:
         "allowed_classifications": ["public"],
     }
     refused = {
-        "weaker hosted model": {**opus, "model": "gemini-3.5-flash-lite"},
-        "older Claude model": {**opus, "model": "claude-sonnet-4-5"},
-        "Claude Haiku": {**opus, "model": "claude-haiku-5-5"},
         "locally hosted model": {
-            **opus,
+            **base,
             "endpoint": "http://127.0.0.1:19091/v1",
             "model": "gemma-4-12b",
             "external": False,
             "protocol": "openai-chat",
         },
-        "local endpoint posing as Opus": {
-            **opus,
+        "local endpoint posing as a hosted model": {
+            **base,
             "endpoint": "http://127.0.0.1:19091/v1",
             "external": False,
         },
@@ -298,37 +295,34 @@ def supported_models(directory: Path) -> None:
 
     for name, item in refused.items():
         write(item)
-        rejects(lambda: providers.configurations(path), "performance reasons")
+        rejects(lambda: providers.configurations(path), "hosted API")
         print("PASS refuses", name)
-    snapshot = {**opus, "id": "snapshot", "model": "claude-opus-5-5-20261101"}
-    sonnet = {**opus, "id": "sonnet", "model": "claude-sonnet-5-5"}
     chat = {
-        **opus,
-        "id": "chat",
+        **base,
         "protocol": "openai-chat",
         "endpoint": "https://gateway.example/v1",
     }
-    responses = {**chat, "id": "responses", "protocol": "openai-responses"}
-    disabled = {**configuration("disabled"), "id": "off"}
-    write(opus, snapshot, sonnet, chat, responses, configuration(), disabled)
-    assert [c["id"] for c in providers.configurations(path)] == [
-        "opus",
-        "snapshot",
-        "sonnet",
-        "chat",
-        "responses",
-        "test",
-        "off",
+    accepted = [
+        {**base, "id": "claude"},
+        {**base, "id": "snapshot", "model": "claude-opus-5-5-20261101"},
+        {**base, "id": "other-claude", "model": "claude-haiku-5-5"},
+        {**chat, "id": "chat", "model": "gpt-4o"},
+        {**chat, "id": "responses", "protocol": "openai-responses", "model": "gemini-3.5-flash"},
+        {**chat, "id": "custom", "model": "any-model-the-gateway-serves"},
+        configuration(),
+        {**configuration("disabled"), "id": "off"},
     ]
-    assert providers.DEFAULT_MODEL == "claude-sonnet-5-5"
-    print("PASS accepts Sonnet 5.5 (default) and Opus 5.5 over both APIs, a snapshot, mock")
+    write(*accepted)
+    assert [c["id"] for c in providers.configurations(path)] == [c["id"] for c in accepted]
+    assert not hasattr(providers, "DEFAULT_MODEL") and not hasattr(providers, "SUPPORTED_MODELS")
+    print("PASS accepts any model through the Anthropic and OpenAI-compatible APIs, mock")
 
 
 def main() -> None:
     with tempfile.TemporaryDirectory() as folder:
         provider_checks(Path(folder))
     with tempfile.TemporaryDirectory() as folder:
-        supported_models(Path(folder))
+        hosted_models(Path(folder))
 
 
 if __name__ == "__main__":

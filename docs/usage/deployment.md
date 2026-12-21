@@ -34,10 +34,10 @@ For a native setup, see the [development guide](../development-handoff.md).
 
 ## Your API provider
 
-Genesis supports two models, Claude Sonnet 5.5 (`claude-sonnet-5-5`, the default) and Claude
-Opus 5.5 (`claude-opus-5-5`), through the Anthropic API or an OpenAI-compatible API.
-Other hosted models and locally hosted models are not supported, for performance reasons;
-the app refuses a live provider configured with anything else. To test, use the API.
+Genesis works with any hosted model, through the Anthropic API or an OpenAI-compatible API.
+The package restricts no model and has no default: you choose the model when you configure the
+provider. Locally hosted models are not supported; the app refuses a live provider that is not
+a hosted API.
 
 After `init`, configure the provider. These commands ask for the prices per million tokens,
 then prompt privately for the key:
@@ -45,13 +45,13 @@ then prompt privately for the key:
 ```sh
 read -r -p "Input USD per million tokens: " GENESIS_INPUT_PRICE
 read -r -p "Output USD per million tokens: " GENESIS_OUTPUT_PRICE
-deploy/web/manage.sh cli workspace --root "$GENESIS_RUNTIME" provider api --default \
+deploy/web/manage.sh cli workspace --root "$GENESIS_RUNTIME" provider api --default --model YOUR_MODEL_ID \
   --input-price "$GENESIS_INPUT_PRICE" --output-price "$GENESIS_OUTPUT_PRICE"
 deploy/web/manage.sh cli workspace --root "$GENESIS_RUNTIME" budget --limit-usd 5
 ```
 
-`--model claude-opus-5-5` chooses Opus 5.5; `--model` also accepts a dated snapshot of either
-model. For an OpenAI-compatible service that serves one of them, add `--protocol openai-chat` (or `openai-responses`) and `--endpoint YOUR_BASE_URL`; the
+`--model` is the model id exactly as the API names it (a dated snapshot works too). For an
+OpenAI-compatible service, add `--protocol openai-chat` (or `openai-responses`) and `--endpoint YOUR_BASE_URL`; the
 endpoint is the API base (usually ending in `/v1`), not `/chat/completions`.
 
 Keys are stored under the runtime's `config/secrets/` with private permissions. Do not put

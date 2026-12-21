@@ -54,15 +54,18 @@ runtime's provider, within its budget. See [evaluation](../../evals/README.md#ll
 ```sh
 export GENESIS_RUNTIME="$PWD/../runtime/development"
 genesis workspace --root "$GENESIS_RUNTIME" init --username curator
-genesis workspace --root "$GENESIS_RUNTIME" provider claude --default \
+genesis workspace --root "$GENESIS_RUNTIME" provider claude --default --model YOUR_MODEL_ID \
     --input-price INPUT_USD_PER_MTOK --output-price OUTPUT_USD_PER_MTOK
 genesis workspace --root "$GENESIS_RUNTIME" budget --limit-usd 5
 genesis workspace --root "$GENESIS_RUNTIME" doctor
 ```
 
-`provider` configures Claude Sonnet 5.5 (`claude-sonnet-5-5`, the default) or Claude Opus 5.5
-(`--model claude-opus-5-5`) through the Anthropic API or an OpenAI-compatible API; other hosted and
-locally hosted models are not supported, for performance reasons. It prompts for the API key and stores it with private permissions in the runtime.
+`provider` configures a hosted model, named exactly as the API names it (`--model`), through the
+Anthropic API (the default protocol) or an OpenAI-compatible API (`--protocol openai-chat` or
+`openai-responses` with `--endpoint`). Any model the API serves works; locally hosted models are
+not supported. No model is built into the package: your runtime's configuration chooses it, and
+each curated label records which model made it. It prompts for the API key and stores it with
+private permissions in the runtime.
 `clean` previews removal of cache and temporary files, and `clean --apply` removes them.
 
 ## Curate from the CLI
