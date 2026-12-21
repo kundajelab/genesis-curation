@@ -42,11 +42,19 @@ class Screen:
         return "\t".join(str(value).replace("\t", " ") for value in values)
 
 
-def screen(run: str, stat: Stat, lengths: Lengths) -> Screen:
-    """One run: its reads' lengths, read only if SRA stores the run as alignments."""
+def stored(run: str, stat: Stat) -> Screen | None:
+    """Screen of a run SRA stores as reads (nothing more to read), or None for alignments."""
     try:
         if "<Ref seqId" not in stat(run):  # an empty <AlignInfo> means stored as reads
             return Screen(run, "reads")
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        return Screen(run, f"error: {str(error)[-200:]}")
+    return None
+
+
+def scan(run: str, lengths: Lengths) -> Screen:
+    """Every read length of a run SRA stores as alignments."""
+    try:
         spots = longest = over = 0
         for line in lengths(run):
             spots += 1
@@ -86,14 +94,32 @@ def screen_runs(
     if not cache.exists():
         cache.write_text("\t".join(COLUMNS) + "\n")
     lock = threading.Lock()
+    aligned: list[str] = []
+    # Two passes, so the slow length scans never hold up the quick storage check.
     with cache.open("a") as out, ThreadPoolExecutor(max_workers=workers) as pool:
-        for done, result in enumerate(pool.map(lambda r: screen(r, stat, lengths), todo), 1):
+
+        def record(result: Screen) -> None:
             with lock:
                 out.write(result.line() + "\n")
                 out.flush()
                 found[result.run] = result
-            if done % 1000 == 0:
-                log(f"read lengths: {done}/{len(todo)} screened")
+
+        for done, (run, result) in enumerate(
+            zip(todo, pool.map(lambda r: stored(r, stat), todo), strict=True), 1
+        ):
+            if result is None:
+                aligned.append(run)
+            else:
+                record(result)
+            if done % 5000 == 0:
+                log(
+                    f"read lengths: {done}/{len(todo)} checked, {len(aligned)} stored as alignments"
+                )
+        log(f"read lengths: scanning {len(aligned)} runs stored as alignments")
+        for done, result in enumerate(pool.map(lambda r: scan(r, lengths), aligned), 1):
+            record(result)
+            if done % 50 == 0:
+                log(f"read lengths: {done}/{len(aligned)} scanned")
     return found
 
 
