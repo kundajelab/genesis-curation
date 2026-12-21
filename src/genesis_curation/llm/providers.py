@@ -77,21 +77,27 @@ def configurations(path: Path) -> list[dict[str, Any]]:
     return configs
 
 
-SUPPORTED_MODEL = "claude-opus-5-5"
+# Claude Sonnet 5.5 is the default: cheaper per token and enough for curation. Claude Opus 5.5
+# stays available. Other hosted models and locally hosted models are not supported.
+DEFAULT_MODEL = "claude-sonnet-5-5"
+SUPPORTED_MODELS = (DEFAULT_MODEL, "claude-opus-5-5")
 
 
 def supported(config: dict[str, Any]) -> None:
-    """Live inference runs only on Claude Opus 5.5, through the Anthropic API or an
-    OpenAI-compatible API.
+    """Live inference runs only on Claude Sonnet 5.5 (the default) or Claude Opus 5.5, through
+    the Anthropic API or an OpenAI-compatible API.
 
-    Weaker hosted models and locally hosted models are not supported, for performance
-    reasons. Mock and disabled providers are unaffected."""
+    Other hosted models and locally hosted models are not supported, for performance reasons.
+    Mock and disabled providers are unaffected."""
     if config["mode"] != "live":
         return
-    if not (config["external"] and model_matches(config["model"], SUPPORTED_MODEL)):
+    if not (
+        config["external"]
+        and any(model_matches(config["model"], model) for model in SUPPORTED_MODELS)
+    ):
         raise ValueError(
-            f"Provider {config['id']!r}: only {SUPPORTED_MODEL} through a hosted API is "
-            "supported, for performance reasons; other and locally hosted models are not"
+            f"Provider {config['id']!r}: only {' or '.join(SUPPORTED_MODELS)} through a hosted "
+            "API is supported, for performance reasons; other and locally hosted models are not"
         )
 
 

@@ -32,13 +32,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
     clean.add_argument("--apply", action="store_true")
     provider = commands.add_parser(
         "provider",
-        help="Add or update a Claude Opus 5.5 API provider (the key is prompted for)",
+        help="Add or update a Claude API provider (the key is prompted for)",
     )
     provider.add_argument("id")
     provider.add_argument(
         "--model",
-        default=providers.SUPPORTED_MODEL,
-        help="Claude Opus 5.5 model ID or one of its dated snapshots",
+        default=providers.DEFAULT_MODEL,
+        help=f"{providers.DEFAULT_MODEL} (default), claude-opus-5-5, or a dated snapshot of either",
     )
     provider.add_argument(
         "--protocol",

@@ -264,7 +264,7 @@ def provider_checks(directory: Path) -> None:
 
 
 def supported_models(directory: Path) -> None:
-    """Live inference runs only on Claude Opus 5.5 through a hosted API."""
+    """Live inference runs only on Claude Sonnet 5.5 or Opus 5.5 through a hosted API."""
     opus = {
         **configuration("live"),
         "id": "opus",
@@ -276,7 +276,8 @@ def supported_models(directory: Path) -> None:
     }
     refused = {
         "weaker hosted model": {**opus, "model": "gemini-3.5-flash-lite"},
-        "other Claude model": {**opus, "model": "claude-sonnet-4-5"},
+        "older Claude model": {**opus, "model": "claude-sonnet-4-5"},
+        "Claude Haiku": {**opus, "model": "claude-haiku-5-5"},
         "locally hosted model": {
             **opus,
             "endpoint": "http://127.0.0.1:19091/v1",
@@ -300,6 +301,7 @@ def supported_models(directory: Path) -> None:
         rejects(lambda: providers.configurations(path), "performance reasons")
         print("PASS refuses", name)
     snapshot = {**opus, "id": "snapshot", "model": "claude-opus-5-5-20261101"}
+    sonnet = {**opus, "id": "sonnet", "model": "claude-sonnet-5-5"}
     chat = {
         **opus,
         "id": "chat",
@@ -308,16 +310,18 @@ def supported_models(directory: Path) -> None:
     }
     responses = {**chat, "id": "responses", "protocol": "openai-responses"}
     disabled = {**configuration("disabled"), "id": "off"}
-    write(opus, snapshot, chat, responses, configuration(), disabled)
+    write(opus, snapshot, sonnet, chat, responses, configuration(), disabled)
     assert [c["id"] for c in providers.configurations(path)] == [
         "opus",
         "snapshot",
+        "sonnet",
         "chat",
         "responses",
         "test",
         "off",
     ]
-    print("PASS accepts Opus 5.5 over the Anthropic or OpenAI-compatible APIs, a snapshot, mock")
+    assert providers.DEFAULT_MODEL == "claude-sonnet-5-5"
+    print("PASS accepts Sonnet 5.5 (default) and Opus 5.5 over both APIs, a snapshot, mock")
 
 
 def main() -> None:

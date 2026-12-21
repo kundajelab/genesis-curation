@@ -17,7 +17,7 @@ LLM steps and coverage, and says what to work on next.
 | Triage | `excluded_precision` | ≥ 0.95 | 1.0 |
 | Triage | `exclude_excluded` | ≥ 0.98 | 0.961 |
 | Coverage | verified set covers every workflow and species with gold | all | RNA, ATAC, TSS, DAP (A. thaliana); RNA, ATAC (Sorghum); RNA (rice); no scATAC |
-| Cost | Opus 5.5 spend per scored eval run | ≤ $3 | about $2 triage, $0.5 adjudication |
+| Cost | Model spend per scored eval run | ≤ $3 | about $2 triage, $0.5 adjudication |
 
 A target that is met stays in the table, so a regression shows up as a row that is no longer met.
 
