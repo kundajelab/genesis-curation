@@ -336,11 +336,9 @@ def check_build() -> None:
             exclude_conflicting_biosamples=False,
         )
         summary = atac.build(SB, archive, root / "out", options, log=lambda _: None)
-        assert summary["conflicting_biosamples"] == {
-            "count": 1,
-            "excluded_runs": 0,
-            "samples": {"SAMN11158921": ["genotype"]},
-        }, summary
+        # SRR8742450's title only suggests a mutant (uncertain), which fits SRR9900001's
+        # reference genotype: the same BioSample, no conflict.
+        assert "conflicting_biosamples" not in summary, summary
         # SRR9900001 is ATAC labelled ChIP-Seq; "Atacyr1" (a gene name) is not a candidate.
         assert summary["runs"] == 40, summary
         assert summary["sources"] == {"ena": 31, "ena, title": 1, "tab": 4, "tab, GSA": 4}

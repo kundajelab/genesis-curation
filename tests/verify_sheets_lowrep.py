@@ -227,12 +227,29 @@ def check_units() -> None:
         qc("SRR8", "A", "BS_TISSUE", tissue="root"),
         qc("SRR9", "A", "BS_TR", treatment="treated", treatment_text="cold"),
         qc("SRR10", "A", "BS_TR", treatment="treated", treatment_text="salt"),
+        # One run's record or review says less than another's: the same sample, no conflict.
+        qc("SRR11", "A", "BS_LESS", treatment="treated", treatment_text="flg22", tissue="leaf"),
+        qc("SRR12", "A", "BS_LESS", treatment="treated", treatment_text="", tissue="not stated"),
+        qc("SRR13", "A", "BS_LESS", treatment="not stated", treatment_text=""),
+        qc("SRR14", "A", "BS_CTRL", treatment="control / untreated"),
+        qc("SRR15", "A", "BS_CTRL", treatment="not stated", treatment_text=""),
+        qc("SRR16", "A", "BS_MUT", genotype_class="mutant / transgenic", genotype_text="abi5-1"),
+        qc("SRR17", "A", "BS_MUT", genotype_class="mutant / transgenic", genotype_text=""),
+        qc("SRR18", "A", "BS_MUT", genotype_class="uncertain (title suggests mutant)"),
+        # Two known values still conflict: control against a treatment, even an unnamed one.
+        qc("SRR19", "A", "BS_CT", treatment="control / untreated"),
+        qc("SRR20", "A", "BS_CT", treatment="treated", treatment_text=""),
+        qc("SRR21", "A", "BS_TWO", genotype_class="mutant / transgenic", genotype_text="abi5-1"),
+        qc("SRR22", "A", "BS_TWO", genotype_class="mutant / transgenic", genotype_text="npr1-1"),
+        qc("SRR23", "A", "BS_TWO", genotype_class="mutant / transgenic", genotype_text=""),
     ]
     assert classify.biosample_conflicts(conflict_rows) == {
+        "BS_CT": ["treatment"],
         "BS_GENO": ["genotype"],
         "BS_TISSUE": ["tissue"],
         "BS_TR": ["treatment"],
-    }
+        "BS_TWO": ["genotype"],
+    }, classify.biosample_conflicts(conflict_rows)
     print("PASS units: a BioSample's runs are kept together and conflicting BioSamples excluded")
 
 

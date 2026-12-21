@@ -443,7 +443,8 @@ def check_classes() -> None:
         ctrl_val = classify.classify_sample(AT, Sample("S", attributes=attrs), run())
         assert ctrl_val.genotype == expected_geno, (attrs, ctrl_val.genotype)
     # filter_conflicting_biosamples catches conflicts even when half of a reused BioSample's runs
-    # were already marked unresolved, while ignoring non-assay exclusions.
+    # were already marked unresolved, while ignoring non-assay exclusions. A treatment one run
+    # does not state is no conflict with another run's control.
     c_keep_ref = rna.Candidate(
         run=run(run_accession="SRR1", sample_accession="SAMN_BAD", study_accession="PRJ1"),
         sample=classify.SampleClass(
@@ -475,11 +476,8 @@ def check_classes() -> None:
     conflicts, dropped = classify.filter_conflicting_biosamples(
         [c_keep_ref, c_unres_mut, c_non_assay, c_ok]
     )
-    assert conflicts == {"SAMN_BAD": ["genotype", "treatment"]} and dropped == 1, (
-        conflicts,
-        dropped,
-    )
-    assert c_keep_ref.reason == "conflicting runs share one BioSample (genotype, treatment)"
+    assert conflicts == {"SAMN_BAD": ["genotype"]} and dropped == 1, (conflicts, dropped)
+    assert c_keep_ref.reason == "conflicting runs share one BioSample (genotype)"
     assert c_ok.reason == ""
     print("PASS genotype, treatment and tissue classes")
 

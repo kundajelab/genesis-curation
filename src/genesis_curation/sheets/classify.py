@@ -1457,20 +1457,41 @@ def _biosample_signature(
     return (geno_sig, (tissue or "").strip().lower(), tr_sig)
 
 
+_UNKNOWN_GENOTYPES = {"", "not stated", "uncertain (title suggests mutant)"}
+_UNKNOWN_VALUES = {"", "not stated"}
+_TREATED = {"treated", "other condition"}
+
+
+def _known_genotypes(values: set[tuple[str, ...]]) -> set[tuple[str, ...]]:
+    known = {v for v in values if v[0] not in _UNKNOWN_GENOTYPES}
+    if any(v[0] == "mutant / transgenic" and v[1:] != ("",) for v in known):
+        known.discard(("mutant / transgenic", ""))  # an unnamed mutant fits a named one
+    return known
+
+
+def _known_treatments(values: set[tuple[str, str]]) -> set[tuple[str, str]]:
+    known = {v for v in values if v[0] not in _UNKNOWN_VALUES}
+    named = {v[0] for v in known if v[0] in _TREATED and v[1]}
+    return {v for v in known if v[1] or v[0] not in named}  # "treated" fits a named treatment
+
+
 def _find_conflicts(
     by_biosample: dict[str, list[tuple[tuple[str, ...], str, tuple[str, str]]]],
 ) -> dict[str, list[str]]:
+    """Fields on which a BioSample's runs disagree. A run whose field is unknown (not stated,
+    or a treatment or mutant without a name) fits any known value: one run's record or review
+    can say less than another's, and the runs are still the same sample."""
     conflicts: dict[str, list[str]] = {}
     for bs in sorted(by_biosample):
         sigs = by_biosample[bs]
         if len(sigs) < 2:
             continue
         diffs: list[str] = []
-        if len({s[0] for s in sigs}) > 1:
+        if len(_known_genotypes({s[0] for s in sigs})) > 1:
             diffs.append("genotype")
-        if len({s[1] for s in sigs}) > 1:
+        if len({s[1] for s in sigs} - _UNKNOWN_VALUES) > 1:
             diffs.append("tissue")
-        if len({s[2] for s in sigs}) > 1:
+        if len(_known_treatments({s[2] for s in sigs})) > 1:
             diffs.append("treatment")
         if diffs:
             conflicts[bs] = diffs
