@@ -1063,6 +1063,30 @@ def check_canonical_treatments() -> None:
         ),
     )
     assert adjudicate.unstated_pool([unnamed_cand]) == {"SRR99"}
+    # A mutant its sample title names is resolved, so it is not sent for review.
+    titled = SimpleNamespace(
+        **{
+            **vars(unnamed_cand),
+            "run": {"run_accession": "SRR98", "sample_title": "Mutant ZmNFYA1"},
+        }
+    )
+    assert adjudicate.unstated_pool([titled]) == set()
+    # The tissue scope: unresolved tissue or unnamed mutant, not other unstated fields.
+    no_tissue = SimpleNamespace(
+        **{
+            **vars(titled),
+            "run": {"run_accession": "SRR97"},
+            "genotype_class": "not stated",
+            "sample": SimpleNamespace(**{**vars(titled.sample), "tissue": "not stated"}),
+        }
+    )
+    no_genotype = SimpleNamespace(
+        **{**vars(no_tissue), "run": {"run_accession": "SRR96"}, "sample": titled.sample}
+    )
+    assert adjudicate.tissue_pool([unnamed_cand, titled, no_tissue, no_genotype]) == {
+        "SRR99",
+        "SRR97",
+    }
     assert adjudicate.needs_escalation(
         {"decision": "keep", "genotype_class": "mutant / transgenic", "reason": "mutant line"},
         "rna-seq",

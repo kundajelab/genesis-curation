@@ -200,6 +200,9 @@ genesis sheets build --workflow rna-seq --species Sorghum_bicolor --out sb-rna-r
   `genotype_class`, `tissue`, or `treatment` unresolved (about half the runs of `title` scope),
   targeting genotype, tissue, and treatment recovery without re-adjudicating already-stated
   runs.
+- `--adjudicate-scope tissue` sends only the kept runs whose `tissue` is unresolved or that
+  are unnamed mutants (`unnamed_mutant = yes`), the labels issues #49 and #51 rescue; it is
+  several times smaller than `unstated`, whose bulk is runs with no treatment stated.
 - Known genotypes (`reference`, `mutant / transgenic`, `other accession / cultivar`) are
   retained as a label in `genotype_class`. Independently of keep/leave and `genotype_class`,
   the model also returns `tissue`, `treatment` (classifying accepted standard growth with no

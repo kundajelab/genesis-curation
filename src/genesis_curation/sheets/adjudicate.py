@@ -702,7 +702,8 @@ class Settings:
     limit: int = 2000
     # "title": every kept run and every run the title rule left out; "alias": only the kept
     # runs `classify.alias_candidates` picks, small enough for a whole species; "unstated":
-    # only kept runs whose archive metadata left genotype, tissue or treatment unresolved.
+    # only kept runs whose archive metadata left genotype, tissue or treatment unresolved;
+    # "tissue": only kept runs with unresolved tissue or unnamed mutants.
     scope: str = "title"
     # run -> (decision, reason, reason class[, genotype class[, tissue, treatment,
     # treatment_detail]]) recorded by an earlier review; these runs are not sent again.
@@ -1038,11 +1039,9 @@ def unstated_pool(candidates: Sequence[Any]) -> set[str]:
             continue
         sample = getattr(item, "sample", None)
         geno_class = getattr(item, "genotype_class", "")
-        geno_text = sample.genotype_text if sample is not None else ""
-        geno_note = getattr(item, "genotype_note", "")
         if (
             geno_class in UNRESOLVED_GENOTYPES
-            or classify.is_unnamed_mutant(geno_class, geno_text, geno_note)
+            or classify.candidate_is_unnamed_mutant(item)
             or (
                 sample is not None
                 and (
@@ -1059,6 +1058,25 @@ def unstated_pool(candidates: Sequence[Any]) -> set[str]:
     return found
 
 
+def tissue_pool(candidates: Sequence[Any]) -> set[str]:
+    """Kept runs whose tissue the archive left unresolved, or that are unnamed mutants: the
+    labels issues #49 and #51 ask to rescue, a fraction of the `unstated` pool."""
+    from . import classify
+
+    return {
+        item.run["run_accession"]
+        for item in candidates
+        if not item.reason
+        and (
+            classify.candidate_is_unnamed_mutant(item)
+            or (
+                getattr(item, "sample", None) is not None
+                and item.sample.tissue in UNRESOLVED_METADATA
+            )
+        )
+    }
+
+
 def scope_runs(
     species: Species,
     candidates: Sequence[Any],
@@ -1069,6 +1087,10 @@ def scope_runs(
     if scope == "alias":
         only = alias_pool(species, candidates)
         log(f"{species.folder}: {len(only)} kept runs named against wild-type aliases")
+        return only
+    if scope == "tissue":
+        only = tissue_pool(candidates)
+        log(f"{species.folder}: {len(only)} kept runs with unstated tissue or unnamed mutants")
         return only
     if scope == "unstated":
         only = unstated_pool(candidates)

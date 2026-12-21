@@ -595,12 +595,13 @@ def configure(parser: argparse.ArgumentParser) -> None:
     )
     review.add_argument(
         "--adjudicate-scope",
-        choices=("title", "alias", "unstated"),
+        choices=("title", "alias", "unstated", "tissue"),
         default="title",
         help="title: every kept run and every run the title rule left out; alias: only kept "
         "runs whose sample alias lacks the wild-type marker other aliases of the study carry; "
         "unstated: only kept runs whose archive metadata left genotype, tissue or treatment "
-        "unresolved",
+        "unresolved; tissue: only kept runs whose tissue is unresolved or that are unnamed "
+        "mutants",
     )
     review.add_argument(
         "--adjudication-from",
