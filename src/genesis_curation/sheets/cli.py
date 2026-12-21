@@ -176,7 +176,8 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
 
 def keep_released_ids(out: Path, workflow: str, released: Path) -> int:
     """Give each kept run the sample_id it had in the `released` runs-qc table, in the built
-    sheet (`sample_id`, and DAP-seq `control`) and runs-qc. Returns the number of ids kept."""
+    sheet (`sample_id`, and DAP-seq `control_sample`) and runs-qc. Returns the number of ids
+    kept."""
     before = {
         row["run"]: row["sample_id"]
         for row in read_tsv(released)
@@ -193,7 +194,7 @@ def keep_released_ids(out: Path, workflow: str, released: Path) -> int:
     if not renamed:
         return 0
     for path, columns in (
-        (out / f"{workflow}.tsv", ("sample_id", "control")),
+        (out / f"{workflow}.tsv", ("sample_id", "control_sample")),
         (qc_path, ("sample_id",)),
     ):
         lines = path.read_text().splitlines(keepends=True)

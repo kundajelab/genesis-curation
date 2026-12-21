@@ -55,6 +55,28 @@ def check_merge_group() -> None:
     assert group("PRJ1", "GST_OsHSFA4d_DAPseq_(CRX1621361_CRA024613)") == (
         "PRJ1_GST_OsHSFA4d_DAPseq_CRX1621361_CRA024613"
     )
+    # Adam He's report (2026-12-21): replicates told apart only by an accession (PRJDB45489),
+    # O'Malley `col_a`/`col_b` (not `colamp`), PRJNA817215 `_p1`/`_p2`; elsewhere a letter
+    # and digit suffix stays.
+    assert group("PRJDB45489", "Rep1 (CRX2804437)") == group("PRJDB45489", "Rep2 (CRX2804438)")
+    assert group("PRJDB45489", "Rep1 (SAMC7674593)") == "PRJDB45489"
+    # r1/r2 were replicates before this rule; their released names stay.
+    assert (
+        group("PRJNA817215", "ps-bZIP2..ph-bZIP9_Col..h-B_r1")
+        == "PRJNA817215_ps_bZIP2_ph_bZIP9_Col_h_B"
+    )
+    assert group("PRJNA257556", "ABI3VP1_tnt.FUS3_col_a") == group(
+        "PRJNA257556", "ABI3VP1_tnt.FUS3_col_b"
+    )
+    assert group("PRJNA257556", "ABI3VP1_tnt.FUS3_col_a") != group(
+        "PRJNA257556", "ABI3VP1_tnt.FUS3_colamp_a"
+    )
+    p1, p2 = (group("PRJNA817215", f"ps-bZIP11..ph-bZIP10_Col..h-B_p{n}") for n in (1, 2))
+    assert p1 == p2 and p1 != group("PRJNA817215", "ps-bZIP11..ph-bZIP10_Col..h-B_o")
+    assert group("PRJ1", "AtMYB2_s1") != group("PRJ1", "AtMYB2_s2")
+    # A GFP pull-down is a control, whatever the file extension left in its label.
+    assert pairing.is_control("GFP-1.fq") and pairing.is_control("GFP-2.fastq")
+    assert not pairing.is_control("ZmEREB97-1.fq")
     # JGI multiDAP: one TF on one gDNA on several plates (and a re-pooled well) is one
     # experiment; another TF, or the same TF on another genotype, is not.
     plates = {
@@ -197,6 +219,44 @@ def check_assemble() -> None:
     bad = [dict(rows["t_pe"], control_sample="missing")]
     rejects(lambda: pairing.check_controls(bad), "not a sheet row")
     print("PASS layout rules and control checks")
+
+
+def check_spare_control() -> None:
+    """A treatment whose own control was uploaded trimmed uses the study's other usable
+    control of the same layout (PRJNA1241487 MYC2 Rep2); without one it stays out."""
+    from genesis_curation.sheets.files import ReadFiles
+    from genesis_curation.sheets.pairing import Unit
+
+    def lib(
+        accession: str, label: str, role: str, control: str = "", fixed: str = ""
+    ) -> dap.Candidate:
+        run = {"run_accession": accession, "study_accession": "PRJTEST1", "instrument_model": "X"}
+        return dap.Candidate(
+            run=run,
+            fixed=fixed,
+            unit=Unit(run, label=label, role=role, control=control),
+            sample_id=f"PRJTEST1_{label}_{accession}",
+            reads=ReadFiles(
+                f"https://x/{accession}_1.fastq.gz", f"https://x/{accession}_2.fastq.gz"
+            ),
+        )
+
+    trimmed = "reads trimmed before upload"
+    items = [
+        lib("R1", "MYC2Input_Rep1", "control"),
+        lib("R2", "MYC2Input_Rep2", "control", fixed=trimmed),
+        lib("R3", "MYC2_Rep1", "treatment", "MYC2Input_Rep1"),
+        lib("R4", "MYC2_Rep2", "treatment", "MYC2Input_Rep2"),
+    ]
+    pairs = dap.link({"PRJTEST1": items}, {("PRJTEST1", c.unit.label): c for c in items if c.unit})
+    used = {t.unit.label: c.unit.label for t, c in pairs.treatments if t.unit and c.unit}
+    assert used == {"MYC2_Rep1": "MYC2Input_Rep1", "MYC2_Rep2": "MYC2Input_Rep1"}, used
+    assert items[3].unit is not None and "not usable" in items[3].unit.pairing
+    # No usable control left: the treatment keeps its reason.
+    alone = [lib("R5", "In", "control", fixed=trimmed), lib("R6", "TF", "treatment", "In")]
+    dap.link({"PRJTEST1": alone}, {("PRJTEST1", c.unit.label): c for c in alone if c.unit})
+    assert alone[1].reason.startswith("its control (In) is not usable"), alone[1].reason
+    print("PASS spare control: a trimmed control is replaced by the study's usable one")
 
 
 def fastq(lengths: list[int]) -> bytes:
@@ -427,6 +487,7 @@ def main() -> None:
     check_probe()
     check_build()
     check_external_controls()
+    check_spare_control()
 
 
 if __name__ == "__main__":

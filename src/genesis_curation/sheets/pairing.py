@@ -54,7 +54,9 @@ REPLICATE = re.compile(
 REPLICATE_WORDS = frozenset({"rep", "replicate", "repeat", "bio"})
 NOT_NAMES = re.compile(
     r"^(rep(licate|eat)?|r|bio|lib|v)\d*[a-z]?$|^\d+([a-z]{0,6})?$|^[a-z]$|"
-    r"^(gs[em]|[sed]r[rxsp]|sam[nde]a?|prj[a-z]+)\d+$|"
+    r"^(gs[em]|[csed]r[rxsp]|sam[nde]a?|prj[a-z]+)\d+$|"
+    # File extensions left in labels (PRJNA555523's `GFP-1.fq`, `GFP-2.fastq`).
+    r"^(fq|fastq|fa|gz|bam)$|"
     # Plasmid backbones (pUC57-Halo, pET28a-GST), not proteins.
     r"^(puc|pet|pgex|pmal|pcold)\d*[a-z]?$",
     re.I,
@@ -265,6 +267,21 @@ PLATE_WELL = re.compile(
 )
 
 
+# Studies whose replicates differ only by an archive accession in the label: PRJDB45489's
+# `Rep1 (CRX2804437)`, `Rep2 (CRX2804438)`. Elsewhere accessions stay in the name, so released
+# merge groups keep their names (`..._CRX1621361_CRA024613`).
+ACCESSION = re.compile(r"^(gs[em]|[csed]r[rxsp]|sam[cnde]a?|prj[a-z]+)\d+$", re.I)
+ACCESSION_REPLICATE_STUDIES = frozenset({"PRJDB45489"})
+# A replicate letter after the gDNA name: O'Malley 2016 (PRJNA257556) `<TF>_col_a`, `<TF>_col_b`
+# are replicates on Col-0 gDNA; `colamp` (amplified, unmethylated gDNA) is another experiment.
+GDNA_REPLICATE = re.compile(r"(?<=[-_ .])(col|colamp)[-_ .]([a-d])$", re.I)
+# A replicate digit after a batch letter, only in studies whose labels are known to use it:
+# PRJNA817215 `..._Col..h-B_p1`, `..._p2` (other studies use such suffixes for other things).
+# (`r1`, `r2` are already replicate numbers, and their released names stay.)
+BATCH_REPLICATE = re.compile(r"(?<=[-_ .])([a-qs-z])([1-9])$")
+BATCH_REPLICATE_STUDIES = frozenset({"PRJNA817215"})
+
+
 def merge_group(study: str, label: str) -> str:
     """`<study>_<label>` with read lengths, lanes, replicate numbers and JGI plate wells
     removed: one experiment (a TF in a study) whose runs are merged before peak calling, so
@@ -272,10 +289,14 @@ def merge_group(study: str, label: str) -> str:
     multiDAP TF's libraries on plates 96P247 and 96P354 share one name. Words are split at
     anything but a letter or digit, so `WT_(replicate_2)` drops its replicate and the name
     stays within genesis-preprocessing's `[A-Za-z0-9_][A-Za-z0-9_.-]*`."""
+    label = GDNA_REPLICATE.sub(r"\1", label)
+    if study in BATCH_REPLICATE_STUDIES:
+        label = BATCH_REPLICATE.sub(r"\1", label)
     words = [
         w
         for w in re.split(r"[^A-Za-z0-9]+", SEQUENCING.sub(" ", PLATE_WELL.sub(" ", label)))
         if w
+        and not (study in ACCESSION_REPLICATE_STUDIES and ACCESSION.match(w))
         and not REPLICATE.fullmatch(w)
         and not (w.isdigit() and len(w) == 1)
         and w.lower() not in REPLICATE_WORDS

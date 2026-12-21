@@ -1442,6 +1442,21 @@ def check_released_ids() -> None:
         ]
         qc = (out / "rna-seq.runs-qc.tsv").read_text().splitlines()
         assert qc[1] == "R1\tP_not-stated_S1_R1\tyes\tstem", qc
+        # DAP-seq: a control's kept id follows into its treatments' control_sample.
+        (out / "dap-seq.tsv").write_text(
+            "sample_id\tcontrol_sample\nP_In_SAMC1_R4\t-\nP_Rep1_SAMC2_R5\tP_In_SAMC1_R4\n"
+        )
+        (out / "dap-seq.runs-qc.tsv").write_text(
+            "run\tsample_id\tin_sheet\nR4\tP_In_SAMC1_R4\tyes\nR5\tP_Rep1_SAMC2_R5\tyes\n"
+        )
+        released.write_text(
+            "run\tsample_id\tin_sheet\nR4\tP_In_CRX1_R4\tyes\nR5\tP_Rep1_CRX2_R5\tyes\n"
+        )
+        assert cli.keep_released_ids(out, "dap-seq", released) == 2
+        assert (out / "dap-seq.tsv").read_text().splitlines()[1:] == [
+            "P_In_CRX1_R4\t-",
+            "P_Rep1_CRX2_R5\tP_In_CRX1_R4",
+        ]
     print("PASS released sample ids are kept; the tissue column carries the new label")
 
 

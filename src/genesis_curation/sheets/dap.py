@@ -475,7 +475,29 @@ def link(
         elif control is None:
             item.reason = f"its control ({unit.control}) is not in the study"
         elif control.fixed:
-            item.reason = f"its control ({unit.control}) is not usable: {control.fixed}"
+            # Another usable control of the study in the same layout, best match first
+            # (PRJNA1241487: MYC2 Rep2's input was uploaded trimmed, Input Rep1 is fine).
+            spare = [
+                (c, c.unit)
+                for c in by_study[study]
+                if c.unit is not None
+                and c.unit.role == "control"
+                and not c.fixed
+                and c.reads.layout == item.reads.layout
+            ]
+            if spare:
+                treatment: Unit = unit
+                best, best_unit = max(
+                    spare, key=lambda pair: pairing.match_score(treatment, pair[1])
+                )
+                unit.pairing = (
+                    f"{unit.control} not usable ({control.fixed}); using {best_unit.label}"
+                )
+                unit.control = best_unit.label
+                used.add(best.sample_id)
+                pairs.append((item, best))
+            else:
+                item.reason = f"its control ({unit.control}) is not usable: {control.fixed}"
         else:
             used.add(control.sample_id)
             pairs.append((item, control))
