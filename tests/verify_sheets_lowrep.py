@@ -1040,6 +1040,14 @@ def check_canonical_treatments() -> None:
     kept_mut, counts_mut = lowrep.subset("rna-seq", sheet_of(mut_rows), mut_rows, limit=3)
     assert {r["sample_id"] for r in kept_mut} == {"A_SRR1", "B_SRR2", "C_SRR3"}, kept_mut
     assert counts_mut["excluded_unnamed_mutant_rows"] == 2, counts_mut
+    # The build's `unnamed_mutant` label (which also read titles) decides when present.
+    labelled = [
+        {**mut_rows[3], "unnamed_mutant": ""},
+        {**mut_rows[4], "unnamed_mutant": "yes"},
+    ]
+    kept_lab, counts_lab = lowrep.subset("rna-seq", sheet_of(labelled), labelled, limit=3)
+    assert {r["sample_id"] for r in kept_lab} == {"D_SRR4"}, kept_lab
+    assert counts_lab["excluded_unnamed_mutant_rows"] == 1, counts_lab
 
     # Unnamed mutants escalate to paper lookup (unstated_pool & needs_escalation).
     unnamed_cand = SimpleNamespace(

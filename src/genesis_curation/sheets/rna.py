@@ -415,6 +415,7 @@ def sheet_rows(
                 "gene_fraction": call.gene_fraction if call else "NA",
                 "genotype_class": item.genotype_class,
                 "genotype_note": item.genotype_note,
+                "unnamed_mutant": classify.unnamed_mutant_label(item),
                 "genotype": value.genotype if value else "",
                 "treatment": value.treatment if value else "",
                 "treatment_canonical": value.treatment_canonical if value else "",

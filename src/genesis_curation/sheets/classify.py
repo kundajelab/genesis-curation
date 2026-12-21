@@ -18,7 +18,7 @@ from typing import Any
 
 import yaml
 
-from . import treatment_ontology
+from . import tissue_terms, treatment_ontology
 from .archives import Run, Sample
 from .species import DATA, Species
 
@@ -42,7 +42,7 @@ OS_ALLELE = r"Os[A-Za-z]{2,6}\d{1,3}-\d{1,3}"
 MUTANT = re.compile(
     r"mutant|mutagenesis|knock[- ]?(out|down)|\bko\b(?!-\d)|overexpress|"
     r"(?<![a-z0-9])oe(?![a-z0-9])|\b\w+[- ]ox\b|crispr|cas9|"
-    r"\brnai\b|amirna|t-dna|transgen|\bsalk[_ ]|\bsail[_ ]|\bgk[-_]\d|\bwisc|\bflag[_ ]\d|"
+    r"\brnai\b|amirna|t-dna|transgen|\bsalk[_ ]|\bsail[_ ]|\bgk[-_]\d|\bwiscds|\bflag[_ ]\d|"
     rf"\b(?-i:{ALLELE})\b|\b(?-i:{ALLELE_CROSS})|"  # alleles: abi3-1, pif4-101, abi3 x abi5
     rf"\b(?-i:{OS_ALLELE})\b|\b35s:|"  # rice OsNTF2-7; 35S promoter constructs
     r"complement|reporter|gfp|(?<![a-z0-9])(?:e|m|s|sf|er|nls)?(?:yfp|cfp|rfp|mcherry|tdtomato)"
@@ -56,7 +56,7 @@ MUTANT = re.compile(
 EXPLICIT_MUTANT = re.compile(
     r"mutant|mutagenesis|knock[- ]?(out|down)|\bko\b(?!-\d)|overexpress|"
     r"(?<![a-z0-9])oe(?![a-z0-9])|\b\w+[- ]ox\b|crispr|cas9|"
-    r"\brnai\b|amirna|t-dna|transgen|\bsalk[_ ]|\bsail[_ ]|\bgk[-_]\d|\bwisc|\bflag[_ ]\d|"
+    r"\brnai\b|amirna|t-dna|transgen|\bsalk[_ ]|\bsail[_ ]|\bgk[-_]\d|\bwiscds|\bflag[_ ]\d|"
     rf"\b(?-i:{ALLELE})\b|\b(?-i:{ALLELE_CROSS})|\b(?-i:{OS_ALLELE})\b|"
     r"\b35s:|complement|reporter|gfp|(?<![a-z0-9])(?:e|m|s|sf|er|nls)?"
     r"(?:yfp|cfp|rfp|mcherry|tdtomato)(?![a-z0-9])|gus\b|::|>>|(?:^|[\w\s(])-/-|"
@@ -210,15 +210,49 @@ _GENERIC_BEFORE_MUTANT: frozenset[str] = frozenset(
         "control",
         "mock",
         "treated",
+        "stress",
+        "corn",
     }
+)
+SPECIES_GENE = (
+    r"(?<![A-Za-z0-9])(?:(?:At|Os|Zm|Sb)-?[A-Z][A-Za-z]{1,8}\d{1,3}[a-z]{0,2}|"
+    r"(?:zm|sb)[a-z]{2,8}\d{0,3}[a-z]{0,2})(?![A-Za-z0-9])"
+)
+# Gene symbols of other species expressed as transgenes (ScDREB5, SiLRL1, DcCIPK24, PsNAC1).
+OTHER_SPECIES_GENE = r"(?<![A-Za-z0-9])[A-Z][a-z][A-Z]{2,7}\d{1,3}[A-Za-z]?(?![A-Za-z0-9])"
+# Upper-case gene symbols (RBP45A, CMT2, HYP1ox); not counters such as DAP14 or REP2.
+UPPER_GENE = (
+    r"(?<![A-Za-z0-9])(?!(?:DAP|DAS|DAG|DAI|DAE|HPI|DPI|HAI|REP|LANE|RUN|PLATE|BATCH|SET|DAY|"
+    r"NGS|RNA|DNA|SRR|ERR|DRR|GSM|SAM|LIB|SEQ|PCR|MIX|POOL|CTRL|MOCK)\d)"
+    r"[A-Z]{3,6}\d{1,3}[A-Z]?(?:-?(?:ox|oe|OX|OE|ko|KO))?(?![A-Za-z0-9])"
+)
+# Seed-stock lines (SALK_98205, SAIL_1234, GABI_123) and reporters with one colon (DR5:GFP).
+STOCK_LINE = r"\b(?:SALK|SAIL|GABI|WiscDsLox|FLAG|GK)[_-]?\d{3,}"
+REPORTER_FUSION = r"\b[A-Za-z0-9]{2,12}:(?:GFP|eGFP|YFP|CFP|RFP|GUS|LUC|mCherry|H2B)\b"
+CONSTRUCT = r"[A-Za-z0-9_-]{2,18}::[A-Za-z0-9_-]+|\b35[sS]:[A-Za-z0-9_-]+"
+# A study title names the line only by these strict patterns.
+_STRICT_GENE_TOKEN = re.compile(rf"{SPECIES_GENE}|{OTHER_SPECIES_GENE}|{CONSTRUCT}")
+# Sample titles and aliases also name lines by these.
+_SAMPLE_NAME_TOKEN = re.compile(
+    rf"{OTHER_SPECIES_GENE}|{UPPER_GENE}|{STOCK_LINE}|{REPORTER_FUSION}"
+)
+# "Mutant ZmNFYA1", "RNAseq for mutant o2": a name with a digit after the word mutant.
+_WORD_AFTER_MUTANT = re.compile(
+    r"\bmutants?\s+(?:of\s+|for\s+)?"
+    r"(?!(?:rep|replicate|day|d|h|hr|t|time|sample|line|plant|batch|set|run|bio|tech|lane|"
+    r"plate|block|group|no|n)\d)"
+    r"(?-i:([a-z][a-z0-9]{0,8}\d[a-z0-9]{0,4}|[A-Z][A-Za-z]{1,8}\d{1,3}[a-z]?))(?![A-Za-z0-9])",
+    re.I,
 )
 _FREE_TEXT_MUTANT_TOKEN = re.compile(
     rf"\b(?-i:{ALLELE})\b|\b(?-i:{OS_ALLELE})\b|"
     rf"(?-i:{LOWER_ALLELE.pattern})|(?-i:{SHORT_MUTANT_PAIR.pattern})|"
     rf"(?-i:{LOWER_GENE_ALLELE.pattern})|"
-    r"\b35[sS]:[A-Za-z0-9_-]+|\bp[A-Za-z0-9]{2,8}:[A-Za-z0-9_-]+|"
+    r"\b35[sS]:[A-Za-z0-9_-]+|\b[pP][A-Za-z0-9]{2,8}:[A-Za-z0-9_-]+|"
     r"[A-Za-z0-9_-]{2,18}::[A-Za-z0-9_-]+|[A-Za-z0-9_-]{2,18}>>[A-Za-z0-9_-]+|"
-    r"[a-z]{2,8}\d{0,3}-/-"
+    r"[a-z]{2,8}\d{0,3}-/-|"
+    # gene symbols with a species prefix: ZmNFYA1, OsMADS1, Zm-Prx5, ZmWRKY53-KO, zmros1ab
+    rf"{SPECIES_GENE}"
 )
 _WORD_BEFORE_MUTANT = re.compile(
     r"\b([a-z][a-z0-9_-]{2,20})\s+(?:(?:single|double|triple|null|crispr|t-?dna)\s+)?"
@@ -676,7 +710,7 @@ def classify_sample(
         joined(a.get("dev_stage"), a.get("development stage"), run.get("dev_stage")),
         descriptive,
     ]
-    tissue = classify_tissue(sources)
+    tissue = classify_tissue(sources, species.folder)
     curated = curated_treatment(species.folder, run)
     if curated:
         treatment = "treated"
@@ -1043,8 +1077,25 @@ def tissue_label(tissue: str) -> str:
     return re.sub(r"\W+", "-", tissue)
 
 
-def classify_tissue(sources: Sequence[str]) -> str:
-    """Resolve tissue class from prioritized metadata sources (tissue, source, stage, titles)."""
+def classify_tissue(sources: Sequence[str], species: str = "") -> str:
+    """Resolve tissue class from prioritized metadata sources (tissue, source, stage, titles).
+
+    Each structured field (the first three sources) is read by the tissue patterns, then by
+    the curated and Plant Ontology terms and the cached model classes of
+    `tissue_terms` (issue #50), before the next field. A plant at most 14 days old that would
+    be 'whole plant' or 'not stated' is a seedling (issue #49)."""
+    tissue = _source_tissue(sources, species)
+    if tissue in ("whole plant", "not stated"):
+        days = tissue_terms.young_plant_days(sources)
+        if days is not None and days <= tissue_terms.SEEDLING_MAX_DAYS:
+            return "seedling"
+    return tissue
+
+
+def _source_tissue(sources: Sequence[str], species: str) -> str:
+    # A word list's 'whole plant' ("plant", "whole organism") yields to a later field that
+    # names a tissue ("plant | ... seedlings").
+    weak = ""
     for idx, raw in enumerate(sources):
         if not raw:
             continue
@@ -1066,7 +1117,15 @@ def classify_tissue(sources: Sequence[str]) -> str:
                 return name
         if idx < 2 and SAM_TISSUE.search(source):
             return "shoot"
-    return "not stated"
+        # Curated and ontology words in the structured fields; a cached model class for any
+        # field value that was sent to the model (`genesis sheets normalize`).
+        if found := (idx < 3 and tissue_terms.term_class(source)) or tissue_terms.model_class(
+            species, raw
+        ):
+            if found != "whole plant":
+                return found
+            weak = weak or found
+    return weak or "not stated"
 
 
 def nuclei_tissue_flag(sample: Sample, run: Run) -> bool:
@@ -1233,6 +1292,10 @@ def extract_named_mutant_from_text(text: str) -> str:
         token = match.group(0).strip(" -_.:()[]{}").lower()
         if token and token not in _GENERIC_BEFORE_MUTANT and token not in found:
             found.append(token)
+    for match in _WORD_AFTER_MUTANT.finditer(cleaned):
+        token = match.group(1).lower()
+        if token not in _GENERIC_BEFORE_MUTANT and token not in found:
+            found.append(token)
     for match in _WORD_BEFORE_MUTANT.finditer(cleaned):
         token = match.group(1).strip(" -_.:()[]{}").lower()
         if (
@@ -1251,9 +1314,11 @@ def is_unnamed_mutant(
     genotype_note: str = "",
     *,
     fallback_text: str = "",
+    study_text: str = "",
 ) -> bool:
     """True when a run is classified `mutant / transgenic` without any identifiable gene,
-    allele, or construct name in `genotype_text`, `genotype_note`, or `fallback_text`."""
+    allele, or construct name in `genotype_text`, `genotype_note`, `fallback_text` (the
+    sample's alias and titles) or, by strict gene-symbol patterns only, `study_text`."""
     if (genotype_class or "").strip() != "mutant / transgenic":
         return False
     if normalize_mutant_key(genotype_text):
@@ -1262,7 +1327,11 @@ def is_unnamed_mutant(
         return False
     if normalize_mutant_key(clean_mutant_note(genotype_note)):
         return False
-    return not extract_named_mutant_from_text(fallback_text)
+    if extract_named_mutant_from_text(fallback_text):
+        return False
+    if _SAMPLE_NAME_TOKEN.search(_DESC_SEQ_TAIL.sub("", fallback_text or "")):
+        return False
+    return not _STRICT_GENE_TOKEN.search(study_text or "")
 
 
 def _candidate_mutant_fallback(item: object) -> str:
@@ -1277,6 +1346,10 @@ def _candidate_mutant_fallback(item: object) -> str:
             val = (run.get(key) or "").strip()
             if val:
                 parts.append(val)
+        # "Illumina NovaSeq 6000 sequencing: GSM123: RNA-Seq of SAM from par1 mutant"
+        experiment = SEQUENCING_PREFIX.sub("", run.get("experiment_title") or "").strip()
+        if experiment:
+            parts.append(experiment)
     sample = getattr(item, "sample", None)
     if sample is not None and not getattr(sample, "genotype_text", ""):
         tissue_text = (getattr(sample, "tissue_text", "") or "").strip()
@@ -1285,25 +1358,40 @@ def _candidate_mutant_fallback(item: object) -> str:
     return " | ".join(parts)
 
 
+def candidate_is_unnamed_mutant(item: object) -> bool:
+    """True when a build candidate is `mutant / transgenic` with no identifiable gene, allele
+    or construct name in its genotype fields, note, sample alias or titles."""
+    sample = getattr(item, "sample", None)
+    return is_unnamed_mutant(
+        getattr(item, "genotype_class", ""),
+        getattr(sample, "genotype_text", "") if sample is not None else "",
+        getattr(item, "genotype_note", ""),
+        fallback_text=_candidate_mutant_fallback(item),
+        study_text=_candidate_study_title(item),
+    )
+
+
+def _candidate_study_title(item: object) -> str:
+    run = getattr(item, "run", None)
+    return (run.get("study_title") or "") if isinstance(run, Mapping) else ""
+
+
+def unnamed_mutant_label(item: object) -> str:
+    """The runs-qc `unnamed_mutant` column: 'yes' for an unnamed mutant, otherwise ''."""
+    return "yes" if candidate_is_unnamed_mutant(item) else ""
+
+
 def filter_unnamed_mutants(candidates: Iterable[Any], *, exclude: bool = True) -> int:
     """Mark kept `mutant / transgenic` candidates with no identifiable gene/allele name as
-    left out when `exclude` is True."""
+    left out when `exclude` is True. Full sheets keep them, labelled in the runs-qc
+    `unnamed_mutant` column (policy 2026-12-20, issue #51)."""
     if not exclude:
         return 0
     dropped = 0
     for item in candidates:
         if getattr(item, "reason", ""):
             continue
-        sample = getattr(item, "sample", None)
-        genotype_class = getattr(item, "genotype_class", "")
-        genotype_text = getattr(sample, "genotype_text", "") if sample is not None else ""
-        genotype_note = getattr(item, "genotype_note", "")
-        if is_unnamed_mutant(
-            genotype_class,
-            genotype_text,
-            genotype_note,
-            fallback_text=_candidate_mutant_fallback(item),
-        ):
+        if candidate_is_unnamed_mutant(item):
             item.reason = UNNAMED_MUTANT_LEFT_OUT
             dropped += 1
     return dropped

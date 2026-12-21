@@ -697,6 +697,7 @@ def sheet_rows(
                     "instruments": instruments.summary(probe) if probe else "NA",
                     "genotype_class": library.genotype_class,
                     "genotype_note": library.genotype_note,
+                    "unnamed_mutant": classify.unnamed_mutant_label(library),
                     "genotype": value.genotype if value else "",
                     "treatment": value.treatment if value else "",
                     "treatment_canonical": value.treatment_canonical if value else "",

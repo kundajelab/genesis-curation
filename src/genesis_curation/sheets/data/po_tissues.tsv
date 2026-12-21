@@ -1,0 +1,1344 @@
+# Plant Ontology releases/2026-01-09 (planteome.org, CC BY 4.0); scripts/po_tissues.py
+term	po_id	po_name	tissue
+abaxial petiole canal	PO:0025238	abaxial petiole canal	leaf
+achene	PO:0030107	achene fruit	seed
+achene fruit	PO:0030107	achene fruit	seed
+adaxial petiole canal	PO:0025239	adaxial petiole canal	leaf
+adult phyllode leaf	PO:0025335	phyllode leaf	leaf
+adult vascular leaf	PO:0006340	adult vascular leaf	leaf
+adventitious root nodule	PO:0000040	adventitious root nodule	root
+adventitious shoot axis	PO:0025534	adventitious shoot axis	stem
+aerial tuber	PO:0004548	aerial tuber	stem
+aerial tuber axillary bud meristem	PO:0025069	aerial tuber axillary bud meristem	stem
+aerial tuber axillary shoot	PO:0025079	aerial tuber axillary shoot	stem
+aerial tuber axillary vegetative bud	PO:0025041	aerial tuber axillary vegetative bud	stem
+aerial tuber cortex	PO:0025056	aerial tuber cortex	stem
+aerial tuber epidermis	PO:0025047	aerial tuber epidermis	stem
+aerial tuber interfascicular region	PO:0025051	aerial tuber interfascicular region	stem
+aerial tuber periderm	PO:0025044	aerial tuber periderm	stem
+aerial tuber perimedullary zone	PO:0025062	aerial tuber perimedullary zone	stem
+aerial tuber pith	PO:0025054	aerial tuber pith	stem
+aerial tuber storage parenchyma	PO:0025039	aerial tuber storage parenchyma	stem
+aggregate fruit	PO:0025628	aggregate fruit	seed
+aggregate of fruit	PO:0025628	aggregate fruit	seed
+akene	PO:0030107	achene fruit	seed
+ala	PO:0025325	wing petal	flower
+alae	PO:0025325	wing petal	flower
+alar cell	PO:0030057	alar cell	leaf
+albumen	PO:0009089	endosperm	seed
+aleurone layer	PO:0005360	aleurone layer	seed
+ament	PO:0030119	catkin inflorescence	flower
+androecia	PO:0009061	androecium	flower
+androecium	PO:0009061	androecium	flower
+androecium of tassel floret	PO:0009061	androecium	flower
+androecium of upper floret of pedicellate spikelet of tassel	PO:0009061	androecium	flower
+androecium primordium	PO:0025478	androecium primordium	stem
+anthela	PO:0030125	anthela inflorescence	flower
+anthela inflorescence	PO:0030125	anthela inflorescence	flower
+anther	PO:0009066	anther	flower
+anther dehiscence zone	PO:0005011	anther dehiscence zone	flower
+anther epidermis	PO:0020004	anther wall exothecium	flower
+anther locule	PO:0025264	anther locule	flower
+anther pore	PO:0025118	anther pore	flower
+anther primordium	PO:0006089	anther primordium	stem
+anther sac epidermis	PO:0020004	anther wall exothecium	flower
+anther septum	PO:0005010	anther septum	flower
+anther theca	PO:0009069	anther theca	flower
+anther thecae	PO:0009069	anther theca	flower
+anther wall	PO:0000002	anther wall	flower
+anther wall endothecium	PO:0020002	anther wall endothecium	flower
+anther wall exothecium	PO:0020004	anther wall exothecium	flower
+anther wall inner secondary parietal cell layer	PO:0006008	anther wall inner secondary parietal cell layer	flower
+anther wall middle layer	PO:0004700	anther wall middle layer	flower
+anther wall outer secondary parietal cell layer	PO:0006009	anther wall outer secondary parietal cell layer	flower
+anther wall primary parietal cell layer	PO:0006006	anther wall primary parietal cell layer	flower
+anther wall secondary parietal cell layer	PO:0006007	anther wall secondary parietal cell layer	flower
+anther wall tapetal cell	PO:0025545	anther wall tapetum cell	flower
+anther wall tapetum	PO:0009071	anther wall tapetum	flower
+anther wall tapetum cell	PO:0025545	anther wall tapetum cell	flower
+apical hook	PO:0000012	apical hook	shoot
+apomictic plant embryo	PO:0025302	somatic plant embryo	seed
+areole bud	PO:0025353	areole bud	shoot
+aril	PO:0009090	aril	seed
+arilli	PO:0019022	arilloid	seed
+arillode	PO:0025378	arillode	seed
+arilloid	PO:0019022	arilloid	seed
+arillus	PO:0019022	arilloid	seed
+arista	PO:0025349	awn	flower
+atrichoblast	PO:0000263	non-hair root epidermal cell	root
+awn	PO:0025349	awn	flower
+axillary bud	PO:0004709	axillary bud	shoot
+axillary bud meristem	PO:0000232	axillary bud meristem	shoot
+axillary floral bud	PO:0004710	axillary flower bud	shoot
+axillary flower bud	PO:0004710	axillary flower bud	shoot
+axillary inflorescence bud	PO:0004711	axillary inflorescence bud	shoot
+axillary reproductive bud	PO:0025072	axillary reproductive bud	shoot
+axillary shoot system	PO:0006343	axillary shoot system	shoot
+axillary strobilus bud	PO:0025076	axillary strobilus bud	shoot
+axillary vegetative bud	PO:0004712	axillary vegetative bud	shoot
+bacca	PO:0030108	berry fruit	seed
+banner petal	PO:0025324	banner petal	flower
+basal axillary shoot system	PO:0005001	basal axillary shoot system	shoot
+basal endosperm transfer cell	PO:0009018	basal endosperm transfer cell	seed
+basal endosperm transfer layer	PO:0025196	basal endosperm transfer layer	seed
+basal root	PO:0025002	basal root	root
+baya	PO:0030108	berry fruit	seed
+berry	PO:0030108	berry fruit	seed
+berry fruit	PO:0030108	berry fruit	seed
+boragoid	PO:0030132	cincinnus inflorescence	flower
+bostryches	PO:0030134	bostryx inflorescence	flower
+bostryx	PO:0030134	bostryx inflorescence	flower
+bostryx inflorescence	PO:0030134	bostryx inflorescence	flower
+bract	PO:0009055	bract	shoot
+bract abaxial epidermis	PO:0025159	bract abaxial epidermis	shoot
+bract adaxial epidermis	PO:0025160	bract adaxial epidermis	shoot
+bract anlagen	PO:0025482	bract anlagen	shoot
+bract apex	PO:0025154	bract apex	shoot
+bract base	PO:0025155	bract base	shoot
+bract epidermal stomatal complex	PO:0025216	bract stomatal complex	shoot
+bract epidermis	PO:0025158	bract epidermis	shoot
+bract epidermis stomatal complex	PO:0025216	bract stomatal complex	shoot
+bract external face	PO:0025159	bract abaxial epidermis	shoot
+bract internal face	PO:0025160	bract adaxial epidermis	shoot
+bract margin	PO:0025011	bract margin	shoot
+bract primordia	PO:0025487	bract primordium	stem
+bract primordium	PO:0025487	bract primordium	stem
+bract stomatal complex	PO:0025216	bract stomatal complex	shoot
+bract tip	PO:0025156	bract tip	shoot
+bract trichome	PO:0025098	bract trichome	shoot
+bracteole	PO:0009043	bracteole	stem
+bractlet	PO:0009043	bracteole	stem
+branch	PO:0025073	branch	stem
+branch apex	PO:0028004	branch apex	stem
+branch epidermis	PO:0025179	branch epidermis	stem
+branch hair	PO:0025177	branch trichome	stem
+branch internode	PO:0025080	branch internode	stem
+branch internode differentiation zone	PO:0025103	branch internode differentiation zone	stem
+branch internode elongation zone	PO:0025101	branch internode elongation zone	stem
+branch node	PO:0025024	branch node	stem
+branch procambium	PO:0025274	branch procambium	shoot
+branch stele	PO:0025199	branch stele	stem
+branch tendril	PO:0025364	branch tendril	stem
+branch tip	PO:0028004	branch apex	stem
+branch trichome	PO:0025177	branch trichome	stem
+brown bud	PO:0030026	gametophore bud	shoot
+brown rice	PO:0030104	caryopsis fruit	seed
+brush	PO:0020061	coma	seed
+bud	PO:0000055	bud	shoot
+bud scale	PO:0020054	bud scale leaf	shoot
+bud scale leaf	PO:0020054	bud scale leaf	shoot
+bulb	PO:0025356	bulb	shoot
+bulliform cell	PO:0004001	bulliform cell	leaf
+bundle sheath	PO:0006023	bundle sheath	leaf
+bundle sheath cell	PO:0025541	bundle sheath cell	leaf
+bundle sheath chlorenchyma cell	PO:0025542	bundle sheath chlorenchyma cell	leaf
+calathidium	PO:0030121	capitulum inflorescence	flower
+callus parenchyma cell	PO:0025285	callus parenchyma cell	cell culture
+calyces	PO:0009060	calyx	flower
+calycine operculum	PO:0025329	calyptra calyx	flower
+calyculi	PO:0009063	epicalyx	flower
+calyculus	PO:0009063	epicalyx	flower
+calyptra calyx	PO:0025329	calyptra calyx	flower
+calyptra corolla	PO:0025330	calyptra corolla	flower
+calyx	PO:0009060	calyx	flower
+calyx calyptrae	PO:0025329	calyptra calyx	flower
+capitula	PO:0030121	capitulum inflorescence	flower
+capitulum	PO:0030121	capitulum inflorescence	flower
+capitulum inflorescence	PO:0030121	capitulum inflorescence	flower
+capsule	PO:0030091	capsule fruit	seed
+capsule fruit	PO:0030091	capsule fruit	seed
+carina	PO:0025326	keel petal	flower
+carinae	PO:0025326	keel petal	flower
+carpel	PO:0009030	carpel	flower
+carpel abaxial epidermis	PO:0025617	carpel abaxial epidermis	flower
+carpel adaxial epidermis	PO:0025618	carpel adaxial epidermis	flower
+carpel anlagen	PO:0006005	carpel anlagen	shoot
+carpel epidermal stomatal complex	PO:0025217	carpel stomatal complex	flower
+carpel epidermis	PO:0025096	carpel epidermis	flower
+carpel epidermis stomatal complex	PO:0025217	carpel stomatal complex	flower
+carpel margin	PO:0025019	carpel margin	flower
+carpel primordia	PO:0004703	carpel primordium	stem
+carpel primordium	PO:0004703	carpel primordium	stem
+carpel stomatal complex	PO:0025217	carpel stomatal complex	flower
+carpel trichome	PO:0025208	carpel trichome	flower
+carpel vascular system	PO:0005019	carpel vascular system	flower
+carpellate flower	PO:0025599	pistillate flower	flower
+carpellate inflorescence	PO:0025598	pistillate inflorescence	flower
+caruncle	PO:0020060	caruncle	seed
+caryopsides	PO:0030104	caryopsis fruit	seed
+caryopsis	PO:0030104	caryopsis fruit	seed
+caryopsis fruit	PO:0030104	caryopsis fruit	seed
+caryopsis hull	PO:0006000	caryopsis hull	shoot
+catkin	PO:0030119	catkin inflorescence	flower
+catkin inflorescence	PO:0030119	catkin inflorescence	flower
+caulid	PO:0030020	gametophore axis	stem
+caulid branch	PO:0030021	gametophore branch	stem
+caulid stem	PO:0030022	gametophore stem	stem
+cauline axillary shoot	PO:0005002	cauline axillary shoot	shoot
+cauline leaf	PO:0000013	cauline leaf	leaf
+caullome	PO:0025029	shoot axis	stem
+cauloid	PO:0030020	gametophore axis	stem
+cauloid apical cell	PO:0030023	gametophore axis meristematic apical cell	stem
+cauloid branch	PO:0030021	gametophore branch	stem
+cauloid stem	PO:0030022	gametophore stem	stem
+cellular endosperm	PO:0000199	cellular endosperm	seed
+central endosperm	PO:0006220	central endosperm	seed
+central root cap	PO:0020130	central root cap	root
+central root cap of lateral root	PO:0003019	central root cap of lateral root	root
+central root cap of primary root	PO:0003021	central root cap of primary root	root
+central zone	PO:0000224	central zone	shoot
+central zone of the leaf lamina	PO:0008020	central zone of the leaf lamina	leaf
+central zone of the petiole	PO:0008025	central zone of the petiole	leaf
+ceonosorus	PO:0025360	ceonosorus	leaf
+cereal	PO:0030104	caryopsis fruit	seed
+chalazal cyst	PO:0000201	chalazal cyst	seed
+cigar leaf	PO:0025130	cigar leaf	leaf
+cigar leaf dorsal surface	PO:0025135	cigar leaf lamina abaxial epidermis	leaf
+cigar leaf lamina abaxial epidermis	PO:0025135	cigar leaf lamina abaxial epidermis	leaf
+cincinni	PO:0030132	cincinnus inflorescence	flower
+cincinnus	PO:0030132	cincinnus inflorescence	flower
+cincinnus inflorescence	PO:0030132	cincinnus inflorescence	flower
+circumscissile capsule	PO:0030096	circumscissile capsule fruit	seed
+circumscissile capsule fruit	PO:0030096	circumscissile capsule fruit	seed
+citrus fruit	PO:0030109	hesperidium fruit	seed
+cladode	PO:0025354	cladode	stem
+cladophyll	PO:0025354	cladode	stem
+club hair	PO:0030060	gametophore axillary hair	shoot
+cob	PO:0025623	ear infructescence axis	stem
+coccarium	PO:0030094	coccarium capsule fruit	seed
+coccarium capsule fruit	PO:0030094	coccarium capsule fruit	seed
+coenosori	PO:0025360	ceonosorus	leaf
+collar meristem	PO:0005039	primary thickening meristem	stem
+collective tepal structure	PO:0025021	collective tepal structure	flower
+columella cells	PO:0020130	central root cap	root
+columella rootcap	PO:0020130	central root cap	root
+coma	PO:0020061	coma	seed
+comae	PO:0020061	coma	seed
+comas	PO:0020061	coma	seed
+compound capitulum	PO:0030122	compound capitulum inflorescence	flower
+compound capitulum inflorescence	PO:0030122	compound capitulum inflorescence	flower
+compound cincinnus	PO:0030133	compound cincinnus inflorescence	flower
+compound cincinnus inflorescence	PO:0030133	compound cincinnus inflorescence	flower
+compound corymb	PO:0030124	corymb inflorescence	flower
+compound drepanium inflorescence	PO:0030136	compound drepanium inflorescence	flower
+compound leaf	PO:0020043	compound leaf	leaf
+compound raceme	PO:0030116	compound raceme inflorescence	flower
+compound raceme inflorescence	PO:0030116	compound raceme inflorescence	flower
+compound spike	PO:0030118	compound spike inflorescence	flower
+compound spike inflorescence	PO:0030118	compound spike inflorescence	flower
+compound umbel	PO:0030130	compound umbel inflorescence	flower
+compound umbel inflorescence	PO:0030130	compound umbel inflorescence	flower
+cone bud	PO:0025085	strobilus bud	shoot
+congenital cincinnus	PO:0030132	cincinnus inflorescence	flower
+conjunct-hetercladic thyrse	PO:0030127	indeterminate thyrse inflorescence	flower
+connate petal structure	PO:0025581	fused corolla	flower
+connate sepal structure	PO:0025582	fused calyx	flower
+connate tepal structure	PO:0025138	fused collective tepal structure	flower
+connective	PO:0009068	connective	flower
+corm	PO:0025355	corm	shoot
+corolla	PO:0009059	corolla	flower
+corolla calyptrae	PO:0025330	calyptra corolla	flower
+corolla spur	PO:0025512	corolla spur	flower
+corollae	PO:0009059	corolla	flower
+corollas	PO:0009059	corolla	flower
+corolline operculum	PO:0025330	calyptra corolla	flower
+corymb	PO:0030124	corymb inflorescence	flower
+corymb inflorescence	PO:0030124	corymb inflorescence	flower
+costa	PO:0030072	costa	leaf
+costae	PO:0030072	costa	leaf
+cotyledon	PO:0020030	cotyledon	leaf
+cotyledon abaxial epidermis	PO:0006057	cotyledon abaxial epidermis	leaf
+cotyledon adaxial epidermis	PO:0006058	cotyledon adaxial epidermis	leaf
+cotyledon epidermis	PO:0006056	cotyledon epidermis	leaf
+cotyledon margin	PO:0025012	cotyledon margin	leaf
+cotyledon primordia	PO:0000015	cotyledon primordium	stem
+cotyledon primordium	PO:0000015	cotyledon primordium	stem
+cotyledon vascular system	PO:0000035	cotyledon vascular system	leaf
+cotyledonary node	PO:0025321	cotyledonary node	stem
+crown root	PO:0000043	crown root	root
+culm	PO:0009047	stem	stem
+cultured plant callus	PO:0000009	cultured plant callus	cell culture
+cultured plant cell	PO:0000005	cultured plant cell	cell culture
+cyme	PO:0030126	cyme inflorescence	flower
+cyme inflorescence	PO:0030126	cyme inflorescence	flower
+dehulled grain	PO:0030104	caryopsis fruit	seed
+dehulled kernel	PO:0030104	caryopsis fruit	seed
+determinate nodule	PO:0004539	determinate nodule	root
+determinate thyrse	PO:0030128	determinate thyrse inflorescence	flower
+determinate thyrse inflorescence	PO:0030128	determinate thyrse inflorescence	flower
+diplothyrsoid	PO:0030127	indeterminate thyrse inflorescence	flower
+disc floret	PO:0025332	disk flower	flower
+disjunct-heterocladic thyrse	PO:0030127	indeterminate thyrse inflorescence	flower
+disk floret	PO:0025332	disk flower	flower
+disk flower	PO:0025332	disk flower	flower
+dispersed meristematic cell	PO:0000063	leaf procambial cell	shoot
+dmc	PO:0000063	leaf procambial cell	shoot
+double capitulum	PO:0030122	compound capitulum inflorescence	flower
+double cincinnus	PO:0030133	compound cincinnus inflorescence	flower
+double corymb	PO:0030124	corymb inflorescence	flower
+double raceme	PO:0030116	compound raceme inflorescence	flower
+double spike	PO:0030118	compound spike inflorescence	flower
+double thyrsoid	PO:0030127	indeterminate thyrse inflorescence	flower
+double umbel	PO:0030130	compound umbel inflorescence	flower
+drepanium	PO:0030135	drepanium inflorescence	flower
+drepanium inflorescence	PO:0030135	drepanium inflorescence	flower
+drupe	PO:0030103	drupe fruit	seed
+drupe fruit	PO:0030103	drupe fruit	seed
+ear floret	PO:0006354	ear floret	flower
+ear inflorescence	PO:0020136	ear inflorescence	flower
+ear inflorescence axillary meristem	PO:0009110	ear inflorescence axillary meristem	flower
+ear infructescence	PO:0025597	ear infructescence	shoot
+ear infructescence axis	PO:0025623	ear infructescence axis	stem
+ear meristem	PO:0009109	ear meristem	flower
+ear pedicellate spikelet	PO:0006348	ear pedicellate spikelet	flower
+ear peduncle	PO:0006418	ear peduncle	stem
+ear sessile spikelet	PO:0006349	ear sessile spikelet	flower
+ear spikelet	PO:0006320	ear spikelet	flower
+ear spikelet meristem	PO:0006378	ear spikelet meristem	flower
+ear spikelet pair meristem	PO:0006360	ear spikelet pair meristem	flower
+ear spikelet rachilla	PO:0006380	ear spikelet rachilla	flower
+ectocarp	PO:0009085	exocarp	seed
+eighth order infructescence axis	PO:0025253	eighth order infructescence axis	stem
+eighth order infructescence branch	PO:0025254	ninth order infructescence axis	stem
+embryo apical cell	PO:0025284	embryo apical cell	seed
+embryo basal cell	PO:0002002	embryo basal cell	seed
+embryo coleorhiza	PO:0025288	embryo coleorhiza	seed
+embryo cortex	PO:0005014	embryo cortex	seed
+embryo endodermis	PO:0005015	embryo endodermis	seed
+embryo epicotyl	PO:0025292	embryo epicotyl	seed
+embryo hypocotyl	PO:0025290	embryo hypocotyl	seed
+embryo hypocotyl-root junction	PO:0025300	embryo hypocotyl-root junction	seed
+embryo hypophysis	PO:0020109	embryo hypophysis	seed
+embryo mesocotyl	PO:0025294	embryo mesocotyl	seed
+embryo plant cell	PO:0025028	embryo plant cell	seed
+embryo plant structure	PO:0025099	embryo plant structure	seed
+embryo root	PO:0000045	embryo root	root
+embryo shoot apical meristem	PO:0006362	embryo shoot apical meristem	shoot
+embryogenic callus	PO:0006091	embryogenic callus	cell culture
+embryonic basal cell	PO:0002002	embryo basal cell	seed
+embryonic coleoptile	PO:0025286	plant embryo coleoptile	seed
+embryonic coleorhiza	PO:0025288	embryo coleorhiza	seed
+embryonic epicotyl	PO:0025292	embryo epicotyl	seed
+embryonic hypocotyl	PO:0025290	embryo hypocotyl	seed
+embryonic hypocotyl-root junction	PO:0025300	embryo hypocotyl-root junction	seed
+embryonic hypophysis	PO:0020109	embryo hypophysis	seed
+embryonic meristematic apical cell	PO:0025284	embryo apical cell	seed
+embryonic mesocotyl	PO:0025294	embryo mesocotyl	seed
+embryonic plant cell	PO:0025028	embryo plant cell	seed
+embryonic plant structure	PO:0025099	embryo plant structure	seed
+embryonic radicle	PO:0025296	plant embryo radicle	seed
+embryonic root	PO:0000045	embryo root	root
+embryonic shoot apical meristem	PO:0006362	embryo shoot apical meristem	shoot
+endocarp	PO:0009086	endocarp	seed
+endosperm	PO:0009089	endosperm	seed
+endosperm parenchyma	PO:0005415	endosperm parenchyma	seed
+endotegmen	PO:0006219	endotegmen	seed
+endotesta	PO:0006051	endotesta	seed
+ensiform leaf	PO:0025333	ensiform vascular leaf	leaf
+ensiform vascular leaf	PO:0025333	ensiform vascular leaf	leaf
+epicalyces	PO:0009063	epicalyx	flower
+epicalyx	PO:0009063	epicalyx	flower
+epicalyx bract	PO:0025577	epicalyx bract	flower
+epicarp	PO:0009085	exocarp	seed
+epicormic shoot system	PO:0004546	epicormic shoot system	shoot
+epicotyl	PO:0020035	epicotyl	stem
+epidermal cork cell	PO:0000041	epidermal cork cell	leaf
+exocarp	PO:0009085	exocarp	seed
+exodermal passage cell	PO:0006207	exodermal passage cell	root
+exodermis	PO:0005772	exodermis	root
+exotegmen	PO:0006218	exotegmen	seed
+exotesta	PO:0006050	exotesta	seed
+extrafloral nectary	PO:0009057	extrafloral nectary	shoot
+false ovary septum	PO:0025272	plant ovary replum	flower
+fertile lemma	PO:0009041	fertile lemma	flower
+fifth order infructescence axis	PO:0025115	fifth order infructescence axis	stem
+fifth order infructescence branch	PO:0025116	sixth order infructescence axis	stem
+filament	PO:0009067	filament	flower
+filament epidermis	PO:0006060	filament epidermis	flower
+filament vascular system	PO:0008014	filament vascular system	flower
+first glume	PO:0006002	lower glume	flower
+first order infructescence axis	PO:0025244	first order infructescence axis	stem
+flag leaf	PO:0020103	flag leaf	leaf
+flavedo	PO:0009085	exocarp	seed
+floral bract	PO:0009034	flower bract	flower
+floral bud	PO:0000056	flower bud	shoot
+floral fascicle	PO:0025323	flower fascicle	shoot
+floral meristem	PO:0000229	flower meristem	shoot
+floral nectary	PO:0009056	flower nectary	flower
+floral organ	PO:0025395	floral organ	flower
+floral organ abscission zone	PO:0006502	floral organ abscission zone	flower
+floral organ primordium	PO:0025477	floral organ primordium	stem
+floral structure primordia	PO:0025477	floral organ primordium	stem
+flower	PO:0009046	flower	flower
+flower bract	PO:0009034	flower bract	flower
+flower bract primordia	PO:0025488	flower bract primordium	stem
+flower bract primordium	PO:0025488	flower bract primordium	stem
+flower bud	PO:0000056	flower bud	shoot
+flower fascicle	PO:0025323	flower fascicle	shoot
+flower meristem	PO:0000229	flower meristem	shoot
+flower nectary	PO:0009056	flower nectary	flower
+flower organ	PO:0025395	floral organ	flower
+flower pedicel	PO:0030113	flower pedicel	stem
+flower pedicel abscission zone	PO:0025608	flower pedicel abscission zone	stem
+flower vascular system	PO:0005017	flower vascular system	flower
+foliage leaf	PO:0009025	vascular leaf	leaf
+foliage leaf epidermis	PO:0006016	leaf epidermis	leaf
+folliceta	PO:0030105	follicle fruit	seed
+follicle	PO:0030105	follicle fruit	seed
+follicle fruit	PO:0030105	follicle fruit	seed
+fourth order infructescence axis	PO:0025114	fourth order infructescence axis	stem
+fourth order infructescence branch	PO:0025115	fifth order infructescence axis	stem
+free ending vein	PO:0025390	free ending veinlet	leaf
+free ending veinlet	PO:0025390	free ending veinlet	leaf
+free nuclear endosperm	PO:0000198	free nuclear endosperm	seed
+free petal	PO:0025569	free petal	flower
+free sepal	PO:0025587	free sepal	flower
+free tepal	PO:0025136	free tepal	flower
+freely ending vein	PO:0025390	free ending veinlet	leaf
+fruit	PO:0009001	fruit	seed
+fruit abscission zone	PO:0006503	fruit abscission zone	seed
+fruit aleurone layer	PO:0005360	aleurone layer	seed
+fruit carpophore	PO:0004540	fruit columella	seed
+fruit columella	PO:0004540	fruit columella	seed
+fruit dehiscence zone	PO:0004707	fruit dehiscence zone	seed
+fruit distal end	PO:0008001	fruit distal end	seed
+fruit epidermis	PO:0009085	exocarp	seed
+fruit flesh	PO:0025037	fruit storage parenchyma	seed
+fruit lid	PO:0025298	fruit operculum	seed
+fruit locule	PO:0025270	fruit locule	seed
+fruit nucellus	PO:0008005	fruit nucellus	seed
+fruit opercula	PO:0025298	fruit operculum	seed
+fruit operculum	PO:0025298	fruit operculum	seed
+fruit pedicel	PO:0030114	fruit pedicel	stem
+fruit placenta	PO:0004535	fruit placenta	seed
+fruit proximal end	PO:0008002	fruit proximal end	seed
+fruit replum	PO:0025267	fruit replum	seed
+fruit septum	PO:0025268	fruit septum	seed
+fruit storage parenchyma	PO:0025037	fruit storage parenchyma	seed
+fruit valve	PO:0000033	fruit valve	seed
+fruit vascular system	PO:0008003	fruit vascular system	seed
+fused calyx	PO:0025582	fused calyx	flower
+fused collective tepal structure	PO:0025138	fused collective tepal structure	flower
+fused corolla	PO:0025581	fused corolla	flower
+fused perianth	PO:0025580	fused perianth	flower
+fused petal	PO:0025583	fused petal	flower
+fused sepal	PO:0025584	fused sepal	flower
+fused tepal	PO:0025137	fused tepal	flower
+gametophore	PO:0030018	gametophore	shoot
+gametophore apical cell	PO:0030019	gametophore meristematic apical cell	shoot
+gametophore apical initial	PO:0030019	gametophore meristematic apical cell	shoot
+gametophore axillary hair	PO:0030060	gametophore axillary hair	shoot
+gametophore axillary hair basal cell	PO:0030064	gametophore axillary hair basal cell	shoot
+gametophore axillary hair base	PO:0030063	gametophore axillary hair base	shoot
+gametophore axillary hair base cell	PO:0030064	gametophore axillary hair basal cell	shoot
+gametophore axillary hair terminal cell	PO:0030062	gametophore axillary hair terminal cell	shoot
+gametophore axis	PO:0030020	gametophore axis	stem
+gametophore axis apical cell	PO:0030023	gametophore axis meristematic apical cell	stem
+gametophore axis apical initial	PO:0030023	gametophore axis meristematic apical cell	stem
+gametophore axis meristematic apical cell	PO:0030023	gametophore axis meristematic apical cell	stem
+gametophore branch	PO:0030021	gametophore branch	stem
+gametophore bud	PO:0030026	gametophore bud	shoot
+gametophore meristematic apical cell	PO:0030019	gametophore meristematic apical cell	shoot
+gametophore stem	PO:0030022	gametophore stem	stem
+gametophore stem base	PO:0008039	stem base	stem
+gametophyll	PO:0025075	non-vascular leaf	leaf
+gametophyte coma	PO:0028005	gametophyte coma	shoot
+gametophyte leaf	PO:0025075	non-vascular leaf	leaf
+gametophyte perianth	PO:0030031	gametophyte perianth	shoot
+gametophytic leaf	PO:0025075	non-vascular leaf	leaf
+gametophytic perianth	PO:0030031	gametophyte perianth	shoot
+glandes	PO:0030102	nut fruit	seed
+glans	PO:0030102	nut fruit	seed
+glume	PO:0009039	glume	flower
+glume awn	PO:0025351	glume awn	flower
+glume of ear spikelet	PO:0006367	glume of ear spikelet	flower
+glume of tassel spikelet	PO:0006368	glume of tassel spikelet	flower
+grain	PO:0030104	caryopsis fruit	seed
+guard cell	PO:0000293	guard cell	shoot
+guard mother cell	PO:0000351	guard mother cell	shoot
+gynaecium	PO:0009062	gynoecium	flower
+gynoecia	PO:0009062	gynoecium	flower
+gynoecial ridge	PO:0025088	gynoecium ridge	flower
+gynoecium	PO:0009062	gynoecium	flower
+gynoecium primordium	PO:0000019	gynoecium primordium	stem
+gynoecium ridge	PO:0025088	gynoecium ridge	flower
+hand of fruit	PO:0025241	second order infructescence	shoot
+helobial endosperm	PO:0006017	helobial endosperm	seed
+hesperidium	PO:0030109	hesperidium fruit	seed
+hesperidium fruit	PO:0030109	hesperidium fruit	seed
+heterocladic thyrse	PO:0030127	indeterminate thyrse inflorescence	flower
+heterothetic compound spike	PO:0030118	compound spike inflorescence	flower
+higher order infructescence axis	PO:0025243	higher order infructescence axis	stem
+higher order leaf vein	PO:0008023	higher order leaf vein	leaf
+hila	PO:0020063	hilum	seed
+hilum	PO:0020063	hilum	seed
+hilum groove	PO:0004719	hilum groove	seed
+homaxone	PO:0030132	cincinnus inflorescence	flower
+hyperphyll	PO:0020044	hyperphyll	leaf
+hypocotyl	PO:0020100	hypocotyl	stem
+hypocotyl endodermis	PO:0006065	hypocotyl endodermis	stem
+hypocotyl epidermis	PO:0005013	hypocotyl epidermis	stem
+hypocotyl-root axis	PO:0019018	plant embryo axis	seed
+in vitro plant structure	PO:0000004	in vitro plant structure	cell culture
+indeterminate nodule	PO:0004538	indeterminate nodule	root
+indeterminate thyrse	PO:0030127	indeterminate thyrse inflorescence	flower
+indeterminate thyrse inflorescence	PO:0030127	indeterminate thyrse inflorescence	flower
+inflorescence	PO:0009049	inflorescence	flower
+inflorescence axillary meristem	PO:0009105	inflorescence axillary meristem	flower
+inflorescence bract	PO:0009054	inflorescence bract	flower
+inflorescence bract primordia	PO:0025489	inflorescence bract primordium	stem
+inflorescence bract primordium	PO:0025489	inflorescence bract primordium	stem
+inflorescence branch pulvinus	PO:0009017	inflorescence branch pulvinus	shoot
+inflorescence bud	PO:0000057	inflorescence bud	shoot
+inflorescence flower pedicel	PO:0009052	inflorescence flower pedicel	flower
+inflorescence meristem	PO:0000230	inflorescence meristem	flower
+inflorescence vascular system	PO:0005028	inflorescence vascular system	flower
+infructescence	PO:0006342	infructescence	shoot
+infructescence axis	PO:0025242	infructescence axis	stem
+infructescence branch	PO:0025243	higher order infructescence axis	stem
+infructescence rachis	PO:0025244	first order infructescence axis	stem
+inner operculum	PO:0025330	calyptra corolla	flower
+intercalary meristem	PO:0006073	intercalary meristem	shoot
+interfascicular region	PO:0006202	interfascicular region	stem
+involucral bract	PO:0009045	involucral bract	flower
+involucre	PO:0009100	involucre	flower
+juice sac tissue	PO:0006013	juice sac tissue	seed
+juvenile vascular leaf	PO:0006339	juvenile vascular leaf	leaf
+keel	PO:0025327	keel	flower
+keel petal	PO:0025326	keel petal	flower
+kernel	PO:0030104	caryopsis fruit	seed
+lateral leaf vein	PO:0006011	lateral leaf vein	leaf
+lateral root	PO:0020121	lateral root	root
+lateral root apical meristem	PO:0006020	lateral root apical meristem	root
+lateral root cap	PO:0020131	lateral root cap	root
+lateral root cap of lateral root	PO:0003020	lateral root cap of lateral root	root
+lateral root cap of primary root	PO:0003022	lateral root cap of primary root	root
+lateral root differentiation zone	PO:0003016	lateral root differentiation zone	root
+lateral root elongation zone	PO:0025256	lateral root elongation zone	root
+lateral root primordium	PO:0000016	lateral root primordium	root
+lateral root spine	PO:0030088	lateral root spine	root
+lateral root tip	PO:0000027	lateral root tip	root
+leaf	PO:0025034	leaf	leaf
+leaf abaxial epidermal stomatal complex	PO:0025190	leaf abaxial stomatal complex	leaf
+leaf abaxial epidermis	PO:0006019	leaf abaxial epidermis	leaf
+leaf abaxial epidermis stomatal complex	PO:0025190	leaf abaxial stomatal complex	leaf
+leaf abaxial pavement cell	PO:0025213	leaf abaxial pavement cell	leaf
+leaf abaxial stomatal complex	PO:0025190	leaf abaxial stomatal complex	leaf
+leaf abaxial trichome	PO:0025210	leaf abaxial trichome	leaf
+leaf abscission zone	PO:0006501	leaf abscission zone	leaf
+leaf adaxial epidermal stomatal complex	PO:0025191	leaf adaxial stomatal complex	leaf
+leaf adaxial epidermis	PO:0006018	leaf adaxial epidermis	leaf
+leaf adaxial epidermis stomatal complex	PO:0025191	leaf adaxial stomatal complex	leaf
+leaf adaxial pavement cell	PO:0025214	leaf adaxial pavement cell	leaf
+leaf adaxial stomatal complex	PO:0025191	leaf adaxial stomatal complex	leaf
+leaf adaxial trichome	PO:0025211	leaf adaxial trichome	leaf
+leaf aerenchyma	PO:0006215	leaf aerenchyma	leaf
+leaf apex	PO:0020137	leaf apex	leaf
+leaf apex tendril	PO:0025363	leaf apex tendril	leaf
+leaf base	PO:0020040	leaf base	leaf
+leaf collar	PO:0006012	leaf collar	leaf
+leaf endodermis	PO:0005060	leaf endodermis	leaf
+leaf epidermal stomatal complex	PO:0025183	leaf stomatal complex	leaf
+leaf epidermis	PO:0006016	leaf epidermis	leaf
+leaf epidermis stomatal complex	PO:0025183	leaf stomatal complex	leaf
+leaf guard cell	PO:0025237	leaf guard cell	leaf
+leaf intercalary meristem	PO:0006346	leaf intercalary meristem	leaf
+leaf lamina	PO:0020039	leaf lamina	leaf
+leaf lamina abaxial epidermis	PO:0000049	leaf lamina abaxial epidermis	leaf
+leaf lamina adaxial epidermis	PO:0000050	leaf lamina adaxial epidermis	leaf
+leaf lamina areole	PO:0025392	leaf lamina areole	leaf
+leaf lamina base	PO:0008019	leaf lamina base	leaf
+leaf lamina crena	PO:0025519	leaf lamina crena	leaf
+leaf lamina crenae	PO:0025519	leaf lamina crena	leaf
+leaf lamina epidermal stomatal complex	PO:0025185	leaf lamina stomatal complex	leaf
+leaf lamina epidermis	PO:0000047	leaf lamina epidermis	leaf
+leaf lamina epidermis stomatal complex	PO:0025185	leaf lamina stomatal complex	leaf
+leaf lamina intramarginal vein	PO:0025520	leaf lamina intramarginal vein	leaf
+leaf lamina lobe	PO:0025517	leaf lamina lobe	leaf
+leaf lamina margin	PO:0025009	leaf lamina margin	leaf
+leaf lamina scallop	PO:0025519	leaf lamina crena	leaf
+leaf lamina stomatal complex	PO:0025185	leaf lamina stomatal complex	leaf
+leaf lamina teeth	PO:0025518	leaf lamina tooth	leaf
+leaf lamina tip	PO:0025589	leaf lamina tip	leaf
+leaf lamina tooth	PO:0025518	leaf lamina tooth	leaf
+leaf lamina vascular bundle	PO:0020138	leaf lamina vein	leaf
+leaf lamina vascular system	PO:0000048	leaf lamina vascular system	leaf
+leaf lamina vein	PO:0020138	leaf lamina vein	leaf
+leaf margin	PO:0020128	leaf margin	leaf
+leaf margin blastozone	PO:0025405	leaf marginal meristem	leaf
+leaf margin meristem	PO:0025405	leaf marginal meristem	leaf
+leaf marginal meristem	PO:0025405	leaf marginal meristem	leaf
+leaf mesophyll	PO:0005645	leaf mesophyll	leaf
+leaf mesophyll intercellular space	PO:0025380	leaf mesophyll intercellular space	leaf
+leaf midvein	PO:0020139	leaf midvein	leaf
+leaf papilla cell	PO:0025167	leaf papilla cell	leaf
+leaf pavement cell	PO:0025212	leaf pavement cell	leaf
+leaf plate meristem	PO:0025429	leaf plate meristem	leaf
+leaf prickle	PO:0025175	leaf prickle	leaf
+leaf primordium	PO:0000017	vascular leaf primordium	stem
+leaf procambial cell	PO:0000063	leaf procambial cell	shoot
+leaf procambium	PO:0025259	leaf procambium	shoot
+leaf procambium cell	PO:0000063	leaf procambial cell	shoot
+leaf rachis	PO:0020055	leaf rachis	leaf
+leaf rachis tendril	PO:0025366	leaf rachis tendril	leaf
+leaf rhachis	PO:0020055	leaf rachis	leaf
+leaf sheath	PO:0020104	leaf sheath	leaf
+leaf sheath abaxial epidermis	PO:0025250	leaf sheath abaxial epidermis	leaf
+leaf sheath adaxial epidermis	PO:0025251	leaf sheath adaxial epidermis	leaf
+leaf sheath auricle	PO:0020106	leaf sheath auricle	leaf
+leaf sheath ear	PO:0020106	leaf sheath auricle	leaf
+leaf sheath epidermis	PO:0025249	leaf sheath epidermis	leaf
+leaf sheath margin	PO:0025619	leaf sheath margin	leaf
+leaf sheath pulvinus	PO:0008017	leaf sheath pulvinus	shoot
+leaf sinus	PO:0025384	leaf sinus	leaf
+leaf spine	PO:0025173	spine leaf	leaf
+leaf stomatal complex	PO:0025183	leaf stomatal complex	leaf
+leaf stomatal pore	PO:0025235	leaf stomatal pore	leaf
+leaf tendril	PO:0025361	leaf tendril	leaf
+leaf tip	PO:0025142	leaf tip	leaf
+leaf trichome	PO:0006504	leaf trichome	leaf
+leaf vascular system	PO:0000036	leaf vascular system	leaf
+leaf, vascular	PO:0009025	vascular leaf	leaf
+leaf-derived cultured cell	PO:0000007	leaf-derived cultured plant cell	cell culture
+leaf-derived cultured plant cell	PO:0000007	leaf-derived cultured plant cell	cell culture
+leaflet	PO:0020049	leaflet	leaf
+leaflet margin	PO:0006034	leaflet margin	leaf
+leaflet primordia	PO:0025481	leaflet primordium	stem
+leaflet primordium	PO:0025481	leaflet primordium	stem
+leaflet tendril	PO:0025362	leaflet tendril	leaf
+legume	PO:0030100	legume fruit	seed
+legume fruit	PO:0030100	legume fruit	seed
+lemma	PO:0009037	lemma	flower
+lemma apiculus	PO:0025616	lemma apiculus	flower
+lemma awn	PO:0006032	lemma awn	flower
+lemmas	PO:0009037	lemma	flower
+lemmata	PO:0009037	lemma	flower
+ligule	PO:0020105	ligule	leaf
+loculicidal capsule	PO:0030092	loculicidal capsule fruit	seed
+loculicidal capsule fruit	PO:0030092	loculicidal capsule fruit	seed
+lodicule	PO:0009036	lodicule	flower
+lodicule anlagen	PO:0025483	lodicule anlagen	shoot
+lodicule primordia	PO:0008040	lodicule primordium	stem
+lodicule primordium	PO:0008040	lodicule primordium	stem
+lodiculus	PO:0009036	lodicule	flower
+loment	PO:0030101	loment fruit	seed
+loment fruit	PO:0030101	loment fruit	seed
+lomentum	PO:0030101	loment fruit	seed
+long cell	PO:0004717	long cell	leaf
+long shoot	PO:0004702	long shoot	shoot
+lower floret of pedicellate spikelet of ear	PO:0006353	lower floret of pedicellate spikelet of ear	flower
+lower floret of pedicellate spikelet of tassel	PO:0006313	lower floret of pedicellate spikelet of tassel	flower
+lower floret of sessile spikelet of ear	PO:0006351	lower floret of sessile spikelet of ear	flower
+lower floret of sessile spikelet of tassel	PO:0006315	lower floret of sessile spikelet of tassel	flower
+lower glume	PO:0006002	lower glume	flower
+lower glume of ear spikelet	PO:0006369	lower glume of ear spikelet	flower
+lower glume of pedicellate spikelet of ear	PO:0006437	lower glume of pedicellate spikelet of ear	flower
+lower glume of pedicellate spikelet of tassel	PO:0006385	lower glume of pedicellate spikelet of tassel	flower
+lower glume of sessile spikelet of ear	PO:0006438	lower glume of sessile spikelet of ear	flower
+lower glume of sessile spikelet of tassel	PO:0006386	lower glume of sessile spikelet of tassel	flower
+lower glume of tassel spikelet	PO:0006372	lower glume of tassel spikelet	flower
+medullary ray	PO:0006202	interfascicular region	stem
+megasporangiate strobilus	PO:0005032	megasporangiate strobilus	shoot
+megasporophyll	PO:0009027	megasporophyll	shoot
+mericarp	PO:0020075	mericarp	seed
+meristem l1 layer	PO:0009020	meristem L1 layer	shoot
+meristem l2 layer	PO:0009021	meristem L2 layer	shoot
+meristem l3 layer	PO:0009022	meristem L3 layer	shoot
+mesocarp	PO:0009087	mesocarp	seed
+mesocotyl	PO:0020037	mesocotyl	stem
+mestome sheath	PO:0006025	mestome sheath	leaf
+micropylar endosperm	PO:0000200	micropylar endosperm	seed
+microsporangiate strobilus	PO:0005031	microsporangiate strobilus	shoot
+microspore	PO:0020048	microspore	pollen
+microsporophyll	PO:0009028	microsporophyll	shoot
+middle layer of plant ovary wall	PO:0005025	plant ovary wall middle layer	flower
+modified aleurone	PO:0008008	modified aleurone	seed
+monothyrsic inflorescence	PO:0030127	indeterminate thyrse inflorescence	flower
+nectary	PO:0009035	nectary	shoot
+nectary epidermis	PO:0000207	nectary epidermis	shoot
+nectary parenchyma	PO:0000309	nectary parenchyma	shoot
+ninth or higher order infructescence branch	PO:0025255	tenth order infructescence axis	stem
+ninth order infructescence axis	PO:0025254	ninth order infructescence axis	stem
+non-hair root epidermal cell	PO:0000263	non-hair root epidermal cell	root
+non-pericyclic lateral root	PO:0025495	non-pericyclic lateral root	root
+non-pericyclic lateral root primordium	PO:0025493	non-pericyclic lateral root primordium	root
+non-vascular branch	PO:0030021	gametophore branch	stem
+non-vascular leaf	PO:0025075	non-vascular leaf	leaf
+non-vascular leaf apical cell	PO:0030013	non-vascular leaf meristematic apical cell	leaf
+non-vascular leaf apical initial	PO:0030013	non-vascular leaf meristematic apical cell	leaf
+non-vascular leaf initial	PO:0030087	non-vascular leaf initial cell	shoot
+non-vascular leaf initial cell	PO:0030087	non-vascular leaf initial cell	shoot
+non-vascular leaf meristematic apical cell	PO:0030013	non-vascular leaf meristematic apical cell	leaf
+non-vascular leaf midrib	PO:0030072	costa	leaf
+non-vascular shoot axis	PO:0030020	gametophore axis	stem
+non-vascular shoot axis apical cell	PO:0030023	gametophore axis meristematic apical cell	stem
+non-vascular stem	PO:0030022	gametophore stem	stem
+nucellar embryo	PO:0004537	nucellar plant embryo	seed
+nucellar plant embryo	PO:0004537	nucellar plant embryo	seed
+nut	PO:0030102	nut fruit	seed
+nut fruit	PO:0030102	nut fruit	seed
+nutlet	PO:0030102	nut fruit	seed
+occlusive cell	PO:0000293	guard cell	shoot
+operculum calyx	PO:0025329	calyptra calyx	flower
+operculum corolla	PO:0025330	calyptra corolla	flower
+organogenic callus	PO:0006090	organogenic callus	cell culture
+outer operculum	PO:0025329	calyptra calyx	flower
+outer storage tissue	PO:0025057	subterranean tuber cortex	stem
+ovary septa	PO:0025262	plant ovary septum	flower
+ovule primordium	PO:0000018	ovule primordium	stem
+palea	PO:0009038	palea	flower
+palea apiculus	PO:0006033	palea apiculus	flower
+palea awn	PO:0025350	palea awn	flower
+palea of lower floret of sessile spikelet of ear	PO:0009038	palea	flower
+palisade mesophyll	PO:0005648	palisade mesophyll	leaf
+palisade mesophyll cell	PO:0006206	palisade mesophyll cell	leaf
+palisade mesophyll intercellular space	PO:0025397	palisade mesophyll intercellular space	leaf
+palmate leaf	PO:0020046	palmate leaf	leaf
+panicle	PO:0030123	panicle inflorescence	flower
+panicle inflorescence	PO:0030123	panicle inflorescence	flower
+papilla cell	PO:0025166	papilla cell	shoot
+paraphyllia	PO:0030069	paraphyllium	stem
+paraphyllium	PO:0030069	paraphyllium	stem
+parenchyma sheath	PO:0006024	parenchyma sheath	leaf
+pedicel	PO:0030112	pedicel	stem
+pedicel cortex	PO:0004722	pedicel cortex	stem
+pedicel of ear spikelet	PO:0006415	pedicel of ear spikelet	flower
+pedicel of tassel spikelet	PO:0006416	pedicel of tassel spikelet	flower
+pedicel vascular system	PO:0005012	pedicel vascular system	stem
+peduncle	PO:0009053	peduncle	stem
+peduncle epidermis	PO:0025152	peduncle epidermis	stem
+peduncle hair	PO:0025153	peduncle trichome	stem
+peduncle trichome	PO:0025153	peduncle trichome	stem
+pepo	PO:0030111	pepo fruit	seed
+pepo fruit	PO:0030111	pepo fruit	seed
+perianth	PO:0009058	perianth	flower
+pericarp	PO:0009084	pericarp	seed
+pericarp vascular bundle	PO:0025203	pericarp vascular bundle	seed
+perichaetal bract	PO:0030030	perichaetal bract	shoot
+perichaetum bract	PO:0030030	perichaetal bract	shoot
+pericycle	PO:0006203	pericycle	root
+pericycle cell	PO:0025261	pericycle cell	root
+pericyclic lateral root	PO:0025494	pericyclic lateral root	root
+pericyclic lateral root primordium	PO:0025492	pericyclic lateral root primordium	root
+perigonial bract	PO:0030028	perigonial bract	shoot
+perigonium bract	PO:0030028	perigonial bract	shoot
+perigynia	PO:0009044	perigynium	shoot
+perigynium	PO:0009044	perigynium	shoot
+peripheral zone	PO:0000225	peripheral zone	shoot
+perisperm	PO:0020058	perisperm	seed
+persistent sepal	PO:0025245	persistent sepal	shoot
+persistent stamen	PO:0025247	persistent stamen	shoot
+persistent tepal	PO:0025246	persistent tepal	shoot
+petal	PO:0009032	petal	flower
+petal abaxial epidermis	PO:0006052	petal abaxial epidermis	flower
+petal adaxial epidermis	PO:0006053	petal adaxial epidermis	flower
+petal anlagen	PO:0025484	petal anlagen	shoot
+petal apex	PO:0025144	petal apex	flower
+petal base	PO:0025146	petal base	flower
+petal epidermal stomatal complex	PO:0025218	petal stomatal complex	flower
+petal epidermis	PO:0006041	petal epidermis	flower
+petal epidermis stomatal complex	PO:0025218	petal stomatal complex	flower
+petal margin	PO:0025008	petal margin	flower
+petal mesophyll	PO:0006071	petal mesophyll	flower
+petal parenchyma	PO:0006069	petal parenchyma	flower
+petal primordia	PO:0000021	petal primordium	stem
+petal primordium	PO:0000021	petal primordium	stem
+petal spur	PO:0025511	petal spur	flower
+petal stomatal complex	PO:0025218	petal stomatal complex	flower
+petal tip	PO:0025149	petal tip	flower
+petal trichome	PO:0025187	petal trichome	flower
+petal vascular system	PO:0000054	petal vascular system	flower
+petiole	PO:0020038	petiole	leaf
+petiole abaxial epidermis	PO:0008029	petiole abaxial epidermis	leaf
+petiole adaxial epidermis	PO:0008027	petiole adaxial epidermis	leaf
+petiole canal	PO:0025133	petiole canal	leaf
+petiole cortex	PO:0000053	petiole cortex	leaf
+petiole distal end	PO:0008026	petiole distal end	leaf
+petiole epidermal stomatal complex	PO:0025189	petiole stomatal complex	leaf
+petiole epidermis	PO:0000051	petiole epidermis	leaf
+petiole epidermis stomatal complex	PO:0025189	petiole stomatal complex	leaf
+petiole parenchyma	PO:0006066	petiole parenchyma	leaf
+petiole proximal end	PO:0008024	petiole proximal end	leaf
+petiole pulvinus	PO:0009111	petiole pulvinus	shoot
+petiole stomatal complex	PO:0025189	petiole stomatal complex	leaf
+petiole vascular system	PO:0000052	petiole vascular system	leaf
+petiolule	PO:0020050	petiolule	leaf
+phloem pole pericycle cell	PO:0000065	phloem pole pericycle cell	root
+phyllid	PO:0025075	non-vascular leaf	leaf
+phyllid apical cell	PO:0030013	non-vascular leaf meristematic apical cell	leaf
+phyllid apical initial	PO:0030013	non-vascular leaf meristematic apical cell	leaf
+phyllid costa	PO:0030072	costa	leaf
+phyllid epidermis	PO:0006016	leaf epidermis	leaf
+phyllid midrib	PO:0030072	costa	leaf
+phyllidium	PO:0025075	non-vascular leaf	leaf
+phylloclade	PO:0025354	cladode	stem
+phyllode	PO:0025335	phyllode leaf	leaf
+phyllode leaf	PO:0025335	phyllode leaf	leaf
+phyllodia	PO:0025335	phyllode leaf	leaf
+phyllodium	PO:0025335	phyllode leaf	leaf
+phyllome	PO:0006001	phyllome	shoot
+phyllome abaxial meristem	PO:0025402	phyllome abaxial meristem	shoot
+phyllome adaxial meristem	PO:0025400	phyllome adaxial meristem	shoot
+phyllome anlagen	PO:0025430	phyllome anlagen	shoot
+phyllome anlagen cell	PO:0025586	phyllome founder cell	shoot
+phyllome apex	PO:0025139	phyllome apex	shoot
+phyllome base	PO:0025140	phyllome base	shoot
+phyllome epidermal stomatal complex	PO:0025215	phyllome stomatal complex	shoot
+phyllome epidermis	PO:0025157	phyllome epidermis	shoot
+phyllome epidermis stomatal complex	PO:0025215	phyllome stomatal complex	shoot
+phyllome founder cell	PO:0025586	phyllome founder cell	shoot
+phyllome guard cell	PO:0025236	phyllome guard cell	shoot
+phyllome lamina	PO:0025396	phyllome lamina	shoot
+phyllome lamina areole	PO:0025391	phyllome lamina areole	shoot
+phyllome lamina crena	PO:0025516	phyllome lamina crena	shoot
+phyllome lamina crenae	PO:0025516	phyllome lamina crena	shoot
+phyllome lamina lobe	PO:0025514	phyllome lamina lobe	shoot
+phyllome lamina teeth	PO:0025515	phyllome lamina tooth	shoot
+phyllome lamina tooth	PO:0025515	phyllome lamina tooth	shoot
+phyllome lamina vein	PO:0025348	phyllome lamina vein	shoot
+phyllome margin	PO:0025018	phyllome margin	shoot
+phyllome margin meristem	PO:0025404	phyllome marginal meristem	shoot
+phyllome marginal meristem	PO:0025404	phyllome marginal meristem	shoot
+phyllome plate meristem	PO:0025428	phyllome plate meristem	shoot
+phyllome primordia	PO:0025128	phyllome primordium	stem
+phyllome primordium	PO:0025128	phyllome primordium	stem
+phyllome sinus	PO:0025383	phyllome sinus	shoot
+phyllome stomatal complex	PO:0025215	phyllome stomatal complex	shoot
+phyllome stomatal pore	PO:0025234	phyllome stomatal pore	shoot
+phyllome substomatal cavity	PO:0025398	phyllome substomatal cavity	shoot
+phyllome tip	PO:0025141	phyllome tip	shoot
+phyllome vascular system	PO:0025206	phyllome vascular system	shoot
+pinnate leaf	PO:0020045	pinnate leaf	leaf
+pistil primordium	PO:0000019	gynoecium primordium	stem
+pistillate flower	PO:0025599	pistillate flower	flower
+pistillate inflorescence	PO:0025598	pistillate inflorescence	flower
+pistillode	PO:0009078	pistillode	flower
+pistillodia	PO:0009078	pistillode	flower
+pistillodium	PO:0009078	pistillode	flower
+pith ray	PO:0006202	interfascicular region	stem
+placental septum	PO:0025272	plant ovary replum	flower
+placentoid	PO:0020005	placentoid	flower
+plant callus	PO:0005052	plant callus	cell culture
+plant embryo	PO:0009009	plant embryo	seed
+plant embryo axis	PO:0019018	plant embryo axis	seed
+plant embryo coleoptile	PO:0025286	plant embryo coleoptile	seed
+plant embryo cotyledon	PO:0025470	plant embryo cotyledon	leaf
+plant embryo proper	PO:0000001	plant embryo proper	seed
+plant embryo radicle	PO:0025296	plant embryo radicle	seed
+plant embryo vascular system	PO:0008011	plant embryo vascular system	seed
+plant ovary	PO:0009072	plant ovary	flower
+plant ovary epidermis	PO:0006063	plant ovary epidermis	flower
+plant ovary inner epidermis	PO:0005024	plant ovary inner epidermis	flower
+plant ovary locule	PO:0025266	plant ovary locule	flower
+plant ovary outer epidermis	PO:0005023	plant ovary outer epidermis	flower
+plant ovary ovule	PO:0025490	plant ovary ovule	flower
+plant ovary placenta	PO:0020001	plant ovary placenta	flower
+plant ovary replum	PO:0025272	plant ovary replum	flower
+plant ovary septum	PO:0025262	plant ovary septum	flower
+plant ovary wall	PO:0005022	plant ovary wall	flower
+plant ovary wall middle layer	PO:0005025	plant ovary wall middle layer	flower
+plant protoplast	PO:0000006	plant protoplast	cell culture
+pleiothyrsoid	PO:0030127	indeterminate thyrse inflorescence	flower
+pneumatophore	PO:0025357	pneumatophore	root
+pneumatorhiza	PO:0025358	pneumatorhiza	root
+pneumatorhizae	PO:0025358	pneumatorhiza	root
+poaceae hull	PO:0006000	caryopsis hull	shoot
+podaria	PO:0025352	tubercle	leaf
+podarium	PO:0025352	tubercle	leaf
+polished rice	PO:0030104	caryopsis fruit	seed
+pollen	PO:0025281	pollen	pollen
+pollen grain	PO:0025281	pollen	pollen
+pollen sac	PO:0025277	pollen sac	shoot
+pollen sac endothecium	PO:0020002	anther wall endothecium	flower
+pollen sac exothecium	PO:0020004	anther wall exothecium	flower
+pollen sac inner secondary parietal cell layer	PO:0006008	anther wall inner secondary parietal cell layer	flower
+pollen sac locule	PO:0025264	anther locule	flower
+pollen sac outer secondary parietal cell layer	PO:0006009	anther wall outer secondary parietal cell layer	flower
+pollen sac primary parietal cell layer	PO:0006006	anther wall primary parietal cell layer	flower
+pollen sac secondary parietal cell layer	PO:0006007	anther wall secondary parietal cell layer	flower
+pollen sac tapetum	PO:0009071	anther wall tapetum	flower
+pollen sac wall	PO:0000002	anther wall	flower
+pollen sperm cell	PO:0025121	pollen sperm cell	pollen
+pome	PO:0030110	pome fruit	seed
+pome fruit	PO:0030110	pome fruit	seed
+poricidal capsule	PO:0030095	poricidal capsule fruit	seed
+poricidal capsule fruit	PO:0030095	poricidal capsule fruit	seed
+portion of androecium primordium tissue	PO:0025478	androecium primordium	stem
+portion of anther primordium tissue	PO:0006089	anther primordium	stem
+portion of anther wall tapetal tissue	PO:0009071	anther wall tapetum	flower
+portion of bract primordium tissue	PO:0025487	bract primordium	stem
+portion of carpel primordium tissue	PO:0004703	carpel primordium	stem
+portion of central endosperm tissue	PO:0006220	central endosperm	seed
+portion of chalazal cyst	PO:0000201	chalazal cyst	seed
+portion of cotyledon primordium tissue	PO:0000015	cotyledon primordium	stem
+portion of embryo plant tissue	PO:0025233	portion of embryo plant tissue	seed
+portion of embryonic plant tissue	PO:0025233	portion of embryo plant tissue	seed
+portion of endocarp tissue	PO:0009086	endocarp	seed
+portion of endotesta tissue	PO:0006051	endotesta	seed
+portion of exocarp tissue	PO:0009085	exocarp	seed
+portion of exotesta tissue	PO:0006050	exotesta	seed
+portion of floral structure primordium tissue	PO:0025477	floral organ primordium	stem
+portion of flower bract primordium tissue	PO:0025488	flower bract primordium	stem
+portion of gynoecium primordium tissue	PO:0000019	gynoecium primordium	stem
+portion of lateral root primordium tissue	PO:0000016	lateral root primordium	root
+portion of leaflet primordium tissue	PO:0025481	leaflet primordium	stem
+portion of lodicule primordium tissue	PO:0008040	lodicule primordium	stem
+portion of mesocarp tissue	PO:0009087	mesocarp	seed
+portion of micropylar endosperm	PO:0000200	micropylar endosperm	seed
+portion of ovule primordium tissue	PO:0000018	ovule primordium	stem
+portion of pedicel cortex tissue	PO:0004722	pedicel cortex	stem
+portion of pericarp tissue	PO:0009084	pericarp	seed
+portion of pericycle tissue	PO:0006203	pericycle	root
+portion of pericyclic tissue	PO:0006203	pericycle	root
+portion of perisperm tissue	PO:0020058	perisperm	seed
+portion of petal primordium tissue	PO:0000021	petal primordium	stem
+portion of petiole corex tissue	PO:0000053	petiole cortex	leaf
+portion of phyllome primordium tissue	PO:0025128	phyllome primordium	stem
+portion of plant callus tissue	PO:0005052	plant callus	cell culture
+portion of root cortex tissue	PO:0000258	root cortex	root
+portion of scutellar epithelium	PO:0008048	scutellar epithelium	seed
+portion of seed chalaza	PO:0006333	seed chalaza	seed
+portion of seed coat tissue	PO:0009088	seed coat	seed
+portion of seed obturator tissue	PO:0006336	seed obturator	seed
+portion of seed operculum tissue	PO:0019024	seed operculum	seed
+portion of sepal primordium tissue	PO:0004704	sepal primordium	stem
+portion of shoot axis cortex tissue	PO:0000223	shoot axis cortex	stem
+portion of stamen primordium tissue	PO:0004705	stamen primordium	stem
+portion of tegmen tissue	PO:0020056	tegmen	seed
+portion of testa tissue	PO:0020057	testa	seed
+portion of transmitting tissue	PO:0020102	portion of transmitting tissue	flower
+portion of vascular leaf primordium tissue	PO:0000017	vascular leaf primordium	stem
+primary axis	PO:0009047	stem	stem
+primary endosperm cell	PO:0000038	primary endosperm cell	seed
+primary infructescence branch	PO:0025112	second order infructescence axis	stem
+primary leaf vein	PO:0025413	primary leaf vein	leaf
+primary parietal cell	PO:0006010	primary parietal cell	flower
+primary root	PO:0020127	primary root	root
+primary root apical meristem	PO:0006081	primary root apical meristem	root
+primary root differentiation zone	PO:0003015	primary root differentiation zone	root
+primary root elongation zone	PO:0025257	primary root elongation zone	root
+primary root tip	PO:0000026	primary root tip	root
+primary shoot system	PO:0006341	primary shoot system	shoot
+primary stem	PO:0009047	stem	stem
+primary thickening meristem	PO:0005039	primary thickening meristem	stem
+prop root	PO:0000044	prop root	root
+prophyll	PO:0009042	prophyll	shoot
+prophyll margin	PO:0025013	prophyll margin	shoot
+prophyll tendril	PO:0025367	prophyll tendril	shoot
+prophylla	PO:0009042	prophyll	shoot
+prophylls	PO:0009042	prophyll	shoot
+prophyllum	PO:0009042	prophyll	shoot
+proteoid root	PO:0000067	proteoid root	root
+pseudopodia	PO:0030055	pseudopodium	stem
+pseudopodium	PO:0030055	pseudopodium	stem
+ptm	PO:0005039	primary thickening meristem	stem
+pulvini	PO:0009000	pulvinus	shoot
+pulvinus	PO:0009000	pulvinus	shoot
+pyxis	PO:0030096	circumscissile capsule fruit	seed
+quaternary leaf vein	PO:0008022	quaternary leaf vein	leaf
+quiescent center	PO:0020149	quiescent center	root
+raceme	PO:0030115	raceme inflorescence	flower
+raceme inflorescence	PO:0030115	raceme inflorescence	flower
+rachilla of pedicellate spikelet of ear	PO:0006435	rachilla of pedicellate spikelet of ear	flower
+rachilla of pedicellate spikelet of tassel	PO:0006390	rachilla of pedicellate spikelet of tassel	flower
+rachilla of sessile spikelet of ear	PO:0006436	rachilla of sessile spikelet of ear	flower
+rachilla of sessile spikelet of tassel	PO:0006389	rachilla of sessile spikelet of tassel	flower
+radices	PO:0009005	root	root
+radicle	PO:0020031	radicle	root
+radix	PO:0009005	root	root
+ram	PO:0020147	root apical meristem	root
+ray floret	PO:0025331	ray flower	flower
+ray flower	PO:0025331	ray flower	flower
+region of root maturation	PO:0020135	root differentiation zone	root
+reproductive bud	PO:0025084	reproductive bud	shoot
+reproductive shoot apex	PO:0025222	reproductive shoot apex	stem
+reproductive shoot apical meristem	PO:0008028	reproductive shoot apical meristem	shoot
+reproductive shoot system	PO:0025082	reproductive shoot system	shoot
+rhipidia	PO:0030131	rhipidium inflorescence	flower
+rhipidium	PO:0030131	rhipidium inflorescence	flower
+rhipidium inflorescence	PO:0030131	rhipidium inflorescence	flower
+rhizome	PO:0004542	rhizome	stem
+rhizome internode	PO:0025204	rhizome internode	stem
+rhizome scale leaf	PO:0025278	rhizome scale leaf	shoot
+rib zone	PO:0000226	rib zone	shoot
+root	PO:0009005	root	root
+root aerenchyma	PO:0006213	root aerenchyma	root
+root apical cell	PO:0030008	root meristematic apical cell	root
+root apical initial	PO:0030008	root meristematic apical cell	root
+root apical meristem	PO:0020147	root apical meristem	root
+root cambial zone	PO:0025441	root cambial zone	root
+root cap	PO:0020123	root cap	root
+root cap of lateral root	PO:0003018	root cap of lateral root	root
+root cap of primary root	PO:0003017	root cap of primary root	root
+root cork cambium	PO:0025436	root cork cambium	root
+root cortex	PO:0000258	root cortex	root
+root differentiation zone	PO:0020135	root differentiation zone	root
+root elongation zone	PO:0025181	root elongation zone	root
+root endodermis	PO:0005059	root endodermis	root
+root epidermal cell	PO:0025164	root epidermal cell	root
+root epidermis	PO:0006036	root epidermis	root
+root giant cell	PO:0005026	root giant cell	root
+root hair cell	PO:0000256	root hair cell	root
+root lateral growth meristem	PO:0006308	root lateral meristem	root
+root lateral meristem	PO:0006308	root lateral meristem	root
+root maturation zone	PO:0020135	root differentiation zone	root
+root meristem	PO:0006085	root meristem	root
+root meristematic apical cell	PO:0030008	root meristematic apical cell	root
+root nodule	PO:0003023	root nodule	root
+root nodule meristem	PO:0025194	root nodule meristem	root
+root parenchyma	PO:0025095	root parenchyma	root
+root periderm	PO:0005047	root periderm	root
+root periderm scar	PO:0030090	root periderm scar	root
+root perimedullary zone	PO:0025065	root perimedullary zone	root
+root pith	PO:0005040	root pith	root
+root prickle	PO:0025170	root prickle	root
+root procambium	PO:0006307	root procambium	root
+root secondary thickening meristem	PO:0025443	root secondary thickening meristem	root
+root specialization zone	PO:0020135	root differentiation zone	root
+root stele	PO:0020124	root stele	root
+root syncytium cell	PO:0005027	root syncytium cell	root
+root system	PO:0025025	root system	root
+root system ground meristem	PO:0025596	root system ground meristem	root
+root tip	PO:0000025	root tip	root
+root tuber	PO:0025476	tuberous root tuber	root
+root vascular cambium	PO:0025438	root vascular cambium	root
+root vascular system	PO:0003011	root vascular system	root
+root-borne shoot system	PO:0004544	root-borne shoot system	shoot
+root-derived cultured cell	PO:0000008	root-derived cultured plant cell	cell culture
+root-derived cultured plant cell	PO:0000008	root-derived cultured plant cell	cell culture
+rootcap	PO:0020123	root cap	root
+rosette leaf	PO:0000014	rosette leaf	leaf
+sam	PO:0020148	shoot apical meristem	shoot
+samara	PO:0030099	samara fruit	seed
+samara fruit	PO:0030099	samara fruit	seed
+scale leaf	PO:0006003	scale leaf	shoot
+scale leaf margin	PO:0025014	scale leaf margin	shoot
+schizocarp	PO:0030098	schizocarp fruit	seed
+schizocarp fruit	PO:0030098	schizocarp fruit	seed
+scutellar epithelium	PO:0008048	scutellar epithelium	seed
+scutellum	PO:0020110	scutellum	seed
+scutellum epidermis	PO:0006049	scutellum epidermis	shoot
+scutellum epithelium	PO:0008048	scutellar epithelium	seed
+scutellum vascular system	PO:0008047	scutellum vascular system	seed
+second glume	PO:0006004	upper glume	flower
+second order inflorescence	PO:0025240	second order inflorescence	flower
+second order infructescence	PO:0025241	second order infructescence	shoot
+second order infructescence axis	PO:0025112	second order infructescence axis	stem
+second order infructescence branch	PO:0025113	third order infructescence axis	stem
+secondary inflorescence	PO:0025240	second order inflorescence	flower
+secondary infructescence	PO:0025241	second order infructescence	shoot
+secondary infructescence branch	PO:0025113	third order infructescence axis	stem
+secondary leaf vein	PO:0020140	secondary leaf vein	leaf
+seed	PO:0009010	seed	seed
+seed chalaza	PO:0006333	seed chalaza	seed
+seed coat	PO:0009088	seed coat	seed
+seed coat epidermis	PO:0006048	seed coat epidermis	seed
+seed funicle	PO:0006332	seed funicle	seed
+seed hair	PO:0004511	seed trichome	seed
+seed leaf	PO:0020030	cotyledon	leaf
+seed lid	PO:0019024	seed operculum	seed
+seed micropyle	PO:0006334	seed micropyle	seed
+seed obturator	PO:0006336	seed obturator	seed
+seed opercula	PO:0019024	seed operculum	seed
+seed operculum	PO:0019024	seed operculum	seed
+seed raphe	PO:0006331	seed raphe	seed
+seed storage parenchyma	PO:0025067	seed storage parenchyma	seed
+seed trichome	PO:0004511	seed trichome	seed
+seedling	PO:0008037	seedling	seedling
+seedling coleoptile	PO:0025287	seedling coleoptile	seedling
+seedling coleorhiza	PO:0025289	seedling coleorhiza	seedling
+seedling epicotyl	PO:0025293	seedling epicotyl	seedling
+seedling hypocotyl	PO:0025291	seedling hypocotyl	seedling
+seedling hypocotyl-root junction	PO:0025301	seedling hypocotyl-root junction	seedling
+seedling mesocotyl	PO:0025295	seedling mesocotyl	seedling
+seedling radicle	PO:0025297	seedling radicle	seedling
+seminal root	PO:0000046	seminal root	root
+sepal	PO:0009031	sepal	flower
+sepal abaxial epidermis	PO:0006054	sepal abaxial epidermis	flower
+sepal adaxial epidermis	PO:0006055	sepal adaxial epidermis	flower
+sepal anlagen	PO:0025485	sepal anlagen	shoot
+sepal apex	PO:0025145	sepal apex	flower
+sepal base	PO:0025147	sepal base	flower
+sepal epidermal stomatal complex	PO:0025219	sepal stomatal complex	flower
+sepal epidermis	PO:0006040	sepal epidermis	flower
+sepal epidermis giant cell	PO:0025499	sepal epidermis giant cell	flower
+sepal epidermis stomatal complex	PO:0025219	sepal stomatal complex	flower
+sepal margin	PO:0005021	sepal margin	flower
+sepal mesophyll	PO:0006072	sepal mesophyll	flower
+sepal parenchyma	PO:0006068	sepal parenchyma	flower
+sepal primordia	PO:0004704	sepal primordium	stem
+sepal primordium	PO:0004704	sepal primordium	stem
+sepal stomatal complex	PO:0025219	sepal stomatal complex	flower
+sepal tip	PO:0025150	sepal tip	flower
+sepal trichome	PO:0025182	sepal trichome	flower
+sepal vascular system	PO:0004723	sepal vascular system	flower
+septicidal capsule	PO:0030093	septicidal capsule fruit	seed
+septicidal capsule fruit	PO:0030093	septicidal capsule fruit	seed
+septifragal capsule	PO:0030093	septicidal capsule fruit	seed
+seventh order infructescence axis	PO:0025252	seventh order infructescence axis	stem
+seventh order infructescence branch	PO:0025253	eighth order infructescence axis	stem
+shoot apical cell	PO:0030009	shoot meristematic apical cell	shoot
+shoot apical initial	PO:0030009	shoot meristematic apical cell	shoot
+shoot apical meristem	PO:0020148	shoot apical meristem	shoot
+shoot axis	PO:0025029	shoot axis	stem
+shoot axis apex	PO:0000037	shoot axis apex	stem
+shoot axis branch	PO:0025073	branch	stem
+shoot axis branch tuber	PO:0004543	shoot axis tuber	stem
+shoot axis cambial zone	PO:0025440	shoot axis cambial zone	stem
+shoot axis cork cambium	PO:0025435	shoot axis cork cambium	stem
+shoot axis cortex	PO:0000223	shoot axis cortex	stem
+shoot axis endodermis	PO:0005058	shoot axis endodermis	stem
+shoot axis epidermis	PO:0000112	shoot axis epidermis	stem
+shoot axis hypodermis	PO:0005057	shoot axis hypodermis	stem
+shoot axis internode	PO:0005005	shoot axis internode	stem
+shoot axis internode elongation zone	PO:0025100	shoot axis internode elongation zone	stem
+shoot axis node	PO:0005004	shoot axis node	stem
+shoot axis periderm	PO:0005048	shoot axis periderm	stem
+shoot axis perimedullary zone	PO:0025064	shoot axis perimedullary zone	stem
+shoot axis pith	PO:0005041	shoot axis pith	stem
+shoot axis prickle	PO:0025171	shoot axis prickle	stem
+shoot axis procambium	PO:0025260	shoot axis procambium	shoot
+shoot axis stele	PO:0025198	shoot axis stele	stem
+shoot axis trichome	PO:0005003	shoot axis trichome	stem
+shoot axis tuber	PO:0004543	shoot axis tuber	stem
+shoot axis tuber axillary bud meristem	PO:0025068	shoot axis tuber axillary bud meristem	stem
+shoot axis tuber axillary vegetative bud	PO:0025040	shoot axis tuber axillary vegetative bud	stem
+shoot axis tuber epidermis	PO:0025046	shoot axis tuber epidermis	stem
+shoot axis tuber periderm	PO:0025043	shoot axis tuber periderm	stem
+shoot axis vascular cambium	PO:0025437	shoot axis vascular cambium	stem
+shoot epidermal cell	PO:0025165	shoot epidermal cell	shoot
+shoot epidermal pavement cell	PO:0000332	shoot epidermal pavement cell	shoot
+shoot internode differentiation zone	PO:0025102	shoot internode differentiation zone	stem
+shoot lateral growth meristem	PO:0006344	shoot lateral meristem	stem
+shoot lateral meristem	PO:0006344	shoot lateral meristem	stem
+shoot meristematic apical cell	PO:0030009	shoot meristematic apical cell	shoot
+shoot procambium	PO:0025276	shoot procambium	shoot
+shoot system	PO:0009006	shoot system	shoot
+shoot system epidermis	PO:0006035	shoot system epidermis	shoot
+shoot system ground meristem	PO:0025595	shoot system ground meristem	shoot
+shoot system meristem	PO:0006079	shoot system meristem	shoot
+shoot system vascular system	PO:0025205	shoot system vascular system	shoot
+shoot-borne internode root	PO:0025593	shoot-borne internode root	root
+shoot-borne nodal root	PO:0003005	shoot-borne nodal root	root
+shoot-borne root	PO:0000042	shoot-borne root	root
+shoot-borne root apical meristem	PO:0006021	shoot-borne root apical meristem	root
+shoot-borne root epidermis	PO:0006039	shoot-borne root epidermis	root
+shoot-borne root spine	PO:0030089	shoot-borne root spine	root
+shoot-borne shoot system	PO:0004545	shoot-borne shoot system	shoot
+short cell	PO:0004718	short cell	leaf
+short shoot	PO:0004701	short shoot	shoot
+short-shoot	PO:0004701	short shoot	shoot
+silica cell	PO:0004009	silica cell	leaf
+silicle	PO:0030106	silique fruit	seed
+silicula	PO:0030106	silique fruit	seed
+siliqua	PO:0030106	silique fruit	seed
+silique	PO:0030106	silique fruit	seed
+silique fruit	PO:0030106	silique fruit	seed
+silk scar	PO:0002004	silk scar	seed
+simple leaf	PO:0020042	simple leaf	leaf
+sixth order infructescence axis	PO:0025116	sixth order infructescence axis	stem
+sixth order infructescence branch	PO:0025252	seventh order infructescence axis	stem
+socket cell	PO:0000115	socket cell	shoot
+somatic plant embryo	PO:0025302	somatic plant embryo	seed
+sori	PO:0025359	sorus	leaf
+sorus	PO:0025359	sorus	leaf
+spadices	PO:0030120	spadix inflorescence	flower
+spadix	PO:0030120	spadix inflorescence	flower
+spadix inflorescence	PO:0030120	spadix inflorescence	flower
+spike	PO:0030117	spike inflorescence	flower
+spike inflorescence	PO:0030117	spike inflorescence	flower
+spikelet	PO:0009051	spikelet	flower
+spikelet floret	PO:0009082	spikelet floret	flower
+spikelet meristem	PO:0006327	spikelet meristem	flower
+spikelet pair meristem	PO:0006328	spikelet pair meristem	flower
+spikelet pedicel	PO:0006319	spikelet pedicel	flower
+spikelet rachilla	PO:0009080	spikelet rachilla	flower
+spikelet rhachilla	PO:0009080	spikelet rachilla	flower
+spine leaf	PO:0025173	spine leaf	leaf
+spine petiole	PO:0025613	spine petiole	leaf
+spine stipule	PO:0025174	spine stipule	leaf
+spongy mesophyll	PO:0005647	spongy mesophyll	leaf
+spongy mesophyll cell	PO:0006205	spongy mesophyll cell	leaf
+spongy mesophyll intercellular space	PO:0025381	spongy mesophyll intercellular space	leaf
+spore leaf	PO:0009026	sporophyll	shoot
+sporophyll	PO:0009026	sporophyll	shoot
+sporophyll margin	PO:0025016	sporophyll margin	shoot
+spur	PO:0004701	short shoot	shoot
+squamella	PO:0009036	lodicule	flower
+squamellae	PO:0009036	lodicule	flower
+squamule	PO:0009036	lodicule	flower
+stamen	PO:0009029	stamen	flower
+stamen anlagen	PO:0025486	stamen anlagen	shoot
+stamen epidermal stomatal complex	PO:0025220	stamen stomatal complex	flower
+stamen epidermis	PO:0025097	stamen epidermis	flower
+stamen epidermis stomatal complex	PO:0025220	stamen stomatal complex	flower
+stamen margin	PO:0025020	stamen margin	flower
+stamen primordia	PO:0004705	stamen primordium	stem
+stamen primordium	PO:0004705	stamen primordium	stem
+stamen stomatal complex	PO:0025220	stamen stomatal complex	flower
+stamen trichome	PO:0025209	stamen trichome	flower
+stamen vascular system	PO:0005018	stamen vascular system	flower
+staminate flower	PO:0025600	staminate flower	flower
+staminate inflorescence	PO:0025601	staminate inflorescence	flower
+staminode	PO:0009077	staminode	flower
+staminodia	PO:0009077	staminode	flower
+staminodium	PO:0009077	staminode	flower
+stem	PO:0009047	stem	stem
+stem aerenchyma	PO:0006214	stem aerenchyma	stem
+stem apex tendril	PO:0025365	stem apex tendril	stem
+stem base	PO:0008039	stem base	stem
+stem cortex	PO:0025612	stem cortex	stem
+stem epidermis	PO:0025178	stem epidermis	stem
+stem hair	PO:0025176	stem trichome	stem
+stem hypodermis	PO:0025610	stem hypodermis	stem
+stem intercalary meristem	PO:0006347	stem intercalary meristem	stem
+stem internode	PO:0020142	stem internode	stem
+stem internode differentiation zone	PO:0008042	stem internode differentiation zone	stem
+stem internode elongation zone	PO:0008041	stem internode elongation zone	stem
+stem node	PO:0020141	stem node	stem
+stem procambium	PO:0025273	stem procambium	shoot
+stem secondary thickening meristem	PO:0025442	stem secondary thickening meristem	stem
+stem stele	PO:0025200	stem stele	stem
+stem sucker	PO:0004546	epicormic shoot system	shoot
+stem trichome	PO:0025176	stem trichome	stem
+sterile lemma	PO:0009040	sterile lemma	flower
+stigma	PO:0009073	stigma	flower
+stigma epidermis	PO:0006061	stigma epidermis	flower
+stigma papilla cell	PO:0025168	stigma papilla cell	flower
+stigma vascular system	PO:0008012	stigma vascular system	flower
+stigmas	PO:0009073	stigma	flower
+stigmata	PO:0009073	stigma	flower
+stipel	PO:0020051	stipel	leaf
+stipule	PO:0020041	stipule	leaf
+stipule spine	PO:0025174	spine stipule	leaf
+stolon	PO:0003024	stolon	stem
+stomatal apparatus	PO:0002000	stomatal complex	shoot
+stomatal complex	PO:0002000	stomatal complex	shoot
+stomatal pore	PO:0008032	stomatal pore	shoot
+stomate	PO:0002000	stomatal complex	shoot
+stomia	PO:0020101	stomium	flower
+stomium	PO:0020101	stomium	flower
+stone fruit	PO:0030103	drupe fruit	seed
+storage root	PO:0025476	tuberous root tuber	root
+strobili	PO:0025083	strobilus	shoot
+strobilus	PO:0025083	strobilus	shoot
+strobilus bud	PO:0025085	strobilus bud	shoot
+strophiole	PO:0019023	strophiole	seed
+stylar ridge	PO:0025088	gynoecium ridge	flower
+style	PO:0009074	style	flower
+style epidermis	PO:0006062	style epidermis	flower
+subsidiary cell	PO:0000284	subsidiary cell	shoot
+subterranean shoot axis tuber	PO:0004547	subterranean shoot axis tuber	stem
+subterranean tuber axillary bud meristem	PO:0025070	subterranean tuber axillary bud meristem	stem
+subterranean tuber axillary shoot	PO:0025081	subterranean tuber axillary shoot	stem
+subterranean tuber axillary vegetative bud	PO:0025042	subterranean tuber axillary vegetative bud	stem
+subterranean tuber cortex	PO:0025057	subterranean tuber cortex	stem
+subterranean tuber epidermis	PO:0025048	subterranean tuber epidermis	stem
+subterranean tuber interfascicular region	PO:0025049	subterranean tuber interfascicular region	stem
+subterranean tuber periderm	PO:0025045	subterranean tuber periderm	stem
+subterranean tuber perimedullary zone	PO:0025063	subterranean tuber perimedullary zone	stem
+subterranean tuber pith	PO:0025053	subterranean tuber pith	stem
+subterranean tuber storage parenchyma	PO:0025038	subterranean tuber storage parenchyma	stem
+suspensor	PO:0020108	suspensor	seed
+syntepalous perianth	PO:0025138	fused collective tepal structure	flower
+tap root	PO:0020127	primary root	root
+tassel floret	PO:0006310	tassel floret	flower
+tassel inflorescence	PO:0020126	tassel inflorescence	flower
+tassel inflorescence axillary meristem	PO:0009107	tassel inflorescence axillary meristem	flower
+tassel meristem	PO:0009106	tassel meristem	flower
+tassel pedicellate spikelet	PO:0006312	tassel pedicellate spikelet	flower
+tassel peduncle	PO:0006417	tassel peduncle	stem
+tassel sessile spikelet	PO:0006311	tassel sessile spikelet	flower
+tassel spikelet	PO:0006309	tassel spikelet	flower
+tassel spikelet meristem	PO:0006377	tassel spikelet meristem	flower
+tassel spikelet pair meristem	PO:0006358	tassel spikelet pair meristem	flower
+tassel spikelet rachilla	PO:0006379	tassel spikelet rachilla	flower
+tegmen	PO:0020056	tegmen	seed
+tenth order infructescence axis	PO:0025255	tenth order infructescence axis	stem
+tepal	PO:0009033	tepal	flower
+tepal abaxial epidermis	PO:0025192	tepal abaxial epidermis	flower
+tepal adaxial epidermis	PO:0025193	tepal adaxial epidermis	flower
+tepal apex	PO:0025143	tepal apex	flower
+tepal base	PO:0025148	tepal base	flower
+tepal epidermal stomatal complex	PO:0025221	tepal stomatal complex	flower
+tepal epidermis	PO:0025184	tepal epidermis	flower
+tepal epidermis stomatal complex	PO:0025221	tepal stomatal complex	flower
+tepal margin	PO:0025015	tepal margin	flower
+tepal stomatal complex	PO:0025221	tepal stomatal complex	flower
+tepal tip	PO:0025151	tepal tip	flower
+tepal trichome	PO:0025188	tepal trichome	flower
+tepal vascular system	PO:0025207	tepal vascular system	flower
+terete leaf	PO:0025334	terete vascular leaf	leaf
+terete vascular leaf	PO:0025334	terete vascular leaf	leaf
+terminal bud	PO:0004713	terminal bud	shoot
+terminal floral bud	PO:0004714	terminal flower bud	shoot
+terminal flower bud	PO:0004714	terminal flower bud	shoot
+terminal inflorescence bud	PO:0004715	terminal inflorescence bud	shoot
+terminal reproductive bud	PO:0025071	terminal reproductive bud	shoot
+terminal strobilus bud	PO:0025077	terminal strobilus bud	shoot
+terminal vegetative bud	PO:0004716	terminal vegetative bud	shoot
+tertiary leaf vein	PO:0008021	tertiary leaf vein	leaf
+testa	PO:0020057	testa	seed
+testae	PO:0020057	testa	seed
+third order infructescence axis	PO:0025113	third order infructescence axis	stem
+third order infructescence branch	PO:0025114	fourth order infructescence axis	stem
+thorn	PO:0025172	thorn	stem
+thyrsoid	PO:0030128	determinate thyrse inflorescence	flower
+tracheid bar	PO:0019026	tracheid bar	seed
+transition phyllode	PO:0025336	transition phyllode leaf	leaf
+transition phyllode leaf	PO:0025336	transition phyllode leaf	leaf
+transition vascular leaf	PO:0008018	transition vascular leaf	leaf
+transition zone	PO:0003000	transition zone	root
+trichoblast	PO:0000262	trichoblast	root
+tuber axillary shoot	PO:0025003	tuber axillary shoot	shoot
+tuber branch	PO:0004543	shoot axis tuber	stem
+tuber bud	PO:0025040	shoot axis tuber axillary vegetative bud	stem
+tuber interfascicular region	PO:0025050	tuber interfascicular region	stem
+tuber perimedullary zone	PO:0025061	tuber perimedullary zone	stem
+tuber sprout	PO:0025081	subterranean tuber axillary shoot	stem
+tubercle	PO:0025352	tubercle	leaf
+tuberous root	PO:0025523	tuberous root	root
+tuberous root tuber	PO:0025476	tuberous root tuber	root
+umbel	PO:0030129	umbel inflorescence	flower
+umbel inflorescence	PO:0030129	umbel inflorescence	flower
+unifacial leaf	PO:0025328	unifacial vascular leaf	leaf
+unifacial vascular leaf	PO:0025328	unifacial vascular leaf	leaf
+upper floret of pedicellate spikelet of ear	PO:0006350	upper floret of pedicellate spikelet of ear	flower
+upper floret of pedicellate spikelet of tassel	PO:0006314	upper floret of pedicellate spikelet of tassel	flower
+upper floret of sessile spikelet of ear	PO:0006352	upper floret of sessile spikelet of ear	flower
+upper floret of sessile spikelet of tassel	PO:0006316	upper floret of sessile spikelet of tassel	flower
+upper glume	PO:0006004	upper glume	flower
+upper glume of ear spikelet	PO:0006371	upper glume of ear spikelet	flower
+upper glume of pedicellate spikelet of ear	PO:0006439	upper glume of pedicellate spikelet of ear	flower
+upper glume of pedicellate spikelet of tassel	PO:0006388	upper glume of pedicellate spikelet of tassel	flower
+upper glume of sessile spikelet of ear	PO:0006440	upper glume of sessile spikelet of ear	flower
+upper glume of sessile spikelet of tassel	PO:0006387	upper glume of sessile spikelet of tassel	flower
+upper glume of tassel spikelet	PO:0006370	upper glume of tassel spikelet	flower
+utricle	PO:0030097	utricle capsule fruit	seed
+utricle capsule fruit	PO:0030097	utricle capsule fruit	seed
+vascular leaf	PO:0009025	vascular leaf	leaf
+vascular leaf abaxial meristem	PO:0025403	vascular leaf abaxial meristem	leaf
+vascular leaf adaxial meristem	PO:0025401	vascular leaf adaxial meristem	leaf
+vascular leaf anlagen	PO:0025431	vascular leaf anlagen	shoot
+vascular leaf apical cell	PO:0030012	vascular leaf meristematic apical cell	leaf
+vascular leaf apical initial	PO:0030012	vascular leaf meristematic apical cell	leaf
+vascular leaf founder cell	PO:0025592	vascular leaf founder cell	shoot
+vascular leaf meristematic apical cell	PO:0030012	vascular leaf meristematic apical cell	leaf
+vascular leaf midvein	PO:0020139	leaf midvein	leaf
+vascular leaf primordia	PO:0000017	vascular leaf primordium	stem
+vascular leaf primordium	PO:0000017	vascular leaf primordium	stem
+vascular leaf primordium abaxial side	PO:0004725	vascular leaf primordium abaxial side	stem
+vascular leaf primordium adaxial side	PO:0004726	vascular leaf primordium adaxial side	stem
+vascular leaves	PO:0009025	vascular leaf	leaf
+vegetative bud	PO:0000058	vegetative bud	shoot
+vegetative shoot apex	PO:0025223	vegetative shoot apex	stem
+vegetative shoot apical meristem	PO:0008016	vegetative shoot apical meristem	shoot
+vegetative shoot system	PO:0025607	vegetative shoot system	shoot
+velamen	PO:0006042	velamen	root
+velamina	PO:0006042	velamen	root
+vexilla	PO:0025324	banner petal	flower
+vexillum	PO:0025324	banner petal	flower
+whole plant	PO:0000003	whole plant	whole plant
+wing petal	PO:0025325	wing petal	flower
+xylem pole pericycle cell	PO:0000064	xylem pole pericycle cell	root
+zygotic plant embryo	PO:0025303	zygotic plant embryo	seed

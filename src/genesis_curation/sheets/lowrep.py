@@ -520,14 +520,21 @@ def subset(
                 classify.neutral_reporter_label(geno_text)
                 or classify.neutral_reporter_label(geno_note)
             )
+            # The build's `unnamed_mutant` label read the sample's titles too; older runs-qc
+            # tables without that column fall back to the fields they record.
+            labelled = qc[0].get("unnamed_mutant")
             if (
                 exclude_unnamed_mutants
                 and not is_reporter
-                and classify.is_unnamed_mutant(
-                    geno_class,
-                    geno_text,
-                    geno_note,
-                    fallback_text=qc[0].get("tissue_text", ""),
+                and (
+                    labelled == "yes"
+                    if labelled is not None
+                    else classify.is_unnamed_mutant(
+                        geno_class,
+                        geno_text,
+                        geno_note,
+                        fallback_text=qc[0].get("tissue_text", ""),
+                    )
                 )
             ):
                 excluded_unnamed_mutants += 1
