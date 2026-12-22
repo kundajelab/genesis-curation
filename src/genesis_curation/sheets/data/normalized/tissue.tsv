@@ -9019,6 +9019,7 @@ Oryza_sativa	12w-16-724-3-2_1.fq.gz | 12w-16-724-3-2_1.fq.gz | illumina hiseq 40
 Oryza_sativa	12w-16-725-1-2_1.fq.gz | 12w-16-725-1-2_1.fq.gz | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00256083	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	12w-16-725-2-2_1.fq.gz | 12w-16-725-2-2_1.fq.gz | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00256085	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	12w-16-725-3-2_1.fq.gz | 12w-16-725-3-2_1.fq.gz | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00256087	not stated		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	14 day old leaves (2nd leaf) | 14 day old leaves (2nd leaf)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	14 day seedlings without of roots | 14 day seedlings without of roots	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	14 day shoot | 14 day shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	14-day-old seedlings | 14-day-old seedlings	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
@@ -9150,6 +9151,7 @@ Oryza_sativa	31.52 n 117.17 e | 31.52 n 117.17 e	not stated		claude-sonnet-5-5	2
 Oryza_sativa	3_mt2_mock1 | oryza sativa total rna from osmyc2-knockdown line 2, untreated leaves 1 | 3_mt2_mock1 | illumina hiseq 2500 sequencing: illumina hiseq 2500 sequencing of samd00076171	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	3_mt2_mock2 | oryza sativa total rna from osmyc2-knockdown line 2, untreated leaves 2 | 3_mt2_mock2 | illumina hiseq 2500 sequencing: illumina hiseq 2500 sequencing of samd00076172	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	3cks3 shoots | 3cks3 shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	3dap globular-embryo | 3dap globular-embryo | 3dap globular-embryo	seed	PO:0009009	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	3w_afl	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	4-leaf-stage seedling | 4-leaf-stage seedling	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	49 days-old plant roots | 49 days-old plant roots	root	PO:0009005	claude-sonnet-5-5	2026-12-21
@@ -9185,6 +9187,7 @@ Oryza_sativa	58195_myc-xa21h (4021-3)-b | tp309 plants were transformed with the
 Oryza_sativa	58196_myc-xa21h (4021-3)-c | tp309 plants were transformed with the binary vector pcambia1300-myc-xa21 | 58196_myc-xa21h (4021-3)-c | illumina novaseq x sequencing	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	5_wt_ja1 | oryza sativa total rna from wild-type, ja-treated leaves 1 | 5_wt_ja1 | illumina hiseq 2500 sequencing: illumina hiseq 2500 sequencing of samd00076175	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	5_wt_ja2 | oryza sativa total rna from wild-type, ja-treated leaves 2 | 5_wt_ja2 | illumina hiseq 2500 sequencing: illumina hiseq 2500 sequencing of samd00076176	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	5mm root tip | 5mm root tip	root	PO:0000025	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	5ns2 shoots | 5ns2 shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	5w_afl	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	60mg/l indium root | 60mg/l indium root	root	PO:0009005	claude-sonnet-5-5	2026-12-21
@@ -9295,6 +9298,9 @@ Oryza_sativa	bfl	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	bicellular microspore | bicellular microspore	pollen	PO:0020048	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	blade | blade	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	blade | blade | no | no	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	booting leaves | booting leaves	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	booting panicles | booting panicles	flower	PO:0030123	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	booting roots | booting roots	root	PO:0009005	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	bph-infested leaf_replicate 1 | bph-infested leaf_replicate 1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	bph-infested leaf_replicate 2 | bph-infested leaf_replicate 2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	bph-infested leaf_replicate 3 | bph-infested leaf_replicate 3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -9305,6 +9311,8 @@ Oryza_sativa	bph-infested sheath_replicate 2 | bph-infested sheath_replicate 2	l
 Oryza_sativa	bph-infested sheath_replicate 3 | bph-infested sheath_replicate 3	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	bph-infested sheath_replicate 4 | bph-infested sheath_replicate 4	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	bph-infested sheath_replicate 5 | bph-infested sheath_replicate 5	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	bpt | indica | bpt | illumina novaseq 6000 sequencing: comparative transcriptome profiling (rna-seq) of inflorescence primordia derived from samba mahsuri (sm) and kamala rice	flower	PO:0009049	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	bud | bud	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	c019	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	c051	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	c135	not stated		claude-sonnet-5-5	2026-12-21
@@ -9558,6 +9566,7 @@ Oryza_sativa	dehulled seeds | dehulled seeds	seed	PO:0009010	claude-sonnet-5-5	2
 Oryza_sativa	detection of large intergenic non-coding rna | total rnas were extracted from rice anthers and sequenced by illumina. | detection of large intergenic non-coding rna | illumina hiseq 2000 sequencing: d	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	developing aerial tissues | developing aerial tissues	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	developing uppermost internode | developing uppermost internode	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	development panicles | development panicles	flower	PO:0030123	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	dj | dj | osythdf1a | osythdf1a	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	dj | dj | osythdf2a | osythdf2a	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	dj | dj | osythdf3a | osythdf3a	not stated		claude-sonnet-5-5	2026-12-20
@@ -9568,11 +9577,13 @@ Oryza_sativa	dst ovary | dst ovary	flower	PO:0009046	claude-sonnet-5-5	2026-12-2
 Oryza_sativa	earl stage microspore | earl stage microspore	pollen	PO:0020048	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	early seedlings | early seedlings	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	egg cells x 50 | egg cells x 50	flower		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	egg | egg | egg	flower	PO:0009046	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	eleven-day-old seedling shoots | eleven-day-old seedling shoots	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	elongating leaves | elongating leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	elongating primary branch meristem plus axillary meristem | elongating primary branch meristem plus axillary meristem	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	embryo	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	embryo (25 days after anthesis) | embryo (25 days after anthesis)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	embryo with endosperm | embryo with endosperm	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	embryo | embryo	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	embryos | embryos	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	endosperm ( 20 days after anthesis) | endosperm ( 20 days after anthesis)	seed	PO:0009089	claude-sonnet-5-5	2026-12-21
@@ -9584,6 +9595,8 @@ Oryza_sativa	expa30::gfp	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	exs-br1 | shoot tissues from 14-day old seedlings | exs-br1 | illumina novaseq 6000 sequencing: rna-seq of exs-biological replicate 1	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	exs-br2 | shoot tissues from 14-day old seedlings | exs-br2 | illumina novaseq 6000 sequencing: rna-seq of exs-biological replicate 2	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	exs-br3 | shoot tissues from 14-day old seedlings | exs-br3 | illumina novaseq 6000 sequencing: rna-seq of exs-biological replicate 3	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	"f1 hybrid (""oryza sativa cv. kasalath""x""oryza sativa cv. nipponbare"") | total rna was extracted from shoot apices of f1 hybrid ""kasalath""x""nipponbare"" at the four-leaf stage. mrna was extracted from t"	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	"f1 hybrid (""oryza sativa cv. nipponbare""x""oryza sativa cv. kasalath"") | total rna was extracted from shoot apices of f1 hybrid ""nipponbare""x""kasalath"" at the four-leaf stage. mrna was extracted from t"	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	f2-11 | f2 plants between a japonica cultivar, arroz da terra, and an indica cultivar, kasalath | f2-11 | hiseq x five sequencing: hiseq x five sequencing of samd00255771	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	f2-18 | f2 plants between a japonica cultivar, arroz da terra, and an indica cultivar, kasalath | f2-18 | hiseq x five sequencing: hiseq x five sequencing of samd00255772	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	f2-2 | f2 plants between a japonica cultivar, arroz da terra, and an indica cultivar, kasalath | f2-2 | hiseq x five sequencing: hiseq x five sequencing of samd00255768	not stated		claude-sonnet-5-5	2026-12-20
@@ -9618,13 +9631,17 @@ Oryza_sativa	flag leaf 6 days after anthesis | flag leaf 6 days after anthesis |
 Oryza_sativa	flag leaves and young panicles | flag leaves and young panicles	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	flag leaves | flag leaves	leaf	PO:0020103	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	flag-leaf | flag-leaf	leaf	PO:0020103	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	flagleaf | flagleaf	leaf	PO:0020103	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	flg-1 | flg-1 | illumina hiseq 2500 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	flg-2 | flg-2 | illumina hiseq 2500 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	flg-3 | flg-3 | illumina hiseq 2500 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	floret | floret	flower	PO:0009046	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	florets | florets	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	flowers in the range of 0.5-1.5-cm panicles (p1cm) | flowers in the range of 0.5-1.5-cm panicles (p1cm)	flower	PO:0009049	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	four weeks old seedlings | four weeks old seedlings	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	four-week plants	whole plant		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	fourth leaf blade | fourth leaf blade	leaf	PO:0020039	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	fully-developed second leaf | fully-developed second leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	fungi growing in rice leaf epidermi cells. | fungi growing in rice leaf epidermi cells. | invasive hyphae in rice cells | invasive hyphae in rice cells	leaf	PO:0006016	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	g43 | a single-segment substitution line (sssl) of gla4 | g43 | g43 | illumina hiseq 2500 sequencing	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	gall material	not stated		claude-sonnet-5-5	2026-12-20
@@ -9681,7 +9698,24 @@ Oryza_sativa	hebibaaoc mock time 09 hpt | protocols: the hebiba mutant in the or
 Oryza_sativa	hebibaaoc mock time 12 hpt | protocols: the hebiba mutant in the oryza sativa ssp. japonica cv. nihonmasari background is described in m. riemann et al., plant j. 74, 226 (2013) seeds from wild type a	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	hebibaaoc mock time 24 hpt | protocols: the hebiba mutant in the oryza sativa ssp. japonica cv. nihonmasari background is described in m. riemann et al., plant j. 74, 226 (2013) seeds from wild type a	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	heijing_5 | root sample | heijing_5 | illumina novaseq 6000 sequencing	root	PO:0009005	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	hhz anther st7-1 | hhz anther st7-1	flower	PO:0009066	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz anther st7-2 | hhz anther st7-2	flower	PO:0009066	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz anther st7-3 | hhz anther st7-3	flower	PO:0009066	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz anther st9-1 | hhz anther st9-1	flower	PO:0009066	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz anther st9-2 | hhz anther st9-2	flower	PO:0009066	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz anther st9-3 | hhz anther st9-3	flower	PO:0009066	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz_cd+si_flag leaf | hhz_cd+si_flag leaf	leaf	PO:0020103	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz_cd+si_last node | hhz_cd+si_last node	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz_cd+si_spikelet | hhz_cd+si_spikelet	flower	PO:0009051	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz_cd_flag leaf | hhz_cd_flag leaf	leaf	PO:0020103	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz_cd_last node | hhz_cd_last node	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz_cd_spikelet | hhz_cd_spikelet	flower	PO:0009051	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz_ck_flag leaf | hhz_ck_flag leaf	leaf	PO:0020103	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz_ck_last node | hhz_ck_last node	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	hhz_prophase_i_rna	flower		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	hhz_si_flag leaf | hhz_si_flag leaf	leaf	PO:0020103	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz_si_last node | hhz_si_last node	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	hhz_si_spikelet | hhz_si_spikelet	flower	PO:0009051	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	hp436 hifi whole-genome sequencing | cultivar rice accession hp436 | hp436 hifi whole-genome sequencing | illumina hiseq 4000 sequencing	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	hp519 ont whole-genome sequencing | cultivar rice accession hp519 | hp519 ont whole-genome sequencing | illumina hiseq 4000 sequencing	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	hr05_ck-1 | in this test, 9 rectangular plastic basins (length * width * height: 40 cm * 20 cm * 10 cm) with soggy soil were set. in each basin, 10 seeds of gh308, hr05 and tn1 (30 seeds in total) wer	not stated		claude-sonnet-5-5	2026-12-21
@@ -9693,6 +9727,7 @@ Oryza_sativa	hr05_ib-3 | in this test, 9 rectangular plastic basins (length * wi
 Oryza_sativa	hr05_mib-1 | in this test, 9 rectangular plastic basins (length * width * height: 40 cm * 20 cm * 10 cm) with soggy soil were set. in each basin, 10 seeds of gh308, hr05 and tn1 (30 seeds in total) we	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	hr05_mib-2 | in this test, 9 rectangular plastic basins (length * width * height: 40 cm * 20 cm * 10 cm) with soggy soil were set. in each basin, 10 seeds of gh308, hr05 and tn1 (30 seeds in total) we	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	hr05_mib-3 | in this test, 9 rectangular plastic basins (length * width * height: 40 cm * 20 cm * 10 cm) with soggy soil were set. in each basin, 10 seeds of gh308, hr05 and tn1 (30 seeds in total) we	not stated		claude-sonnet-5-5	2026-12-21
+Oryza_sativa	huanghuazan | root sample | huanghuazan | illumina novaseq 6000 sequencing	root	PO:0009005	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	hull | hull	seed		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	hunda-1 | hunda-1 | hunda-1 | illumina hiseq 2000 sequencing: hunda-1	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	husk | husk	seed		claude-sonnet-5-5	2026-12-20
@@ -9729,6 +9764,37 @@ Oryza_sativa	inoculated leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	internode | internode	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	jiahua 1 | root sample | jiahua 1 | illumina novaseq 6000 sequencing	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	jiahua 2 | root sample | jiahua 2 | illumina novaseq 6000 sequencing	root	PO:0009005	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	kam | indica | kam | illumina novaseq 6000 sequencing: comparative transcriptome profiling (rna-seq) of inflorescence primordia derived from samba mahsuri (sm) and kamala rice	flower	PO:0009049	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath egg 1-1 | kasalath egg 1-1 | illumina hiseq 2000 paired end sequencing: illumina hiseq 2000 paired end sequencing of samd00159410	flower	PO:0009046	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath egg 2-1 | kasalath egg 2-1 | illumina hiseq 2000 paired end sequencing: illumina hiseq 2000 paired end sequencing of samd00159411	flower	PO:0009046	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath egg 3-1 | kasalath egg 3-1 | illumina hiseq 2000 paired end sequencing: illumina hiseq 2000 paired end sequencing of samd00159412	flower	PO:0009046	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath sperm 1 | kasalath sperm 1 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00159424	pollen	PO:0025281	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath sperm 2 | kasalath sperm 2 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00159425	pollen	PO:0025281	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath-nipponbare zygote 1 | kasalath-nipponbare zygote 1 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00159418	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath-nipponbare zygote 2 | kasalath-nipponbare zygote 2 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00159419	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_cool1 | kasalath_cool1 | hiseq x five sequencing: hiseq x five sequencing of samd00255764	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_cool2 | kasalath_cool2 | hiseq x five sequencing: hiseq x five sequencing of samd00255765	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_cool3 | kasalath_cool3 | hiseq x five sequencing: hiseq x five sequencing of samd00255766	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_cool4 | kasalath_cool4 | hiseq x five sequencing: hiseq x five sequencing of samd00255767	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_root_0day | kasalath_root_0day | kasalath_root_0day | illumina genome analyzer iix sequencing: no.75 6 kasalath_1-1 ar001 kasalath 0day root 43	root	PO:0009005	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_root_0day | kasalath_root_0day | kasalath_root_0day | illumina genome analyzer iix sequencing: no.75 7 kasalath_1-2 ar008 kasalath 0day root 44	root	PO:0009005	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_root_0day | kasalath_root_0day | kasalath_root_0day | illumina genome analyzer iix sequencing: no.75 8 kasalath_1-3 ar010 kasalath 0day root 45	root	PO:0009005	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_root_22day | kasalath_root_22day | kasalath_root_22day | illumina genome analyzer iix sequencing: no.75 1 kasalath_2-3 ar001 kasalath 22day root 48	root	PO:0009005	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_root_22day | kasalath_root_22day | kasalath_root_22day | illumina genome analyzer iix sequencing: no.75 2 kasalath_2-3 ar001 kasalath 22day root 49	root	PO:0009005	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_root_22day | kasalath_root_22day | kasalath_root_22day | illumina genome analyzer iix sequencing: no.75 6 kasalath_2-1 ar008 kasalath 22day root 46	root	PO:0009005	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_root_22day | kasalath_root_22day | kasalath_root_22day | illumina genome analyzer iix sequencing: no.75 7 kasalath_2-2 ar010 kasalath 22day root 47	root	PO:0009005	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_shoot_0day | kasalath_shoot_0day | kasalath_shoot_0day | illumina genome analyzer iix sequencing: no.75 1 kasalath_3-3 ar008 kasalath 0day shoot 52	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_shoot_0day | kasalath_shoot_0day | kasalath_shoot_0day | illumina genome analyzer iix sequencing: no.75 2 kasalath_3-3 ar008 kasalath 0day shoot 53	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_shoot_0day | kasalath_shoot_0day | kasalath_shoot_0day | illumina genome analyzer iix sequencing: no.75 6 kasalath_3-1 ar010 kasalath 0day shoot 50	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_shoot_0day | kasalath_shoot_0day | kasalath_shoot_0day | illumina genome analyzer iix sequencing: no.75 8 kasalath_3-2 ar001 kasalath 0day shoot 51	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_shoot_22day | kasalath_shoot_22day | kasalath_shoot_22day | illumina genome analyzer iix sequencing: no.75 1 kasalath_4-3 ar010 kasalath 22day shoot 56	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_shoot_22day | kasalath_shoot_22day | kasalath_shoot_22day | illumina genome analyzer iix sequencing: no.75 2 kasalath_4-3 ar010 kasalath 22day shoot 57	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_shoot_22day | kasalath_shoot_22day | kasalath_shoot_22day | illumina genome analyzer iix sequencing: no.75 7 kasalath_4-1 ar001 kasalath 22day shoot 54	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_shoot_22day | kasalath_shoot_22day | kasalath_shoot_22day | illumina genome analyzer iix sequencing: no.75 8 kasalath_4-2 ar008 kasalath 22day shoot 55	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_warm1 | kasalath_warm1 | hiseq x five sequencing: hiseq x five sequencing of samd00255756	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_warm2 | kasalath_warm2 | hiseq x five sequencing: hiseq x five sequencing of samd00255757	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_warm3 | kasalath_warm3 | hiseq x five sequencing: hiseq x five sequencing of samd00255758	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	kasalath_warm4 | kasalath_warm4 | hiseq x five sequencing: hiseq x five sequencing of samd00255759	not stated		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	kitaake-leaf | kitaake-leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	l-1 | l-1	leaf		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	l-2 | l-2	leaf		claude-sonnet-5-5	2026-12-20
@@ -9743,6 +9809,13 @@ Oryza_sativa	laef sheath | laef sheath	leaf	PO:0020104	claude-sonnet-5-5	2026-12
 Oryza_sativa	lamina joint | lamina joint	leaf		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	lamina joints of the rice flag leaf | lamina joints of the rice flag leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	last node | last node	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	latest leaf | latest leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	lax1m001_panicel | lax1m001_panicel	flower	PO:0030123	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	lax1m002_panicel | lax1m002_panicel	flower	PO:0030123	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	lax1m003_panicel | lax1m003_panicel	flower	PO:0030123	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	lax1wt001_panicel | lax1wt001_panicel	flower	PO:0030123	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	lax1wt002_panicel | lax1wt002_panicel	flower	PO:0030123	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	lax1wt003_panicel | lax1wt003_panicel	flower	PO:0009049	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	leaf at two month stage | leaf at two month stage	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf blade (lb) | leaf blade (lb)	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf blade (rep3) | leaf blade (rep3)	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -9811,12 +9884,15 @@ Oryza_sativa	leaf production stage	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf sheath (ls) | leaf sheath (ls)	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf sheaths of rice | leaf sheaths of rice	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf | leaf | bundle sheath strand	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	leaf | leaf | bundle sheath strands	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	leaf | leaf | bundle sheath strans	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	leaf | leaf | leaf cells | leaf cells	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf | leaf | leaf primordia	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf | leaf | mesophyll	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf | leaf | mesophyll cell | mesophyll cell	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf | leaf | mesophyll cells	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf | leaf | sam	not stated		claude-sonnet-5-5	2026-12-21
+Oryza_sativa	leaf | leaf | tissue | tissue	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	leaf | leaf | vein	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf, cadmium treated 1 hour, replicate 1 | leaf, cadmium treated 1 hour, replicate 1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaf, cadmium treated 1 hour, replicate 2 | leaf, cadmium treated 1 hour, replicate 2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -9850,6 +9926,7 @@ Oryza_sativa	leaves 7 dpi pkururiensis 2 | leaves 7 dpi pkururiensis 2 | illumin
 Oryza_sativa	leaves 7 dpi pkururiensis 3 | leaves 7 dpi pkururiensis 3 | illumina hiseq 2500 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaves and shoots | leaves and shoots	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaves from 3-week-old | leaves from 3-week-old	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	leaves from 4 leaf stage rice plant | leaves from 4 leaf stage rice plant	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	leaves of 3-month-old plants | leaves of 3-month-old plants	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaves of 40-day-old rice plants | leaves of 40-day-old rice plants	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	leaves of seedling | leaves of seedling	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -9865,6 +9942,7 @@ Oryza_sativa	leeaf | leeaf	leaf		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	local	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	long slender rice grain | long slender rice grain	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	lp.02 two leaves visible stage	not stated		claude-sonnet-5-5	2026-12-21
+Oryza_sativa	lp.05 five leaves visible stage	not stated		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	mature 3rd leaf | mature 3rd leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	mature egg isolated from ovule | mature egg isolated from ovule	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	mature embryo | mature embryo	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
@@ -9900,7 +9978,11 @@ Oryza_sativa	mfz_p9 | rna-seq sequences of germinating seeds from rice cultivar 
 Oryza_sativa	mh63 mature leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	mh63 panicle	flower	PO:0030123	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	mh63 root	root	PO:0009005	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	mh63 seedling_atac	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	mh63 young leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	migs eukaryotic sample from oryza sativa aus subgroup | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from oryza sativa aus subgroup | illumina novaseq 6000 sequencing: rna-seq data of kasalath	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	migs eukaryotic sample from oryza sativa indica group | keywords: gsc:mixs;migs:5.0 | migs eukaryotic sample from oryza sativa indica group | illumina hiseq 2500 sequencing: rna-seq for indica rice on	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	migs eukaryotic sample from oryza sativa indica subgroup | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from oryza sativa indica subgroup | illumina novaseq 6000 sequencing: rna-seq data of ir	not stated		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	migs eukaryotic sample from oryza sativa japonica group | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from oryza sativa japonica group | illumina hiseq 4000 sequencing: inoculation ag1-ia in	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	migs eukaryotic sample from oryza sativa | keywords: gsc:mixs;migs:5.0 | migs eukaryotic sample from oryza sativa | illumina hiseq 2500 sequencing: rna-seq for indica rice on al rolerance	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	migs eukaryotic sample from oryza sativa | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from oryza sativa | dnbseq-g400 sequencing: rna-seq of oryza sativa kitaake line1	not stated		claude-sonnet-5-5	2026-12-20
@@ -9925,6 +10007,10 @@ Oryza_sativa	mim164c3 | seed embryo of rice kasalath mir164c-silenced line | mim
 Oryza_sativa	mixed j bicellular and tricellular pollen stage	pollen	PO:0025281	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	mixed samples of multiple tissues | mixed samples of multiple tissues	whole plant		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	mock leaf cells | mock leaf cells	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	mr219_control | protocols: homogeneus seeds of all eleven varieties were sowed in sterilized sand, kept at 25–30°c for three weeks to germinate and grown. similarly and healthy grown 21 days old seeds	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	mr219_droughttreated | protocols: homogeneus seeds of all eleven varieties were sowed in sterilized sand, kept at 25–30°c for three weeks to germinate and grown. similarly and healthy grown 21 days ol	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	mr276_control | protocols: homogeneus seeds of all eleven varieties were sowed in sterilized sand, kept at 25–30°c for three weeks to germinate and grown. similarly and healthy grown 21 days old seeds	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	mr276_droughttreated | protocols: homogeneus seeds of all eleven varieties were sowed in sterilized sand, kept at 25–30°c for three weeks to germinate and grown. similarly and healthy grown 21 days ol	not stated		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	mrna-seq data of oryza sativa (rice) 24h after mock inoculation; replicate 1 | rice leaves were inoculated with mgcl2 as mock control. leaf material was collected 24h after inoculation. rna libraries	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	mrna-seq data of oryza sativa (rice) 24h after mock inoculation; replicate 2 | rice leaves were inoculated with mgcl2 as mock control. leaf material was collected 24h after inoculation. rna libraries	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	mrna-seq data of oryza sativa (rice) 24h after mock inoculation; replicate 3 | rice leaves were inoculated with mgcl2 as mock control. leaf material was collected 24h after inoculation. rna libraries	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -10030,6 +10116,8 @@ Oryza_sativa	nipponbare zygote 1 | nipponbare zygote 1 | illumina hiseq 4000 pai
 Oryza_sativa	nipponbare zygote 2 | nipponbare zygote 2 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00159417	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	nipponbare | root sample | nipponbare | illumina novaseq 6000 sequencing	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	nipponbare | wild-type plant as a control | nipponbare | illumina miseq paired end sequencing: illumina miseq paired end sequencing of samd00069296	not stated		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	nipponbare-kasalath zygote 1 | nipponbare-kasalath zygote 1 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00159420	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	nipponbare-kasalath zygote 2 | nipponbare-kasalath zygote 2 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00159421	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	nipponbare-root-replicate 3-1 | nipponbare-root-replicate 3-1	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	nipponbare-root-replicate 5-1 | nipponbare-root-replicate 5-1	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	nipponbare-root-replicate 6-1 | nipponbare-root-replicate 6-1	root	PO:0009005	claude-sonnet-5-5	2026-12-21
@@ -10055,6 +10143,7 @@ Oryza_sativa	no | no | hiseq x ten sequencing: rnaseq_zh11	not stated		claude-so
 Oryza_sativa	no | no | illumina hiseq 2500 sequencing: rnaseq_zh11	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	nodal roots	root	PO:0000043	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	node i and node ii | node i and node ii	stem		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	node i | node i	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	nodes of rice tiller | nodes of rice tiller	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	non-abscission zone | non-abscission zone	stem		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	non-elongating leaves | non-elongating leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -10070,6 +10159,7 @@ Oryza_sativa	ojap_wd37-1 | protocols: the samples were collected from paddy fiel
 Oryza_sativa	ojap_wd37-2 | protocols: the samples were collected from paddy field at anthesis stage. we froze the anthers immediately using liquid nitrogen. plants were transplanted to paddy field after two weeks	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	ojap_wd37-3 | protocols: the samples were collected from paddy field at anthesis stage. we froze the anthers immediately using liquid nitrogen. plants were transplanted to paddy field after two weeks	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	old leaf | old leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	oryza sativa cv. kasalath | total rna was extracted from oryza sativa cv. kasalath shoot apices at the four-leaf stage. mrna was extracted from total rna using magnetic oligo(dt) beads and was used to	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	oryza sativa cv. kitaake efr-xa21 | keywords: gsc:mixs;migs:5.0 | oryza sativa cv. kitaake efr-xa21 | illumina hiseq 2000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	oryza sativa cv. kitaake efr-xa21 | keywords: gsc:mixs;migs:5.0 | oryza sativa cv. kitaake efr-xa21 | illumina hiseq 2500 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	oryza sativa cv. kitaake wt | keywords: gsc:mixs;migs:5.0 | oryza sativa cv. kitaake wt | illumina hiseq 2000 sequencing: oryza sativa kitaake wt gene expression profiling	not stated		claude-sonnet-5-5	2026-12-20
@@ -10254,6 +10344,8 @@ Oryza_sativa	osibm2 rnai_2 rna-seq 1 | osibm2 rnai_2 rna-seq 1 | illumina hiseq 
 Oryza_sativa	osibm2 rnai_2 rna-seq 2 | osibm2 rnai_2 rna-seq 2 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00169518	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	osibm2_g2_24 rnaseq 1 | osibm2_g2_24 rnaseq 1 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00169521	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	osibm2_g2_24 rnaseq 2 | osibm2_g2_24 rnaseq 2 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00169522	not stated		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	osmyb80 anther st9-2 | osmyb80 anther st9-2	flower	PO:0009066	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	osmyb80 anther st9-3 | osmyb80 anther st9-3	flower	PO:0009066	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	osnmcp1-oe root | osnmcp1-oe root	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	ospho1-2-br1 | shoot tissues from 14-day old seedlings | ospho1-2-br1 | illumina novaseq 6000 sequencing: rna-seq of ospho1-2-biological replicate 1	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	ospho1-2-br2 | shoot tissues from 14-day old seedlings | ospho1-2-br2 | illumina novaseq 6000 sequencing: rna-seq of ospho1-2-biological replicate 2	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
@@ -10262,6 +10354,8 @@ Oryza_sativa	osprk1/2/3_1 | protocols: anthers that include bicellular and trice
 Oryza_sativa	osprk1/2/3_2 | protocols: anthers that include bicellular and tricellular stages of pollen were collected (11 to 13 stages of anthers). seeds of japonica rice (cv. dongjin) of control and mutants were	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	osprk1/2/3_3 | protocols: anthers that include bicellular and tricellular stages of pollen were collected (11 to 13 stages of anthers). seeds of japonica rice (cv. dongjin) of control and mutants were	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	ossrt1-rnai mature leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	osswi3c-rnai root | osswi3c-rnai root	root	PO:0009005	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	outer part of root | outer part of root	root	PO:0009005	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	ovary wall biological replicate 1 | ovary wall biological replicate 1	flower		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	ovary wall biological replicate 2 | ovary wall biological replicate 2	flower		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	ovary wall biological replicate 3 | ovary wall biological replicate 3	flower		claude-sonnet-5-5	2026-12-20
@@ -10324,6 +10418,7 @@ Oryza_sativa	pl3-panicle-3 | pl3-panicle-3	flower	PO:0009049	claude-sonnet-5-5	2
 Oryza_sativa	pl3-panicle-4 | pl3-panicle-4	flower	PO:0009049	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	pl3-panicle-5 | pl3-panicle-5	flower	PO:0030123	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	plant above the ground | plant above the ground	shoot		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	plant sample from oryza sativa indica group | plant sample from oryza sativa indica group | illumina hiseq 3000 sequencing: leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	plant sample from oryza sativa japonica group | plant sample from oryza sativa japonica group | illumina hiseq 3000 sequencing: leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	plant sample from oryza sativa | five-1a | plant sample from oryza sativa | illumina hiseq 2000 sequencing: fivea-a1aa	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	plant sample from oryza sativa | plant sample from oryza sativa | hiseq x five sequencing: twas	not stated		claude-sonnet-5-5	2026-12-20
@@ -10348,7 +10443,32 @@ Oryza_sativa	plant sample from oryza sativa | the third biological replicate of 
 Oryza_sativa	plant sample from oryza sativa | the third biological replicate of rice seedling primary roots under exposure to agnps at 5 mg/l. | plant sample from oryza sativa | illumina novaseq 6000 sequencing: r	root	PO:0020127	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	plants leaves | plants leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	plumule | plumule	shoot		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	pokkali_control_10hrs_rep1 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wat	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_10hrs_rep2 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wat	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_10hrs_rep3 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wat	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_1hr_rep1 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by water	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_1hr_rep2 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by water	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_1hr_rep3 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by water	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_24hrs_rep1 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wat	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_24hrs_rep2 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wat	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_24hrs_rep3 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wat	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_2hrs_rep1 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wate	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_2hrs_rep2 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wate	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_control_2hrs_rep3 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wate	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_10hrs_rep1 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wateri	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_10hrs_rep2 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wateri	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_10hrs_rep3 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wateri	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_1hr_rep1 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by watering	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_1hr_rep2 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by watering	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_1hr_rep3 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by watering	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_24hrs_rep1 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wateri	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_24hrs_rep2 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wateri	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_24hrs_rep3 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by wateri	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_2hrs_rep1 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by waterin	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_2hrs_rep2 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by waterin	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	pokkali_salt_2hrs_rep3 | protocols: oryza sativa l. indica pokkali seedlings were grown in growth chambers to the -3 leaf stage. at 2 weeks old, they were subjected to salt stress treatment by waterin	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	pollen minus sperm cells | pollen minus sperm cells	pollen	PO:0025281	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	pollinated pistil | pollinated pistil	flower	PO:0009062	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	pre-emerged panicle | pre-emerged panicle	flower	PO:0009049	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	pre-emergence panicle | pre-emergence panicle	flower	PO:0030123	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	primary branch meristem | primary branch meristem	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
@@ -10375,6 +10495,7 @@ Oryza_sativa	rachis meristem | rachis meristem	flower	PO:0009046	claude-sonnet-5
 Oryza_sativa	rc2_four-week plants	whole plant		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	rcas_four-week plants	whole plant		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	rdr6_prophase_i_rna	flower		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	rice bud | rice bud	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	rice culm node tissue | rice culm node tissue	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	rice cultivar	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	rice grain | rice grain | plant cell	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
@@ -10407,6 +10528,7 @@ Oryza_sativa	rice leaf segment6 | nipponbare | rice leaf segment6 | illumina gen
 Oryza_sativa	rice leaf segment7 | nipponbare | rice leaf segment7 | illumina genome analyzer iix sequencing: nipponbare leaf segment7	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	rice leaf segment8 | nipponbare | rice leaf segment8 | illumina genome analyzer iix sequencing: nipponbare leaf segment8	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	rice leaf segment9 | nipponbare | rice leaf segment9 | illumina genome analyzer iix sequencing: nipponbare leaf segment9	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	rice phloem | rice phloem	not stated		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	rice plant stems | rice plant stems	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	rice root sample - infected (g) | rice (oryza sativa) 'nipponbare' galls (meloidogyne incognita 'morelos') and asymptomatic adjacent control fragments of roots collected at 25 days post-inoculation.	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	rice root sample - uninfected c | rice (oryza sativa) 'nipponbare' galls (meloidogyne incognita 'morelos') and asymptomatic adjacent control fragments of roots collected at 25 days post-inoculation	root	PO:0009005	claude-sonnet-5-5	2026-12-21
@@ -10486,6 +10608,8 @@ Oryza_sativa	rna seq sample gleva ld 20 (biological replicate 1) | rna seq sampl
 Oryza_sativa	rna seq sample gleva ld 20 (biological replicate 2) | rna seq sample gleva ld 20 (biological replicate 2) | illumina hiseq 2000 paired end sequencing: rna seq of wild-type and se13 mutant at 20h after	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	rna seq sample gleva ld 20 (biological replicate 3) | rna seq sample gleva ld 20 (biological replicate 3) | illumina hiseq 2000 paired end sequencing: rna seq of wild-type and se13 mutant at 20h after	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	rna | rna	not stated		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	rnai seed rep1 | rnai seed rep1	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	rnai seed rep2 | rnai seed rep2	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	root (+as/si) | root (+as/si)	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	root (+cd/si) | root (+cd/si)	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	root (oe1 root biological replicate 1.r1) | root (oe1 root biological replicate 1.r1)	root	PO:0009005	claude-sonnet-5-5	2026-12-21
@@ -10625,12 +10749,15 @@ Oryza_sativa	sample 6 | protocols: total rna was extracted from rice mesocotyls 
 Oryza_sativa	sample 7 | protocols: total rna was extracted from rice mesocotyls of the osccd4b crsipr mutant and the overexpression lines using tri-reagent with direct-zol rna miniprep kit according to the manufac	stem	PO:0020037	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	sample 8 | protocols: total rna was extracted from rice mesocotyls of the osccd4b crsipr mutant and the overexpression lines using tri-reagent with direct-zol rna miniprep kit according to the manufac	stem	PO:0020037	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	sample 9 | protocols: total rna was extracted from rice mesocotyls of the osccd4b crsipr mutant and the overexpression lines using tri-reagent with direct-zol rna miniprep kit according to the manufac	stem	PO:0020037	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	sample from oryza sativa indica group | sample from oryza sativa indica group | illumina hiseq 2000 paired end sequencing: bgi_pa64s_rna_oryxecnaraapei-3_121214	not stated		claude-sonnet-5-6	2026-12-22
+Oryza_sativa	sample from oryza sativa indica group | sample from oryza sativa indica group | illumina hiseq 2000 sequencing: pa64_rna_se	not stated		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	sbrr1-ko1 rice leaf sheath replicate 1(r.solani)-0h | sbrr1-ko1 rice leaf sheath replicate 1(r.solani)-0h	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	sbrr1-ko1 rice leaf sheath replicate 1(r.solani)-12h | sbrr1-ko1 rice leaf sheath replicate 1(r.solani)-12h	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	sbrr1-ko1 rice leaf sheath replicate 2(r.solani)-0h | sbrr1-ko1 rice leaf sheath replicate 2(r.solani)-0h	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	sbrr1-ko1 rice leaf sheath replicate 2(r.solani)-12h | sbrr1-ko1 rice leaf sheath replicate 2(r.solani)-12h	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	sbrr1-ko1 rice leaf sheath replicate 3(r.solani)-0h | sbrr1-ko1 rice leaf sheath replicate 3(r.solani)-0h	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	sbrr1-ko1 rice leaf sheath replicate 3(r.solani)-12h | sbrr1-ko1 rice leaf sheath replicate 3(r.solani)-12h	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	second latest leaf | second latest leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	second node ( n2 ) | second node ( n2 )	stem		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	secondary caryopsis | secondary caryopsis	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	seed dormant stage	not stated		claude-sonnet-5-5	2026-12-21
@@ -10655,8 +10782,10 @@ Oryza_sativa	seedling_wt | seedling_wt	seedling	PO:0008037	claude-sonnet-5-5	202
 Oryza_sativa	seedlings | seedlings | 7-day-old | 7-day-old	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	seeds 5 days after pollination | seeds 5 days after pollination	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	seeds at 20-30 days after pollination | seeds at 20-30 days after pollination	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	seeds from both selected genotypes were germinated for five days in distilled water and then transferred to holders positioned over plastic pots covered with aluminum foil and containing 300 ml of nut	not stated		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	shallow root tips | shallow root tips	root	PO:0000025	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shanghai academy of agricultural sciences. | shanghai academy of agricultural sciences.	not stated		claude-sonnet-5-5	2026-12-21
+Oryza_sativa	sheath and leaf | sheath and leaf	leaf	PO:0020104	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	sheath | sheath	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoot (oe1 shoot biological replicate 1.r1) | shoot (oe1 shoot biological replicate 1.r1)	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
@@ -10689,6 +10818,24 @@ Oryza_sativa	shoot sample | shoot sample	shoot	PO:0009006	claude-sonnet-5-5	2026
 Oryza_sativa	shoot tissues	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoot | shoot | 21-day-old | 21-day-old	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	shoot(ck-24h-1) | shoot(ck-24h-1)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(ck-24h-2) | shoot(ck-24h-2)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(ck-24h-3) | shoot(ck-24h-3)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(ck-4h-1) | shoot(ck-4h-1)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(ck-4h-2) | shoot(ck-4h-2)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(ck-4h-3) | shoot(ck-4h-3)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(f-24h-1) | shoot(f-24h-1)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(f-24h-2) | shoot(f-24h-2)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(f-24h-3) | shoot(f-24h-3)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(f-4h-1) | shoot(f-4h-1)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(f-4h-2) | shoot(f-4h-2)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(f-4h-3) | shoot(f-4h-3)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(s-ck 1) | shoot(s-ck 1)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(s-ck 2) | shoot(s-ck 2)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(s-ck 3) | shoot(s-ck 3)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(s-fen 1) | shoot(s-fen 1)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(s-fen 2) | shoot(s-fen 2)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	shoot(s-fen 3) | shoot(s-fen 3)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	shoot-1 | shoot-1	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoot-2 | shoot-2	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoot-3 | shoot-3	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
@@ -10722,6 +10869,7 @@ Oryza_sativa	shoot_no-dis_fr13	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoot_no-dis_mock	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoots 14 days after germination | shoots 14 days after germination	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	shoots and roots (total seedling) | shoots and roots (total seedling)	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	shoots of four-leaf seedling stage | shoots of four-leaf seedling stage	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoots | shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	shoots, whole | shoots, whole	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
@@ -10734,11 +10882,13 @@ Oryza_sativa	sip1-ko1 rice leaf sheath replicate 3(r.solani)-12h | sip1-ko1 rice
 Oryza_sativa	six-week-old leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	six-week-old leaf strips	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	six-week-old leaf strips | six-week-old leaf strips	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	six-week-old leaf | six-week-old leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	sp33_1 | sp33_1 | illumina hiseq 2000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	sperm cell | sperm cell	pollen		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	sperm cells | sperm cells	pollen		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	sperm | sperm	pollen		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	spike neck (sn) | spike neck (sn)	stem		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	spikelet hull | spikelet hull	flower	PO:0009051	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	spikerlet | spikerlet	flower		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	spiklet | spiklet	flower		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	sporophyte development stage	not stated		claude-sonnet-5-5	2026-12-21
@@ -10758,6 +10908,7 @@ Oryza_sativa	stem | stem | frozen tissue	stem	PO:0009047	claude-sonnet-5-5	2026-
 Oryza_sativa	stem | stem | plant tissue	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	stem+leaves | stem+leaves	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	stem, leaf | stem, leaf	not stated		claude-sonnet-5-5	2026-12-21
+Oryza_sativa	stems and leaves	not stated		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	stems and leaves | stems and leaves	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	stems or the seedling shoots (the aerial part) | stems or the seedling shoots (the aerial part)	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	stigma and style biological replicate 1 | stigma and style biological replicate 1	flower	PO:0009073	claude-sonnet-5-5	2026-12-21
@@ -10781,14 +10932,17 @@ Oryza_sativa	the panicles (secondary branch development stage)	flower	PO:0030123
 Oryza_sativa	the sheaths of each plant | the sheaths of each plant	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	the top 2nd leaf | the top 2nd leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	the top 3rd leaf | the top 3rd leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	the uppermost fully expanded leaves	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	the youngest fully expanded leaf | the youngest fully expanded leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	tiller bases | tiller bases	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	tiller bud | tiller bud	shoot	PO:0004709	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	tiller buds | tiller buds	shoot	PO:0004709	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	tiller node | tiller node	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	tiller roots | tiller roots	root	PO:0009005	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	tiller | tiller	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	tillering bud and basal part | tillering bud and basal part	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	tillering node | tillering node	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	tissue | tissue	not stated		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	tissue1 | tissue1	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	tissue10 | tissue10	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	tissue11 | tissue11	not stated		claude-sonnet-5-5	2026-12-20
@@ -10825,6 +10979,7 @@ Oryza_sativa	total plamina joint | total plamina joint	leaf		claude-sonnet-5-5	2
 Oryza_sativa	total root | total root	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	tp309_leaf | tp309_leaf | illumina hiseq 2000 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	transcriptome sequencing of con in japonica rice | keywords: gsc:mixs;migs:6.0 | transcriptome sequencing of con in japonica rice | illumina novaseq 6000 sequencing: rna-seq of japonica rice	not stated		claude-sonnet-5-5	2026-12-20
+Oryza_sativa	transcriptome sequencing of pigmented and non-pigmented rice varieties | transcriptome sequencing of pigmented and non-pigmented rice varieties | illumina hiseq 4000 paired end sequencing	not stated		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	transcriptome sequencing of the nil-sdh mutant in japonica rice | transcriptome sequencing of the nil-sdh mutant in japonica rice | transcriptome sequencing of the nil-sdh mutant in japonica rice | il	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	transcriptome sequencing of the nil-sdh2 mutant in japonica rice | keywords: gsc:mixs;migs:6.0 | transcriptome sequencing of the nil-sdh2 mutant in japonica rice | illumina novaseq 6000 sequencing: rn	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	tricellular pollen | tricellular pollen	pollen	PO:0025281	claude-sonnet-5-5	2026-12-21
@@ -10925,6 +11080,8 @@ Oryza_sativa	wt mock time 06 hpt | protocols: the hebiba mutant in the oryza sat
 Oryza_sativa	wt mock time 09 hpt | protocols: the hebiba mutant in the oryza sativa ssp. japonica cv. nihonmasari background is described in m. riemann et al., plant j. 74, 226 (2013) seeds from wild type and hebi	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	wt mock time 12 hpt | protocols: the hebiba mutant in the oryza sativa ssp. japonica cv. nihonmasari background is described in m. riemann et al., plant j. 74, 226 (2013) seeds from wild type and hebi	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	wt mock time 24 hpt | protocols: the hebiba mutant in the oryza sativa ssp. japonica cv. nihonmasari background is described in m. riemann et al., plant j. 74, 226 (2013) seeds from wild type and hebi	not stated		claude-sonnet-5-5	2026-12-21
+Oryza_sativa	wt seed rep1 | wt seed rep1	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Oryza_sativa	wt seed rep2 | wt seed rep2	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	wt segregant of osibm2 rnaseq 1 | wt segregant of osibm2 rnaseq 1 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00169523	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	wt segregant of osibm2 rnaseq 2 | wt segregant of osibm2 rnaseq 2 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00169524	not stated		claude-sonnet-5-5	2026-12-20
 Oryza_sativa	wt-1-1, root | wt-1-1, root	root	PO:0009005	claude-sonnet-5-5	2026-12-21
@@ -10991,6 +11148,7 @@ Oryza_sativa	young panicle at pollen maturation stage | young panicle at pollen 
 Oryza_sativa	young panicle at pollen mother cell formation stage | young panicle at pollen mother cell formation stage	flower	PO:0009049	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	young panicle at pollen mother cell meiosis stage | young panicle at pollen mother cell meiosis stage	flower	PO:0009049	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	young panicles at meiosis stage | young panicles at meiosis stage	flower	PO:0030123	claude-sonnet-5-5	2026-12-21
+Oryza_sativa	youngleaf | youngleaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	z_p1 | rna-seq sequences of seeds of 15 days after pollination from rice cultivar huanghuazhan | z_p1 | illumina novaseq 6000 sequencing	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	z_p10 | rna-seq sequences of seeds of 15 days after pollination from rice cultivar 9311 | z_p10 | illumina novaseq 6000 sequencing	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	z_p11 | rna-seq sequences of seeds of 15 days after pollination from rice cultivar zhongzao35 | z_p11 | illumina novaseq 6000 sequencing	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
@@ -11049,6 +11207,7 @@ Solanum_lycopersicum	14-whole plant | 14-whole plant | 14-not applicable	whole p
 Solanum_lycopersicum	15-whole plant | 15-whole plant | 15-not applicable	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	16-whole plant | 16-whole plant | 16-not applicable	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	17-whole plant | 17-whole plant | 17-not applicable	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
+Solanum_lycopersicum	18-whole plant | 18-whole plant | 18-not applicable	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	19-whole plant | 19-whole plant | 19-not applicable	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	1cm fruit of solanum lycopersicon cv heinz | 1cm fruit of solanum lycopersicon cv heinz | illumina hiseq 2000 sequencing: transcriptome analysis of 1cm fruit of solanum lycopersicon cv heinz	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	1cm root tip | 1cm root tip	root	PO:0000025	claude-sonnet-5-6	2026-12-22
@@ -11371,6 +11530,7 @@ Solanum_lycopersicum	fruit tissue bottom section | fruit tissue bottom section	s
 Solanum_lycopersicum	fruit tissue middle section | fruit tissue middle section	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	fruit tissue top section | fruit tissue top section	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	fruit+15d | fruit+15d	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
+Solanum_lycopersicum	fruit+35d | fruit+35d	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	fruit+5d | fruit+5d	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	fruit/flower | fruit/flower	not stated		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	fruit2w1000ppf | sample: fruits at 14 days after the initiation of flowering (daf).the plants were grown under red led lights (1000 ppf). ppf, photosynthetic photon flux. | fruit2w1000ppf | illumina h	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
@@ -11576,6 +11736,7 @@ Solanum_lycopersicum	l_3dap1h_us | tomato leaf 3 dap, 1 day heat, unprimed + str
 Solanum_lycopersicum	l_3dap1h_uu | tomato leaf 3 dap, 1 day heat, unprimed + unstressed | l_3dap1h_uu | illumina novaseq 6000 sequencing: raw reads: s1bluu	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	l_3dap1h_uu | tomato leaf 3 dap, 1 day heat, unprimed + unstressed | l_3dap1h_uu | illumina novaseq 6000 sequencing: raw reads: s2bluu	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	l_3dap1h_uu | tomato leaf 3 dap, 1 day heat, unprimed + unstressed | l_3dap1h_uu | illumina novaseq 6000 sequencing: raw reads: s3bluu	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Solanum_lycopersicum	la1673 | keywords: gsc:mixs;migs:6.0 | la1673 | illumina novaseq 6000 paired end sequencing: illumina novaseq 6000 paired end sequencing of samd00241795	not stated		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	lateral bud_1 | lateral bud_1	shoot	PO:0004709	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	lateral bud_2 | lateral bud_2	shoot	PO:0004709	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	lateral bud_3 | lateral bud_3	shoot	PO:0004709	claude-sonnet-5-6	2026-12-22
@@ -11659,6 +11820,7 @@ Solanum_lycopersicum	locule | locule	seed	PO:0009010	claude-sonnet-5-6	2026-12-2
 Solanum_lycopersicum	low stem | low stem	stem	PO:0009047	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	ltm tomato shoot apical meristem (sam)	shoot	PO:0020148	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	lycopersicon esculentum 13d_bl24_a | lycopersicon esculentum 13d_bl24_a | illumina genome analyzer iix sequencing	not stated		claude-sonnet-5-6	2026-12-22
+Solanum_lycopersicum	lycopersicon esculentum 13d_bl24_a | lycopersicon esculentum 13d_bl24_a | illumina hiseq 2000 paired end sequencing	not stated		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	lycopersicon esculentum 13d_bl24_b | lycopersicon esculentum 13d_bl24_b | illumina hiseq 2000 paired end sequencing	not stated		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	lycopersicon esculentum 13d_bl2_a | lycopersicon esculentum 13d_bl2_a | illumina genome analyzer iix sequencing	not stated		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	lycopersicon esculentum 13d_bl2_a | lycopersicon esculentum 13d_bl2_a | illumina hiseq 2000 paired end sequencing	not stated		claude-sonnet-5-6	2026-12-22
@@ -12212,6 +12374,7 @@ Solanum_lycopersicum	tap3_2daf | ovary of tomato tap3 mutant harvested 2 days af
 Solanum_lycopersicum	tap3_4daf | ovary of tomato tap3 mutant harvested 4 days after flowering | tap3_4daf | illumina hiseq 2000 paired end sequencing: illumina hiseq 2000 paired end sequencing of samd00388898	flower	PO:0009072	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	tap3_8daf | ovary of tomato tap3 mutant harvested 8 days after flowering | tap3_8daf | illumina hiseq 2000 paired end sequencing: illumina hiseq 2000 paired end sequencing of samd00388899	flower	PO:0009072	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	terminal bud, rolled leaf and small flower bud | terminal bud, rolled leaf and small flower bud	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
+Solanum_lycopersicum	terminal leaflet of young leaf | terminal leaflet of young leaf	leaf	PO:0020049	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	terminal leaflet | terminal leaflet	leaf	PO:0020049	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	terminal leaflets of the third fully expanded leaf (counting from the apex) | terminal leaflets of the third fully expanded leaf (counting from the apex)	leaf	PO:0020049	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	the aerial plant tissues | the aerial plant tissues	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
@@ -16348,6 +16511,7 @@ Zea_mays	"""zea mays, hy rnaseq"" | zea mays, hy rnaseq | illumina hiseq 2000 pa
 Zea_mays	"""zea mays, i159 rnaseq"" | zea mays, i159 rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, i159 rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	"""zea mays, i205 rnaseq"" | zea mays, i205 rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, i205 rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	"""zea mays, i29 rnaseq"" | zea mays, i29 rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, i29 rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
+Zea_mays	"""zea mays, ia 453 rnaseq"" | zea mays, ia 453 rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, ia 453 rnaseq"""	not stated		claude-sonnet-5-6	2026-12-22
 Zea_mays	"""zea mays, ia5125b rnaseq"" | zea mays, ia5125b rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, ia5125b rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	"""zea mays, ids28 rnaseq"" | zea mays, ids28 rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, ids28 rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	"""zea mays, ids69 rnaseq"" | zea mays, ids69 rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, ids69 rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
@@ -16577,6 +16741,7 @@ Zea_mays	"""zea mays, yellow_3-4 rnaseq"" | zea mays, yellow_3-4 rnaseq | illumi
 Zea_mays	"""zea mays, ying-55 rnaseq"" | zea mays, ying-55 rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, ying-55 rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	"""zea mays, yong_28 rnaseq"" | zea mays, yong_28 rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, yong_28 rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	"""zea mays, yu796_ns rnaseq"" | zea mays, yu796_ns rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, yu796_ns rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
+Zea_mays	0.5-1cm ear | 0.5-1cm ear	flower	PO:0020136	claude-sonnet-5-6	2026-12-22
 Zea_mays	0.5-cm tassel primordium | 0.5-cm tassel primordium	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
 Zea_mays	03dap_embryo | 03dap_embryo	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	04c1t301 | zea mays cv. b73 whole shoot; mock seed priming with water; day 7 after drought initiation; severe drought; biological replicate 1 | 04c1t301 | hiseq x ten sequencing	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
@@ -16656,6 +16821,7 @@ Zea_mays	0_pol_int_r1 | 0_pol_int_r1	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	0_pol_int_r2 | 0_pol_int_r2	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	1-2 mm ear of b73-r1 | keywords: gsc:mixs;migs:5.0 | 1-2 mm ear of b73-r1 | illumina hiseq 2500 sequencing: 1-2 mm ear of b73-1	flower	PO:0020136	claude-sonnet-5-5	2026-12-21
 Zea_mays	1-2 mm ear of b73-r2 | keywords: gsc:mixs;migs:5.0 | 1-2 mm ear of b73-r2 | illumina hiseq 2500 sequencing: 1-2 mm ear of b73-2	flower	PO:0020136	claude-sonnet-5-5	2026-12-21
+Zea_mays	1-2 mm ear of b73-r3 | keywords: gsc:mixs;migs:5.0 | 1-2 mm ear of b73-r3 | illumina hiseq 2500 sequencing: 1-2 mm ear of b73-3	flower	PO:0020136	claude-sonnet-5-6	2026-12-22
 Zea_mays	1-2 mm ear of fas-r1 | keywords: gsc:mixs;migs:5.0 | 1-2 mm ear of fas-r1 | illumina hiseq 2500 sequencing: 1-2 mm ear of fas-1	flower	PO:0020136	claude-sonnet-5-5	2026-12-21
 Zea_mays	1-2 mm ear of fas-r2 | keywords: gsc:mixs;migs:5.0 | 1-2 mm ear of fas-r2 | illumina hiseq 2500 sequencing: 1-2 mm ear of fas-2	flower	PO:0020136	claude-sonnet-5-5	2026-12-21
 Zea_mays	1-2 mm ear of fas-r3 | keywords: gsc:mixs;migs:5.0 | 1-2 mm ear of fas-r3 | illumina hiseq 2500 sequencing: 1-2 mm ear of fas-3	flower	PO:0020136	claude-sonnet-5-5	2026-12-21
@@ -16839,6 +17005,7 @@ Zea_mays	5mmear | 5mmear	flower		claude-sonnet-5-5	2026-12-20
 Zea_mays	5th leaf | 5th leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	6-8 mm from tip of ear primordium | 6-8 mm from tip of ear primordium	flower	PO:0020136	claude-sonnet-5-5	2026-12-21
 Zea_mays	6_dap_nopol_leaf_r1 | 6_dap_nopol_leaf_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	6_dap_nopol_leaf_r2 | 6_dap_nopol_leaf_r2	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	6_dap_pol_leaf_r1 | 6_dap_pol_leaf_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	6_dap_pol_leaf_r2 | 6_dap_pol_leaf_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	6_nopol_int_r1 | 6_nopol_int_r1	not stated		claude-sonnet-5-5	2026-12-20
@@ -17002,6 +17169,10 @@ Zea_mays	b10 | leaf maize sample | b10 | illumina novaseq 6000 sequencing: raw r
 Zea_mays	b101 | leaf maize sample | b101 | illumina novaseq 6000 sequencing: raw reads: b101	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b101_r2 | leaf maize sample | b101_r2 | illumina novaseq 6000 sequencing: raw reads: b101_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b104 | leaf maize sample | b104 | illumina novaseq 6000 sequencing: raw reads: b104	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	b104-leaf-rep1 | protocols: 1st and 2nd leaves and primary root were harvested 6 days after planting. soil was saturated with tap water and placed under a 50/50 mixture of 4,100 k (sylvania supersaver	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	b104-leaf-rep2 | protocols: 1st and 2nd leaves and primary root were harvested 6 days after planting. soil was saturated with tap water and placed under a 50/50 mixture of 4,100 k (sylvania supersaver	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	b104-root-rep1 | protocols: 1st and 2nd leaves and primary root were harvested 6 days after planting. soil was saturated with tap water and placed under a 50/50 mixture of 4,100 k (sylvania supersaver	root	PO:0020127	claude-sonnet-5-6	2026-12-22
+Zea_mays	b104-root-rep2 | protocols: 1st and 2nd leaves and primary root were harvested 6 days after planting. soil was saturated with tap water and placed under a 50/50 mixture of 4,100 k (sylvania supersaver	root	PO:0020127	claude-sonnet-5-6	2026-12-22
 Zea_mays	b105 | leaf maize sample | b105 | illumina novaseq 6000 sequencing: raw reads: b105	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b105_r2 | leaf maize sample | b105_r2 | illumina novaseq 6000 sequencing: raw reads: b105_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b106 | leaf maize sample | b106 | illumina novaseq 6000 sequencing: raw reads: b106	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -17052,6 +17223,10 @@ Zea_mays	b73-2 | wt-repeat2 | b73-2 | illumina hiseq 2000 sequencing: b73-2	not 
 Zea_mays	b73-3 | ck-repeat3 | b73-3 | illumina hiseq 2000 sequencing: b73-3	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	b73-apex1	shoot		claude-sonnet-5-5	2026-12-20
 Zea_mays	b73-apex2	shoot		claude-sonnet-5-5	2026-12-20
+Zea_mays	b73-leaf-rep1 | protocols: 1st and 2nd leaves and primary root were harvested 6 days after planting. soil was saturated with tap water and placed under a 50/50 mixture of 4,100 k (sylvania supersaver	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	b73-leaf-rep2 | protocols: 1st and 2nd leaves and primary root were harvested 6 days after planting. soil was saturated with tap water and placed under a 50/50 mixture of 4,100 k (sylvania supersaver	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	b73-root-rep1 | protocols: 1st and 2nd leaves and primary root were harvested 6 days after planting. soil was saturated with tap water and placed under a 50/50 mixture of 4,100 k (sylvania supersaver	root	PO:0020127	claude-sonnet-5-6	2026-12-22
+Zea_mays	b73-root-rep2 | protocols: 1st and 2nd leaves and primary root were harvested 6 days after planting. soil was saturated with tap water and placed under a 50/50 mixture of 4,100 k (sylvania supersaver	root	PO:0020127	claude-sonnet-5-6	2026-12-22
 Zea_mays	b73-stg1	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	b73-stg2	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	b73-stg3	not stated		claude-sonnet-5-5	2026-12-20
@@ -17179,6 +17354,7 @@ Zea_mays	b73_h99_ril96_2 | protocols: we sampled the first 0.5cm of the most bas
 Zea_mays	b73_h99_ril99 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73_leaf_15daa_r1 | b73_leaf_15daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73_leaf_15daa_r2 | b73_leaf_15daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	b73_leaf_15daa_r3 | b73_leaf_15daa_r3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	b73_leaf_30daa_r1 | b73_leaf_30daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73_leaf_30daa_r2 | b73_leaf_30daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73_leaf_30daa_r3 | b73_leaf_30daa_r3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -17192,6 +17368,7 @@ Zea_mays	b73_leaf_42daa_r3 | b73_leaf_42daa_r3	leaf	PO:0025034	claude-sonnet-5-5
 Zea_mays	b73_leaf_9daa_r1 | b73_leaf_9daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73_leaf_9daa_r2 | b73_leaf_9daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73_leaf_9daa_r3 | b73_leaf_9daa_r3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	b73_leaf_non-pollinated_15daa_r1 | b73_leaf_non-pollinated_15daa_r1	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	b73_leaf_non-pollinated_15daa_r2 | b73_leaf_non-pollinated_15daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73_leaf_non-pollinated_15daa_r3 | b73_leaf_non-pollinated_15daa_r3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73_leaf_non-pollinated_21daa_r1 | b73_leaf_non-pollinated_21daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -17216,6 +17393,7 @@ Zea_mays	b73_leaf_pollinated_24daa_r1 | b73_leaf_pollinated_24daa_r1	leaf	PO:002
 Zea_mays	b73_leaf_pollinated_24daa_r2 | b73_leaf_pollinated_24daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73_leaf_pollinated_24daa_r3 | b73_leaf_pollinated_24daa_r3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73_leaf_pollinated_27daa_r1 | b73_leaf_pollinated_27daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	b73_leaf_pollinated_27daa_r2 | b73_leaf_pollinated_27daa_r2	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	b73_leaf_pollinated_27daa_r3 | b73_leaf_pollinated_27daa_r3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b73htrhm | leaf maize sample | b73htrhm | illumina novaseq 6000 sequencing: raw reads: b73htrhm	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b75 | leaf maize sample | b75 | illumina novaseq 6000 sequencing: raw reads: b75	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -17240,6 +17418,7 @@ Zea_mays	b97 maize whole seed 30 days after pollination | b97 maize whole seed 3
 Zea_mays	b97 maize whole seed 36 days after pollination | b97 maize whole seed 36 days after pollination | illumina genome analyzer ii sequencing: b97 whole seed 36 days after pollination rna-seq (b97_36)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	b97 rep 1 | b97 rep 1 | illumina hiseq 2000 sequencing: b97 rep 1	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	b97 seedling | b97 seedling | illumina genome analyzer iix sequencing: zea mays subsp. mays b97 seedling rna-seq	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
+Zea_mays	b97 | leaf maize sample | b97 | illumina novaseq 6000 sequencing: raw reads: b97	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	b97_r2 | b97_r2 | illumina hiseq 2000 sequencing: b97 rep 2	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	b97_r2 | leaf maize sample | b97_r2 | illumina novaseq 6000 sequencing: raw reads: b97_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	b97_r3 | b97_r3 | illumina hiseq 2000 sequencing: b97 rep 3	not stated		claude-sonnet-5-5	2026-12-20
@@ -17274,6 +17453,7 @@ Zea_mays	bri1-rnai-apex2	shoot		claude-sonnet-5-5	2026-12-20
 Zea_mays	bri1-rnai-stg1	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	bri1-rnai-stg2	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	bs cell | bs cell	leaf		claude-sonnet-5-5	2026-12-20
+Zea_mays	bud | bud	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Zea_mays	bundle sheath cells isolated from 3rd leaves, biological replicate 1, collected at 0h after lights were turned on | bundle sheath cells isolated from 3rd leaves, biological replicate 1, collected at 0	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	bundle sheath cells isolated from 3rd leaves, biological replicate 1, collected at 10h after lights were turned on | bundle sheath cells isolated from 3rd leaves, biological replicate 1, collected at	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	bundle sheath cells isolated from 3rd leaves, biological replicate 1, collected at 14h after lights were turned on | bundle sheath cells isolated from 3rd leaves, biological replicate 1, collected at	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -17309,6 +17489,7 @@ Zea_mays	cbe6hanxx_7_12 | b73 maize plants grown until 15 days under control con
 Zea_mays	cbe6hanxx_7_13 | b73 maize plants grown until 15 days under control conditions and same for 10 days | cbe6hanxx_7_13 | nextseq 500 sequencing	whole plant		claude-sonnet-5-5	2026-12-20
 Zea_mays	cbe6hanxx_7_14 | b73 maize plants grown until 15 days under control conditions and drought for 7 days | cbe6hanxx_7_14 | nextseq 500 sequencing	whole plant		claude-sonnet-5-5	2026-12-20
 Zea_mays	cbe6hanxx_7_5 | b73 maize plants grown until 15 days under control conditions and same for 7 days | cbe6hanxx_7_5 | nextseq 500 sequencing	whole plant		claude-sonnet-5-5	2026-12-20
+Zea_mays	cbe6hanxx_7_7 | b73 maize plants grown until 15 days under control conditions and same for 10 days | cbe6hanxx_7_7 | nextseq 500 sequencing	not stated		claude-sonnet-5-6	2026-12-22
 Zea_mays	cbe6hanxx_7_8 | b73 maize plants grown until 15 days under control conditions and drought for 7 days | cbe6hanxx_7_8 | nextseq 500 sequencing	whole plant		claude-sonnet-5-5	2026-12-20
 Zea_mays	cbe6hanxx_7_9 | b73 maize plants grown until 15 days under control conditions and drought for 9 days | cbe6hanxx_7_9 | nextseq 500 sequencing	whole plant		claude-sonnet-5-5	2026-12-20
 Zea_mays	cbe6hanxx_8_15 | b73 maize plants grown until 15 days under control conditions and drought for 9 days | cbe6hanxx_8_15 | nextseq 500 sequencing	whole plant		claude-sonnet-5-5	2026-12-20
@@ -17366,6 +17547,7 @@ Zea_mays	cml228 meiocyte control replicate 1 | meiocyte cells isolated from maiz
 Zea_mays	cml228 meiocyte control replicate 2 | meiocyte cells isolated from maize inbred line cml228 under control conditions, biological replicate 2. control plants maintained at 26�c day/21�c night. | cml228	flower		claude-sonnet-5-5	2026-12-20
 Zea_mays	cml228 meiocyte control replicate 3 | meiocyte cells isolated from maize inbred line cml228 under control conditions, biological replicate 3. control plants maintained at 26�c day/21�c night. | cml228	flower		claude-sonnet-5-5	2026-12-20
 Zea_mays	cml228 meiocyte heat stress replicate 1 | meiocyte cells isolated from maize inbred line cml228 under heat stress conditions, biological replicate 1. plants subjected to 48 h heat stress at 35�c day/2	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
+Zea_mays	cml228 meiocyte heat stress replicate 2 | meiocyte cells isolated from maize inbred line cml228 under heat stress conditions, biological replicate 2. plants subjected to 48 h heat stress at 35�c day/2	flower	PO:0009046	claude-sonnet-5-6	2026-12-22
 Zea_mays	cml228 meiocyte heat stress replicate 3 | meiocyte cells isolated from maize inbred line cml228 under heat stress conditions, biological replicate 3. plants subjected to 48 h heat stress at 35�c day/2	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
 Zea_mays	cml228 microspore control replicate 1 | unicellular microspore cells isolated from maize inbred line cml228 under control conditions, biological replicate 1. control plants maintained at 26�c day/21�c	pollen		claude-sonnet-5-5	2026-12-20
 Zea_mays	cml228 microspore control replicate 2 | unicellular microspore cells isolated from maize inbred line cml228 under control conditions, biological replicate 2. control plants maintained at 26�c day/21�c	pollen		claude-sonnet-5-5	2026-12-20
@@ -17470,6 +17652,7 @@ Zea_mays	corn leaf tissues that had been infested by boa_zm for 48 hours, replic
 Zea_mays	corn leaf tissues that had been infested by boa_zm for 48 hours, replicate 2 | corn leaf tissues that had been infested by boa_zm for 48 hours, replicate 2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	corn leaf tissues that had been infested by boa_zm for 48 hours, replicate 3 | corn leaf tissues that had been infested by boa_zm for 48 hours, replicate 3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	corn leaf tissues that had been infested by ca_bn for 48 hours, replicate 1 | corn leaf tissues that had been infested by ca_bn for 48 hours, replicate 1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	corn leaf tissues that had been infested by ca_bn for 48 hours, replicate 2 | corn leaf tissues that had been infested by ca_bn for 48 hours, replicate 2	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	corn leaf tissues that had been infested by ca_bn for 48 hours, replicate 3 | corn leaf tissues that had been infested by ca_bn for 48 hours, replicate 3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	corn leaf tissues that had been infested by gpa_bn for 48 hours, replicate 1 | corn leaf tissues that had been infested by gpa_bn for 48 hours, replicate 1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	corn leaf tissues that had been infested by gpa_bn for 48 hours, replicate 2 | corn leaf tissues that had been infested by gpa_bn for 48 hours, replicate 2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -17563,6 +17746,9 @@ Zea_mays	drr kernel at 18 dap | drr kernel at 18 dap	seed	PO:0009001	claude-sonn
 Zea_mays	dry seed embryo | dry seed embryo	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	e8501 | leaf maize sample | e8501 | illumina novaseq 6000 sequencing: raw reads: e8501	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	ear (2-3 mm length) | ear (2-3 mm length)	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
+Zea_mays	ear (vt) | ear (vt)	flower	PO:0020136	claude-sonnet-5-6	2026-12-22
+Zea_mays	ear big bottom | ear big bottom	flower	PO:0020136	claude-sonnet-5-6	2026-12-22
+Zea_mays	ear big top | ear big top	flower	PO:0020136	claude-sonnet-5-6	2026-12-22
 Zea_mays	ear bract primordium | ear bract primordium	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
 Zea_mays	ear emergence	not stated		claude-sonnet-5-5	2026-12-21
 Zea_mays	ear emergence + 3 days	not stated		claude-sonnet-5-5	2026-12-21
@@ -17583,6 +17769,7 @@ Zea_mays	ear shoot | ear shoot	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
 Zea_mays	ear sk1 mutant | ear sk1 mutant	flower	PO:0020136	claude-sonnet-5-5	2026-12-21
 Zea_mays	ear sk1 wt | ear sk1 wt	flower	PO:0020136	claude-sonnet-5-5	2026-12-21
 Zea_mays	ear sm | ear sm	flower	PO:0006327	claude-sonnet-5-5	2026-12-21
+Zea_mays	ear small | ear small	flower	PO:0020136	claude-sonnet-5-6	2026-12-22
 Zea_mays	ear spm | ear spm	flower	PO:0006328	claude-sonnet-5-5	2026-12-21
 Zea_mays	ear ts1 mutant | ear ts1 mutant	flower	PO:0020136	claude-sonnet-5-5	2026-12-21
 Zea_mays	ear ts1 wt | ear ts1 wt	flower	PO:0020136	claude-sonnet-5-5	2026-12-21
@@ -17600,6 +17787,7 @@ Zea_mays	elongation region of 8th internode | elongation region of 8th internode
 Zea_mays	elongation region of 9th internode | elongation region of 9th internode	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Zea_mays	elongation zone of primary root | elongation zone of primary root	root	PO:0025181	claude-sonnet-5-5	2026-12-21
 Zea_mays	em10dap | em10dap	seed		claude-sonnet-5-5	2026-12-20
+Zea_mays	embryo	seed	PO:0009009	claude-sonnet-5-6	2026-12-22
 Zea_mays	embryo 0 hours after plating | embryo 0 hours after plating	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	embryo 24 hours after plating | embryo 24 hours after plating	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	embryo 36 hours after plating | embryo 36 hours after plating	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
@@ -17627,6 +17815,7 @@ Zea_mays	endopserm | endopserm	seed	PO:0009089	claude-sonnet-5-5	2026-12-21
 Zea_mays	endosperm 12 days after pollination | endosperm 12 days after pollination	seed	PO:0009089	claude-sonnet-5-5	2026-12-21
 Zea_mays	endosperm adjacent to scutellum | endosperm adjacent to scutellum	seed	PO:0009089	claude-sonnet-5-5	2026-12-21
 Zea_mays	endosperm crown | endosperm crown	seed	PO:0009089	claude-sonnet-5-5	2026-12-21
+Zea_mays	endosperm | endosperm | b73 | b73	seed	PO:0009089	claude-sonnet-5-6	2026-12-22
 Zea_mays	endosperm | endosperm | starchy endosperm | starchy endosperm	seed	PO:0009089	claude-sonnet-5-5	2026-12-21
 Zea_mays	endosperm(r2) | endosperm(r2)	seed	PO:0009089	claude-sonnet-5-5	2026-12-21
 Zea_mays	endosperm_14dap | endosperm_14dap	seed	PO:0009089	claude-sonnet-5-5	2026-12-21
@@ -17634,6 +17823,7 @@ Zea_mays	endosperm_27dap | endosperm_27dap	seed	PO:0009089	claude-sonnet-5-5	202
 Zea_mays	eng-li_chih | leaf maize sample | eng-li_chih | illumina novaseq 6000 sequencing: raw reads: eng-li_chih	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	ep1 | leaf maize sample | ep1 | illumina novaseq 6000 sequencing: raw reads: ep1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	ep1 | pedigree: spanish population 'lizargarate'; important line in early european hybrid breeding programs; released in 1950's; grin: ames 27111 | ep1 | illumina hiseq 4000 sequencing: rna-seq of mai	not stated		claude-sonnet-5-5	2026-12-20
+Zea_mays	etiolated leaf | etiolated leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	expanding leaf sheaths | expanding leaf sheaths	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Zea_mays	extreme high temperature treated-leaf1 | extreme high temperature treated-leaf1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	extreme high temperature treated-leaf2 | extreme high temperature treated-leaf2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -17660,6 +17850,7 @@ Zea_mays	fifth leaf | fifth leaf | leaf primordium | leaf primordium	shoot	PO:00
 Zea_mays	first leaf blade | first leaf blade	leaf	PO:0020039	claude-sonnet-5-5	2026-12-21
 Zea_mays	first leaf-l(v3) | first leaf-l(v3)	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	first leaf-n(v3) | first leaf-n(v3)	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	first node +/- 1 cm | first node +/- 1 cm	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
 Zea_mays	first sheath | first sheath	leaf	PO:0020104	claude-sonnet-5-5	2026-12-21
 Zea_mays	fixed region of 7th internode | fixed region of 7th internode	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Zea_mays	fl.00 first flower(s) open stage	not stated		claude-sonnet-5-5	2026-12-21
@@ -17910,6 +18101,7 @@ Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina 
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize b77 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize bs16 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize by4839 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
+Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize by4944 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-6	2026-12-22
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize by4960 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize by804 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize by807 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
@@ -18013,6 +18205,7 @@ Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina 
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl74 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl75 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl77 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
+Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl79 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-6	2026-12-22
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl81 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl82 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl83 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
@@ -18025,6 +18218,7 @@ Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina 
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl90 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl91 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl92 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
+Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl93 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-6	2026-12-22
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl94 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl95 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cimbl96 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
@@ -18063,6 +18257,7 @@ Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina 
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cml361 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cml411 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cml415 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
+Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cml422 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-6	2026-12-22
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cml423 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cml426 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize cml431 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-5	2026-12-21
@@ -18120,6 +18315,7 @@ Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina 
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize gems41 kernel rna-seq	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize gems42 kernel rna-seq	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize gems44 kernel rna-seq	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
+Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize gems46 kernel rna-seq	seed	PO:0030104	claude-sonnet-5-6	2026-12-22
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize gems48 kernel rna-seq	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize gems49 kernel rna-seq	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
 Zea_mays	generic sample from zea mays | generic sample from zea mays | illumina hiseq 2000 paired end sequencing: maize gems5 kernel rna-seq	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
@@ -18303,6 +18499,7 @@ Zea_mays	hp301_r2 | hp301_r2 | illumina hiseq 2000 sequencing: hp301 rep 2	not s
 Zea_mays	hp301_r2 | leaf maize sample | hp301_r2 | illumina novaseq 6000 sequencing: raw reads: hp301_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	hp301_r3 | hp301_r3 | illumina hiseq 2000 sequencing: hp301 rep 3	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	hp5 | hp5 | illumina hiseq 2000 sequencing: genome-wide transcript analysis of early maize leaf development	not stated		claude-sonnet-5-5	2026-12-21
+Zea_mays	hp72-11 | leaf maize sample | hp72-11 | illumina novaseq 6000 sequencing: raw reads: hp72-11	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	hrpr_0das_stalk_r1 | hrpr_0das_stalk_r1	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Zea_mays	hrpr_0das_stalk_r2 | hrpr_0das_stalk_r2	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Zea_mays	hrpr_12das_stalk_r1 | hrpr_12das_stalk_r1	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
@@ -18388,6 +18585,7 @@ Zea_mays	inner layer husk, stage silk emerging 2-5 cm | inner layer husk, stage 
 Zea_mays	inner stem tissue v2 seedling | inner stem tissue v2 seedling	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Zea_mays	inoculated drr seedlings at 7 days | inoculated drr seedlings at 7 days	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Zea_mays	inoculated seedlings at 7 days | inoculated seedlings at 7 days	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
+Zea_mays	internode	stem	PO:0020142	claude-sonnet-5-6	2026-12-22
 Zea_mays	internode #2 | internode #2	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Zea_mays	internode #3 | internode #3	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Zea_mays	internode 4 rind greenhouse | internode 4 rind greenhouse	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
@@ -18421,10 +18619,12 @@ Zea_mays	k4 | leaf maize sample | k4 | illumina novaseq 6000 sequencing: raw rea
 Zea_mays	k41 | leaf maize sample | k41 | illumina novaseq 6000 sequencing: raw reads: k41	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	k47 | leaf maize sample | k47 | illumina novaseq 6000 sequencing: raw reads: k47	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	k55 | leaf maize sample | k55 | illumina novaseq 6000 sequencing: raw reads: k55	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	k64 | leaf maize sample | k64 | illumina novaseq 6000 sequencing: raw reads: k64	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	kernal | kernal | plant cell | plant cell	seed		claude-sonnet-5-5	2026-12-20
 Zea_mays	kernel 14 dap-1 | kernel 14 dap-1	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
 Zea_mays	kernel 14 dap-2 | kernel 14 dap-2	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
 Zea_mays	kernel 20 dap-1 | kernel 20 dap-1	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
+Zea_mays	kernel 20 dap-2 | kernel 20 dap-2	seed	PO:0030104	claude-sonnet-5-6	2026-12-22
 Zea_mays	kernel 6 dap-1 | kernel 6 dap-1	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
 Zea_mays	kernel 6 dap-2 | kernel 6 dap-2	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
 Zea_mays	kernel 8 dap-1 | kernel 8 dap-1	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
@@ -18522,6 +18722,7 @@ Zea_mays	l_289 | leaf maize sample | l_289 | illumina novaseq 6000 sequencing: r
 Zea_mays	laser microdissected shoot meristem | laser microdissected shoot meristem	shoot	PO:0020148	claude-sonnet-5-5	2026-12-21
 Zea_mays	late r1	not stated		claude-sonnet-5-5	2026-12-21
 Zea_mays	latemid staged blade-sheath boundary | latemid staged blade-sheath boundary	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	leaf (v4) | leaf (v4)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	leaf 12 appearance	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	leaf 12 appearance + 4 days	not stated		claude-sonnet-5-5	2026-12-21
 Zea_mays	leaf 12 appearance + 8 days	not stated		claude-sonnet-5-5	2026-12-21
@@ -18542,6 +18743,7 @@ Zea_mays	leaf 9 appearance + 4 days	not stated		claude-sonnet-5-5	2026-12-21
 Zea_mays	leaf 9 appearance + 8 days	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	leaf 9 base | leaf 9 base	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	leaf above the primary ear | leaf above the primary ear	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	leaf and kernel | leaf and kernel	not stated		claude-sonnet-5-6	2026-12-22
 Zea_mays	leaf and stem tussues | leaf and stem tussues	not stated		claude-sonnet-5-5	2026-12-21
 Zea_mays	leaf and stem | leaf and stem	not stated		claude-sonnet-5-5	2026-12-21
 Zea_mays	leaf apoplast | leaf apoplast	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -18794,11 +18996,13 @@ Zea_mays	magic_15 | protocols: we sampled the first 0.5cm of the most basal part
 Zea_mays	magic_16 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_18 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_19 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	magic_2 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a s	leaf	PO:0020040	claude-sonnet-5-6	2026-12-22
 Zea_mays	magic_20 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_22 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_23 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_24 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_26 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	magic_27 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0020040	claude-sonnet-5-6	2026-12-22
 Zea_mays	magic_28 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_29 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_3 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a s	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -18851,6 +19055,7 @@ Zea_mays	magic_73 | protocols: we sampled the first 0.5cm of the most basal part
 Zea_mays	magic_74 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_75 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_76 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	magic_77 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0020040	claude-sonnet-5-6	2026-12-22
 Zea_mays	magic_78 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_79 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	magic_8 | protocols: we sampled the first 0.5cm of the most basal part of leaf 4 3 days after appearance, always at the same time of the day to minimize diurnal effects all traits were measured in a s	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -18945,6 +19150,7 @@ Zea_mays	maize root tissue from sibling wild-type roothairless5 (rth5) rep1 | ma
 Zea_mays	maize root tissue from sibling wild-type roothairless5 (rth5) rep2 | maize root tissue from sibling wild-type roothairless5 (rth5) rep2 | illumina genome analyzer iix sequencing: maize root tissue fro	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Zea_mays	maize seed | maize seed | maize seed cells | maize seed cells	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	maize seeding roots | maize seeding roots	root	PO:0009005	claude-sonnet-5-5	2026-12-21
+Zea_mays	maize seedlings leaf | maize seedlings leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	maize stalk (without epidermis) | maize stalk (without epidermis)	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Zea_mays	maize1 | maize1	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	maize10 | maize10	not stated		claude-sonnet-5-5	2026-12-20
@@ -18955,6 +19161,7 @@ Zea_mays	maize14 | maize14	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	maize15 | maize15	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	maize16 | maize16	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	maize17 | maize17	not stated		claude-sonnet-5-5	2026-12-20
+Zea_mays	maize18 | maize18	not stated		claude-sonnet-5-6	2026-12-22
 Zea_mays	maize2 | maize2	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	maize3 | maize3	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	maize4 | maize4	not stated		claude-sonnet-5-5	2026-12-20
@@ -19081,6 +19288,7 @@ Zea_mays	mbpm | leaf maize sample | mbpm | illumina novaseq 6000 sequencing: raw
 Zea_mays	mbst | leaf maize sample | mbst | illumina novaseq 6000 sequencing: raw reads: mbst	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	mbwz | leaf maize sample | mbwz | illumina novaseq 6000 sequencing: raw reads: mbwz	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	medium high temperature treated-leaf1 | medium high temperature treated-leaf1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	medium high temperature treated-leaf2 | medium high temperature treated-leaf2	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	medium high temperature treated-leaf3 | medium high temperature treated-leaf3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	medium low temperature treated-leaf1 | medium low temperature treated-leaf1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	medium low temperature treated-leaf2 | medium low temperature treated-leaf2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -19276,6 +19484,7 @@ Zea_mays	migs eukaryotic sample from zea mays | keywords: gsc:mixs;migs:6.0 | mi
 Zea_mays	migs eukaryotic sample from zea mays | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from zea mays | nextseq 2000 sequencing: rnaseq of maize: uh250 fb1/fb2 infected heatwave rep.1	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	migs eukaryotic sample from zea mays | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from zea mays | nextseq 2000 sequencing: rnaseq of maize: uh250 fb1/fb2 infected heatwave rep.2	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	migs eukaryotic sample from zea mays | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from zea mays | nextseq 2000 sequencing: rnaseq of maize: uh250 fb1/fb2 infected standard rep.1	not stated		claude-sonnet-5-5	2026-12-20
+Zea_mays	migs eukaryotic sample from zea mays | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from zea mays | nextseq 2000 sequencing: rnaseq of maize: uh250 fb1/fb2 infected standard rep.2	not stated		claude-sonnet-5-6	2026-12-22
 Zea_mays	migs eukaryotic sample from zea mays | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from zea mays | nextseq 2000 sequencing: rnaseq of maize: uh250 mock 1985 rep.1	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	migs eukaryotic sample from zea mays | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from zea mays | nextseq 2000 sequencing: rnaseq of maize: uh250 mock 1985 rep.2	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	migs eukaryotic sample from zea mays | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from zea mays | nextseq 2000 sequencing: rnaseq of maize: uh250 mock 2050 rep.1	not stated		claude-sonnet-5-5	2026-12-20
@@ -19332,13 +19541,16 @@ Zea_mays	mo17_leaf_non-pollinated_21daa_r2 | mo17_leaf_non-pollinated_21daa_r2	l
 Zea_mays	mo17_leaf_non-pollinated_21daa_r3 | mo17_leaf_non-pollinated_21daa_r3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	mo17_leaf_non-pollinated_24daa_r1 | mo17_leaf_non-pollinated_24daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	mo17_leaf_non-pollinated_24daa_r2 | mo17_leaf_non-pollinated_24daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	mo17_leaf_non-pollinated_24daa_r3 | mo17_leaf_non-pollinated_24daa_r3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	mo17_leaf_non-pollinated_27daa_r1 | mo17_leaf_non-pollinated_27daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	mo17_leaf_non-pollinated_27daa_r2 | mo17_leaf_non-pollinated_27daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	mo17_leaf_non-pollinated_27daa_r3 | mo17_leaf_non-pollinated_27daa_r3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	mo17_leaf_non-pollinated_30daa_r1 | mo17_leaf_non-pollinated_30daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	mo17_leaf_non-pollinated_30daa_r2 | mo17_leaf_non-pollinated_30daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	mo17_leaf_non-pollinated_30daa_r3 | mo17_leaf_non-pollinated_30daa_r3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	mo17_leaf_non-pollinated_33daa_r1 | mo17_leaf_non-pollinated_33daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	mo17_leaf_non-pollinated_33daa_r2 | mo17_leaf_non-pollinated_33daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	mo17_leaf_non-pollinated_33daa_r3 | mo17_leaf_non-pollinated_33daa_r3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	mo17_leaf_non-pollinated_9daa_r1 | mo17_leaf_non-pollinated_9daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	mo17_leaf_non-pollinated_9daa_r2 | mo17_leaf_non-pollinated_9daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	mo17_leaf_non-pollinated_9daa_r3 | mo17_leaf_non-pollinated_9daa_r3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -19529,6 +19741,9 @@ Zea_mays	nkbcc03 | leaf maize sample | nkbcc03 | illumina novaseq 6000 sequencin
 Zea_mays	nkh8431 | leaf maize sample | nkh8431 | illumina novaseq 6000 sequencing: raw reads: nkh8431	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	nknp901 | leaf maize sample | nknp901 | illumina novaseq 6000 sequencing: raw reads: nknp901	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	no._380 | leaf maize sample | no._380 | illumina novaseq 6000 sequencing: raw reads: no._380	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	node - first node above soil line | node - first node above soil line	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
+Zea_mays	node - second node above soil line | node - second node above soil line	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
+Zea_mays	node - third node above soil line | node - third node above soil line	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
 Zea_mays	nodes | nodes;seedlings	not stated		claude-sonnet-5-5	2026-12-21
 Zea_mays	normal temperature leaf1 | normal temperature leaf1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	normal temperature leaf2 | normal temperature leaf2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -19579,6 +19794,7 @@ Zea_mays	oh7b_r2 | oh7b_r2 | illumina hiseq 2000 sequencing: oh7b rep 2	not stat
 Zea_mays	oh7b_r3 | oh7b_r3 | illumina hiseq 2000 sequencing: oh7b rep 3	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	oq101 | leaf maize sample | oq101 | illumina novaseq 6000 sequencing: raw reads: oq101	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	oq403 | leaf maize sample | oq403 | illumina novaseq 6000 sequencing: raw reads: oq403	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	oq601 | leaf maize sample | oq601 | illumina novaseq 6000 sequencing: raw reads: oq601	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	oq603 | leaf maize sample | oq603 | illumina novaseq 6000 sequencing: raw reads: oq603	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	os420 | leaf maize sample | os420 | illumina novaseq 6000 sequencing: raw reads: os420	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	os602 | leaf maize sample | os602 | illumina novaseq 6000 sequencing: raw reads: os602	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -19658,6 +19874,7 @@ Zea_mays	phg35_leaf_39daa_r3 | phg35_leaf_39daa_r3	leaf	PO:0025034	claude-sonnet
 Zea_mays	phg35_leaf_42daa_r2 | phg35_leaf_42daa_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phg35_leaf_42daa_r3 | phg35_leaf_42daa_r3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phg35_leaf_9daa_r1 | phg35_leaf_9daa_r1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	phg35_leaf_9daa_r2 | phg35_leaf_9daa_r2	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	phg35_leaf_9daa_r3 | phg35_leaf_9daa_r3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phg39 | leaf maize sample | phg39 | illumina novaseq 6000 sequencing: raw reads: phg39	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phg47 seedling | phg47 seedling | illumina genome analyzer iix sequencing: zea mays subsp. mays phg47 seedling rna-seq	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
@@ -19688,6 +19905,7 @@ Zea_mays	phk29_r2 | leaf maize sample | phk29_r2 | illumina novaseq 6000 sequenc
 Zea_mays	phk35 | leaf maize sample | phk35 | illumina novaseq 6000 sequencing: raw reads: phk35	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phk35_r2 | leaf maize sample | phk35_r2 | illumina novaseq 6000 sequencing: raw reads: phk35_r2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phk42 | leaf maize sample | phk42 | illumina novaseq 6000 sequencing: raw reads: phk42	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	phk46 | leaf maize sample | phk46 | illumina novaseq 6000 sequencing: raw reads: phk46	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	phk56 | leaf maize sample | phk56 | illumina novaseq 6000 sequencing: raw reads: phk56	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phk74 | leaf maize sample | phk74 | illumina novaseq 6000 sequencing: raw reads: phk74	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phk76 | leaf maize sample | phk76 | illumina novaseq 6000 sequencing: raw reads: phk76	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -19710,6 +19928,7 @@ Zea_mays	phn34 | leaf maize sample | phn34 | illumina novaseq 6000 sequencing: r
 Zea_mays	phn41 | leaf maize sample | phn41 | illumina novaseq 6000 sequencing: raw reads: phn41	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phn46 | leaf maize sample | phn46 | illumina novaseq 6000 sequencing: raw reads: phn46	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phn47 | leaf maize sample | phn47 | illumina novaseq 6000 sequencing: raw reads: phn47	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	phn66 | leaf maize sample | phn66 | illumina novaseq 6000 sequencing: raw reads: phn66	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	phn73 | leaf maize sample | phn73 | illumina novaseq 6000 sequencing: raw reads: phn73	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	phn82 | leaf maize sample | phn82 | illumina novaseq 6000 sequencing: raw reads: phn82	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	php02 | leaf maize sample | php02 | illumina novaseq 6000 sequencing: raw reads: php02	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -19941,6 +20160,7 @@ Zea_mays	rth3_pr_nw | roothairless3 mutant with p without h2o, primary root, rep
 Zea_mays	rth3_pr_nw | roothairless3 mutant with p without h2o, primary root, repetition 2 | rth3_pr_nw | illumina novaseq 6000 sequencing	root	PO:0020127	claude-sonnet-5-5	2026-12-21
 Zea_mays	rth3_pr_nw | roothairless3 mutant with p without h2o, primary root, repetition 3 | rth3_pr_nw | illumina novaseq 6000 sequencing	root	PO:0020127	claude-sonnet-5-5	2026-12-21
 Zea_mays	rth3_pr_wp_ww | roothairless3 mutant with p with h2o, primary root, repetition 1 | rth3_pr_wp_ww | illumina novaseq 6000 sequencing	root	PO:0020127	claude-sonnet-5-5	2026-12-21
+Zea_mays	rth3_pr_wp_ww | roothairless3 mutant with p with h2o, primary root, repetition 2 | rth3_pr_wp_ww | illumina novaseq 6000 sequencing	root	PO:0020127	claude-sonnet-5-6	2026-12-22
 Zea_mays	rth3_pr_wp_ww | roothairless3 mutant with p with h2o, primary root, repetition 3 | rth3_pr_wp_ww | illumina novaseq 6000 sequencing	root	PO:0020127	claude-sonnet-5-5	2026-12-21
 Zea_mays	s10 | leaf sample | s10 | illumina novaseq 6000 sequencing: raw reads: s10_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s100 | leaf sample | s100 | illumina novaseq 6000 sequencing: raw reads: s100_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -19970,6 +20190,7 @@ Zea_mays	s122 | leaf sample | s122 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s123 | leaf sample | s123 | illumina novaseq 6000 sequencing: raw reads: s123_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s124 | leaf sample | s124 | illumina novaseq 6000 sequencing: raw reads: s124_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s125 | leaf sample | s125 | illumina novaseq 6000 sequencing: raw reads: s125_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s126 | leaf sample | s126 | illumina novaseq 6000 sequencing: raw reads: s126_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s127 | leaf sample | s127 | illumina novaseq 6000 sequencing: raw reads: s127_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s128 | leaf sample | s128 | illumina novaseq 6000 sequencing: raw reads: s128_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s129 | leaf sample | s129 | illumina novaseq 6000 sequencing: raw reads: s129_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20086,6 +20307,7 @@ Zea_mays	s228 | leaf sample | s228 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s229 | leaf sample | s229 | illumina novaseq 6000 sequencing: raw reads: s229_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s23 | leaf sample | s23 | illumina novaseq 6000 sequencing: raw reads: s23_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s230 | leaf sample | s230 | illumina novaseq 6000 sequencing: raw reads: s230_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s231 | leaf sample | s231 | illumina novaseq 6000 sequencing: raw reads: s231_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s232 | leaf sample | s232 | illumina novaseq 6000 sequencing: raw reads: s232_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s233 | leaf sample | s233 | illumina novaseq 6000 sequencing: raw reads: s233_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s234 | leaf sample | s234 | illumina novaseq 6000 sequencing: raw reads: s234_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20103,6 +20325,7 @@ Zea_mays	s245 | leaf sample | s245 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s246 | leaf sample | s246 | illumina novaseq 6000 sequencing: raw reads: s246_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s247 | leaf sample | s247 | illumina novaseq 6000 sequencing: raw reads: s247_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s248 | leaf sample | s248 | illumina novaseq 6000 sequencing: raw reads: s248_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s249 | leaf sample | s249 | illumina novaseq 6000 sequencing: raw reads: s249_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s25 | leaf sample | s25 | illumina novaseq 6000 sequencing: raw reads: s25_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s250 | leaf sample | s250 | illumina novaseq 6000 sequencing: raw reads: s250_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s251 | leaf sample | s251 | illumina novaseq 6000 sequencing: raw reads: s251_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20146,6 +20369,7 @@ Zea_mays	s287 | leaf sample | s287 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s288 | leaf sample | s288 | illumina novaseq 6000 sequencing: raw reads: s288_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s289 | leaf sample | s289 | illumina novaseq 6000 sequencing: raw reads: s289_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s29 | leaf sample | s29 | illumina novaseq 6000 sequencing: raw reads: s29_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s290 | leaf sample | s290 | illumina novaseq 6000 sequencing: raw reads: s290_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s291 | leaf sample | s291 | illumina novaseq 6000 sequencing: raw reads: s291_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s292 | leaf sample | s292 | illumina novaseq 6000 sequencing: raw reads: s292_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s293 | leaf sample | s293 | illumina novaseq 6000 sequencing: raw reads: s293_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20195,10 +20419,12 @@ Zea_mays	s331 | leaf sample | s331 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s332 | leaf sample | s332 | illumina novaseq 6000 sequencing: raw reads: s332_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s333 | leaf sample | s333 | illumina novaseq 6000 sequencing: raw reads: s333_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s334 | leaf sample | s334 | illumina novaseq 6000 sequencing: raw reads: s334_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s335 | leaf sample | s335 | illumina novaseq 6000 sequencing: raw reads: s335_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s336 | leaf sample | s336 | illumina novaseq 6000 sequencing: raw reads: s336_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s337 | leaf sample | s337 | illumina novaseq 6000 sequencing: raw reads: s337_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s338 | leaf sample | s338 | illumina novaseq 6000 sequencing: raw reads: s338_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s339 | leaf sample | s339 | illumina novaseq 6000 sequencing: raw reads: s339_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s34 | leaf sample | s34 | illumina novaseq 6000 sequencing: raw reads: s34_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s340 | leaf sample | s340 | illumina novaseq 6000 sequencing: raw reads: s340_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s341 | leaf sample | s341 | illumina novaseq 6000 sequencing: raw reads: s341_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s342 | leaf sample | s342 | illumina novaseq 6000 sequencing: raw reads: s342_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20208,6 +20434,7 @@ Zea_mays	s345 | leaf sample | s345 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s346 | leaf sample | s346 | illumina novaseq 6000 sequencing: raw reads: s346_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s347 | leaf sample | s347 | illumina novaseq 6000 sequencing: raw reads: s347_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s348 | leaf sample | s348 | illumina novaseq 6000 sequencing: raw reads: s348_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s349 | leaf sample | s349 | illumina novaseq 6000 sequencing: raw reads: s349_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s35 | leaf sample | s35 | illumina novaseq 6000 sequencing: raw reads: s35_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s350 | leaf sample | s350 | illumina novaseq 6000 sequencing: raw reads: s350_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s351 | leaf sample | s351 | illumina novaseq 6000 sequencing: raw reads: s351_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20216,10 +20443,12 @@ Zea_mays	s353 | leaf sample | s353 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s354 | leaf sample | s354 | illumina novaseq 6000 sequencing: raw reads: s354_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s355 | leaf sample | s355 | illumina novaseq 6000 sequencing: raw reads: s355_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s356 | leaf sample | s356 | illumina novaseq 6000 sequencing: raw reads: s356_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s357 | leaf sample | s357 | illumina novaseq 6000 sequencing: raw reads: s357_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s358 | leaf sample | s358 | illumina novaseq 6000 sequencing: raw reads: s358_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s359 | leaf sample | s359 | illumina novaseq 6000 sequencing: raw reads: s359_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s36 | leaf sample | s36 | illumina novaseq 6000 sequencing: raw reads: s36_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s360 | leaf sample | s360 | illumina novaseq 6000 sequencing: raw reads: s360_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s361 | leaf sample | s361 | illumina novaseq 6000 sequencing: raw reads: s361_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s362 | leaf sample | s362 | illumina novaseq 6000 sequencing: raw reads: s362_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s363 | leaf sample | s363 | illumina novaseq 6000 sequencing: raw reads: s363_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s364 | leaf sample | s364 | illumina novaseq 6000 sequencing: raw reads: s364_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20237,6 +20466,7 @@ Zea_mays	s374 | leaf sample | s374 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s375 | leaf sample | s375 | illumina novaseq 6000 sequencing: raw reads: s375_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s376 | leaf sample | s376 | illumina novaseq 6000 sequencing: raw reads: s376_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s377 | leaf sample | s377 | illumina novaseq 6000 sequencing: raw reads: s377_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s378 | leaf sample | s378 | illumina novaseq 6000 sequencing: raw reads: s378_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s379 | leaf sample | s379 | illumina novaseq 6000 sequencing: raw reads: s379_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s38 | leaf sample | s38 | illumina novaseq 6000 sequencing: raw reads: s38_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s380 | leaf sample | s380 | illumina novaseq 6000 sequencing: raw reads: s380_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20281,6 +20511,7 @@ Zea_mays	s414 | leaf sample | s414 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s415 | leaf sample | s415 | illumina novaseq 6000 sequencing: raw reads: s415_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s416 | leaf sample | s416 | illumina novaseq 6000 sequencing: raw reads: s416_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s417 | leaf sample | s417 | illumina novaseq 6000 sequencing: raw reads: s417_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s418 | leaf sample | s418 | illumina novaseq 6000 sequencing: raw reads: s418_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s42 | leaf sample | s42 | illumina novaseq 6000 sequencing: raw reads: s42_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s420 | leaf sample | s420 | illumina novaseq 6000 sequencing: raw reads: s420_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s421 | leaf sample | s421 | illumina novaseq 6000 sequencing: raw reads: s421_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20319,6 +20550,7 @@ Zea_mays	s450 | leaf sample | s450 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s451 | leaf sample | s451 | illumina novaseq 6000 sequencing: raw reads: s451_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s452 | leaf sample | s452 | illumina novaseq 6000 sequencing: raw reads: s452_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s453 | leaf sample | s453 | illumina novaseq 6000 sequencing: raw reads: s453_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s454 | leaf sample | s454 | illumina novaseq 6000 sequencing: raw reads: s454_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s455 | leaf sample | s455 | illumina novaseq 6000 sequencing: raw reads: s455_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s456 | leaf sample | s456 | illumina novaseq 6000 sequencing: raw reads: s456_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s457 | leaf sample | s457 | illumina novaseq 6000 sequencing: raw reads: s457_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20353,6 +20585,7 @@ Zea_mays	s483 | leaf sample | s483 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s484 | leaf sample | s484 | illumina novaseq 6000 sequencing: raw reads: s484_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s485 | leaf sample | s485 | illumina novaseq 6000 sequencing: raw reads: s485_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s486 | leaf sample | s486 | illumina novaseq 6000 sequencing: raw reads: s486_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s487 | leaf sample | s487 | illumina novaseq 6000 sequencing: raw reads: s487_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s488 | leaf sample | s488 | illumina novaseq 6000 sequencing: raw reads: s488_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s489 | leaf sample | s489 | illumina novaseq 6000 sequencing: raw reads: s489_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s49 | leaf sample | s49 | illumina novaseq 6000 sequencing: raw reads: s49_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20415,6 +20648,7 @@ Zea_mays	s542 | leaf sample | s542 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s543 | leaf sample | s543 | illumina novaseq 6000 sequencing: raw reads: s543_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s544 | leaf sample | s544 | illumina novaseq 6000 sequencing: raw reads: s544_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s545 | leaf sample | s545 | illumina novaseq 6000 sequencing: raw reads: s545_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s546 | leaf sample | s546 | illumina novaseq 6000 sequencing: raw reads: s546_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s547 | leaf sample | s547 | illumina novaseq 6000 sequencing: raw reads: s547_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s548 | leaf sample | s548 | illumina novaseq 6000 sequencing: raw reads: s548_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s549 | leaf sample | s549 | illumina novaseq 6000 sequencing: raw reads: s549_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20423,6 +20657,7 @@ Zea_mays	s550 | leaf sample | s550 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s551 | leaf sample | s551 | illumina novaseq 6000 sequencing: raw reads: s551_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s552 | leaf sample | s552 | illumina novaseq 6000 sequencing: raw reads: s552_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s553 | leaf sample | s553 | illumina novaseq 6000 sequencing: raw reads: s553_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s554 | leaf sample | s554 | illumina novaseq 6000 sequencing: raw reads: s554_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s555 | leaf sample | s555 | illumina novaseq 6000 sequencing: raw reads: s555_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s556 | leaf sample | s556 | illumina novaseq 6000 sequencing: raw reads: s556_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s557 | leaf sample | s557 | illumina novaseq 6000 sequencing: raw reads: s557_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20472,6 +20707,7 @@ Zea_mays	s596 | leaf sample | s596 | illumina novaseq 6000 sequencing: raw reads
 Zea_mays	s597 | leaf sample | s597 | illumina novaseq 6000 sequencing: raw reads: s597_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s598 | leaf sample | s598 | illumina novaseq 6000 sequencing: raw reads: s598_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s599 | leaf sample | s599 | illumina novaseq 6000 sequencing: raw reads: s599_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s6 | leaf sample | s6 | illumina novaseq 6000 sequencing: raw reads: s6_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s60 | leaf sample | s60 | illumina novaseq 6000 sequencing: raw reads: s60_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s600 | leaf sample | s600 | illumina novaseq 6000 sequencing: raw reads: s600_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s601 | leaf sample | s601 | illumina novaseq 6000 sequencing: raw reads: s601_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20544,6 +20780,7 @@ Zea_mays	s86 | leaf sample | s86 | illumina novaseq 6000 sequencing: raw reads: 
 Zea_mays	s87 | leaf sample | s87 | illumina novaseq 6000 sequencing: raw reads: s87_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s88 | leaf sample | s88 | illumina novaseq 6000 sequencing: raw reads: s88_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s89 | leaf sample | s89 | illumina novaseq 6000 sequencing: raw reads: s89_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	s9 | leaf sample | s9 | illumina novaseq 6000 sequencing: raw reads: s9_l3	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	s90 | leaf sample | s90 | illumina novaseq 6000 sequencing: raw reads: s90_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s91 | leaf sample | s91 | illumina novaseq 6000 sequencing: raw reads: s91_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	s92 | leaf sample | s92 | illumina novaseq 6000 sequencing: raw reads: s92_l3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20640,8 +20877,10 @@ Zea_mays	seedlingmeristem_11das | seedlingmeristem_11das	shoot	PO:0020148	claude
 Zea_mays	seedlingroot_11das | seedlingroot_11das	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Zea_mays	seedlings (roots removed) | seedlings (roots removed)	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Zea_mays	seedlings above ground | seedlings above ground	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
+Zea_mays	seedlings aboveground (v4) | seedlings aboveground (v4)	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Zea_mays	seedlings at 7 days | seedlings at 7 days	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Zea_mays	seedlings at 8 days | seedlings at 8 days	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
+Zea_mays	seedlings underground (v4) | seedlings underground (v4)	root	PO:0025025	claude-sonnet-5-6	2026-12-22
 Zea_mays	seedlings(root and shoot) | seedlings(root and shoot)	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Zea_mays	seedlings(shoot and root) | seedlings(shoot and root)	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
 Zea_mays	self-pollinated kernel | self-pollinated kernel	seed	PO:0009001	claude-sonnet-5-5	2026-12-21
@@ -20649,6 +20888,7 @@ Zea_mays	self-pollinated silk | self-pollinated silk	flower	PO:0009046	claude-so
 Zea_mays	seminal_7d_r1 | seminal_7d_r1	root		claude-sonnet-5-5	2026-12-20
 Zea_mays	seminal_7d_r2 | seminal_7d_r2	root		claude-sonnet-5-5	2026-12-20
 Zea_mays	seminal_7d_r3 | seminal_7d_r3	root		claude-sonnet-5-5	2026-12-20
+Zea_mays	seneca60 40d leaf | seneca60 40d leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	sg200-infected bundle sheath tumour cells | sg200-infected bundle sheath tumour cells	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	sg200-infected hypertrophic mesophyll tumour cells | sg200-infected hypertrophic mesophyll tumour cells	leaf	PO:0005645	claude-sonnet-5-5	2026-12-21
 Zea_mays	sg_18 | leaf maize sample | sg_18 | illumina novaseq 6000 sequencing: raw reads: sg_18	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -20756,6 +20996,8 @@ Zea_mays	taproot_z3_7d_r3 | taproot_z3_7d_r3	root	PO:0009005	claude-sonnet-5-5	2
 Zea_mays	taproot_z4_7d_r1 | taproot_z4_7d_r1	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Zea_mays	taproot_z4_7d_r2 | taproot_z4_7d_r2	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Zea_mays	taproot_z4_7d_r3 | taproot_z4_7d_r3	root	PO:0009005	claude-sonnet-5-5	2026-12-21
+Zea_mays	tassel (vt) | tassel (vt)	flower	PO:0020126	claude-sonnet-5-6	2026-12-22
+Zea_mays	tassel bottom | tassel bottom	flower	PO:0020126	claude-sonnet-5-6	2026-12-22
 Zea_mays	tassel fm-s1 | tassel fm-s1	flower	PO:0000229	claude-sonnet-5-5	2026-12-21
 Zea_mays	tassel fm-s2 | tassel fm-s2	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
 Zea_mays	tassel fm-s3 | tassel fm-s3	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
@@ -20766,6 +21008,7 @@ Zea_mays	tassel rep2 | tassel rep2	flower	PO:0020126	claude-sonnet-5-5	2026-12-2
 Zea_mays	tassel rep3 | tassel rep3	flower	PO:0020126	claude-sonnet-5-5	2026-12-21
 Zea_mays	tassel sm | tassel sm	flower	PO:0006327	claude-sonnet-5-5	2026-12-21
 Zea_mays	tassel spm | tassel spm	flower	PO:0006328	claude-sonnet-5-5	2026-12-21
+Zea_mays	tassel top | tassel top	flower	PO:0020126	claude-sonnet-5-6	2026-12-22
 Zea_mays	tassel with meiotic pollen | tassel with meiotic pollen	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
 Zea_mays	tassel | tassel	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
 Zea_mays	tassel | tassel | tassel cells	flower	PO:0009046	claude-sonnet-5-5	2026-12-21
@@ -20799,6 +21042,8 @@ Zea_mays	the primary root: zone of the root cap | the primary root: zone of the 
 Zea_mays	the sixth leaf | the sixth leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	third leaf just completely open | third leaf just completely open	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	third leaf(v3) | third leaf(v3)	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	tier 1 - lower tier, node - second node above soil line | tier 1 - lower tier, node - second node above soil line	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
+Zea_mays	tier 2 - upper tier, node - second node above soil line | tier 2 - upper tier, node - second node above soil line	stem	PO:0020141	claude-sonnet-5-6	2026-12-22
 Zea_mays	til01 | til01 | illumina hiseq 2000 sequencing: til01	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	til06 | til06 | illumina hiseq 2000 sequencing: til06	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	til07 | til07 | illumina hiseq 2000 sequencing: til07	not stated		claude-sonnet-5-5	2026-12-20
@@ -20836,6 +21081,8 @@ Zea_mays	two days after appearance of fourth leaf	not stated		claude-sonnet-5-5	
 Zea_mays	tx303 maize root | tx303 maize root | illumina hiseq 2000 sequencing: tx303 root rna-seq (tx303_r)	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Zea_mays	tx303 maize shoot | tx303 maize shoot | illumina hiseq 2000 sequencing: tx303 shoot rna-seq (tx303_s)	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
 Zea_mays	tx303 maize whole seed 12 days after pollination | tx303 maize whole seed 12 days after pollination | illumina hiseq 2000 sequencing: tx303 whole seed 12 days after pollination rna-seq (tx303_12)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
+Zea_mays	tx303 maize whole seed 16 days after pollination | tx303 maize whole seed 16 days after pollination | illumina hiseq 2000 sequencing: tx303 whole seed 16 days after pollination rna-seq (tx303_16)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	tx303 maize whole seed 20 days after pollination | tx303 maize whole seed 20 days after pollination | illumina hiseq 2000 sequencing: tx303 whole seed 20 days after pollination rna-seq (tx303_20)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
 Zea_mays	tx303 maize whole seed 24 days after pollination | tx303 maize whole seed 24 days after pollination | illumina hiseq 2000 sequencing: tx303 whole seed 24 days after pollination rna-seq (tx303_24)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	tx303 maize whole seed 30 days after pollination | tx303 maize whole seed 30 days after pollination | illumina hiseq 2000 sequencing: tx303 whole seed 30 days after pollination rna-seq (tx303_30)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	tx303 maize whole seed 36 days after pollination | tx303 maize whole seed 36 days after pollination | illumina hiseq 2000 sequencing: tx303 whole seed 36 days after pollination rna-seq (tx303_36)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
@@ -20938,6 +21185,7 @@ Zea_mays	w815g | leaf maize sample | w815g | illumina novaseq 6000 sequencing: r
 Zea_mays	w816g | leaf maize sample | w816g | illumina novaseq 6000 sequencing: raw reads: w816g	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	w817g | leaf maize sample | w817g | illumina novaseq 6000 sequencing: raw reads: w817g	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	w818g | leaf maize sample | w818g | illumina novaseq 6000 sequencing: raw reads: w818g	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	w819g | leaf maize sample | w819g | illumina novaseq 6000 sequencing: raw reads: w819g	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	w821g | leaf maize sample | w821g | illumina novaseq 6000 sequencing: raw reads: w821g	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	w8304 | leaf maize sample | w8304 | illumina novaseq 6000 sequencing: raw reads: w8304	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	w8555 | leaf maize sample | w8555 | illumina novaseq 6000 sequencing: raw reads: w8555	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -21033,6 +21281,7 @@ Zea_mays	yaoe2 root | yaoe2 root	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Zea_mays	yaoe3 root | yaoe3 root	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Zea_mays	ye-chi-hung | leaf maize sample | ye-chi-hung | illumina novaseq 6000 sequencing: raw reads: ye-chi-hung	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	ye_4 | leaf maize sample | ye_4 | illumina novaseq 6000 sequencing: raw reads: ye_4	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Zea_mays	yellow leaf | yellow leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	ying-55 | leaf maize sample | ying-55 | illumina novaseq 6000 sequencing: raw reads: ying-55	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	yong28 | leaf maize sample | yong28 | illumina novaseq 6000 sequencing: raw reads: yong28	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	young shoot | young shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-21
@@ -21046,6 +21295,7 @@ Zea_mays	zea may b73 r gene expression profiling - 27 -5dpi | keywords: gsc:mixs
 Zea_mays	zea may b73 r gene expression profiling - 3 -3dpi | keywords: gsc:mixs;migs:5.0 | zea may b73 r gene expression profiling - 3 -3dpi | illumina hiseq 2500 sequencing: setosphaeria turcica 28a and ny001	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	zea may b73 r gene expression profiling - 49 -7dpi | keywords: gsc:mixs;migs:5.0 | zea may b73 r gene expression profiling - 49 -7dpi | illumina hiseq 2000 sequencing: setosphaeria turcica 28a and ny0	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	zea may b73 r gene expression profiling - 50 -7dpi | keywords: gsc:mixs;migs:5.0 | zea may b73 r gene expression profiling - 50 -7dpi | illumina hiseq 2000 sequencing: setosphaeria turcica 28a and ny0	not stated		claude-sonnet-5-5	2026-12-20
+Zea_mays	zea may b73 r gene expression profiling - 51 -7dpi | keywords: gsc:mixs;migs:5.0 | zea may b73 r gene expression profiling - 51 -7dpi | illumina hiseq 2000 sequencing: setosphaeria turcica 28a and ny0	not stated		claude-sonnet-5-6	2026-12-22
 Zea_mays	zea may b73 r gene expression profiling - 73 -10dpi | keywords: gsc:mixs;migs:5.0 | zea may b73 r gene expression profiling - 73 -10dpi | illumina hiseq 2000 sequencing: setosphaeria turcica 28a and n	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	zea may b73 r gene expression profiling - 74 -10dpi | keywords: gsc:mixs;migs:5.0 | zea may b73 r gene expression profiling - 74 -10dpi | illumina hiseq 2000 sequencing: setosphaeria turcica 28a and n	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	zea may b73 r gene expression profiling - 75 -10dpi | keywords: gsc:mixs;migs:5.0 | zea may b73 r gene expression profiling - 75 -10dpi | illumina hiseq 2000 sequencing: setosphaeria turcica 28a and n	not stated		claude-sonnet-5-5	2026-12-20
@@ -21189,10 +21439,39 @@ Zea_mays	zea mays wisconsin transcriptome - zeama_wisc_maize_leaf_6 | keywords: 
 Zea_mays	zea mays wisconsin transcriptome - zeama_wisc_maize_leaf_7 | keywords: gsc:mixs;migs:5.0 | zea mays wisconsin transcriptome - zeama_wisc_maize_leaf_7 | illumina hiseq 2000 sequencing: zea mays transcr	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays | zea mays	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	zea mays, b73 10dap_whole seed_r1 | zea mays, b73 10dap_whole seed_r1 | illumina hiseq 2000 sequencing: zea mays, b73 10dap_whole seed_r1 rna-seq (sk118)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
+Zea_mays	zea mays, b73 10dap_whole seed_r2 | zea mays, b73 10dap_whole seed_r2 | illumina hiseq 2000 sequencing: zea mays, b73 10dap_whole seed_r2 rna-seq	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 10dap_whole seed_r2 | zea mays, b73 10dap_whole seed_r2 | illumina hiseq 2000 sequencing: zea mays, b73 10dap_whole seed_r2 rna-seq (sk119)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 10dap_whole seed_r3 | zea mays, b73 10dap_whole seed_r3 | illumina hiseq 2000 sequencing: zea mays, b73 10dap_whole seed_r3 rna-seq	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 10dap_whole seed_r3 | zea mays, b73 10dap_whole seed_r3 | illumina hiseq 2000 sequencing: zea mays, b73 10dap_whole seed_r3 rna-seq (sk120)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
 Zea_mays	zea mays, b73 12dap_endopsperm_r3 | zea mays, b73 12dap_endopsperm_r3 | illumina hiseq 2000 sequencing: zea mays, b73 12dap_endopsperm_r3 rna-seq (sk126)	seed		claude-sonnet-5-5	2026-12-20
+Zea_mays	zea mays, b73 12dap_whole seed_r1 | zea mays, b73 12dap_whole seed_r1 | illumina hiseq 2000 sequencing: zea mays, b73 12dap_whole seed_r1 rna-seq	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 12dap_whole seed_r1 | zea mays, b73 12dap_whole seed_r1 | illumina hiseq 2000 sequencing: zea mays, b73 12dap_whole seed_r1 rna-seq (sk121)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 12dap_whole seed_r2 | zea mays, b73 12dap_whole seed_r2 | illumina hiseq 2000 sequencing: zea mays, b73 12dap_whole seed_r2 rna-seq	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 12dap_whole seed_r2 | zea mays, b73 12dap_whole seed_r2 | illumina hiseq 2000 sequencing: zea mays, b73 12dap_whole seed_r2 rna-seq (sk122)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 12dap_whole seed_r3 | zea mays, b73 12dap_whole seed_r3 | illumina hiseq 2000 sequencing: zea mays, b73 12dap_whole seed_r3 rna-seq	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 12dap_whole seed_r3 | zea mays, b73 12dap_whole seed_r3 | illumina hiseq 2000 sequencing: zea mays, b73 12dap_whole seed_r3 rna-seq (sk123)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
 Zea_mays	zea mays, b73 14dap_endopsperm_r2 | zea mays, b73 14dap_endopsperm_r2 | illumina hiseq 2000 sequencing: zea mays, b73 14dap_endopsperm_r2 rna-seq (sk131)	seed		claude-sonnet-5-5	2026-12-20
 Zea_mays	zea mays, b73 14dap_endopsperm_r3 | zea mays, b73 14dap_endopsperm_r3 | illumina hiseq 2000 sequencing: zea mays, b73 14dap_endopsperm_r3 rna-seq (sk132)	seed		claude-sonnet-5-5	2026-12-20
 Zea_mays	zea mays, b73 14dap_whole seed_r1 | zea mays, b73 14dap_whole seed_r1 | illumina hiseq 2000 sequencing: zea mays, b73 14dap_whole seed_r1 rna-seq (sk127)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
+Zea_mays	zea mays, b73 14dap_whole seed_r2 | zea mays, b73 14dap_whole seed_r2 | illumina hiseq 2000 sequencing: zea mays, b73 14dap_whole seed_r2 rna-seq	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 14dap_whole seed_r2 | zea mays, b73 14dap_whole seed_r2 | illumina hiseq 2000 sequencing: zea mays, b73 14dap_whole seed_r2 rna-seq (sk128)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 14dap_whole seed_r3 | zea mays, b73 14dap_whole seed_r3 | illumina hiseq 2000 sequencing: zea mays, b73 14dap_whole seed_r3 rna-seq	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 14dap_whole seed_r3 | zea mays, b73 14dap_whole seed_r3 | illumina hiseq 2000 sequencing: zea mays, b73 14dap_whole seed_r3 rna-seq (sk129)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_embryo_r1 | zea mays, b73 16dap_embryo_r1 | illumina genome analyzer iix sequencing: zea mays, b73 16dap_embryo_r1 rna-seq (sk139)	seed	PO:0009009	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_embryo_r1 | zea mays, b73 16dap_embryo_r1 | illumina hiseq 2000 sequencing: zea mays, b73 16dap_embryo_r1 rna-seq	seed	PO:0009009	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_embryo_r2 | zea mays, b73 16dap_embryo_r2 | illumina genome analyzer iix sequencing: zea mays, b73 16dap_embryo_r2 rna-seq (sk140)	seed	PO:0009009	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_embryo_r2 | zea mays, b73 16dap_embryo_r2 | illumina hiseq 2000 sequencing: zea mays, b73 16dap_embryo_r2 rna-seq	seed	PO:0009009	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_embryo_r3 | zea mays, b73 16dap_embryo_r3 | illumina genome analyzer iix sequencing: zea mays, b73 16dap_embryo_r3 rna-seq (sk141)	seed	PO:0009009	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_embryo_r3 | zea mays, b73 16dap_embryo_r3 | illumina hiseq 2000 sequencing: zea mays, b73 16dap_embryo_r3 rna-seq	seed	PO:0009009	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_endosperm_r1 | zea mays, b73 16dap_endosperm_r1 | illumina genome analyzer iix sequencing: zea mays, b73 16dap_endosperm_r1 rna-seq (sk136)	seed	PO:0009089	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_endosperm_r1 | zea mays, b73 16dap_endosperm_r1 | illumina hiseq 2000 sequencing: zea mays, b73 16dap_endosperm_r1 rna-seq	seed	PO:0009089	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_endosperm_r2 | zea mays, b73 16dap_endosperm_r2 | illumina genome analyzer iix sequencing: zea mays, b73 16dap_endosperm_r2 rna-seq (sk137)	seed	PO:0009089	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_endosperm_r2 | zea mays, b73 16dap_endosperm_r2 | illumina hiseq 2000 sequencing: zea mays, b73 16dap_endosperm_r2 rna-seq	seed	PO:0009089	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_endosperm_r3 | zea mays, b73 16dap_endosperm_r3 | illumina genome analyzer iix sequencing: zea mays, b73 16dap_endosperm_r3 rna-seq (sk138)	seed	PO:0009089	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_endosperm_r3 | zea mays, b73 16dap_endosperm_r3 | illumina hiseq 2000 sequencing: zea mays, b73 16dap_endosperm_r3 rna-seq	seed	PO:0009089	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_whole seed_r1 | zea mays, b73 16dap_whole seed_r1 | illumina hiseq 2000 sequencing: zea mays, b73 16dap_whole seed_r1 rna-seq (sk133)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_whole seed_r2 | zea mays, b73 16dap_whole seed_r2 | illumina hiseq 2000 sequencing: zea mays, b73 16dap_whole seed_r2 rna-seq	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 16dap_whole seed_r2 | zea mays, b73 16dap_whole seed_r2 | illumina hiseq 2000 sequencing: zea mays, b73 16dap_whole seed_r2 rna-seq (sk134)	seed	PO:0009010	claude-sonnet-5-6	2026-12-22
 Zea_mays	zea mays, b73 16dap_whole seed_r3 | zea mays, b73 16dap_whole seed_r3 | illumina hiseq 2000 sequencing: zea mays, b73 16dap_whole seed_r3 rna-seq (sk135)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 18dap embryo rep1 | zea mays, b73 18dap embryo rep1 | illumina hiseq 2000 sequencing: zea mays, b73 18dap embryo rep1 rna-seq	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 18dap embryo rep2 | zea mays, b73 18dap embryo rep2 | illumina hiseq 2000 sequencing: zea mays, b73 18dap embryo rep2 rna-seq	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
@@ -21204,6 +21483,7 @@ Zea_mays	zea mays, b73 18dap whole seed rep1 | zea mays, b73 18dap whole seed re
 Zea_mays	zea mays, b73 18dap whole seed rep2 | zea mays, b73 18dap whole seed rep2 | illumina hiseq 2000 sequencing: zea mays, b73 18dap whole seed rep2 rna-seq	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 18dap whole seed rep3 | zea mays, b73 18dap whole seed rep3 | illumina hiseq 2000 sequencing: zea mays, b73 18dap whole seed rep3 rna-seq	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 20dap embryo rep1 | zea mays, b73 20dap embryo rep1 | illumina hiseq 2000 sequencing: zea mays, b73 20dap embryo rep1 rna-seq	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
+Zea_mays	zea mays, b73 20dap embryo rep2 | zea mays, b73 20dap embryo rep2 | illumina hiseq 2000 sequencing: zea mays, b73 20dap embryo rep2 rna-seq	seed	PO:0009009	claude-sonnet-5-6	2026-12-22
 Zea_mays	zea mays, b73 20dap embryo rep3 | zea mays, b73 20dap embryo rep3 | illumina hiseq 2000 sequencing: zea mays, b73 20dap embryo rep3 rna-seq	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 20dap endosperm rep1 | zea mays, b73 20dap endosperm rep1 | illumina hiseq 2000 sequencing: zea mays, b73 20dap endosperm rep1 rna-seq	seed	PO:0009089	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 20dap endosperm rep2 | zea mays, b73 20dap endosperm rep2 | illumina hiseq 2000 sequencing: zea mays, b73 20dap endosperm rep2 rna-seq	seed	PO:0009089	claude-sonnet-5-5	2026-12-21
@@ -21265,6 +21545,12 @@ Zea_mays	zea mays, b73 preemergence tassel rna-seq (zmb_ac) | zea mays, b73 pree
 Zea_mays	zea mays, b73 r1 anthers rep1 | zea mays, b73 r1 anthers rep1 | illumina hiseq 2000 sequencing: zea mays, b73 r1 anthers rep1 rna-seq	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 r1 anthers rep2 | zea mays, b73 r1 anthers rep2 | illumina hiseq 2000 sequencing: zea mays, b73 r1 anthers rep2 rna-seq	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 r1 anthers rep3 | zea mays, b73 r1 anthers rep3 | illumina hiseq 2000 sequencing: zea mays, b73 r1 anthers rep3 rna-seq	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
+Zea_mays	zea mays, b73 r2_thirteenth leaf_r1 | zea mays, b73 r2_thirteenth leaf_r1 | illumina genome analyzer iix sequencing: zea mays, b73 r2_thirteenth leaf_r1 rna-seq (sk097)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 r2_thirteenth leaf_r1 | zea mays, b73 r2_thirteenth leaf_r1 | illumina hiseq 2000 sequencing: zea mays, b73 r2_thirteenth leaf_r1 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 r2_thirteenth leaf_r2 | zea mays, b73 r2_thirteenth leaf_r2 | illumina genome analyzer iix sequencing: zea mays, b73 r2_thirteenth leaf_r2 rna-seq (sk098)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 r2_thirteenth leaf_r2 | zea mays, b73 r2_thirteenth leaf_r2 | illumina hiseq 2000 sequencing: zea mays, b73 r2_thirteenth leaf_r2 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 r2_thirteenth leaf_r3 | zea mays, b73 r2_thirteenth leaf_r3 | illumina genome analyzer iix sequencing: zea mays, b73 r2_thirteenth leaf_r3 rna-seq (sk099)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 r2_thirteenth leaf_r3 | zea mays, b73 r2_thirteenth leaf_r3 | illumina hiseq 2000 sequencing: zea mays, b73 r2_thirteenth leaf_r3 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	zea mays, b73 seed 10 days after pollination | zea mays, b73 seed 10 days after pollination | illumina genome analyzer ii sequencing: zea mays, b73 seed 10 days after pollination rna-seq (zmb_ao)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 seed 5 days after pollination | zea mays, b73 seed 5 days after pollination | illumina genome analyzer ii sequencing: zea mays, b73 seed 5 days after pollination rna-seq (zmb_af)	seed	PO:0009010	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 v1 (4d pe) pooled leaves rep1 | zea mays, b73 v1 (4d pe) pooled leaves rep1 | illumina hiseq 2000 sequencing: zea mays, b73 v1 (4d pe) pooled leaves rep1 rna-seq	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
@@ -21309,6 +21595,36 @@ Zea_mays	zea mays, b73 v7 tip of transition leaf rep3 | zea mays, b73 v7 tip of 
 Zea_mays	zea mays, b73 v9 fourth elongated internode rep1 | zea mays, b73 v9 fourth elongated internode rep1 | illumina hiseq 2000 sequencing: zea mays, b73 v9 fourth elongated internode rep1 rna-seq	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 v9 fourth elongated internode rep2 | zea mays, b73 v9 fourth elongated internode rep2 | illumina hiseq 2000 sequencing: zea mays, b73 v9 fourth elongated internode rep2 rna-seq	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73 v9 fourth elongated internode rep3 | zea mays, b73 v9 fourth elongated internode rep3 | illumina hiseq 2000 sequencing: zea mays, b73 v9 fourth elongated internode rep3 rna-seq	stem	PO:0009047	claude-sonnet-5-5	2026-12-21
+Zea_mays	zea mays, b73 v9_eighth leaf_r1 | zea mays, b73 v9_eighth leaf_r1 | illumina genome analyzer iix sequencing: zea mays, b73 v9_eighth leaf_r1 rna-seq (sk061)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eighth leaf_r1 | zea mays, b73 v9_eighth leaf_r1 | illumina hiseq 2000 sequencing: zea mays, b73 v9_eighth leaf_r1 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eighth leaf_r2 | zea mays, b73 v9_eighth leaf_r2 | illumina genome analyzer iix sequencing: zea mays, b73 v9_eighth leaf_r2 rna-seq (sk062)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eighth leaf_r2 | zea mays, b73 v9_eighth leaf_r2 | illumina hiseq 2000 sequencing: zea mays, b73 v9_eighth leaf_r2 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eighth leaf_r3 | zea mays, b73 v9_eighth leaf_r3 | illumina genome analyzer iix sequencing: zea mays, b73 v9_eighth leaf_r3 rna-seq (sk063)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eighth leaf_r3 | zea mays, b73 v9_eighth leaf_r3 | illumina hiseq 2000 sequencing: zea mays, b73 v9_eighth leaf_r3 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eleventh leaf_r1 | zea mays, b73 v9_eleventh leaf_r1 | illumina genome analyzer iix sequencing: zea mays, b73 v9_eleventh leaf_r1 rna-seq (sk064)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eleventh leaf_r1 | zea mays, b73 v9_eleventh leaf_r1 | illumina hiseq 2000 sequencing: zea mays, b73 v9_eleventh leaf_r1 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eleventh leaf_r2 | zea mays, b73 v9_eleventh leaf_r2 | illumina genome analyzer iix sequencing: zea mays, b73 v9_eleventh leaf_r2 rna-seq (sk065)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eleventh leaf_r2 | zea mays, b73 v9_eleventh leaf_r2 | illumina hiseq 2000 sequencing: zea mays, b73 v9_eleventh leaf_r2 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eleventh leaf_r3 | zea mays, b73 v9_eleventh leaf_r3 | illumina genome analyzer iix sequencing: zea mays, b73 v9_eleventh leaf_r3 rna-seq (sk066)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_eleventh leaf_r3 | zea mays, b73 v9_eleventh leaf_r3 | illumina hiseq 2000 sequencing: zea mays, b73 v9_eleventh leaf_r3 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_immature leaves_r1 | zea mays, b73 v9_immature leaves_r1 | illumina genome analyzer iix sequencing: zea mays, b73 v9_immature leaves_r1 rna-seq (sk070)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_immature leaves_r1 | zea mays, b73 v9_immature leaves_r1 | illumina hiseq 2000 sequencing: zea mays, b73 v9_immature leaves_r1 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_immature leaves_r2 | zea mays, b73 v9_immature leaves_r2 | illumina genome analyzer iix sequencing: zea mays, b73 v9_immature leaves_r2 rna-seq (sk071)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_immature leaves_r2 | zea mays, b73 v9_immature leaves_r2 | illumina hiseq 2000 sequencing: zea mays, b73 v9_immature leaves_r2 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_immature leaves_r3 | zea mays, b73 v9_immature leaves_r3 | illumina genome analyzer iix sequencing: zea mays, b73 v9_immature leaves_r3 rna-seq (sk072)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_immature leaves_r3 | zea mays, b73 v9_immature leaves_r3 | illumina hiseq 2000 sequencing: zea mays, b73 v9_immature leaves_r3 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_thirteenth leaf_r1 | zea mays, b73 v9_thirteenth leaf_r1 | illumina genome analyzer iix sequencing: zea mays, b73 v9_thirteenth leaf_r1 rna-seq (sk067)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_thirteenth leaf_r1 | zea mays, b73 v9_thirteenth leaf_r1 | illumina hiseq 2000 sequencing: zea mays, b73 v9_thirteenth leaf_r1 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_thirteenth leaf_r2 | zea mays, b73 v9_thirteenth leaf_r2 | illumina genome analyzer iix sequencing: zea mays, b73 v9_thirteenth leaf_r2 rna-seq (sk068)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_thirteenth leaf_r2 | zea mays, b73 v9_thirteenth leaf_r2 | illumina hiseq 2000 sequencing: zea mays, b73 v9_thirteenth leaf_r2 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_thirteenth leaf_r3 | zea mays, b73 v9_thirteenth leaf_r3 | illumina genome analyzer iix sequencing: zea mays, b73 v9_thirteenth leaf_r3 rna-seq (sk069)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 v9_thirteenth leaf_r3 | zea mays, b73 v9_thirteenth leaf_r3 | illumina hiseq 2000 sequencing: zea mays, b73 v9_thirteenth leaf_r3 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 vt_thirteenth leaf_r1 | zea mays, b73 vt_thirteenth leaf_r1 | illumina genome analyzer iix sequencing: zea mays, b73 vt_thirteenth leaf_r1 rna-seq (sk082)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 vt_thirteenth leaf_r1 | zea mays, b73 vt_thirteenth leaf_r1 | illumina hiseq 2000 sequencing: zea mays, b73 vt_thirteenth leaf_r1 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 vt_thirteenth leaf_r2 | zea mays, b73 vt_thirteenth leaf_r2 | illumina genome analyzer iix sequencing: zea mays, b73 vt_thirteenth leaf_r2 rna-seq (sk083)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 vt_thirteenth leaf_r2 | zea mays, b73 vt_thirteenth leaf_r2 | illumina hiseq 2000 sequencing: zea mays, b73 vt_thirteenth leaf_r2 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 vt_thirteenth leaf_r3 | zea mays, b73 vt_thirteenth leaf_r3 | illumina genome analyzer iix sequencing: zea mays, b73 vt_thirteenth leaf_r3 rna-seq (sk084)	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Zea_mays	zea mays, b73 vt_thirteenth leaf_r3 | zea mays, b73 vt_thirteenth leaf_r3 | illumina hiseq 2000 sequencing: zea mays, b73 vt_thirteenth leaf_r3 rna-seq	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Zea_mays	zea mays, b73 whole anthers | zea mays, b73 whole anthers | illumina genome analyzer ii sequencing: zea mays, b73 whole anthers rna-seq (zmb_ai)	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73xmo17 4-day-old primary roots from cortex zone | rna isolated from individual tissues of young primary roots was used to construct cdna libraries for sequencing. | zea mays, b73xmo17 4-da	root	PO:0000258	claude-sonnet-5-5	2026-12-21
 Zea_mays	zea mays, b73xmo17 4-day-old primary roots from elongation zone | rna isolated from individual tissues of young primary roots was used to construct cdna libraries for sequencing. | zea mays, b73xmo17	root	PO:0020127	claude-sonnet-5-5	2026-12-21
