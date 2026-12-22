@@ -1,0 +1,16 @@
+# What the codes in a study's sample titles mean, where the archive records state it elsewhere
+# (the study text, or a field the archive search does not return). species -> study -> list of
+# {match: pattern on the sample title or alias, attribute: value}. A value fills a BioSample
+# attribute only when the record leaves it empty; every matching entry applies.
+Arabidopsis_arenosa:
+  # "ATAC-seq [...] from rosette leaf and petal tissues of various Arabidopsis arenosa cytotypes
+  # (diploids, neo-tetraploids and established tetraploids)"; the samples' "plant structure" is
+  # vascular leaf (PO:0009025) for Ros. SNO and TBG are populations; the neotetraploid lines
+  # descend from colchicine-doubled SNO diploids.
+  PRJEB77194:
+    - {match: '_Ros_', tissue: vascular leaf}
+    - {match: '_Pet_', tissue: petal}
+    - {match: '^SNO_', ecotype: SNO}
+    - {match: '^TBG_', ecotype: TBG}
+    - {match: '^neoL2', ecotype: SNO neotetraploid L2}
+    - {match: '^neoL3', ecotype: SNO neotetraploid L3}

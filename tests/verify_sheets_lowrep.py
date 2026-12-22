@@ -891,9 +891,11 @@ def check_canonical_treatments() -> None:
         qc("SRR2", "A", "S2", tissue="seedling"),
         qc("SRR3", "A", "S3", tissue="whole plant"),
         qc("SRR4", "A", "S4", tissue="not stated"),
+        # a liverwort's thallus is one tissue, not a mixture of organs
+        qc("SRR5", "A", "S5", tissue="whole plant", tissue_po="PO:0030027"),
     ]
     kept_tis, counts_tis = lowrep.subset("rna-seq", sheet_of(tis_rows), tis_rows)
-    assert {r["sample_id"] for r in kept_tis} == {"A_SRR1", "A_SRR2"}, kept_tis
+    assert {r["sample_id"] for r in kept_tis} == {"A_SRR1", "A_SRR2", "A_SRR5"}, kept_tis
     assert counts_tis["excluded_tissue_rows"] == 2, counts_tis
     tis_cands = [
         SimpleNamespace(reason="", sample=SimpleNamespace(tissue="leaf")),

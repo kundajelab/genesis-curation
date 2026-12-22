@@ -2074,6 +2074,13 @@ at_5x10e6_mock_4hpi_br1	control		claude-sonnet-5-5	2026-12-21
 at_5x10e6_mock_4hpi_br2	control		claude-sonnet-5-5	2026-12-21
 at_5x10e6_mock_4hpi_br3	control		claude-sonnet-5-5	2026-12-21
 atac	none		claude-sonnet-5-6	2026-12-22
+atac seq from 33c heat shock treated microspore culture replicate-1	treatment	heat	claude-sonnet-5-6	2026-12-22
+atac seq from 33c heat shock treated microspore culture replicate-2	treatment	heat	claude-sonnet-5-6	2026-12-22
+atac_1003	none		claude-sonnet-5-6	2026-12-22
+atac_2069	none		claude-sonnet-5-6	2026-12-22
+atac_3238	none		claude-sonnet-5-6	2026-12-22
+atac_a12	none		claude-sonnet-5-6	2026-12-22
+atac_gddh	none		claude-sonnet-5-6	2026-12-22
 atb-42	none		claude-sonnet-5-6	2026-12-22
 atg5 mutant heat treatment for 0 hour	control		claude-sonnet-5-5	2026-12-21
 atg5 mutant heat treatment for 3 hour	treatment	heat	claude-sonnet-5-5	2026-12-21
@@ -2388,6 +2395,7 @@ blb rice treated with p	treatment		claude-sonnet-5-5	2026-12-21
 blue light	treatment	light_quality	claude-sonnet-5-5	2026-12-21
 blue light (1 umol m-2 s-1)	treatment	light_quality	claude-sonnet-5-5	2026-12-21
 blue light condition	treatment	light_quality	claude-sonnet-5-5	2026-12-21
+blue light of 600 lux exposure	treatment	light_quality	claude-sonnet-5-6	2026-12-22
 blue light(30 micromol m−2 s−1)	treatment	light_quality	claude-sonnet-5-5	2026-12-21
 blue light, 2hr	treatment	light_quality	claude-sonnet-5-5	2026-12-21
 both compartments, 75 um fe	treatment	nutrient_stress	claude-sonnet-5-5	2026-12-21
@@ -3131,6 +3139,7 @@ cru:u=2:1_3	none		claude-sonnet-5-5	2026-12-21
 cru_1	none		claude-sonnet-5-5	2026-12-21
 cru_2	none		claude-sonnet-5-5	2026-12-21
 cru_3	none		claude-sonnet-5-5	2026-12-21
+crwt-atac	none		claude-sonnet-5-6	2026-12-22
 csv::bnaa07.mkk9dd transgenic arabidopisis lines treated with dmso	control		claude-sonnet-5-5	2026-12-21
 csv::bnaa07.mkk9dd transgenic arabidopisis lines treated with mof	treatment	chemical_inhibitor	claude-sonnet-5-5	2026-12-21
 ct	control		claude-sonnet-5-5	2026-12-21
@@ -3282,6 +3291,7 @@ dark plus submergence treatment	treatment	darkness+hypoxia_flooding	claude-sonne
 dark replicate 1	treatment	darkness	claude-sonnet-5-5	2026-12-21
 dark replicate 2	treatment	darkness	claude-sonnet-5-5	2026-12-21
 dark replicate 3	treatment	darkness	claude-sonnet-5-5	2026-12-21
+dark storage	treatment	darkness	claude-sonnet-5-6	2026-12-22
 dark submergence 20h-1	treatment	darkness+hypoxia_flooding	claude-sonnet-5-5	2026-12-21
 dark submergence 20h-2	treatment	darkness+hypoxia_flooding	claude-sonnet-5-5	2026-12-21
 dark submergence 20h-3	treatment	darkness+hypoxia_flooding	claude-sonnet-5-5	2026-12-21
@@ -4311,6 +4321,13 @@ grown with phosphate and treated with trans-zeatin	treatment	cytokinin	claude-so
 grown without phosphate	treatment	phosphate_deficiency	claude-sonnet-5-5	2026-12-21
 grown without phosphate and treated with cis-zeatin	treatment	cytokinin+phosphate_deficiency	claude-sonnet-5-5	2026-12-21
 grown without phosphate and treated with trans-zeatin	treatment	cytokinin+phosphate_deficiency	claude-sonnet-5-5	2026-12-21
+growth in hoagland nutrient solution with 0 mm/l nacl condition.	control		claude-sonnet-5-6	2026-12-22
+growth in hoagland nutrient solution with 220 mm/l nacl condition for 1 h.	treatment	salt	claude-sonnet-5-6	2026-12-22
+growth in hoagland nutrient solution with 220 mm/l nacl condition for 12 h.	treatment	salt	claude-sonnet-5-6	2026-12-22
+growth in hoagland nutrient solution with 220 mm/l nacl condition for 24 h.	treatment	salt	claude-sonnet-5-6	2026-12-22
+growth in hoagland nutrient solution with 220 mm/l nacl condition for 3 h.	treatment	salt	claude-sonnet-5-6	2026-12-22
+growth in hoagland nutrient solution with 220 mm/l nacl condition for 48 h.	treatment	salt	claude-sonnet-5-6	2026-12-22
+growth in hoagland nutrient solution with 220 mm/l nacl condition for 6 h.	treatment	salt	claude-sonnet-5-6	2026-12-22
 growth light	control		claude-sonnet-5-5	2026-12-21
 growth light (60 μmol.m-2.s-1, 22 oc)	control		claude-sonnet-5-5	2026-12-21
 growth light; light intensity: 100; days: 0.583	treatment	high_light	claude-sonnet-5-5	2026-12-21
@@ -8331,6 +8348,7 @@ title lacks the control marker of the study's other titles | chitohexahose r3	tr
 title lacks the control marker of the study's other titles | cim	treatment	tissue_regeneration	claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | ck (50nm)	none		claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | cnqx	treatment	chemical_inhibitor	claude-sonnet-5-5	2026-12-21
+title lacks the control marker of the study's other titles | cntr	control		claude-sonnet-5-6	2026-12-22
 title lacks the control marker of the study's other titles | co-cultivation with a. filiculoides (r+af)	treatment	beneficial_microbe	claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | col-0 geminated when the black-out cloth was removed from the designated plates for 4 hours, and then re-wrapped in black-out cloth for the	treatment	light_quality	claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | col-sa-1	treatment	salicylic_acid	claude-sonnet-5-5	2026-12-21
@@ -8473,6 +8491,7 @@ title lacks the control marker of the study's other titles | hn2	none		claude-so
 title lacks the control marker of the study's other titles | hn3	none		claude-sonnet-5-6	2026-12-22
 title lacks the control marker of the study's other titles | hnt	treatment	heat	claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | hot psyllids	treatment	bacterial_pathogen+insect_herbivory	claude-sonnet-5-6	2026-12-22
+title lacks the control marker of the study's other titles | hs	treatment	heat	claude-sonnet-5-6	2026-12-22
 title lacks the control marker of the study's other titles | hscle2p 3 hours, rep 1	treatment	peptide_hormone	claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | hscle2p 3 hours, rep 2	treatment	peptide_hormone	claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | hscle2p 3 hours, rep 3	treatment	peptide_hormone	claude-sonnet-5-5	2026-12-21
@@ -9191,6 +9210,7 @@ title: 138h	none		claude-sonnet-5-5	2026-12-21
 title: 139h	none		claude-sonnet-5-5	2026-12-21
 title: 14 dpi | fusarium virgliforme inoculated	treatment	fungal_pathogen	claude-sonnet-5-5	2026-12-21
 title: 14 dpi | smv inoculation 14 dpi	treatment	viral_pathogen	claude-sonnet-5-6	2026-12-22
+title: 14 h	none		claude-sonnet-5-6	2026-12-22
 title: 14 min | sd	none		claude-sonnet-5-5	2026-12-21
 title: 141h	none		claude-sonnet-5-5	2026-12-21
 title: 144h | ungraft	control		claude-sonnet-5-6	2026-12-22
@@ -11268,6 +11288,7 @@ white light (w3)	treatment	light_quality	claude-sonnet-5-5	2026-12-21
 white light + far red	treatment	light_quality	claude-sonnet-5-5	2026-12-21
 white light + far-red	treatment	light_quality	claude-sonnet-5-6	2026-12-22
 white light 5 days	control		claude-sonnet-5-5	2026-12-21
+white light of 600 lux exposure	control		claude-sonnet-5-6	2026-12-22
 white light or white light plus uv-b	treatment	uv_radiation	claude-sonnet-5-5	2026-12-21
 white light repeat 1	control		claude-sonnet-5-5	2026-12-21
 white light repeat 2	control		claude-sonnet-5-5	2026-12-21

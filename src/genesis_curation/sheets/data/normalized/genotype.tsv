@@ -4157,6 +4157,39 @@ Arabidopsis_thaliana	yak1 lst8 mutant (Col0)	mutant or transgenic	Col0	yak1|lst8
 Arabidopsis_thaliana	yak1 mutant (Col0)	mutant or transgenic	Col0	yak1	claude-sonnet-5-6	2026-12-21
 Arabidopsis_thaliana	yb2 yb3 mutant	mutant or transgenic		yb2|yb3	claude-sonnet-5-6	2026-12-21
 Arabidopsis_thaliana	yuc2589	mutant or transgenic		yuc2589	claude-sonnet-5-6	2026-12-21
+Brassica_napus	2063A	accession	2063A		claude-sonnet-5-6	2026-12-22
+Brassica_napus	9Bao22 | isolate: 9Bao22_r1_ATACseq	accession	9Bao22		claude-sonnet-5-6	2026-12-22
+Brassica_napus	9Bao22 | isolate: 9Bao22_r2_ATACseq	accession	9Bao22		claude-sonnet-5-6	2026-12-22
+Brassica_napus	9Bao22 | isolate: 9Bao22_r3_ATACseq	accession	9Bao22		claude-sonnet-5-6	2026-12-22
+Brassica_napus	9Bao22 | isolate: ATACseq_9Bao22_rep1	accession	9Bao22		claude-sonnet-5-6	2026-12-22
+Brassica_napus	9Bao22 | isolate: ATACseq_9Bao22_rep2	accession	9Bao22		claude-sonnet-5-6	2026-12-22
+Brassica_napus	B262 | isolate: ATACseq_B262_rep1	accession	B262		claude-sonnet-5-6	2026-12-22
+Brassica_napus	B262 | isolate: ATACseq_B262_rep2	accession	B262		claude-sonnet-5-6	2026-12-22
+Brassica_napus	B262 | isolate: B262_r1_ATACseq	accession	B262		claude-sonnet-5-6	2026-12-22
+Brassica_napus	B262 | isolate: B262_r2_ATACseq	accession	B262		claude-sonnet-5-6	2026-12-22
+Brassica_napus	B262 | isolate: B262_r3_ATACseq	accession	B262		claude-sonnet-5-6	2026-12-22
+Brassica_napus	B409	accession	B409		claude-sonnet-5-6	2026-12-22
+Brassica_napus	DH 12075	accession	DH 12075		claude-sonnet-5-6	2026-12-22
+Brassica_napus	HZ62	accession	HZ62		claude-sonnet-5-6	2026-12-22
+Brassica_napus	N53-2	accession	N53-2		claude-sonnet-5-6	2026-12-22
+Brassica_napus	NY10 | isolate: ATACseq_NY10_rep1	accession	NY10		claude-sonnet-5-6	2026-12-22
+Brassica_napus	NY10 | isolate: ATACseq_NY10_rep2	accession	NY10		claude-sonnet-5-6	2026-12-22
+Brassica_napus	NY10 | isolate: NY10_r1_ATACseq	accession	NY10		claude-sonnet-5-6	2026-12-22
+Brassica_napus	NY10 | isolate: NY10_r2_ATACseq	accession	NY10		claude-sonnet-5-6	2026-12-22
+Brassica_napus	NY10 | isolate: NY10_r3_ATACseq	accession	NY10		claude-sonnet-5-6	2026-12-22
+Brassica_napus	SWU102 | isolate: SWU102_r1_ATACseq	accession	SWU102		claude-sonnet-5-6	2026-12-22
+Brassica_napus	SWU102 | isolate: SWU102_r2_ATACseq	accession	SWU102		claude-sonnet-5-6	2026-12-22
+Brassica_napus	SWU99 | isolate: ATACseq_SWU99_rep1	accession	SWU99		claude-sonnet-5-6	2026-12-22
+Brassica_napus	SWU99 | isolate: ATACseq_SWU99_rep2	accession	SWU99		claude-sonnet-5-6	2026-12-22
+Brassica_napus	SWU99 | isolate: SWU99_r1_ATACseq	accession	SWU99		claude-sonnet-5-6	2026-12-22
+Brassica_napus	SWU99 | isolate: SWU99_r2_ATACseq	accession	SWU99		claude-sonnet-5-6	2026-12-22
+Brassica_napus	ZS11 | isolate: ZS11_r1_ATACseq	accession	ZS11		claude-sonnet-5-6	2026-12-22
+Brassica_napus	ZS11 | isolate: ZS11_r2_ATACseq	accession	ZS11		claude-sonnet-5-6	2026-12-22
+Brassica_napus	Zhongshuang11 (ZS11)	accession	Zhongshuang11		claude-sonnet-5-6	2026-12-22
+Brassica_napus	Zhongyou821 (ZY821)	accession	Zhongyou821		claude-sonnet-5-6	2026-12-22
+Brassica_oleracea	A12DhD	accession	A12DhD		claude-sonnet-5-6	2026-12-22
+Brassica_oleracea	GDDH33	accession	GDDH33		claude-sonnet-5-6	2026-12-22
+Brassica_oleracea	GDDH33 x A12DhD Hybrid	cross or population	GDDH33 x A12DhD		claude-sonnet-5-6	2026-12-22
 Glycine_max	(Shinsei)	accession	Shinsei		claude-sonnet-5-6	2026-12-21
 Glycine_max	0877	accession	0877		claude-sonnet-5-6	2026-12-21
 Glycine_max	1	not stated			claude-sonnet-5-6	2026-12-21
@@ -7252,6 +7285,18 @@ Glycine_max	wt | GL3510	accession	GL3510		claude-sonnet-5-6	2026-12-21
 Glycine_max	yll mutant | Zheng59-Luo8C01-mutant | isolate: YL_1	mutant or transgenic	Zheng59-Luo8C01	yll	claude-sonnet-5-6	2026-12-21
 Glycine_max	yll mutant | Zheng59-Luo8C01-mutant | isolate: YL_2	mutant or transgenic	Zheng59-Luo8C01	yll	claude-sonnet-5-6	2026-12-21
 Glycine_max	yll mutant | Zheng59-Luo8C01-mutant | isolate: YL_3	mutant or transgenic	Zheng59-Luo8C01	yll	claude-sonnet-5-6	2026-12-21
+Gossypium_hirsutum	G.hirsutum acc. J668	accession	J668		claude-sonnet-5-6	2026-12-22
+Gossypium_hirsutum	Jin668	accession	Jin668		claude-sonnet-5-6	2026-12-22
+Gossypium_hirsutum	X5	accession	X5		claude-sonnet-5-6	2026-12-22
+Gossypium_hirsutum	X6	accession	X6		claude-sonnet-5-6	2026-12-22
+Gossypium_hirsutum	YZ1	accession	YZ1		claude-sonnet-5-6	2026-12-22
+Gossypium_hirsutum	ZB1092	accession	ZB1092		claude-sonnet-5-6	2026-12-22
+Gossypium_hirsutum	ZM113	accession	ZM113		claude-sonnet-5-6	2026-12-22
+Gossypium_hirsutum	xinluzao 52	accession	xinluzao 52		claude-sonnet-5-6	2026-12-22
+Marchantia_polymorpha	Tak-1, wt	accession	Tak-1		claude-sonnet-5-6	2026-12-22
+Marchantia_polymorpha	hsfa1, ko	mutant or transgenic		hsfa1	claude-sonnet-5-6	2026-12-22
+Marchantia_polymorpha	hsfa1/hsfb1, ko	mutant or transgenic		hsfa1|hsfb1	claude-sonnet-5-6	2026-12-22
+Marchantia_polymorpha	hsfb1, ko	mutant or transgenic		hsfb1	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	#241 Pi21-RNAi transgenic rice line	mutant or transgenic		Pi21	claude-sonnet-5-6	2026-12-21
 Oryza_sativa	02428 | isolate: 2X4_En_RNA	accession	02428		claude-sonnet-5-6	2026-12-21
 Oryza_sativa	02428 | isolate: 4X2_En_RNA	accession	02428		claude-sonnet-5-6	2026-12-21
@@ -13645,6 +13690,9 @@ Oryza_sativa	yuebiao	accession	yuebiao		claude-sonnet-5-6	2026-12-21
 Oryza_sativa	yuenongsimiao	accession	yuenongsimiao		claude-sonnet-5-6	2026-12-21
 Oryza_sativa	zyk-lm	mutant or transgenic			claude-sonnet-5-6	2026-12-21
 Oryza_sativa	zyk639	accession	zyk639		claude-sonnet-5-6	2026-12-21
+Physcomitrium_patens	DELTAstemin1DELTAstemin2DELTAstemin3#6-48-1	mutant or transgenic		stemin1|stemin2|stemin3	claude-sonnet-5-6	2026-12-22
+Physcomitrium_patens	Wild type	wild type			claude-sonnet-5-6	2026-12-22
+Populus_trichocarpa	Stettler	accession	Stettler		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	'Battito'	accession	Battito		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	'Cuore di Bue'	accession	Cuore di Bue		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	1 | CK	not stated			claude-sonnet-5-6	2026-12-22
@@ -17367,6 +17415,8 @@ Solanum_lycopersicum	wildtype | Alisa Craing | isolate: tomato fruit	accession	A
 Solanum_lycopersicum	wt | Ailsa	accession	Ailsa		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	wt | VF36	accession	VF36		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	xh49(KO)	mutant or transgenic		xh49	claude-sonnet-5-6	2026-12-22
+Solanum_tuberosum	Atlantic	accession	Atlantic		claude-sonnet-5-6	2026-12-22
+Solanum_tuberosum	Solanum tuberosum	not stated			claude-sonnet-5-6	2026-12-22
 Sorghum_bicolor	296B	accession	296B		claude-sonnet-5-6	2026-12-21
 Sorghum_bicolor	407B	accession	407B		claude-sonnet-5-6	2026-12-21
 Sorghum_bicolor	5656 | isolate: TFS_PV2021_CHL_5656_B	accession	5656		claude-sonnet-5-6	2026-12-21
@@ -18610,6 +18660,8 @@ Sorghum_bicolor	wild type | (L.) Moench BTx623	accession	BTx623		claude-sonnet-5
 Sorghum_bicolor	wild type | CMSXS101B	accession	CMSXS101B		claude-sonnet-5-6	2026-12-21
 Sorghum_bicolor	wild type | Hiro-1	accession	Hiro-1		claude-sonnet-5-6	2026-12-21
 Sorghum_bicolor	wild type | tiller bud	wild type			claude-sonnet-5-6	2026-12-21
+Vitis_vinifera	Pinot Noir	accession	Pinot Noir		claude-sonnet-5-6	2026-12-22
+Vitis_vinifera	Zuijinxiang	accession	Zuijinxiang		claude-sonnet-5-6	2026-12-22
 Zea_mays	'+/+	wild type			claude-sonnet-5-6	2026-12-21
 Zea_mays	(CML376<2/NVOL46)-74-1-1-B)	accession	(CML376<2/NVOL46)-74-1-1-B)		claude-sonnet-5-6	2026-12-21
 Zea_mays	(CML376<2/SNL17)-28-1-1-B)	accession	(CML376<2/SNL17)-28-1-1-B)		claude-sonnet-5-6	2026-12-21

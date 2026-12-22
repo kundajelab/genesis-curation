@@ -289,18 +289,21 @@ PROTOCOL_TREATED = re.compile(
 TREATED = re.compile(
     r"stress|drought|salt|nacl|cold|heat|hypoxia|flood|osmotic|mannitol|pathogen|infect|infest|"
     r"pseudomonas|botrytis|fungal|virus|aphid|insect|elicitor|flg22|chitin|aba\b|abscisic|"
-    r"auxin|iaa|naa|cytokinin|gibberell|ga3|ethylene|acc\b|jasmon|meja|salicyl|brassino|"
-    r"treat|inhibitor|dex|estradiol|herbicide|cadmium|metal|nitrogen|phosphate|deficien|deficit|"
+    r"auxin|iaa|naa|cytokinin|gibberell|ga3|ethylene|acc\b(?!\.)|jasmon|meja|salicyl|brassino|"
+    r"treat|inhibitor|(?<!in)dex|estradiol|herbicide|cadmium|metal|nitrogen|phosphate|deficien|deficit|"
     r"light|dark|uv|ozone|wound|deprivation|limitation|starvation|hours? after|h after",
     re.I,
 )
+# "F1 of [...] colchicine-treated SNO diploids": how a parent was made tetraploid, no treatment of
+# the sample (PRJEB77194).
+DOUBLED_PARENT = re.compile(r"colchicine[- ](?:treated|doubled|induced)", re.I)
 # Bulk ATAC treatments: no bare light/dark (sample protocols state the photoperiod, "16 h
 # light") and `dex` only as a word (not "Index" in kit names); adds regeneration designs
 # (callus- and shoot-inducing media, explants), 2,4-D and infection time courses.
 ATAC_TREATED = re.compile(
     r"stress|drought|salt|nacl|cold|heat|hypoxia|flood|osmotic|mannitol|pathogen|infect|infest|"
     r"pseudomonas|botrytis|fungal|virus|aphid|insect|elicitor|flg22|chitin|aba\b|abscisic|"
-    r"auxin|iaa|naa|\b2,?4-?d\b|cytokinin|gibberell|ga3|ethylene|acc\b|jasmon|meja|salicyl|"
+    r"auxin|iaa|naa|\b2,?4-?d\b|cytokinin|gibberell|ga3|ethylene|acc\b(?!\.)|jasmon|meja|salicyl|"
     r"brassino|treat|inhibitor|\bdex\b|dexamethasone|estradiol|herbicide|cadmium|metal|nitrogen|"
     r"phosphate|deficien|deficit|submerg|waterlog|uv|ozone|wound|deprivation|limitation|"
     r"starvation|hours? after|h after|"
@@ -535,6 +538,9 @@ def classify_sample(
     `treated` names treatments; `more_genotype` adds attribute names read as genotype and
     `more_descriptive` run fields read as description (titles)."""
     a = sample.attributes
+    for name, value in sample_codes(species.folder, sample, run).items():
+        if not a.get(name):
+            a = {**a, name: value}
     mutant_source = joined(
         a.get("genotype"),
         a.get("genotype/variation"),
@@ -709,6 +715,7 @@ def classify_sample(
         )
     else:
         clean_desc = treatment_ontology.strip_photoperiod(treatment_fallback)
+        clean_desc = DOUBLED_PARENT.sub(" ", clean_desc)
         treatment = "treated" if treated.search(clean_desc) else "not stated"
 
     # Tissue fields decide; source, stage and titles are fallbacks, since a stage such as
@@ -757,6 +764,32 @@ def classify_sample(
         treatment_dose=canon.dose,
         treatment_timepoint=canon.timepoint,
     )
+
+
+@cache
+def _sample_codes() -> dict[str, dict[str, list[tuple[re.Pattern[str], dict[str, str]]]]]:
+    data = yaml.safe_load((DATA / "sample_codes.yaml").read_text()) or {}
+    return {
+        folder: {
+            study: [
+                (re.compile(entry["match"]), {k: v for k, v in entry.items() if k != "match"})
+                for entry in entries
+            ]
+            for study, entries in studies.items()
+        }
+        for folder, studies in data.items()
+    }
+
+
+def sample_codes(folder: str, sample: Sample, run: Run) -> dict[str, str]:
+    """Attributes the codes in the sample's title state (data/sample_codes.yaml)."""
+    entries = _sample_codes().get(folder, {}).get(run.get("study_accession", ""), [])
+    title = sample.title or run.get("sample_title") or run.get("sample_alias") or ""
+    found: dict[str, str] = {}
+    for pattern, values in entries:
+        if pattern.search(title):
+            found.update(values)
+    return found
 
 
 @cache
@@ -1139,7 +1172,7 @@ def tissue_match(sources: Sequence[str], species: str = "") -> tuple[str, str, s
     normalized. A plant at most 14 days old that would be 'whole plant' or 'not stated' is a
     seedling (issue #49)."""
     tissue, term, basis = _source_tissue(sources, species)
-    if tissue in ("whole plant", "not stated"):
+    if tissue in ("whole plant", "not stated") and term not in tissue_terms.GAMETOPHYTE:
         days = tissue_terms.young_plant_days(sources)
         if days is not None and days <= tissue_terms.SEEDLING_MAX_DAYS:
             return "seedling", tissue_terms.CLASS_PO["seedling"], basis or "age"
@@ -1207,13 +1240,16 @@ UNSTATED_TISSUES: frozenset[str] = frozenset({"", "not stated", "uncertain"})
 
 def tissue_exclusion_reason(
     tissue: str,
+    tissue_po: str = "",
     *,
     exclude_whole_plant: bool = True,
     exclude_not_stated: bool = True,
 ) -> str:
-    """Return an exclusion reason if `tissue` is excluded ('whole plant' or 'not stated')."""
+    """Return an exclusion reason if `tissue` is excluded ('whole plant' or 'not stated'). A
+    moss or liverwort body (`tissue_po`: thallus, protonema) is one tissue, not a mixture."""
     value = (tissue or "").strip().lower()
-    if exclude_whole_plant and value in EXCLUDED_TISSUES:
+    whole = value in EXCLUDED_TISSUES and tissue_po not in tissue_terms.GAMETOPHYTE
+    if exclude_whole_plant and whole:
         return f"excluded tissue ({value})"
     if exclude_not_stated and value in UNSTATED_TISSUES:
         return "excluded tissue (not stated)"
@@ -1236,6 +1272,7 @@ def filter_tissues(
             continue
         reason = tissue_exclusion_reason(
             getattr(sample, "tissue", ""),
+            getattr(sample, "tissue_po", ""),
             exclude_whole_plant=exclude_whole_plant,
             exclude_not_stated=exclude_not_stated,
         )

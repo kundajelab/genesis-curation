@@ -114,12 +114,19 @@ accessions:
     PN40024: []
   Brassica_napus:
     Da-Ae: []
+    Zhongshuang 11: [ZS11, Zhongshuang11 (ZS11)]
+    Zhongyou 821: [ZY821, Zhongyou821 (ZY821)]
   Gossypium_hirsutum:
     TM-1: [TM1, Texas Marker-1]
+    Jin668: [J668, G.hirsutum acc. J668]
   Physcomitrium_patens:
     Gransden: [Gd, Gransden 2004]
   Arabidopsis_arenosa:
     AARE701a: []
+    SNO: []
+    TBG: []
+    SNO neotetraploid L2: []
+    SNO neotetraploid L3: []
   Glycine_soja:
     W05: []
   Marchantia_polymorpha:

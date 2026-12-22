@@ -62,6 +62,8 @@ BASIS_PATTERN = "pattern"  # a tissue pattern in classify.py (until the text is 
 BASIS_POOL = "pool"  # a field naming roots with above-ground organs: whole plant
 SEEDLING_MAX_DAYS = 14
 
+# Moss and liverwort bodies (protonema, chloronema, thallus): never seedlings, however young.
+GAMETOPHYTE = frozenset({"PO:0030003", "PO:0030004", "PO:0030027"})
 _SPLIT = re.compile(r"\s*(?:\||,|;|&|\+|\band\b|\bor\b|/)\s*", re.I)
 _NUMBER_WORDS = {
     "one": 1,
@@ -102,13 +104,20 @@ def key(text: str) -> str:
 
 
 @cache
-def curated_terms() -> dict[str, str]:
+def curated_rows() -> dict[str, tuple[str, str]]:
+    """term -> (class, PO id) from tissues.yaml; a term without its own PO id has its class's."""
     data = yaml.safe_load((DATA / "tissues.yaml").read_text()) or {}
-    terms = {key(term): value for term, value in (data.get("terms") or {}).items()}
-    for term, value in terms.items():
+    rows: dict[str, tuple[str, str]] = {}
+    for term, entry in (data.get("terms") or {}).items():
+        value = entry["tissue"] if isinstance(entry, dict) else entry
         if value not in CLASSES:
             raise ValueError(f"tissues.yaml: {term!r} has an unknown class {value!r}")
-    return terms
+        rows[key(term)] = (value, entry["po"] if isinstance(entry, dict) else CLASS_PO[value])
+    return rows
+
+
+def curated_terms() -> dict[str, str]:
+    return {term: value for term, (value, _) in curated_rows().items()}
 
 
 @cache
@@ -142,8 +151,8 @@ def normalized(field: str) -> dict[tuple[str, str], tuple[str, str]]:
 
 
 def _lookup(term: str) -> tuple[str, str]:
-    if found := curated_terms().get(term):
-        return found, CLASS_PO[found]
+    if found := curated_rows().get(term):
+        return found
     return ontology_rows().get(term, ("", ""))
 
 

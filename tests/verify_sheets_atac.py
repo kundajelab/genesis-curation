@@ -108,6 +108,28 @@ def check_assays() -> None:
     for text in ("Nipponbarre | p35S:NTF2 (Reynoso et al., 2018)", "pCMZ:NTF", "INTACT line"):
         intact = Sample("S", attributes={"genotype": text})
         assert classify.classify_sample(AT, intact, run()).genotype == "mutant / transgenic", text
+    # "acc." is an accession, not ACC, the ethylene precursor (cotton PRJNA1041939).
+    for text, treated in (("tissues of G. hirsutum acc. J668", False), ("10 uM ACC, 4 h", True)):
+        sample = Sample("SAMN1", title=text, attributes={})
+        value = classify.classify_sample(AT, sample, run(), treated=classify.ATAC_TREATED)
+        assert (value.treatment == "treated") == treated, (text, value.treatment)
+        assert ("ethylene" in value.treatment_canonical) == treated, (text, value)
+    # What the codes of a study's titles state (sample_codes.yaml): petals of a line whose
+    # grandparents colchicine doubled, neither treated nor mutant; a stated field wins.
+    arenosa = species.load("Arabidopsis_arenosa")
+    title = "neoL2young_R1_1_Pet_ATAC"
+    text = "neotetraploid Line 2 (F1 of Neo-4X, where Neo-4X are colchicine-treated SNO diploids)."
+    study = run(study_accession="PRJEB77194", sample_title=title)
+    sample = Sample("SAMEA1", title=title, description=text, attributes={})
+    value = classify.classify_sample(arenosa, sample, study, treated=classify.ATAC_TREATED)
+    assert (value.tissue, value.tissue_po) == ("flower", "PO:0009032"), value
+    assert (value.genotype, value.treatment) == ("other accession / cultivar", "not stated"), value
+    assert value.genotype_text == "SNO neotetraploid L2", value
+    sample = Sample("SAMEA2", title=title, attributes={"tissue": "root"})
+    assert classify.classify_sample(arenosa, sample, study).tissue == "root"
+    other = run(study_accession="PRJEB1", sample_title=title)
+    sample = Sample("SAMEA3", title=title, attributes={})
+    assert classify.classify_sample(arenosa, sample, other).tissue == "not stated"
     print("PASS ATAC assay flags, treatments (CIM/SIM, regeneration, hpi) and genotype fields")
 
 

@@ -4,7 +4,8 @@
 # read 2 fails per-base quality (mean of the last 10 bases' qualities given) while read 1
 # passes, and processing two of its runs from read 1 alone counted far more reads on genes
 # (Perlmutter test runs of 2026-12-20; genesis-preprocessing 0a94871). Reads counted on genes,
-# as a share of input reads, are given as paired -> read 1 only.
+# as a share of input reads, are given as paired -> read 1 only. A study whose read 2 holds no
+# sequence at all is listed without such a test: read 1 is all there is.
 rna-seq:
   Oryza_sativa:
     - study: PRJDB10729
@@ -17,6 +18,11 @@ rna-seq:
         All 77 runs had about 70% of pairs too short; read 2 fails per-base quality (Q19).
         Read 1 only: unique 29-47% -> 49-76%; reads on genes 24-39% -> 43-67% (DRR302374,
         DRR302375).
+    - study: PRJNA282397
+      why: >-
+        Read 2 holds no sequence in any of the six RNA-seq runs: one base, then N at every
+        position in every read (FastQC of the whole files); the read 2 files are 12% of the size
+        of read 1. No pair aligned (SRR1999346, SRR1999347, SRR1999348). Read 1 is normal.
   Zea_mays:
     - study: PRJNA1078323
       why: >-

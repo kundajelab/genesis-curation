@@ -1,4 +1,18 @@
 species	text	value	po_id	model	date
+Arabidopsis_arenosa	neol2young_r1_1_pet_atac | second generation neotetraploid line 2 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol2young_r1_1_pet_atac | neol2young_r1_1_pet_atac | ill	not stated		claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	neol2young_r1_2_pet_atac | second generation neotetraploid line 2 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol2young_r1_2_pet_atac | neol2young_r1_2_pet_atac | ill	not stated		claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	neol2young_r2_1_pet_atac | second generation neotetraploid line 2 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol2young_r2_1_pet_atac | neol2young_r2_1_pet_atac | ill	not stated		claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	neol2young_r2_1_ros_atac | second generation neotetraploid line 2 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol2young_r2_1_ros_atac | neol2young_r2_1_ros_atac | ill	leaf	PO:0000014	claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	neol2young_r2_2_pet_atac | second generation neotetraploid line 2 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol2young_r2_2_pet_atac | neol2young_r2_2_pet_atac | ill	not stated		claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	neol3_r1_1_pet_atac | second generation neotetraploid line 3 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol3_r1_1_pet_atac | neol3_r1_1_pet_atac | illumina novaseq 6	not stated		claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	neol3_r1_1_ros_atac | second generation neotetraploid line 3 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol3_r1_1_ros_atac | neol3_r1_1_ros_atac | illumina novaseq 6	leaf	PO:0000014	claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	neol3_r1_2_pet_atac | second generation neotetraploid line 3 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol3_r1_2_pet_atac | neol3_r1_2_pet_atac | illumina novaseq 6	not stated		claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	neol3_r1_2_ros_atac | second generation neotetraploid line 3 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol3_r1_2_ros_atac | neol3_r1_2_ros_atac | illumina novaseq 6	leaf	PO:0000014	claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	neol3_r3_1_pet_atac | second generation neotetraploid line 3 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol3_r3_1_pet_atac | neol3_r3_1_pet_atac | illumina novaseq 6	not stated		claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	sno_r1_1_ros_atac | sno | sno_r1_1_ros_atac | sno_r1_1_ros_atac | illumina novaseq 6000 sequencing	leaf	PO:0000014	claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	sno_r1_2_ros_atac | sno | sno_r1_2_ros_atac | sno_r1_2_ros_atac | illumina novaseq 6000 sequencing	leaf	PO:0000014	claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	sno_r3_2_ros_atac | sno | sno_r3_2_ros_atac | sno_r3_2_ros_atac | illumina novaseq 6000 sequencing	leaf	PO:0000014	claude-sonnet-5-6	2026-12-22
+Arabidopsis_arenosa	tbg_r2_2_ros_atac | tbg | tbg_r2_2_ros_atac | tbg_r2_2_ros_atac | illumina novaseq 6000 sequencing	leaf	PO:0000014	claude-sonnet-5-6	2026-12-22
 Arabidopsis_thaliana	0.5 cm root tips | 0.5 cm root tips | root meristem stem cell | root meristem stem cell	root	PO:0000025	claude-sonnet-5-5	2026-12-21
 Arabidopsis_thaliana	01-icesch | icals3m, estradiol, chitin, rep 1 | 01-icesch | illumina novaseq 6000 sequencing	not stated		claude-sonnet-5-5	2026-12-21
 Arabidopsis_thaliana	02-icesch | icals3m, estradiol, chitin, rep 2 | 02-icesch | illumina novaseq 6000 sequencing	not stated		claude-sonnet-5-5	2026-12-21
@@ -7693,6 +7707,9 @@ Arabidopsis_thaliana	zt05oxtzpreplica3 | ox_tzp_zt_0.5 | zt05oxtzpreplica3 | nex
 Arabidopsis_thaliana	zt05tzp-1replica1 | tzp-1_zt_0.5 | zt05tzp-1replica1 | nextseq 500 sequencing	not stated		claude-sonnet-5-5	2026-12-21
 Arabidopsis_thaliana	zt05tzp-1replica2 | tzp-1_zt_0.5 | zt05tzp-1replica2 | nextseq 500 sequencing	not stated		claude-sonnet-5-5	2026-12-21
 Arabidopsis_thaliana	zt05tzp-1replica3 | tzp-1_zt_0.5 | zt05tzp-1replica3 | nextseq 500 sequencing	not stated		claude-sonnet-5-5	2026-12-21
+Brassica_napus	young flower bud | young flower bud | microspore	pollen	PO:0020048	claude-sonnet-5-6	2026-12-22
+Brassica_napus	young leaf | young leaf | 14d young leaves cells | 14d young leaves cells	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Brassica_oleracea	young leaf | young leaf | 14d young leaves cells | 14d young leaves cells	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Glycine_max	09s1t309 | glycine max whole shoot; mock seed priming with water; day 7 after drought initiation; severe drought; replicate 1 | 09s1t309 | hiseq x ten sequencing	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Glycine_max	09s2t306 | glycine max whole shoot; seed priming with aph_1036, 2 ml l-1 formulation; day 7 after drought initiation; severe drought; replicate 1 | 09s2t306 | hiseq x ten sequencing	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Glycine_max	09s3t307 | glycine max whole shoot; seed priming with aph_1076 hcl, 2 ml l-1 formulation (150 g l-1 stock); day 7 after drought initiation; severe drought; replicate 1 | 09s3t307 | hiseq x ten sequenc	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
@@ -8959,6 +8976,10 @@ Glycine_max	young globular embryo tissue, embryogenic, can regenerate, non-trans
 Glycine_max	young globular embryo tissue, embryogenic, regeneratable, non-transformable	seed	PO:0009009	claude-sonnet-5-6	2026-12-22
 Glycine_max	young pod | young pod	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
 Glycine_max	young pods | young pods	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
+Glycine_soja	true leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Gossypium_hirsutum	anther, fiber_10dpa, fiber_20dpa, hypocotyl, ovule, petal, radicle, stigma | anther, fiber_10dpa, fiber_20dpa, hypocotyl, ovule, petal, radicle, stigma	not stated		claude-sonnet-5-6	2026-12-22
+Marchantia_polymorpha	gemmalings | gemmalings	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
+Marchantia_polymorpha	thallus | thallus	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
 Oryza_sativa	0 seed germination stage	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	0-0.5cm panicle | 0-0.5cm panicle	flower	PO:0009049	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	0.5mm anthers | 0.5mm anthers	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
@@ -10993,6 +11014,8 @@ Oryza_sativa	zs97 panicle leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	zs97 root	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	zs97 young leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	~10cm panicles | ~10cm panicles	flower	PO:0009049	claude-sonnet-5-5	2026-12-21
+Physcomitrium_patens	protonema	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
+Physcomitrium_patens	protonema | protonema	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	-2daa ovary | -2daa ovary	flower	PO:0009072	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	0.5h wounded leaves | 0.5h wounded leaves	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	0d | 0d | illumina hiseq 2000 paired end sequencing: control tomato sample (0d)	not stated		claude-sonnet-5-6	2026-12-22

@@ -500,6 +500,7 @@ def subset(
         if workflow != "dap-seq":
             if classify.tissue_exclusion_reason(
                 qc[0].get("tissue", ""),
+                qc[0].get("tissue_po", ""),
                 exclude_whole_plant=exclude_whole_plant,
                 exclude_not_stated=exclude_unstated_tissue,
             ):

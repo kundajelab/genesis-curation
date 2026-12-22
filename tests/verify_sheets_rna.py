@@ -1367,7 +1367,7 @@ def check_genotype_model() -> None:
 def check_read1_only() -> None:
     """Studies whose read 2 cannot be aligned are used from read 1 alone."""
     rice = rna.read1_only_studies(species.load("Oryza_sativa"))
-    assert {"PRJDB10729", "PRJDB11867"} <= rice, rice
+    assert {"PRJDB10729", "PRJDB11867", "PRJNA282397"} <= rice, rice
     assert "PRJNA1078323" in rna.read1_only_studies(species.load("Zea_mays"))
     paired = files.ReadFiles(read1="https://x/R_1.fastq.gz", read2="https://x/R_2.fastq.gz")
     single = rna.read1_only(paired, "PRJDB10729", rice)
@@ -1395,6 +1395,19 @@ def check_tissue_terms() -> None:
     assert tissue(["7d first node"]) == "stem"
     assert tissue(["egg cell"]) == "flower"
     assert tissue(["zygote"]) == "seed"
+    # mosses and liverworts: the gametophyte is the plant, with the ontology's own term
+    from genesis_curation.sheets import tissue_terms as terms
+
+    assert terms.term_match("protonema | protonema") == ("whole plant", "PO:0030003")
+    assert terms.term_match("Thalli") == ("whole plant", "PO:0030027")
+    assert terms.term_match("gemmalings") == ("whole plant", "PO:0030027")
+    assert terms.term_match("Gametophore enriched") == ("shoot", "PO:0030018")
+    assert tissue(["thallus", "", "2-week-old"]) == "whole plant"
+    assert tissue(["whole plant", "", "2-week-old"]) == "seedling"
+    # "index" in a library title is no dexamethasone
+    assert not classify.TREATED.search("10x Genomics Multiome ATAC, index SI-NA-B4")
+    assert classify.TREATED.search("35S:GR 10uM DEX 4h") and classify.TREATED.search("+dex")
+    assert terms.term_match("rosette") == ("leaf", "PO:0025034")
     # archive spellings
     assert tissue(["leave | leave"]) == "leaf"
     assert tissue(["panical"]) == "flower"
