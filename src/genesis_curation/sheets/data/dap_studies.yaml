@@ -177,3 +177,65 @@ studies:
   PRJNA796028:
     species: Glycine_max
     name: GSE193400, soybean ARFs
+  # multiDAP on six more gDNAs: the empty-vector well Arabidopsis uses, or Sorghum's where only
+  # plates 96P220 and 96P247 were run.
+  PRJNA1177487:
+    species: Brassica_oleracea
+    name: multiDAP (JGI), Brassica oleracea TO1000DH3 gDNA
+    genotype: TO1000DH3
+    label: library_name
+    sample_id: '{label}'
+    keep_unused_controls: true
+    controls: '^Control_TF_DNA'
+    pairs:
+      - {match: '.', control: Control_TF_DNA_B_oleracea_TO1000DH3_DAPi712H12-ORGi5021-96P155-repool}
+  PRJNA1177479:
+    species: Arabidopsis_lyrata
+    name: multiDAP (JGI), Arabidopsis lyrata MN47 gDNA
+    genotype: MN47
+    label: library_name
+    sample_id: '{label}'
+    keep_unused_controls: true
+    controls: '^Control_TF_DNA'
+    pairs:
+      - {match: '.', control: Control_TF_DNA_A_lyrata_MN47_DAPi712H12-ORGi5038-96P155-repool}
+  PRJNA1177484:
+    species: Capsella_rubella
+    name: multiDAP (JGI), Capsella rubella Monte Gargano gDNA
+    genotype: Monte Gargano
+    label: library_name
+    sample_id: '{label}'
+    keep_unused_controls: true
+    controls: '^Control_TF_DNA'
+    pairs:
+      - {match: '.', control: Control_TF_DNA_C_rubella_Monte_Gargano_DAPi712H12-ORGi5037-96P155-repool}
+  PRJNA1177482:
+    species: Solanum_tuberosum
+    name: multiDAP (JGI), Solanum tuberosum DM 1-3 516 R44 gDNA
+    genotype: DM 1-3 516 R44
+    label: library_name
+    sample_id: '{label}'
+    keep_unused_controls: true
+    controls: '^Control_TF_DNA'
+    pairs:
+      - {match: '.', control: Control_TF_DNA_S_tuberosum_DM_1-3-516-R44_DAPi712A12-ORGi5012-96P247}
+  PRJNA1177480:
+    species: Populus_trichocarpa
+    name: multiDAP (JGI), Populus trichocarpa Nisqually-1 gDNA
+    genotype: Nisqually-1
+    label: library_name
+    sample_id: '{label}'
+    keep_unused_controls: true
+    controls: '^Control_TF_DNA'
+    pairs:
+      - {match: '.', control: Control_TF_DNA_P_trichocarpa_Nisqually-1_DAPi712A12-ORGi5033-96P247}
+  PRJNA1177485:
+    species: Fragaria_vesca
+    name: multiDAP (JGI), Fragaria vesca Hawaii 4 gDNA
+    genotype: Hawaii 4
+    label: library_name
+    sample_id: '{label}'
+    keep_unused_controls: true
+    controls: '^Control_TF_DNA'
+    pairs:
+      - {match: '.', control: Control_TF_DNA_F_vesca_Hawaii-4-F7_DAPi712A12-ORGi5034-96P247}

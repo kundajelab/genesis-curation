@@ -17,8 +17,11 @@ from genesis_curation.sheets.species import load
 def check_taxa() -> None:
     sorghum, rice = load("Sorghum_bicolor"), load("Oryza_sativa")
     assert sorghum.tax_query == "tax_eq(4558)", sorghum.tax_query
-    assert rice.tax_query == "(tax_eq(4530) OR tax_eq(39947))", rice.tax_query
-    assert rice.has_taxon("39947") and not rice.has_taxon("39946")
+    # Indica, aus and the crosses are rice too (2026-12-22); Oryza rufipogon (4529) is not.
+    assert rice.tax_query.startswith("(tax_eq(4530) OR tax_eq(39947) OR tax_eq(39946) OR ")
+    assert all(rice.has_taxon(t) for t in ("39947", "39946", "1736659", "1050722"))
+    assert not rice.has_taxon("4529")
+    assert load("Zea_mays").has_taxon("4579") and load("Solanum_lycopersicum").has_taxon("195583")
     assert rice.ncbi_organism.startswith("(txid4530[Organism:noexp] OR ")
 
 

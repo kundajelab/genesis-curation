@@ -675,6 +675,7 @@ def sheet_rows(
                 "sample": run.get("sample_accession", ""),
                 "read_count": run.get("read_count", ""),
                 "base_count": run.get("base_count", ""),
+                "organism": run.get("scientific_name", ""),
                 "ena_layout": run.get("library_layout", ""),
                 "layout": item.reads.layout,
                 "library_selection": run.get("library_selection", ""),

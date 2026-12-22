@@ -305,6 +305,7 @@ def check_build() -> None:
         assert waits and all(w == 0.4 for w in waits), waits
         sheet = load_sheet(root / "out" / "scatac-reads.tsv", "scatac-reads")
         qc = load_runs_qc(root / "out" / "scatac-reads.runs-qc.tsv")
+        assert any(row["organism"] for row in qc.values()), "organism column"
         reasons = {run: row["reason_left_out"] for run, row in qc.items()}
         kept = {row["sra_runs"]: row for row in sheet.rows}
         assert set(kept) == {

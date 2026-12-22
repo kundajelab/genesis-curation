@@ -91,7 +91,7 @@ def check_classes() -> None:
     assert genotype(SB, "BTx623") == "reference (BTx623)"
     assert genotype(SB, "BTx623 bmr6") == "mutant / transgenic"
     # Maize: B73 is the reference; other inbreds, hybrids with B73 and Zm transgenes are not.
-    assert ZM.tax_query == "(tax_eq(4577) OR tax_eq(381124))", ZM.tax_query
+    assert ZM.tax_query.startswith("(tax_eq(4577) OR tax_eq(381124) OR tax_eq(76912) OR ")
     assert genotype(ZM, "B73") == "reference (B73)"
     assert genotype(ZM, "B-73") == "reference (B73)"
     assert genotype(ZM, "Mo17") == "other accession / cultivar"
@@ -942,6 +942,7 @@ def check_build() -> None:
         assert summary["runs"] == 12 and archive.requests == 2, summary
         sheet = load_sheet(root / "out" / "rna-seq.tsv", "rna-seq")
         qc = load_runs_qc(root / "out" / "rna-seq.runs-qc.tsv")
+        assert any(row["organism"] for row in qc.values()), "organism column"
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
         # Default build keeps whole plant tissue (SRR8294703); opt-in exclude_whole_plant drops it.
         assert set(sheet.by_run) == {"DRR031752", "SRR8294703", "SRR29139257"}, reasons

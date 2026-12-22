@@ -96,6 +96,22 @@ accessions:
   Glycine_max:
     Williams 82: [W82, Wm82]
     Jack: []
+  Brassica_oleracea:
+    TO1000DH3: [TO1000]
+  Arabidopsis_lyrata:
+    MN47: []
+  Capsella_rubella:
+    Monte Gargano: [MTE, Cr-MG]
+  Solanum_tuberosum:
+    DM 1-3 516 R44: [DM1-3, DM 1-3, DM1-3 516 R44, DM]
+  Populus_trichocarpa:
+    Nisqually-1: [Nisqually 1]
+  Fragaria_vesca:
+    Hawaii 4: [H4, Hawaii-4]
+  Cardamine_hirsuta:
+    Oxford: [Ox]
+  Vitis_vinifera:
+    PN40024: []
 # not_accessions: names a model may take for an accession that are none. SAGC is the Shanghai
 #   gene bank: PRJNA609211 gives it as the isolate of Nipponbare and of every other line.
 not_accessions: [SAGC]

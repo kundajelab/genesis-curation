@@ -287,6 +287,7 @@ def check_build() -> None:
         assert summary["runs"] == 13 and summary["reused_signals"] == 5, summary
         sheet = load_sheet(root / "out" / "tss-seq.tsv", "tss-seq")
         qc = load_runs_qc(root / "out" / "tss-seq.runs-qc.tsv")
+        assert any(row["organism"] for row in qc.values()), "organism column"
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
         assert set(sheet.by_run) == {"SRR10045003", "DRR098884", "SRR7064004"}, reasons
         fields = sheet.fields("SRR10045003")

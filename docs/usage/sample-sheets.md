@@ -42,7 +42,9 @@ RefSeq chloroplast and mitochondrion; its 91 organelle-derived scaffolds removed
 Sorghum) are defined today; maize has no gold sheets yet. Adding a species means
 adding an entry there and putting its references in the shared references folder that
 genesis-preprocessing runs with. `more_taxa` adds NCBI taxa searched as the same species, such
-as rice's japonica group, where many Nipponbare runs are filed.
+as rice's japonica and indica groups, or cabbage and broccoli for `Brassica oleracea`; ENA is
+searched for exact taxa. The runs-qc column `organism` holds the taxon name each run was filed
+under, so a subspecies can be selected or left out.
 
 `--references` points to a folder that holds those reference files (and, for RNA, the STAR index
 genesis-preprocessing builds, `<fasta>.<annotation>.star`). It is needed only when reads are

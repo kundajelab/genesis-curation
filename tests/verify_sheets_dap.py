@@ -331,6 +331,7 @@ def check_build() -> None:
         dap.build(AT, archive, root, options, log=lambda message: None)
         sheet = load_sheet(root / "dap-seq.tsv", "dap-seq")
         qc = load_runs_qc(root / "dap-seq.runs-qc.tsv")
+        assert any(row["organism"] for row in qc.values()), "organism column"
         reasons = {run: row["reason_left_out"] for run, row in qc.items()}
         # PRJNA1090874: input read 2 uploaded as its own run; treatments use read 1 only.
         assert reasons["SRR28418942"].startswith("read 2 of SRR28418943")
@@ -377,6 +378,35 @@ def check_listed_studies() -> None:
     assert units["DOF24_Mo17"].control == units["BZIP23_B73"].control == "HALO-GST_Mo17"
     assert "Mo17 DNA" in units["BZIP23_B73"].note and not units["DOF24_Mo17"].note
     print("PASS studies that never name DAP-seq are found from the catalog")
+
+
+def check_multidap_species() -> None:
+    """Every multiDAP study pairs its libraries with one empty-vector well of its own gDNA."""
+    wells = {
+        "PRJNA1177487": "Control_TF_DNA_B_oleracea_TO1000DH3_DAPi712H12-ORGi5021-96P155-repool",
+        "PRJNA1177479": "Control_TF_DNA_A_lyrata_MN47_DAPi712H12-ORGi5038-96P155-repool",
+        "PRJNA1177484": "Control_TF_DNA_C_rubella_Monte_Gargano_DAPi712H12-ORGi5037-96P155-repool",
+        "PRJNA1177482": "Control_TF_DNA_S_tuberosum_DM_1-3-516-R44_DAPi712A12-ORGi5012-96P247",
+        "PRJNA1177480": "Control_TF_DNA_P_trichocarpa_Nisqually-1_DAPi712A12-ORGi5033-96P247",
+        "PRJNA1177485": "Control_TF_DNA_F_vesca_Hawaii-4-F7_DAPi712A12-ORGi5034-96P247",
+    }
+    for study, control in wells.items():
+        treatment = control.replace("Control_TF_DNA", "AT1G01060").replace("A12", "B03")
+        other = control.replace("712", "711")
+        runs = [
+            run(f"SRR{i}", "", library_name=x) for i, x in enumerate((control, treatment, other))
+        ]
+        units = {unit.label: unit for unit in pairing.assign(runs, pairing.catalog().rule(study))}
+        assert units[control].role == units[other].role == "control", study
+        assert units[treatment].control == control, (study, units[treatment])
+    print("PASS multiDAP studies of six more species use their declared control")
+
+
+def check_subspecies() -> None:
+    # ENA files cabbage, broccoli and cauliflower under varieties of Brassica oleracea.
+    cabbage = species.load("Brassica_oleracea")
+    assert cabbage.has_taxon(3716) and "tax_eq(3716)" in cabbage.tax_query
+    print("PASS varieties are searched with their species")
 
 
 def check_external_controls() -> None:
@@ -502,6 +532,8 @@ def main() -> None:
     check_probe()
     check_build()
     check_listed_studies()
+    check_multidap_species()
+    check_subspecies()
     check_external_controls()
     check_spare_control()
 

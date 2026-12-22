@@ -10,7 +10,10 @@
 #   reference_lines: optional; cell lines derived from the reference genotype, which count as
 #     the reference where a sample names only the line (T87 cells come from Columbia).
 #   more_taxa: optional; further NCBI taxa searched as the same species (rice's
-#     japonica group, 39947, where most Nipponbare runs are filed).
+#     japonica and indica groups, 39947 and 39946, their subgroups and crosses; teosinte;
+#     cherry tomato; Brassica oleracea's varieties, such as cabbage and broccoli). ENA is
+#     searched for exact taxa, so a subspecies missing here is missed. The runs-qc column
+#     `organism` keeps each run's own taxon name.
 #   references: file names written to sheets (as in the curated sheets); they must exist in the shared references
 #     folder genesis-preprocessing runs with.
 Arabidopsis_thaliana:
@@ -45,7 +48,7 @@ Sorghum_bicolor:
 Oryza_sativa:
   scientific_name: Oryza sativa
   taxon: 4530
-  more_taxa: [39947]
+  more_taxa: [39947, 39946, 1736656, 1736657, 1736658, 1736659, 1771142, 2998809, 1050722, 1080340, 3455726]
   genome_size: 373245519
   reference_genotype: Nipponbare
   reference_pattern: '(?<![a-z0-9])(nipponbarr?e|nippon[-_ ]?bare|nip|npb)(?![a-z0-9])'
@@ -60,7 +63,7 @@ Oryza_sativa:
 Zea_mays:
   scientific_name: Zea mays
   taxon: 4577
-  more_taxa: [381124]
+  more_taxa: [381124, 76912, 4579, 112001, 334825]
   genome_size: 2131846805
   reference_genotype: B73
   reference_pattern: '(?<![a-z0-9])b[-_ ]?73(?![0-9])'
@@ -75,6 +78,7 @@ Zea_mays:
 Solanum_lycopersicum:
   scientific_name: Solanum lycopersicum
   taxon: 4081
+  more_taxa: [195583]
   genome_size: 781560875
   reference_genotype: Heinz 1706
   reference_pattern: '(?<![a-z0-9])(heinz[-_ ]?1706|h1706)(?![0-9])'
@@ -99,4 +103,113 @@ Glycine_max:
     fasta: Glycine_max.Glycine_max_v2.1_PtMt.fa.gz
     annotation: Glycine_max.Glycine_max_v2.1.63_PtMt.gff3.gz
     genes: Glycine_max.Glycine_max_v2.1.63_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Brassica_oleracea:
+  scientific_name: Brassica oleracea
+  taxon: 3712
+  more_taxa: [3715, 3716, 36774, 178616, 109379, 109376, 3714, 3713, 2650123, 1216010, 416546, 178615, 178614, 2070382]
+  genome_size: 489117162
+  reference_genotype: TO1000DH3
+  reference_pattern: '(?<![a-z0-9])to[-_ ]?1000(dh3)?(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])bo[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Brassica_oleracea.BOL_PtMt.fa.gz
+    annotation: Brassica_oleracea.BOL.63_PtMt.gff3.gz
+    genes: Brassica_oleracea.BOL.63_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Arabidopsis_lyrata:
+  scientific_name: Arabidopsis lyrata
+  taxon: 59689
+  more_taxa: [81972, 59691, 864768]
+  genome_size: 207157289
+  reference_genotype: MN47
+  reference_pattern: '(?<![a-z0-9])mn[-_ ]?47(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])al[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Arabidopsis_lyrata.v.1.0_PtMt.fa.gz
+    annotation: Arabidopsis_lyrata.v.1.0.63_PtMt.gff3.gz
+    genes: Arabidopsis_lyrata.v.1.0.63_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Capsella_rubella:
+  scientific_name: Capsella rubella
+  taxon: 81985
+  genome_size: 133505882
+  reference_genotype: Monte Gargano
+  reference_pattern: '(?<![a-z0-9])(monte[-_ ]?gargano|mte[-_ ]?gargano|cr[-_ ]?mg)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])cr[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Capsella_rubella.Caprub1_0_PtMt.fa.gz
+    annotation: Capsella_rubella.Caprub1_0.RefSeq_PtMt.gff3.gz
+    genes: Capsella_rubella.Caprub1_0.RefSeq_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Solanum_tuberosum:
+  scientific_name: Solanum tuberosum
+  taxon: 4113
+  more_taxa: [80418]
+  genome_size: 742214802
+  reference_genotype: DM 1-3 516 R44
+  reference_pattern: '(?<![a-z0-9])(dm[-_ ]?1[-_ ]3([-_ ]?516([-_ ]?r44)?)?|dm[-_ ]?1s1|dm[-_ ]?v?6\.1|dm)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])st[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Solanum_tuberosum.DM_v6.1_PtMt.fa.gz
+    annotation: Solanum_tuberosum.DM_v6.1.hc_PtMt.gff3.gz
+    genes: Solanum_tuberosum.DM_v6.1.hc_PtMt.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2,Mt3
+Populus_trichocarpa:
+  scientific_name: Populus trichocarpa
+  taxon: 3694
+  genome_size: 393123369
+  reference_genotype: Nisqually-1
+  reference_pattern: '(?<![a-z0-9])nisqually([-_ ]?1)?(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])pt(r|ri)?[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Populus_trichocarpa.Pop_tri_v4_PtMt.fa.gz
+    annotation: Populus_trichocarpa.Pop_tri_v4.63_PtMt.gff3.gz
+    genes: Populus_trichocarpa.Pop_tri_v4.63_PtMt.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2,Mt3
+Fragaria_vesca:
+  scientific_name: Fragaria vesca
+  taxon: 57918
+  more_taxa: [157670, 101020, 101022, 1595992, 1521448, 101019, 1945654]
+  genome_size: 214372892
+  reference_genotype: Hawaii 4
+  reference_pattern: '(?<![a-z0-9])(hawaii[-_ ]?4|h4)(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])fv[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Fragaria_vesca.FraVesHawaii_1.0_PtMt.fa.gz
+    annotation: Fragaria_vesca.FraVesHawaii_1.0.RefSeq_PtMt.gff3.gz
+    genes: Fragaria_vesca.FraVesHawaii_1.0.RefSeq_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Cardamine_hirsuta:
+  scientific_name: Cardamine hirsuta
+  taxon: 50463
+  genome_size: 198543349
+  reference_genotype: Oxford
+  reference_pattern: '(?<![a-z0-9])(oxford|ox)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ch[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Cardamine_hirsuta.OX_v2.fa.gz
+    annotation: Cardamine_hirsuta.OX_v2.gff3.gz
+    genes: Cardamine_hirsuta.OX_v2.genes.bed
+    organelle_contigs: Chrc,Chrm
+Vitis_vinifera:
+  scientific_name: Vitis vinifera
+  taxon: 29760
+  more_taxa: [755351]
+  genome_size: 495807417
+  reference_genotype: PN40024
+  reference_pattern: '(?<![a-z0-9])pn[-_ ]?40024(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])vv[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Vitis_vinifera.ASM3070453v1_PtMt.fa.gz
+    annotation: Vitis_vinifera.ASM3070453v1.63_PtMt.gff3.gz
+    genes: Vitis_vinifera.ASM3070453v1.63_PtMt.genes.bed
     organelle_contigs: Pt,Mt

@@ -5,7 +5,7 @@
 #
 # workflow -> species -> study accession (ENA project, SRA study or GSA CRA, any of them) ->
 # a label: where the study was processed. `taxa` adds taxa of the same species that the
-# species entry leaves out (rice indica, 39946).
+# species entry leaves out.
 atac-seq:
   Arabidopsis_thaliana:
     PRJNA394532: {label: GSE101482}
@@ -32,7 +32,7 @@ tss-seq:
   Arabidopsis_thaliana:
     PRJNA562289: {label: GSE136356}
   Oryza_sativa:
-    PRJNA695000: {label: SRP303369, taxa: [39946]}
+    PRJNA695000: {label: SRP303369}
 dap-seq:
   Arabidopsis_thaliana:
     PRJNA257556: {label: GSE60141}

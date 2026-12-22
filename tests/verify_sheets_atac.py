@@ -12,6 +12,7 @@ import tempfile
 from collections.abc import Iterator
 from email.message import Message
 from pathlib import Path
+from unittest import mock
 from urllib.error import HTTPError
 
 from helpers import rejects
@@ -180,7 +181,6 @@ def check_files() -> None:
             "Arabidopsis thaliana\tCRR1004\tCRA1\t\tATAC-seq\tGENOMIC\tPAIRED\tIllumina\t"
             "Flower\ttissue=flower;genotype=Ler\n"
         )
-        from unittest import mock
 
         gsa_archive = Archive(Path(tmp) / "gsa-arch", fetcher=lambda _u, _d: "")
         with (
@@ -345,6 +345,7 @@ def check_build() -> None:
         assert "SRR9900002" not in load_runs_qc(root / "out" / "atac-seq.runs-qc.tsv")
         sheet = load_sheet(root / "out" / "atac-seq.tsv", "atac-seq")
         qc = load_runs_qc(root / "out" / "atac-seq.runs-qc.tsv")
+        assert any(row["organism"] for row in qc.values()), "organism column"
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
         kept = {"CRR145291", "CRR145292", "CRR145293", "SRR5748780", "SRR5748781"}
         kept |= {"SRR5748782", "SRR8742450", "SRR8742451"}
@@ -423,9 +424,14 @@ def check_processed() -> None:
     rice = species.load("Oryza_sativa")
     indica = run(study_accession="PRJNA695000", tax_id="39946")
     assert tss.other_species(rice, indica) == ""
-    assert tss.other_species(rice, run(tax_id="39946")) == "other species (taxon 39946)"
-    item = atac.Candidate(run(tax_id="39946"), "ena")
-    assert atac.other_taxon(rice, item)
+    assert not atac.other_taxon(rice, atac.Candidate(run(tax_id="39946"), "ena"))
+    # Oryza rufipogon is another species, unless a processed study's entry lists its taxon.
+    wild = run(study_accession="PRJNA695000", tax_id="4529")
+    assert tss.other_species(rice, wild) == "other species (taxon 4529)"
+    assert atac.other_taxon(rice, atac.Candidate(run(tax_id="4529"), "ena"))
+    listed = processed.Study("SRP303369", ("4529",))
+    with mock.patch.object(processed, "study", return_value=listed):
+        assert tss.other_species(rice, wild) == ""
     print("PASS processed studies: listed by any study accession; only run problems leave them out")
 
 

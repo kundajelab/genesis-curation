@@ -407,6 +407,7 @@ def sheet_rows(
                 "sample": run["sample_accession"],
                 "read_count": run["read_count"],
                 "base_count": run.get("base_count", ""),
+                "organism": run.get("scientific_name", ""),
                 "ena_layout": run["library_layout"],
                 "layout": item.reads.layout,
                 "strandedness": call.strandedness if call else "NA",

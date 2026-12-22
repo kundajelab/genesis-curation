@@ -99,7 +99,8 @@ CONTROL_WORD = re.compile(r"(?<![a-z])(mock|control|untreated)(?![a-z])", re.I)
 
 QC_FIELDS = (
     "run", "study", "sample_id", "in_sheet", "reason_left_out", "experiments", "sra_runs",
-    "biosample", "spots", "read_lengths", "chemistry", "strategy", "source", "instruments",
+    "biosample", "organism", "spots", "read_lengths", "chemistry", "strategy", "source",
+    "instruments",
     "genotype_class", "genotype_note", "genotype", "treatment", "treatment_canonical",
     "treatment_peco", "treatment_basis", "treatment_dose", "treatment_timepoint", "peak_effect",
     "tissue", "tissue_po", "tissue_basis", "genotype_accession", "genotype_accession_id",
@@ -351,6 +352,7 @@ def absent_rows(absent: dict[str, dict[str, str]]) -> list[dict[str, str]]:
                 "reason_left_out": reason,
                 "experiments": row.get("experiment_accession", ""),
                 "biosample": row.get("biosample", ""),
+                "organism": row.get("scientific_name", ""),
                 "spots": row.get("spots", ""),
                 "chemistry": "NA",
                 "instruments": "NA",
@@ -691,6 +693,7 @@ def sheet_rows(
                     "experiments": ",".join(e.accession for e in library.experiments),
                     "sra_runs": runs,
                     "biosample": lead.sample.accession,
+                    "organism": lead.organism,
                     "spots": str(run.spots),
                     "read_lengths": ",".join(map(str, run.lengths)),
                     "chemistry": library.chemistry or "NA",
