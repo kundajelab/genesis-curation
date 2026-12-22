@@ -18,7 +18,7 @@ from typing import Any
 
 import yaml
 
-from . import tissue_terms, treatment_ontology
+from . import genotype_terms, tissue_terms, treatment_ontology
 from .archives import Run, Sample
 from .species import DATA, Species
 
@@ -606,6 +606,8 @@ def classify_sample(
             )
         )
     )
+    # A known accession is one whatever its shape (Sku5, Est1; exact lookup, issue #50).
+    gene_allele = gene_allele and not genotype_terms.only_accessions(species.folder, genotype_text)
     isolate = a.get("isolate") or ""
     mutant = (
         bool(MUTANT.search(mutant_check))
@@ -655,6 +657,11 @@ def classify_sample(
         genotype = "other accession / cultivar"
     else:
         genotype = "not stated"
+
+    # A field that is nothing but known gene symbols in lower case (hy5, clf/swn, maize rth3) is
+    # a mutant, not a cultivar, whatever its shape (exact lookup, issue #50).
+    if genotype == ECOTYPE_CLASS and genotype_terms.names_mutant(species.folder, genotype_text):
+        genotype = "mutant / transgenic"
 
     if genotype == "mutant / transgenic" and not genotype_text:
         inferred_mut = extract_named_mutant_from_text(desc_geno_scope)

@@ -53,7 +53,7 @@ from typing import Any
 import yaml
 
 from . import adjudicate as adjudication
-from . import classify, treatment_ontology, writers
+from . import classify, genotype_terms, treatment_ontology, writers
 from .archives import Archive, Run, Sample, SraExperiment, SraRun, sra_experiments, sra_search
 from .classify import L, R
 from .measure import instruments
@@ -102,7 +102,8 @@ QC_FIELDS = (
     "biosample", "spots", "read_lengths", "chemistry", "strategy", "source", "instruments",
     "genotype_class", "genotype_note", "genotype", "treatment", "treatment_canonical",
     "treatment_peco", "treatment_basis", "treatment_dose", "treatment_timepoint", "peak_effect",
-    "tissue", "tissue_po", "tissue_basis", "genotype_text", "treatment_text", "titles",
+    "tissue", "tissue_po", "tissue_basis", "genotype_accession", "genotype_accession_id",
+    "genotype_genes", "genotype_basis", "genotype_text", "treatment_text", "titles",
     "submitted_files",
 )  # fmt: skip
 
@@ -712,6 +713,7 @@ def sheet_rows(
                     "tissue": value.tissue if value else "",
                     "tissue_po": value.tissue_po if value else "",
                     "tissue_basis": value.tissue_basis if value else "",
+                    **genotype_terms.columns(species.folder, value.genotype_text if value else ""),
                     "genotype_text": value.genotype_text if value else "",
                     "treatment_text": value.treatment_text if value else "",
                     "titles": " | ".join(

@@ -281,6 +281,22 @@ parsed from the text), and the patterns of `treatment_ontology.yaml` only for te
 has not seen or found no condition in (`treatment_basis` `pattern`). `review` marks a
 treatment the metadata review gave.
 
+Genotype texts are looked up exactly, never by the shape of a name (`genotype_terms.py`). Each
+`|`-separated part is an accession when the whole part is a name in `data/genotypes.yaml` or a
+1001 Genomes accession (`data/accessions_1001g.tsv`), and names genes when every word is a locus
+tag or an NCBI Gene symbol of the species (`data/gene_symbols.tsv.gz`), with or without an
+allele number. Both tables are made by `scripts/genotype_tables.py`. The runs-qc columns:
+
+| Column | Value |
+| --- | --- |
+| `genotype_accession` | the accession's canonical name (`Ler` and `Landsberg erecta` give `Ler-0`) |
+| `genotype_accession_id` | its 1001 Genomes id (`1001G:<ecotype id>`), for Arabidopsis |
+| `genotype_genes` | the locus of each gene named, `|`-joined; a symbol shared by loci gives `a,b` |
+| `genotype_basis` | `accession`, `gene`, `accession+gene`, or empty when nothing matched |
+
+They are labels and leave no run out. A field that is only gene symbols in lower case (`hy5`,
+`clf/swn`, maize `rth3`) is classed `mutant / transgenic`, not `other accession / cultivar`.
+
 ### Reads too long for STAR
 
 STAR stops on a read longer than 650 bases, and ENA gives only a run's mean read length.

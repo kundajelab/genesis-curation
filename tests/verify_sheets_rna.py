@@ -23,7 +23,15 @@ import yaml
 from helpers import rejects
 
 from genesis_curation.registry import store
-from genesis_curation.sheets import adjudicate, classify, files, rna, species, writers
+from genesis_curation.sheets import (
+    adjudicate,
+    classify,
+    files,
+    genotype_terms,
+    rna,
+    species,
+    writers,
+)
 from genesis_curation.sheets.archives import Archive, Sample
 from genesis_curation.sheets.measure import duplicates, strand
 from genesis_curation.sheets.species import DATA
@@ -1196,6 +1204,49 @@ def check_strandedness_overrides() -> None:
     print("PASS full-data strandedness overrides wrong 20,000-read calls")
 
 
+def check_genotype_terms() -> None:
+    """Accessions and genes come from exact lookup, not from the shape of a name (issue #50)."""
+    athal, rice, maize = "Arabidopsis_thaliana", "Oryza_sativa", "Zea_mays"
+    match = genotype_terms.match
+    # Accessions: our spellings give the canonical name; 1001 Genomes names give their id.
+    assert match(athal, "Landsberg erecta | Ler").accession == "Ler-0"
+    assert match(athal, "Borky1").accession_id == "1001G:428"
+    assert match(rice, "cv. ZH11 | isolate: missing").accession == "Zhonghua 11"
+    assert match(maize, "inbred line Mo17").accession == "Mo17"
+    # Genes: symbols, alleles, double mutants and locus tags, each to its locus.
+    assert match(athal, "hy5-215 | Col-0") == genotype_terms.Terms(
+        "Col-0", match(athal, "Col-0").accession_id, "AT5G11260", "accession+gene"
+    )
+    assert match(athal, "clf/swn").genes == "AT2G23380|AT4G02020"
+    assert match(rice, "phr2").genes == "Os07g0438800"  # as the annotations name the locus
+    assert match(maize, "rth3").genes.startswith("Zm00001eb")
+    assert match(athal, "at5g11260 mutant").genes == "AT5G11260"
+    # Nothing is guessed: sentences, wild-type zygotes, sample numbers and unknown names.
+    for text in ("grown under dark", "cold", "isolate: mt-1", "try LP1", "nosuch1", "", "missing"):
+        assert not match(athal, text).genes, text
+    assert not match(maize, "nkd1 (-/-), nkd2 (+/+), o2 (+/+) | W22").genes
+    assert match(athal, "co").genes and match(athal, "Co-1").accession == "Co-1"
+    # Lower-case symbols alone are a mutant; TitleCase names and wild type are not.
+    for species_name, text in ((athal, "hy5"), (athal, "phyB | C24"), (maize, "rth3 | rth3")):
+        assert genotype_terms.names_mutant(species_name, text), text
+    for text in ("Sku5", "Sha", "Est1", "FRI", "wild type genotype | tcp9", "isolate: cold1"):
+        assert not genotype_terms.names_mutant(athal, text), text
+    for folder, genotype, expected in (
+        (athal, "tpst", "mutant / transgenic"),
+        (athal, "Sku5", "other accession / cultivar"),
+        (maize, "rth3", "mutant / transgenic"),
+        (maize, "Mo17", "other accession / cultivar"),
+    ):
+        sample = Sample("SAMN1", "", "", {"genotype": genotype})
+        found = classify.classify_sample(species.load(folder), sample, {})
+        assert found.genotype == expected, (genotype, found.genotype)
+    # Every species' reference genotype is a known accession.
+    for name in species.catalog():
+        reference = species.load(name).reference_genotype
+        assert genotype_terms.accession(name, reference)[0] == reference, name
+    print("PASS genotype accessions and genes by exact lookup")
+
+
 def check_read1_only() -> None:
     """Studies whose read 2 cannot be aligned are used from read 1 alone."""
     rice = rna.read1_only_studies(species.load("Oryza_sativa"))
@@ -1694,6 +1745,7 @@ def main() -> None:
     check_genotype_label()
     check_reused_calls()
     check_strandedness_overrides()
+    check_genotype_terms()
     check_read1_only()
     check_assays()
     check_files()

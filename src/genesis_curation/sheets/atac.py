@@ -39,7 +39,7 @@ from typing import Any
 import yaml
 
 from . import adjudicate as adjudication
-from . import classify, files, processed, treatment_ontology, writers
+from . import classify, files, genotype_terms, processed, treatment_ontology, writers
 from .archives import Archive, Run, Sample
 from .measure import atac as checks
 from .species import DATA, Species
@@ -519,6 +519,7 @@ def sheet_rows(
                 "tissue": value.tissue if value else "",
                 "tissue_po": value.tissue_po if value else "",
                 "tissue_basis": value.tissue_basis if value else "",
+                **genotype_terms.columns(species.folder, value.genotype_text if value else ""),
                 "genotype_text": value.genotype_text if value else "",
                 "treatment_text": value.treatment_text if value else "",
                 "tissue_text": value.tissue_text if value else "",
