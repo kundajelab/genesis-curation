@@ -370,14 +370,68 @@ def check_listed_studies() -> None:
     # species (2026-12-22: 389 maize and 13 soybean libraries of the metadata sheet were missed).
     for folder, study in (("Zea_mays", "PRJNA1153532"), ("Glycine_max", "PRJNA796028")):
         assert study in {rule.accession for rule in pairing.catalog().for_species(folder)}
-    rule = pairing.catalog().rule("PRJNA1153532")
+    print("PASS studies that never name DAP-seq are found from the catalog")
+
+
+def check_borrowed_maize_controls() -> None:
+    """Maize studies without a usable control of their own borrow PRJNA660361's GST control made
+    from the same DNA line, with a note; each library's DNA line comes from its title."""
+    maize = species.load("Zea_mays")
+    rules = pairing.catalog().of("Zea_mays")
+    lender = {"GST-B73": "SRR12551226", "GST-Mo17": "SRR12551224"}
+    rule = rules.rule("PRJNA1153532")
     labels = ("HALO-GST_Mo17", "DOF24_Mo17", "BZIP23_B73")
     runs = [run(f"SRR{i}", label, sample_title=label) for i, label in enumerate(labels)]
     units = {unit.label: unit for unit in pairing.assign(runs, rule)}
-    assert units["HALO-GST_Mo17"].role == "control"
-    assert units["DOF24_Mo17"].control == units["BZIP23_B73"].control == "HALO-GST_Mo17"
-    assert "Mo17 DNA" in units["BZIP23_B73"].note and not units["DOF24_Mo17"].note
-    print("PASS studies that never name DAP-seq are found from the catalog")
+    assert units["HALO-GST_Mo17"].role == "control" and not units["HALO-GST_Mo17"].note
+    assert units["DOF24_Mo17"].control == "GST-Mo17" and units["BZIP23_B73"].control == "GST-B73"
+    for label in ("DOF24_Mo17", "BZIP23_B73"):
+        assert "borrowed from PRJNA660361" in units[label].note, units[label]
+    assert rule.external_controls == lender
+    lines = {label: dap.genotype(maize, rule, r) for label, r in zip(labels, runs, strict=True)}
+    assert lines == {"HALO-GST_Mo17": "Mo17", "DOF24_Mo17": "Mo17", "BZIP23_B73": "B73"}
+    assert dap.genotype_class(lines["BZIP23_B73"], maize.reference_genotype) == "reference"
+    assert dap.genotype_class(lines["DOF24_Mo17"], maize.reference_genotype) != "reference"
+    # Only B73 libraries borrow in the other studies, and only from B73 DNA.
+    for study in (
+        "PRJNA832702",
+        "PRJNA1091355",
+        "PRJNA884295",
+        "PRJNA1043907",
+        "PRJNA610093",
+        "PRJNA1196590",
+        "PRJNA626025",
+        "PRJNA1105127",
+    ):
+        rule = rules.rule(study)
+        assert rule.external_controls == {"GST-B73": lender["GST-B73"]}, study
+        assert "borrowed from PRJNA660361" in (rule.note or " ".join(rule.notes.values())), study
+    # The lender pairs each of its own treatments with the control of the same DNA line.
+    runs = [run(f"SRR{i}", label, sample_title=label) for i, label in enumerate(lender)]
+    runs += [run("SRR8", "s2023-B73", sample_title="s2023-B73")]
+    units = {u.label: u for u in pairing.assign(runs, rules.rule("PRJNA660361"))}
+    assert units["s2023-B73"].control == "GST-B73"
+    # PRJNA1105127: only the DAP-seq library is paired; spatial transcriptomes are left out.
+    rule = rules.rule("PRJNA1105127")
+    wus = run("SRR1", "ZmWUS1, DAP-seq", sample_title="ZmWUS1, DAP-seq")
+    slide = run("SRR2", "Slide1_WT_Replicate1", sample_title="Slide1_WT_Replicate1")
+    units = {u.label: u for u in pairing.assign([wus, slide], rule)}
+    assert units["ZmWUS1, DAP-seq"].control == "GST-B73"
+    assert units["Slide1_WT_Replicate1"].reason == "not DAP-seq (spatial transcriptome)"
+    assert dap.genotype(maize, rule, wus) == "B73" and dap.genotype(maize, rule, slide) != "B73"
+    # PRJNA587226 has GFP controls of its own, named in the experiment titles only.
+    rule = rules.rule("PRJNA587226")
+    titles = {"SRR1": "GFP-1", "SRR2": "GFP-2", "SRR3": "NLP6-1", "SRR4": "NLP6-2"}
+    runs = [
+        run(a, "x", experiment_title=f"Illumina HiSeq 2500 sequencing: DAP-Seq of {t}")
+        | {"sample_title": "Biological replicate 1"}
+        for a, t in titles.items()
+    ]
+    units = {u.label: u for u in pairing.assign(runs, rule)}
+    assert units["GFP-1"].role == units["GFP-2"].role == "control"
+    assert units["NLP6-1"].control == "GFP-1" and units["NLP6-2"].control == "GFP-2"
+    assert not rule.external_controls
+    print("PASS maize studies without a usable control borrow one made from the same DNA line")
 
 
 def check_multidap_species() -> None:
@@ -564,6 +618,7 @@ def main() -> None:
     check_probe()
     check_build()
     check_listed_studies()
+    check_borrowed_maize_controls()
     check_multidap_species()
     check_subspecies()
     check_rules_of_other_species()

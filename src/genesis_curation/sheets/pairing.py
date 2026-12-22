@@ -94,6 +94,7 @@ class StudyRule:
     name: str = ""
     exclude: str = ""  # leave every run out with this reason
     genotype: str = ""
+    genotypes: dict[str, str] = field(default_factory=dict)  # title regex -> genotype
     label: str = ""  # one of LABEL_FIELDS
     replace: tuple[tuple[re.Pattern[str], str], ...] = ()
     skip: tuple[Skip, ...] = ()
@@ -113,6 +114,7 @@ class StudyRule:
             "name",
             "exclude",
             "genotype",
+            "genotypes",
             "label",
             "replace",
             "skip",
@@ -137,6 +139,7 @@ class StudyRule:
             name=entry.get("name", ""),
             exclude=entry.get("exclude", ""),
             genotype=entry.get("genotype", ""),
+            genotypes=dict(entry.get("genotypes") or {}),
             label=label,
             replace=tuple((re.compile(a), b) for a, b in entry.get("replace") or []),
             skip=tuple(Skip(re.compile(s["match"]), s["reason"]) for s in entry.get("skip") or []),

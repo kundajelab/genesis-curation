@@ -173,6 +173,10 @@ def assay_reason(run: Run, strategies: set[str]) -> str:
 
 
 def genotype(species: Species, rule: StudyRule, run: Run) -> str:
+    titles = own_text(run)
+    for pattern, value in rule.genotypes.items():
+        if re.search(pattern, titles):
+            return value
     if rule.genotype:
         return rule.genotype
     for key in ("ecotype", "cultivar", "strain", "variety"):

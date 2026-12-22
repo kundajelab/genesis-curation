@@ -5,13 +5,16 @@
 #   name: GEO series or paper, for notes.
 #   exclude: leave every run of the study out with this reason.
 #   genotype: the gDNA's genotype (used in sample IDs; default from the run's attributes).
+#   genotypes: {regex: genotype}: the gDNA's genotype of runs whose titles match (first match
+#     wins; before `genotype`).
 #   label: the field that names libraries (title, sample_title, library_name, sample_description).
 #   replace: [regex, replacement] pairs applied to labels, in order.
 #   skip: {match, reason}: leave out libraries whose label matches (first match wins).
 #   controls: regex; labels that match are controls (default: automatic, see pairing.py).
 #   pairs: {match, control}: a treatment matching `match` takes the control named by the
 #     `control` template (\1 etc. are the match's groups); first match wins, then automatic.
-#   external_controls: {label: run}: a control from another study (same lab and protocol).
+#   external_controls: {label: run}: a control from another study, made from the same DNA;
+#     a note says where it comes from.
 #   keep_unused_controls: keep controls no treatment uses (repository sheets list them all).
 #   read1_only: use read 1 of every library (single-end).
 #   sample_id: template with {study}, {label}, {genotype}, {run}.
@@ -173,14 +176,89 @@ studies:
     name: one TF on B73 and Mo17 gDNA, each with its own GST control
     pairs:
       - {match: '-(B73|Mo17)$', control: 'GST-\1'}
-  # Titles name neither DAP-seq nor affinity purification, so the text search misses these.
+  # Studies with no usable control of their own borrow PRJNA660361's GST control made from the
+  # same DNA line (B73 or Mo17; another lab's, so a note says so and runs-qc lets users drop them).
+  # Titles name neither DAP-seq nor affinity purification, so the text search misses this one.
   PRJNA1153532:
     species: Zea_mays
     name: GSE275897, 200 maize TFs and heterodimers on B73 and Mo17 gDNA
+    genotypes: {'_B73\b': B73, '_Mo17\b': Mo17}
+    sample_id: '{study}_{label}_{run}'
     controls: '^HALO-GST'
+    external_controls: {GST-B73: SRR12551226, GST-Mo17: SRR12551224}
     pairs:
-      - {match: '.', control: HALO-GST_Mo17}
-    notes: {'_B73$': "control made from Mo17 DNA, the study's only control"}
+      - {match: '_B73$', control: GST-B73}
+      - {match: '_Mo17$', control: GST-Mo17}
+    notes:
+      '^(?!HALO-GST)': "control borrowed from PRJNA660361 (GST on the same DNA line): the study's only control, HALO-GST_Mo17, was uploaded trimmed"
+  PRJNA832702:
+    species: Zea_mays
+    name: maize endosperm TFs on B73 gDNA
+    external_controls: {GST-B73: SRR12551226}
+    pairs:
+      - {match: '.', control: GST-B73}
+    note: control borrowed from PRJNA660361 (GST on B73 gDNA; no control in the study)
+  PRJNA1091355:
+    species: Zea_mays
+    name: maize endosperm TFs on B73 gDNA (the protocol of PRJNA832702)
+    genotype: B73
+    external_controls: {GST-B73: SRR12551226}
+    pairs:
+      - {match: '.', control: GST-B73}
+    note: control borrowed from PRJNA660361 (GST on B73 gDNA; no control in the study)
+  PRJNA884295:
+    species: Zea_mays
+    name: maize endosperm TFs on B73 gDNA
+    external_controls: {GST-B73: SRR12551226}
+    pairs:
+      - {match: '.', control: GST-B73}
+    note: control borrowed from PRJNA660361 (GST on B73 gDNA; no control in the study)
+  PRJNA1043907:
+    species: Zea_mays
+    name: ZmC2H2-149 on B73 gDNA (the study's K17 runs are RNA-seq)
+    external_controls: {GST-B73: SRR12551226}
+    pairs:
+      - {match: '.', control: GST-B73}
+    note: control borrowed from PRJNA660361 (GST on B73 gDNA; no control in the study)
+  PRJNA610093:
+    species: Zea_mays
+    name: ZmEREB205 on B73 gDNA
+    external_controls: {GST-B73: SRR12551226}
+    pairs:
+      - {match: '.', control: GST-B73}
+    note: control borrowed from PRJNA660361 (GST on B73 gDNA; no control in the study)
+  PRJNA1196590:
+    species: Zea_mays
+    name: LG1 on B73 gDNA
+    external_controls: {GST-B73: SRR12551226}
+    pairs:
+      - {match: '.', control: GST-B73}
+    note: control borrowed from PRJNA660361 (GST on B73 gDNA; no control in the study)
+  PRJNA626025:
+    species: Zea_mays
+    name: NUT1 on B73 gDNA (the study's W22 runs are RNA-seq)
+    external_controls: {GST-B73: SRR12551226}
+    pairs:
+      - {match: '.', control: GST-B73}
+    note: control borrowed from PRJNA660361 (GST on B73 gDNA; no control in the study)
+  PRJNA1105127:
+    species: Zea_mays
+    name: ZmWUS1 on B73 gDNA; the study's other runs are single-cell ATAC and spatial transcriptomes
+    genotypes: {'ZmWUS1, DAP-seq': B73}
+    skip:
+      - {match: '^Slide\d', reason: not DAP-seq (spatial transcriptome)}
+    external_controls: {GST-B73: SRR12551226}
+    pairs:
+      - {match: 'ZmWUS1', control: GST-B73}
+    notes: {'ZmWUS1': 'control borrowed from PRJNA660361 (GST on B73 gDNA; no control in the study)'}
+  PRJNA587226:
+    species: Zea_mays
+    name: NLP6 with GFP controls; the experiment titles name the libraries
+    label: title
+    replace: [['^.*DAP-Seq of ', '']]
+    controls: '^GFP-'
+    pairs:
+      - {match: '^NLP6-(\d)$', control: 'GFP-\1'}
   # Soybean
   PRJNA796028:
     species: Glycine_max
