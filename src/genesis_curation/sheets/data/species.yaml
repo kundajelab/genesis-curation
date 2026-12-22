@@ -213,3 +213,86 @@ Vitis_vinifera:
     annotation: Vitis_vinifera.ASM3070453v1.63_PtMt.gff3.gz
     genes: Vitis_vinifera.ASM3070453v1.63_PtMt.genes.bed
     organelle_contigs: Pt,Mt
+Brassica_napus:
+  scientific_name: Brassica napus
+  taxon: 3708
+  more_taxa: [138011, 3709, 2070381]
+  genome_size: 998125643
+  reference_genotype: Da-Ae
+  reference_pattern: '(?<![a-z0-9])da[-_ ]?ae(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])bna?[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Brassica_napus.Da-Ae_PtMt.fa.gz
+    annotation: Brassica_napus.Da-Ae.RefSeq_PtMt.gff3.gz
+    genes: Brassica_napus.Da-Ae.RefSeq_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Gossypium_hirsutum:
+  scientific_name: Gossypium hirsutum
+  taxon: 3635
+  more_taxa: [511458, 1620506, 511459, 1620505, 511460]
+  genome_size: 2306070423
+  reference_genotype: TM-1
+  reference_pattern: '(?<![a-z0-9])tm[-_ ]?1(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])gh[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Gossypium_hirsutum.v2.1_PtMt.fa.gz
+    annotation: Gossypium_hirsutum.v2.1.RefSeq_PtMt.gff3.gz
+    genes: Gossypium_hirsutum.v2.1.RefSeq_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Physcomitrium_patens:
+  scientific_name: Physcomitrium patens
+  taxon: 3218
+  genome_size: 481583800
+  reference_genotype: Gransden
+  reference_pattern: '(?<![a-z0-9])gransden(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])pp[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Physcomitrium_patens.ASM5946719v1_PtMt.fa.gz
+    annotation: Physcomitrium_patens.ASM5946719v1.RefSeq_PtMt.gff3.gz
+    genes: Physcomitrium_patens.ASM5946719v1.RefSeq_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Arabidopsis_arenosa:
+  scientific_name: Arabidopsis arenosa
+  taxon: 38785
+  more_taxa: [395843, 1532269]
+  genome_size: 149814064
+  reference_genotype: AARE701a
+  reference_pattern: '(?<![a-z0-9])aare[-_ ]?701a?(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])aa[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Arabidopsis_arenosa.AARE701a_Pt.fa.gz
+    annotation: Arabidopsis_arenosa.AARE701a.GenBank_Pt.gff3.gz
+    genes: Arabidopsis_arenosa.AARE701a.GenBank_Pt.genes.bed
+    organelle_contigs: Pt
+Glycine_soja:
+  scientific_name: Glycine soja
+  taxon: 3848
+  more_taxa: [1177209]
+  genome_size: 1013766566
+  reference_genotype: W05
+  reference_pattern: '(?<![a-z0-9])w05(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])gs[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Glycine_soja.ASM419377v2_PtMt.fa.gz
+    annotation: Glycine_soja.ASM419377v2.RefSeq_PtMt.gff3.gz
+    genes: Glycine_soja.ASM419377v2.RefSeq_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Marchantia_polymorpha:
+  scientific_name: Marchantia polymorpha
+  taxon: 3197
+  more_taxa: [1480154, 1480153, 1480152]
+  genome_size: 248349180
+  reference_genotype: Tak-1
+  reference_pattern: '(?<![a-z0-9])(tak[-_ ]?1|takaragaike[-_ ]?1)(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])mp[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Marchantia_polymorpha.MpTak_v7.1_PtMt.fa.gz
+    annotation: Marchantia_polymorpha.MpTak_v7.1.GenBank_PtMt.gff3.gz
+    genes: Marchantia_polymorpha.MpTak_v7.1.GenBank_PtMt.genes.bed
+    organelle_contigs: Pt,Mt

@@ -112,6 +112,18 @@ accessions:
     Oxford: [Ox]
   Vitis_vinifera:
     PN40024: []
+  Brassica_napus:
+    Da-Ae: []
+  Gossypium_hirsutum:
+    TM-1: [TM1, Texas Marker-1]
+  Physcomitrium_patens:
+    Gransden: [Gd, Gransden 2004]
+  Arabidopsis_arenosa:
+    AARE701a: []
+  Glycine_soja:
+    W05: []
+  Marchantia_polymorpha:
+    Tak-1: [Tak1, Takaragaike-1]
 # not_accessions: names a model may take for an accession that are none. SAGC is the Shanghai
 #   gene bank: PRJNA609211 gives it as the isolate of Nipponbare and of every other line.
 not_accessions: [SAGC]
