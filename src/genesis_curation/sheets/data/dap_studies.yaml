@@ -165,3 +165,15 @@ studies:
     name: one TF on B73 and Mo17 gDNA, each with its own GST control
     pairs:
       - {match: '-(B73|Mo17)$', control: 'GST-\1'}
+  # Titles name neither DAP-seq nor affinity purification, so the text search misses these.
+  PRJNA1153532:
+    species: Zea_mays
+    name: GSE275897, 200 maize TFs and heterodimers on B73 and Mo17 gDNA
+    controls: '^HALO-GST'
+    pairs:
+      - {match: '.', control: HALO-GST_Mo17}
+    notes: {'_B73$': "control made from Mo17 DNA, the study's only control"}
+  # Soybean
+  PRJNA796028:
+    species: Glycine_max
+    name: GSE193400, soybean ARFs

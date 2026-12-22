@@ -364,6 +364,21 @@ def check_build() -> None:
     print("PASS end-to-end build from recorded ENA responses")
 
 
+def check_listed_studies() -> None:
+    # Studies whose titles never say DAP-seq are found because the catalog names them for their
+    # species (2026-12-22: 389 maize and 13 soybean libraries of the metadata sheet were missed).
+    for folder, study in (("Zea_mays", "PRJNA1153532"), ("Glycine_max", "PRJNA796028")):
+        assert study in {rule.accession for rule in pairing.catalog().for_species(folder)}
+    rule = pairing.catalog().rule("PRJNA1153532")
+    labels = ("HALO-GST_Mo17", "DOF24_Mo17", "BZIP23_B73")
+    runs = [run(f"SRR{i}", label, sample_title=label) for i, label in enumerate(labels)]
+    units = {unit.label: unit for unit in pairing.assign(runs, rule)}
+    assert units["HALO-GST_Mo17"].role == "control"
+    assert units["DOF24_Mo17"].control == units["BZIP23_B73"].control == "HALO-GST_Mo17"
+    assert "Mo17 DNA" in units["BZIP23_B73"].note and not units["DOF24_Mo17"].note
+    print("PASS studies that never name DAP-seq are found from the catalog")
+
+
 def check_external_controls() -> None:
     """Two studies sharing an external_controls label for different runs both keep their control
     with distinct sample_ids, and every kept external control appears in runs-qc so lowrep works
@@ -486,6 +501,7 @@ def main() -> None:
     check_assemble()
     check_probe()
     check_build()
+    check_listed_studies()
     check_external_controls()
     check_spare_control()
 
