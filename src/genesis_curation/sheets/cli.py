@@ -470,6 +470,8 @@ def run_normalize(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     merge the answers into data/normalized/<field>.tsv."""
     if getattr(args, "field", "tissue") == "treatment":
         return _normalize_treatments(args)
+    if getattr(args, "field", "tissue") == "genotype":
+        return _normalize_genotypes(args)
     path = normalize.cache_path("tissue", args.cache_dir)
     existing = normalize.read_cache(path)
     known = {row["text"] for row in existing if row["species"] == args.species}
@@ -529,6 +531,48 @@ def _normalize_treatments(args: argparse.Namespace) -> tuple[dict[str, Any], int
     summary |= {
         "classified": len(answers),
         "kinds": dict(Counter(kind for kind, _ in answers.values())),
+        "model": config["model"],
+        **usage,
+    }
+    return summary, 0
+
+
+def _normalize_genotypes(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    path = normalize.cache_path("genotype", args.cache_dir)
+    existing = normalize.read_cache(path)
+    known = {row["text"] for row in existing if row["species"] == args.species}
+    rows = (row for table in args.runs_qc for row in read_tsv(table))
+    texts = [t for t in normalize.unresolved_genotypes(args.species, rows) if t not in known]
+    summary: dict[str, Any] = {
+        "species": args.species,
+        "field": "genotype",
+        "unresolved_texts": len(texts),
+        "cached_before": len(known),
+        "batches": -(-len(texts) // normalize.BATCH),
+        "cache": str(path),
+    }
+    if args.runtime is None or not texts:
+        return summary, 0
+    if len(texts) > args.limit:
+        raise ValueError(f"{len(texts)} strings to classify is over --limit {args.limit}")
+    providers_path = args.runtime / "config/providers.json"
+    config = providers.select(
+        providers_path, args.provider or providers.default_id(providers_path) or ""
+    )
+    answers, usage = normalize.classify_genotypes(
+        args.runtime,
+        config,
+        args.species,
+        texts,
+        log=log,
+        workers=args.workers,
+        max_usd=args.max_usd,
+    )
+    merged = normalize.merge_genotypes(existing, args.species, answers, config["model"])
+    normalize.write_cache(path, merged, normalize.GENOTYPE_COLUMNS)
+    summary |= {
+        "classified": len(answers),
+        "kinds": dict(Counter(kind for kind, _, _ in answers.values())),
         "model": config["model"],
         **usage,
     }
@@ -905,7 +949,8 @@ def configure(parser: argparse.ArgumentParser) -> None:
         "--field",
         choices=normalize.FIELDS,
         default="tissue",
-        help="tissue (default): class and Plant Ontology term; treatment: kind and stimuli",
+        help="tissue (default): class and Plant Ontology term; treatment: kind and stimuli; "
+        "genotype: kind, accession and genes the text names",
     )
     norm.add_argument("--species", required=True, help="Species folder name, e.g. Zea_mays")
     norm.add_argument(
@@ -917,6 +962,15 @@ def configure(parser: argparse.ArgumentParser) -> None:
     norm.add_argument("--provider", help="Provider ID (default: the runtime's default)")
     norm.add_argument(
         "--limit", type=int, default=20000, help="Refuse to send more strings than this"
+    )
+    norm.add_argument(
+        "--workers", type=int, default=1, help="Batches sent at once (--field genotype)"
+    )
+    norm.add_argument(
+        "--max-usd",
+        type=float,
+        help="Send no further batch once this much is spent, at the provider's configured prices "
+        "(--field genotype)",
     )
     norm.add_argument(
         "--cache-dir", type=Path, help="Default: the package's sheets/data/normalized"

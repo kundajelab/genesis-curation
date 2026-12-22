@@ -103,8 +103,8 @@ QC_FIELDS = (
     "genotype_class", "genotype_note", "genotype", "treatment", "treatment_canonical",
     "treatment_peco", "treatment_basis", "treatment_dose", "treatment_timepoint", "peak_effect",
     "tissue", "tissue_po", "tissue_basis", "genotype_accession", "genotype_accession_id",
-    "genotype_genes", "genotype_basis", "genotype_text", "treatment_text", "titles",
-    "submitted_files",
+    "genotype_genes", "genotype_gene_names", "genotype_basis", "genotype_text",
+    "treatment_text", "titles", "submitted_files",
 )  # fmt: skip
 
 

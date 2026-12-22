@@ -1,4 +1,4 @@
-"""Accessions and genes a genotype field names, by exact lookup (issue #50, tier 1).
+"""Accessions and genes a genotype field names (issue #50): exact lookup, then cached answers.
 
 A genotype text ("wild type genotype | Ler | hy5-215") is split on `|` and each part looked up
 whole, never by the shape of a name:
@@ -9,8 +9,10 @@ whole, never by the shape of a name:
    synonyms, externally curated). Every word of the part must be a symbol, optionally with an
    allele number (hy5-215, clf/swn, tcp14 tcp15); a sentence that mentions a gene is no match.
 
-The results are labels beside `genotype_class` and leave no run out. A part neither table knows
-stays unplaced rather than guessed.
+A text in which neither table finds anything takes the model's cached answer
+(`data/normalized/genotype.tsv`, made by `genesis sheets normalize --field genotype`): its kind
+and the names the text states. Builds make no model calls, and a text the model has not seen
+stays unplaced rather than guessed. The results are labels and leave no run out.
 """
 
 from __future__ import annotations
@@ -25,8 +27,19 @@ import yaml
 
 from .species import DATA
 
+NORMALIZED = DATA / "normalized"
+
 BASIS_ACCESSION = "accession"
 BASIS_GENE = "gene"
+BASIS_MODEL = "model"
+# What a model says a genotype text states (tier 2; normalize.classify_genotypes).
+KIND_MUTANT = "mutant or transgenic"
+KIND_ACCESSION = "accession"
+KIND_CROSS = "cross or population"
+KIND_WILD_TYPE = "wild type"
+KIND_REPORTER = "reporter line"
+KIND_NONE = "not stated"
+KINDS = (KIND_ACCESSION, KIND_MUTANT, KIND_WILD_TYPE, KIND_CROSS, KIND_REPORTER, KIND_NONE)
 _FIELD = re.compile(
     r"^(?:isolate|ecotype|cultivar|cv\.?|genotype|strain|line|accession|inbred(?:\s+line)?)"
     r"(?:\s*:\s*|\s+)",
@@ -51,7 +64,9 @@ class Terms:
     accession: str = ""  # canonical name(s), '|'-joined in field order
     accession_id: str = ""  # 1001G:<ecotype id>, where the accession has one
     genes: str = ""  # locus tag(s), '|'-joined in field order; a shared symbol gives 'a,b'
-    basis: str = ""  # accession, gene or accession+gene
+    basis: str = ""  # accession, gene, accession+gene or model
+    gene_names: str = ""  # the genes as the text writes them, from a model answer
+    kind: str = ""  # what a model says the text states (KINDS)
 
 
 def key(name: str) -> str:
@@ -74,6 +89,11 @@ def _curated() -> dict[str, dict[str, str]]:
 @cache
 def _not_genes() -> frozenset[str]:
     return frozenset(yaml.safe_load((DATA / "genotypes.yaml").read_text())["not_genes"])
+
+
+@cache
+def _not_accessions() -> frozenset[str]:
+    return frozenset(yaml.safe_load((DATA / "genotypes.yaml").read_text())["not_accessions"])
 
 
 @cache
@@ -107,6 +127,38 @@ def parts(text: str, *, isolates: bool = True) -> list[str]:
         if part and part not in found:
             found.append(part)
     return found
+
+
+_EMPTY = re.compile(
+    r"(?:not (?:applicable|available|collected|provided|stated)|unavailable|missing|misssing|none|"
+    r"n/?a|unknown|normal|-+)?|(?:rep(?:licate)?|sample|plant|biological replicate|no\.?)?"
+    r"[\s_#.-]*\d{1,3}",
+    re.I,
+)
+
+
+def text_key(text: str) -> str:
+    """The distinct parts of a genotype text that can state a genotype, as one string: the key of
+    a model answer. Repeats and an `isolate` that is only a number or 'missing' are left out."""
+    found: list[str] = []
+    for raw in (text or "").split("|"):
+        part = " ".join(raw.split())
+        value = _ISOLATE.sub("", part).strip() if _ISOLATE.match(part) else part
+        if _EMPTY.fullmatch(value) and (value != part or not re.search(r"\d", value)):
+            continue
+        if part and part not in found:
+            found.append(part)
+    return " | ".join(found)
+
+
+def states(text: str, name: str) -> bool:
+    """Whether the text holds the name, ignoring case, spaces and punctuation: a model's name
+    that the text does not hold is not used."""
+
+    def plain(value: str) -> str:
+        return re.sub(r"[\W_]+", "", value).lower()
+
+    return bool(plain(name)) and plain(name) in plain(text)
 
 
 def accession(species: str, part: str) -> tuple[str, str]:
@@ -169,6 +221,44 @@ def match(species: str, text: str) -> Terms:
     return Terms("|".join(names), "|".join(filter(None, ids)), "|".join(loci), basis)
 
 
+@cache
+def normalized() -> dict[tuple[str, str], tuple[str, str, str]]:
+    """(species, text_key) -> (kind, accession, genes) from data/normalized/genotype.tsv."""
+    path = NORMALIZED / "genotype.tsv"
+    if not path.exists():
+        return {}
+    with path.open(newline="") as handle:
+        return {
+            (row["species"], row["text"]): (row["kind"], row["accession"], row["genes"])
+            for row in csv.DictReader(handle, delimiter="\t")
+        }
+
+
+def lookup(species: str, text: str) -> Terms:
+    """`match`, or the cached model answer for a text in which it finds nothing. A name the
+    model copied from the text is given its canonical spelling and locus where a table has it."""
+    terms = match(species, text)
+    if terms.basis:
+        return terms
+    kind, stated, names = normalized().get((species, text_key(text)), ("", "", ""))
+    if kind not in KINDS or kind == KIND_NONE:
+        return Terms(kind=kind if kind in KINDS else "")
+    if stated in _not_accessions():
+        stated = ""
+        if kind == KIND_ACCESSION:
+            return Terms(kind=KIND_NONE)
+    known = [(accession(species, name), name) for name in stated.split(" x ") if name]
+    loci = dict.fromkeys(locus for name in names.split("|") for locus in genes(species, name))
+    return Terms(
+        accession=" x ".join(found[0] or name for found, name in known),
+        accession_id="|".join(found[1] for found, _ in known if found[1]),
+        genes="|".join(loci),
+        basis=BASIS_MODEL,
+        gene_names=names,
+        kind=kind,
+    )
+
+
 def names_mutant(species: str, text: str) -> bool:
     """Whether a part is nothing but gene symbols written as mutants are, first letter in lower
     case (hy5, phyB, clf/swn), while no part is wild type. `Sku5` and `FRI` are not."""
@@ -183,10 +273,11 @@ def names_mutant(species: str, text: str) -> bool:
 
 def columns(species: str, text: str) -> dict[str, str]:
     """The runs-qc columns for a genotype text."""
-    terms = match(species, text)
+    terms = lookup(species, text)
     return {
         "genotype_accession": terms.accession,
         "genotype_accession_id": terms.accession_id,
         "genotype_genes": terms.genes,
+        "genotype_gene_names": terms.gene_names,
         "genotype_basis": terms.basis,
     }

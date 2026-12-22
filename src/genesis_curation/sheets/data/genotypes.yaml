@@ -96,6 +96,9 @@ accessions:
   Glycine_max:
     Williams 82: [W82, Wm82]
     Jack: []
+# not_accessions: names a model may take for an accession that are none. SAGC is the Shanghai
+#   gene bank: PRJNA609211 gives it as the isolate of Nipponbare and of every other line.
+not_accessions: [SAGC]
 # not_genes: words that are also a gene symbol of some species but name no gene when they stand
 #   in a genotype field.
 not_genes: [cold, ck, light, dark, leaf, root, wild, wide, pool, bulk, mock, heat, seed, line, mutant]

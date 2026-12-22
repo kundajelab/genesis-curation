@@ -1247,6 +1247,122 @@ def check_genotype_terms() -> None:
     print("PASS genotype accessions and genes by exact lookup")
 
 
+def check_genotype_model() -> None:
+    """Issue #50 tier 2: a genotype text no table places takes the model's cached answer."""
+    from genesis_curation.sheets import cli, normalize
+
+    athal, sorghum = "Arabidopsis_thaliana", "Sorghum_bicolor"
+    key = genotype_terms.text_key
+    # The key drops repeats and isolates that are a number or a placeholder, not real names.
+    assert key("bmr6 mutant | CMSXS101B | bmr6 mutant | isolate: 3") == "bmr6 mutant | CMSXS101B"
+    assert key("10015") == "10015" and key("missing | isolate: not collected") == ""
+    rows = [
+        {"in_sheet": "yes", "genotype_text": text}
+        for text in ("pifq", "10015", "pifq | isolate: 2", "hy5", "Ler", "missing", "")
+    ] + [{"in_sheet": "no", "genotype_text": "left out"}]
+    # most frequent first; what the tables place, and runs left out, are not sent
+    assert normalize.unresolved_genotypes(athal, rows) == ["pifq", "10015"]
+
+    # A name the text does not hold is dropped; empty fields may be left out of an answer.
+    answers: list[dict[str, Any]] = [
+        {"id": 0, "k": "M", "a": "Col-0", "g": ["pifq", "phyB"]},
+        {"id": 1, "k": "X", "a": "Ler x C24"},
+        {"id": 2, "k": "N"},
+    ]
+    texts = ["pifq", "LerxC24", "Tolerant"]
+    usage = {"prompt_tokens": 100_000, "completion_tokens": 100_000}
+    config = {"pricing": {"input_per_million": 2.0, "output_per_million": 10.0}}
+    calls: list[int] = []
+
+    def invoke(*_: object, data: dict[str, Any], **__: object) -> dict[str, Any]:
+        calls.append(len(data["items"]))
+        held = [a for a in answers if a["id"] < len(data["items"])]
+        return {"data": {"usage": usage, "response": {"answers": held}}}
+
+    with mock.patch.object(normalize.providers, "invoke", invoke):
+        found, spent = normalize.classify_genotypes(Path("unused"), config, athal, texts)
+        assert found == {
+            "pifq": ("mutant or transgenic", "", "pifq"),
+            "LerxC24": ("cross or population", "Ler x C24", ""),
+            "Tolerant": ("not stated", "", ""),
+        }, found
+        assert spent["calls"] == 1
+        # The cap stops further batches: each costs $1.20 here, two are sent at a time.
+        calls.clear()
+        with mock.patch.object(normalize, "BATCH", 1):
+            normalize.classify_genotypes(
+                Path("unused"), config, athal, [f"t{n}" for n in range(9)], workers=2, max_usd=3.0
+            )
+        assert len(calls) == 4, calls
+        rejects(
+            lambda: normalize.classify_genotypes(Path("unused"), {}, athal, texts, max_usd=1.0),
+            "needs the provider's prices",
+        )
+
+    cached = {
+        athal: found
+        | {
+            "Columbia wild": ("accession", "Columbia", ""),
+            "Mrk-0_pJW121 | Mrk-0 line": ("mutant or transgenic", "Mrk-0", "hy5|nosuch1"),
+            "fis mutant crossed to Ler": ("cross or population", "Ler", "fis"),
+            "Line22 mutant": ("accession", "Line22", ""),
+            "clean wild": ("wild type", "", ""),
+            "isolate: SAGC": ("accession", "SAGC", ""),
+        },
+        sorghum: {"rog1_Stage2": ("mutant or transgenic", "", "rog1")},
+    }
+    with tempfile.TemporaryDirectory() as folder:
+        table: list[dict[str, str]] = []
+        for name, entries in cached.items():
+            table = normalize.merge_genotypes(table, name, entries, "a-model")
+        path = normalize.cache_path("genotype", Path(folder))
+        normalize.write_cache(path, table, normalize.GENOTYPE_COLUMNS)
+        # the command sends only texts the cache lacks
+        runs_qc = Path(folder) / "runs-qc.tsv"
+        runs_qc.write_text("in_sheet\tgenotype_text\nyes\tpifq\nyes\tnew1x\n")
+        counted, _ = cli.run_normalize(
+            argparse_namespace(
+                field="genotype",
+                species=athal,
+                runs_qc=[runs_qc],
+                runtime=None,
+                cache_dir=Path(folder),
+            )
+        )
+        assert (counted["unresolved_texts"], counted["cached_before"]) == (1, 9), counted
+        with mock.patch.object(genotype_terms, "NORMALIZED", Path(folder)):
+            genotype_terms.normalized.cache_clear()
+            try:
+                named = genotype_terms.columns(athal, "Mrk-0_pJW121 | Mrk-0 line")
+                assert named["genotype_basis"] == "model", named
+                assert named["genotype_accession"] == "Mrk-0", named
+                assert named["genotype_genes"] == "AT5G11260", named  # only a known symbol
+                assert named["genotype_gene_names"] == "hy5|nosuch1", named
+                # Exact lookup comes first, and an answer belongs to one species.
+                assert genotype_terms.lookup(athal, "hy5").basis == "gene"
+                assert genotype_terms.lookup(sorghum, "pifq") == genotype_terms.Terms()
+                assert genotype_terms.columns(athal, "Tolerant")["genotype_basis"] == ""
+                # a gene bank's code is no accession
+                assert genotype_terms.lookup(athal, "isolate: SAGC").kind == "not stated"
+                for sp, text, expected in (
+                    (AT, "pifq", "mutant / transgenic"),
+                    (SB, "rog1_Stage2", "mutant / transgenic"),
+                    (AT, "LerxC24", "other accession / cultivar"),
+                    (AT, "Tolerant", "not stated"),
+                    (AT, "Columbia wild", "reference (Col-0)"),
+                    (AT, "clean wild", "wild type, accession not stated"),
+                    # a mutant the rules found is never cleared
+                    (AT, "Line22 mutant", "mutant / transgenic"),
+                    (AT, "fis mutant crossed to Ler", "mutant / transgenic"),
+                ):
+                    sample = Sample("SAMN1", "", "", {"genotype": text})
+                    got = classify.classify_sample(sp, sample, {}).genotype
+                    assert got == expected, (text, got)
+            finally:
+                genotype_terms.normalized.cache_clear()
+    print("PASS genotype texts no table places take the model's cached answer")
+
+
 def check_read1_only() -> None:
     """Studies whose read 2 cannot be aligned are used from read 1 alone."""
     rice = rna.read1_only_studies(species.load("Oryza_sativa"))
@@ -1746,6 +1862,7 @@ def main() -> None:
     check_reused_calls()
     check_strandedness_overrides()
     check_genotype_terms()
+    check_genotype_model()
     check_read1_only()
     check_assays()
     check_files()

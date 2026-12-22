@@ -668,6 +668,11 @@ def classify_sample(
         if inferred_mut:
             genotype_text = inferred_mut
 
+    genotype_text = joined(genotype_text, isolate and f"isolate: {isolate}")[:200]
+    genotype = stated_genotype_class(
+        species, genotype, genotype_terms.lookup(species.folder, genotype_text)
+    )
+
     treatment_text = joined(
         a.get("treatment"),
         a.get("stimulus"),
@@ -742,7 +747,7 @@ def classify_sample(
         genotype=genotype,
         treatment=treatment,
         tissue=tissue,
-        genotype_text=joined(genotype_text, isolate and f"isolate: {isolate}")[:200],
+        genotype_text=genotype_text,
         treatment_text=treatment_text[:200],
         tissue_text=next((s for s in sources if s), "")[:200],
         tissue_po=tissue_po,
@@ -771,6 +776,32 @@ def curated_treatment(folder: str, run: Run) -> str:
     return table.get(run.get("run_accession", ""), "") or table.get(
         run.get("study_accession", ""), ""
     )
+
+
+def stated_genotype_class(species: Species, rules: str, stated: genotype_terms.Terms) -> str:
+    """The genotype class given the rules' class and the model's reading of the same text
+    (genotype_terms.lookup). The model finds mutants the rules took for cultivars (pifq, ap1cal)
+    and fields that state no genotype (Tolerant, sweet sorghum). It never clears a mutant the
+    rules found, unless the text is a cross that names no gene (LerxC24), nor a reference:
+    either may rest on a title the model has not read."""
+    kind = stated.kind
+    if kind == genotype_terms.KIND_MUTANT:
+        return "mutant / transgenic"
+    if kind == genotype_terms.KIND_CROSS:
+        keep = rules == "mutant / transgenic" and bool(stated.gene_names)
+        return rules if keep else ECOTYPE_CLASS
+    if rules not in {ECOTYPE_CLASS, "wild type, accession not stated", "not stated"}:
+        return rules
+    if kind == genotype_terms.KIND_ACCESSION:
+        named = stated.accession
+        if named == species.reference_genotype or species.reference.search(named):
+            return f"reference ({species.reference_genotype})"
+        return ECOTYPE_CLASS
+    if kind == genotype_terms.KIND_WILD_TYPE:
+        return "wild type, accession not stated"
+    if kind == genotype_terms.KIND_NONE and rules == ECOTYPE_CLASS:
+        return "not stated"
+    return rules
 
 
 def is_reference(value: SampleClass) -> bool:
