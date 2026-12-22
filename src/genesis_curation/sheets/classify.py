@@ -1033,6 +1033,13 @@ TITLE_CONTROL = re.compile(
     r"(?![a-z])",
     re.I,
 )
+# "uninfected_3", "gsnor1 without infection 2": the healthy samples of an infection study. An
+# "uninfected adjacent leaf" is on an infected plant.
+TITLE_UNINFECTED = re.compile(
+    r"(?<![a-z])(un[- ]?infected|non[- ]?infected|un[- ]?inoculated|non[- ]?inoculated|"
+    r"without (?:infection|inoculation))(?![a-z])(?!\s+(?:adjacent|distal|systemic|lea))",
+    re.I,
+)
 TITLE_TREATMENT = re.compile(
     r"(?<![a-z])(heat|cold|drought|salt|nacl|aba|mej?a|lethal|recovery|stress|treat\w*|"
     r"infect\w*|case|\d+ ?(h|hr|hpi|dpi|min))(?![a-z])",
@@ -1078,6 +1085,8 @@ class StudyTitles:
     def treatment(self, run: Run) -> str:
         """A treatment the titles show, or ''."""
         label = self.label(run)
+        if healthy := TITLE_UNINFECTED.search(run.get("sample_title", "")):
+            return f"title: {healthy.group(1)}"
         if TITLE_CONTROL.search(label):
             return ""
         named = TITLE_TREATMENT.search(label)

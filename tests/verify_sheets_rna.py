@@ -622,6 +622,18 @@ def check_assays() -> None:
     )
     assert hours.treatment(run(sample_title="seedling_12h_rep1")) == "title: 12h"
     assert hours.treatment(run(sample_title="seedling_0h_rep1")) == ""
+    # The study's title says infection; the sample's own title says it was not infected
+    # (rice PRJNA818435, A. thaliana PRJEB37046).
+    title = "HiSeq X Ten sequencing: Rice transcriptome during sheath blight infection"
+    blight = [
+        run(experiment_title=title, sample_title="Oryza sativa uninfected_3 (OsUI_3)"),
+        run(experiment_title=title, sample_title="gsnor1 without infection 2"),
+        run(experiment_title=title, sample_title="infection with Rhizoctonia solani 48 h_3"),
+        run(experiment_title=title, sample_title="uninfected adjacent leaf 12h"),
+    ]
+    sick = classify.StudyTitles(AT, blight)
+    kinds = [sick.record(plain, item).treatment for item in blight]
+    assert kinds == ["control / untreated"] * 2 + ["treated"] * 2, kinds
     assert "no wild-type marker" in rule.flag(study[2])
     # A wild type named as the control of a mutant experiment stays.
     control = [
