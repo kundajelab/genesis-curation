@@ -21,6 +21,7 @@ import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from functools import cache
 from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -77,6 +78,19 @@ RUN_FIELDS = (
 )
 
 Run = dict[str, str]
+DATA = Path(__file__).resolve().parent / "data"
+
+
+@cache
+def organisms() -> dict[str, str]:
+    """Run accession -> organism of runs ENA serves without taxonomy, from their NCBI records."""
+    with (DATA / "organisms.tsv").open(newline="") as handle:
+        return {row["run"]: row["organism"] for row in csv.DictReader(handle, delimiter="\t")}
+
+
+def organism(run: Run) -> str:
+    """The run's organism for the runs-qc column (a label: no filter or id reads it)."""
+    return run.get("scientific_name") or organisms().get(run.get("run_accession", ""), "")
 
 
 @dataclass(frozen=True)

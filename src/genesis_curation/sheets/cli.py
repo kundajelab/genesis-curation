@@ -194,6 +194,8 @@ def keep_released_ids(out: Path, workflow: str, released: Path) -> int:
     }
     if not renamed:
         return 0
+    # A paired control used single-end is a `<id>_read1` row of the sheet.
+    read1 = {f"{old}_read1": f"{new}_read1" for old, new in renamed.items()}
     for path, columns in (
         (out / f"{workflow}.tsv", ("sample_id", "control_sample")),
         (qc_path, ("sample_id",)),
@@ -204,8 +206,8 @@ def keep_released_ids(out: Path, workflow: str, released: Path) -> int:
         for number, line in enumerate(lines[1:], 1):
             cells = line.rstrip("\n").split("\t")
             for index in indexes:
-                if index < len(cells) and cells[index] in renamed:
-                    cells[index] = renamed[cells[index]]
+                if index < len(cells):
+                    cells[index] = (renamed | read1).get(cells[index], cells[index])
             lines[number] = "\t".join(cells) + "\n"
         path.write_text("".join(lines))
     return len(renamed)
@@ -262,6 +264,7 @@ def build_sheets(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         cache=cache,
         measure=not args.no_measure,
         strandedness_from=args.strandedness_from,
+        released=getattr(args, "keep_ids_from", None),
         references=args.references,
         star_index=args.star_index,
         tools=tools,

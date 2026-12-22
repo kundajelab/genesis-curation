@@ -2,7 +2,8 @@
 
 File checksums always differ (ENA writes the run accession into read names), so candidates
 are runs sharing a read count that is not a round chunk size, confirmed by identical first
-read sequences (the first 64 KB of read 1). The earliest accession of a group (by number) is kept.
+read sequences (the first 64 KB of read 1). The earliest accession of a group (by number) is kept,
+or a run that an earlier release kept.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import threading
 import time
 import zlib
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -53,6 +54,14 @@ def candidate_groups(read_counts: dict[str, str]) -> list[list[str]]:
     return [sorted(runs, key=accession_order) for runs in groups.values() if len(runs) > 1]
 
 
+def unread(read_counts: dict[str, str], cache: Path) -> list[str]:
+    """Runs of equal read counts whose first reads could not be fetched: not compared, so a
+    later build that fetches them may find new duplicates."""
+    store = cache / "first-reads.json"
+    known = json.loads(store.read_text()) if store.exists() else {}
+    return [run for group in candidate_groups(read_counts) for run in group if not known.get(run)]
+
+
 def find(
     read_counts: dict[str, str],
     read1: dict[str, str],
@@ -62,9 +71,12 @@ def find(
     attempts: int = 3,
     *,
     offline: bool = False,
+    prefer: Collection[str] = (),
 ) -> dict[str, str]:
     """run -> the run it duplicates, for runs whose first reads equal a lower accession's
-    in a group of equal read counts. First reads are cached in `cache/first-reads.json`."""
+    in a group of equal read counts; a `prefer` run (kept in a release) stays ahead of the
+    others, so a wider search does not replace it. First reads are cached in
+    `cache/first-reads.json`."""
     groups = candidate_groups(read_counts)
     store = cache / "first-reads.json"
     known: dict[str, list[str]] = json.loads(store.read_text()) if store.exists() else {}
@@ -101,6 +113,8 @@ def find(
             if known.get(run):
                 by_reads[tuple(known[run])].append(run)
         for runs in by_reads.values():
-            for run in runs[1:]:
-                duplicates[run] = runs[0]
+            first = next((run for run in runs if run in prefer), runs[0])
+            for run in runs:
+                if run != first and run not in prefer:
+                    duplicates[run] = first
     return duplicates

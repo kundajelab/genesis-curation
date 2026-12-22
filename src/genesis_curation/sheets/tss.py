@@ -44,7 +44,7 @@ import yaml
 
 from . import adjudicate as adjudication
 from . import classify, files, genotype_terms, processed, treatment_ontology, writers
-from .archives import RUN_FIELDS, Archive, Run, Sample
+from .archives import RUN_FIELDS, Archive, Run, Sample, organism
 from .measure import duplicates
 from .measure import tss as signal
 from .species import DATA, Species
@@ -675,7 +675,7 @@ def sheet_rows(
                 "sample": run.get("sample_accession", ""),
                 "read_count": run.get("read_count", ""),
                 "base_count": run.get("base_count", ""),
-                "organism": run.get("scientific_name", ""),
+                "organism": organism(run),
                 "ena_layout": run.get("library_layout", ""),
                 "layout": item.reads.layout,
                 "library_selection": run.get("library_selection", ""),

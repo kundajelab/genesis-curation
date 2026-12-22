@@ -161,6 +161,13 @@ class Catalog:
     def for_species(self, folder: str) -> list[StudyRule]:
         return [rule for rule in self.studies.values() if rule.species == folder]
 
+    def of(self, folder: str) -> Catalog:
+        """The rules for one species' sheet: a study may hold the DNA of several species, and a
+        rule written for one of them (its genotype, controls and skipped libraries) says nothing
+        about the others (Marchantia and tomato in PRJNA649293 and PRJNA1200602)."""
+        studies = {a: rule for a, rule in self.studies.items() if rule.species in ("", folder)}
+        return Catalog(studies, self.bait_exclusions)
+
     def rule(self, study: str) -> StudyRule:
         return self.studies.get(study) or StudyRule(study)
 

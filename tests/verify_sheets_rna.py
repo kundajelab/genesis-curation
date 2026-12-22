@@ -767,6 +767,26 @@ def check_strand() -> None:
     print("PASS strandedness calls, FASTQ validation, retried downloads and resumable calls")
 
 
+def check_unindexed_runs() -> None:
+    """Released runs that ENA lists with no taxon come back with their released BioSample."""
+    rice = species.load("Oryza_sativa")
+    released = {
+        run: {"run": run, "sample": f"SAMN{run[-1]}", "in_sheet": "yes"}
+        for run in ("SRR1", "SRR2", "SRR3", "SRR4")
+    }
+    records = "run_accession\tsample_accession\ttax_id\tscientific_name\tlibrary_strategy\n"
+    records += "SRR2\tSAMN92\t\t\tRNA-Seq\n"  # new BioSample not mirrored yet
+    records += "SRR3\tSAMN93\t4532\tOryza australiensis\tRNA-Seq\n"  # moved to another taxon
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = Archive(Path(tmp), fetcher=lambda _u, _d: records)
+        sibling = {"run_accession": "SRR1", "sample_accession": "SAMN2"}
+        sibling["scientific_name"] = "Oryza sativa Japonica Group"
+        restored = rna.unindexed_runs(rice, archive, [sibling], released)
+    assert [(r["run_accession"], r["sample_accession"]) for r in restored] == [("SRR2", "SAMN2")]
+    assert restored[0]["scientific_name"] == "Oryza sativa Japonica Group"
+    print("PASS released runs without a taxon at ENA are restored")
+
+
 def check_duplicates() -> None:
     reads = {"SRR1": b"A", "SRR2": b"C", "SRR3": b"A", "SRR4": b"G"}
 
@@ -790,6 +810,18 @@ def check_duplicates() -> None:
         )
         found = duplicates.find(counts, {r: r for r in counts}, cache, fetch=head)
         assert found == {"SRR3": "SRR1"}, found
+        # A run kept in the last release stays; the lower accession becomes its duplicate.
+        kept = duplicates.find(counts, {r: r for r in counts}, cache, fetch=head, prefer={"SRR3"})
+        assert kept == {"SRR1": "SRR3"}, kept
+        both = duplicates.find(
+            counts, {r: r for r in counts}, cache, fetch=head, prefer={"SRR1", "SRR3"}
+        )
+        assert both == {}, both
+        assert duplicates.unread(counts, cache) == []
+        assert duplicates.unread(counts | {"SRR8": "123457", "SRR9": "123457"}, cache) == [
+            "SRR8",
+            "SRR9",
+        ]
         assert set(json.loads((cache / "first-reads.json").read_text())) == {
             "SRR1",
             "SRR2",
@@ -1158,6 +1190,36 @@ def check_genotype_label() -> None:
                 if entry["reason"].startswith("genotype: "):
                     assert classify.genotype_label(col, entry["reason"])[0] in known, entry
     print("PASS genotype labels runs; curated genotype exceptions name a known class")
+
+
+def check_excluded_runs() -> None:
+    """Runs left out by hand: each once per species and assay, with its evidence."""
+    data = yaml.safe_load((DATA / "exceptions.yaml").read_text())
+    for workflow, by_species in data.items():
+        for folder, entries in by_species.items():
+            runs = [run for entry in entries for run in entry["runs"]]
+            twice = {run for run in runs if runs.count(run) > 1} if len(runs) < 5000 else set()
+            assert not twice, (workflow, folder, sorted(twice)[:5])
+            for entry in entries:
+                assert entry["runs"] and entry["reason"] and entry.get("why"), entry
+    rice = rna.exceptions(species.load("Oryza_sativa"))
+    tomato = rna.exceptions(species.load("Solanum_lycopersicum"))
+    maize = rna.exceptions(species.load("Zea_mays"))
+    # An egg cell among bulk libraries, a duplicate submission, a wild tomato, polysomes.
+    assert "single-cell" in rice["DRR398256"], rice["DRR398256"]
+    assert rice["SRR12772286"].startswith("duplicate submission")
+    studies = {
+        entry["study"]: entry
+        for entry in data["rna-seq"]["Solanum_lycopersicum"] + data["rna-seq"]["Zea_mays"]
+    }
+    for study, words in (
+        ("PRJNA1079550", "other species"),
+        ("PRJNA1188997", "polysome"),
+        ("PRJNA821882", "not standard RNA-seq"),
+    ):
+        run = studies[study]["runs"][0]
+        assert words in (tomato | maize)[run], (study, (tomato | maize)[run])
+    print("PASS runs left out by hand are listed once, with evidence")
 
 
 def check_reused_calls() -> None:
@@ -1831,6 +1893,19 @@ def check_released_ids() -> None:
             "P_In_CRX1_R4\t-",
             "P_Rep1_CRX2_R5\tP_In_CRX1_R4",
         ]
+        # ... and into the single-end copy of a paired control.
+        (out / "dap-seq.tsv").write_text(
+            "sample_id\tcontrol_sample\nP_In_SAMC1_R4_read1\t-\n"
+            "P_Rep1_CRX2_R5\tP_In_SAMC1_R4_read1\n"
+        )
+        (out / "dap-seq.runs-qc.tsv").write_text(
+            "run\tsample_id\tin_sheet\nR4\tP_In_SAMC1_R4\tyes\nR5\tP_Rep1_CRX2_R5\tyes\n"
+        )
+        assert cli.keep_released_ids(out, "dap-seq", released) == 1
+        assert (out / "dap-seq.tsv").read_text().splitlines()[1:] == [
+            "P_In_CRX1_R4_read1\t-",
+            "P_Rep1_CRX2_R5\tP_In_CRX1_R4_read1",
+        ]
     print("PASS released sample ids are kept; the tissue column carries the new label")
 
 
@@ -1873,6 +1948,7 @@ def main() -> None:
     check_species()
     check_classes()
     check_genotype_label()
+    check_excluded_runs()
     check_reused_calls()
     check_strandedness_overrides()
     check_genotype_terms()
@@ -1882,6 +1958,7 @@ def main() -> None:
     check_files()
     check_strand()
     check_duplicates()
+    check_unindexed_runs()
     check_writers()
     check_archive_retries()
     check_build()

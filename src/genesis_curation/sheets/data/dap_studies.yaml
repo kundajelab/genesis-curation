@@ -119,6 +119,14 @@ studies:
     genotype: Col-0
     skip:
       - {match: '^Mp', reason: DNA of another species (Marchantia)}
+  PRJNA719256:
+    species: Gossypium_hirsutum
+    name: WRKY46 DAP beside RNA-seq, DNase-seq and histone ChIP of ovules and fibers
+    genotype: TM-1
+    label: title
+    controls: '^GST_DAP'
+    skip:
+      - {match: 'H3K\d+me3', reason: not DAP-seq (ChIP-seq)}
   PRJNA1483568:
     species: Arabidopsis_thaliana
     genotype: Col-0 (Col)

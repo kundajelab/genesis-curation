@@ -409,6 +409,38 @@ def check_subspecies() -> None:
     print("PASS varieties are searched with their species")
 
 
+def check_rules_of_other_species() -> None:
+    """A study rule written for one species says nothing about the study's other species."""
+    rules = pairing.catalog()
+    assert rules.of("Arabidopsis_thaliana").rule("PRJNA1200602").skip
+    for folder in ("Marchantia_polymorpha", "Solanum_lycopersicum"):
+        for study in ("PRJNA1200602", "PRJNA649293"):
+            rule = rules.of(folder).rule(study)
+            assert not (rule.skip or rule.pairs or rule.genotype), rule
+    runs = [
+        run(
+            "SRR1", "GSM1: DAP-MpoMYCx; Marchantia polymorpha; OTHER", study_accession="PRJNA649293"
+        ),
+        run(
+            "SRR2",
+            "GSM2: Input MpoDNA; Marchantia polymorpha; OTHER",
+            study_accession="PRJNA649293",
+        ),
+    ]
+    units = pairing.assign(runs, rules.of("Marchantia_polymorpha").rule("PRJNA649293"))
+    assert units[1].role == "control" and units[0].control == units[1].label, units
+    # Cotton WRKY46: its GST control is named only in the title; histone ChIP is left out.
+    cotton = [
+        run("SRR3", "GST_DAP-seq"),
+        run("SRR4", "WRKY46_GST_DAP-seq"),
+        run("SRR5", "fiber8_input_H3K4me3_H3K27me3"),
+    ]
+    units = pairing.assign(cotton, rules.of("Gossypium_hirsutum").rule("PRJNA719256"))
+    assert [u.role for u in units[:2]] == ["control", "treatment"], units
+    assert units[1].control == units[0].label and "ChIP" in units[2].reason, units
+    print("PASS a study's rule applies to its own species only; cotton GST control")
+
+
 def check_external_controls() -> None:
     """Two studies sharing an external_controls label for different runs both keep their control
     with distinct sample_ids, and every kept external control appears in runs-qc so lowrep works
@@ -534,6 +566,7 @@ def main() -> None:
     check_listed_studies()
     check_multidap_species()
     check_subspecies()
+    check_rules_of_other_species()
     check_external_controls()
     check_spare_control()
 

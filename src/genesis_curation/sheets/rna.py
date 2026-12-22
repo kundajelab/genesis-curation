@@ -52,6 +52,7 @@ class Options:
     cache: Path
     measure: bool = True
     strandedness_from: Path | None = None
+    released: Path | None = None  # runs-qc of the last release (`--keep-ids-from`)
     references: Path | None = None
     star_index: Path | None = None
     tools: strand.Tools | None = None
@@ -157,10 +158,44 @@ def reused_calls(path: Path) -> dict[str, strand.StrandCall]:
     return calls
 
 
-def metadata(species: Species, archive: Archive, log: Callable[[str], None]) -> list[Candidate]:
+def released_rows(path: Path | None) -> dict[str, dict[str, str]]:
+    if path is None:
+        return {}
+    with path.open(newline="") as handle:
+        return {row["run"]: row for row in csv.DictReader(handle, delimiter="\t")}
+
+
+def unindexed_runs(
+    species: Species, archive: Archive, found: list[Run], released: dict[str, dict[str, str]]
+) -> list[Run]:
+    """Released runs the taxon search misses because ENA lists them with no taxon: their
+    submitter gave them new BioSamples that ENA has not mirrored yet (PRJNA1365057). They
+    keep the released BioSample, whose record is known. A run ENA now files under another
+    taxon or strategy, or no longer serves, is not restored."""
+    missed = released.keys() - {run["run_accession"] for run in found}
+    restored = []
+    for run in archive.runs(missed) if missed else []:
+        if run["tax_id"] or run["library_strategy"] != "RNA-Seq":
+            continue
+        row = released[run["run_accession"]]
+        siblings = (r["scientific_name"] for r in found if r["sample_accession"] == row["sample"])
+        name = row.get("organism") or next(siblings, "") or species.scientific_name
+        restored.append(run | {"sample_accession": row["sample"], "scientific_name": name})
+    return restored
+
+
+def metadata(
+    species: Species,
+    archive: Archive,
+    log: Callable[[str], None],
+    released: dict[str, dict[str, str]] | None = None,
+) -> list[Candidate]:
     """Every ENA RNA-Seq run of the species with its metadata reason ('' when kept so far)."""
     runs = archive.search_runs(species.tax_query, "RNA-Seq")
     log(f"{species.folder}: {len(runs)} ENA RNA-Seq runs")
+    if restored := unindexed_runs(species, archive, runs, released or {}):
+        log(f"{species.folder}: {len(restored)} released runs ENA lists with no taxon")
+        runs += restored
     candidates = [Candidate(run, reason=classify.usable(run)) for run in runs]
     by_sample: dict[str, list[Candidate]] = defaultdict(list)
     for item in candidates:
@@ -260,16 +295,21 @@ def build(
     log: Callable[[str], None] = print,
 ) -> dict[str, Any]:
     started = time.monotonic()
-    candidates = metadata(species, archive, log)
+    released = released_rows(options.released)
+    candidates = metadata(species, archive, log, released)
     kept = [c for c in candidates if c.sample and not c.reason]
     log(f"{species.folder}: {len(kept)} runs kept on metadata")
     if options.probe_duplicates:
+        counts = {c.run["run_accession"]: c.run["read_count"] for c in kept}
         found = duplicates.find(
-            {c.run["run_accession"]: c.run["read_count"] for c in kept},
+            counts,
             {c.run["run_accession"]: c.reads.read1 for c in kept},
             options.cache,
             offline=archive.offline,
+            prefer={run for run, row in released.items() if row["in_sheet"] == "yes"},
         )
+        if missing := duplicates.unread(counts, options.cache):
+            log(f"{len(missing)} runs not compared for duplicates, no reads: {', '.join(missing)}")
         for item in kept:
             if item.run["run_accession"] in found:
                 item.reason = (

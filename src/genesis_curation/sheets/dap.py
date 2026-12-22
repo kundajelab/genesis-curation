@@ -36,7 +36,7 @@ from urllib.parse import urlencode
 from ..web.mining_sources import ENA as PORTAL
 from . import adjudicate as adjudication
 from . import files, pairing, probes, processed, writers
-from .archives import RUN_FIELDS, Archive, Run, parse_tsv
+from .archives import RUN_FIELDS, Archive, Run, organism, parse_tsv
 from .pairing import Library, StudyRule, Unit
 from .species import Species
 from .tables import read_tsv, runs_in
@@ -227,7 +227,7 @@ def build(
 ) -> dict[str, Any]:
     started = time.monotonic()
     runs, studies = discover(species, archive, log)
-    catalog = pairing.catalog()
+    catalog = pairing.catalog().of(species.folder)
     skip = skipped_runs(options.skip_runs_in)
     # A sheet covers its whole study: runs it left out are not candidates here either.
     covered = {
@@ -320,7 +320,7 @@ def build(
             )
             external[accession] = item
             candidates[accession] = item
-    libraries = choose_libraries(by_study, external)
+    libraries = choose_libraries(by_study, external, catalog)
     lengths = probes.LengthCache(
         options.cache / "read-lengths.json", options.fetch_reads, offline=archive.offline
     )
@@ -350,11 +350,13 @@ def build(
 
 
 def choose_libraries(
-    by_study: dict[str, list[Candidate]], external: dict[str, Candidate]
+    by_study: dict[str, list[Candidate]],
+    external: dict[str, Candidate],
+    catalog: pairing.Catalog | None = None,
 ) -> dict[tuple[str, str], Candidate]:
     """(study, label) -> the library's largest run. Other runs of a library get their reason
     here; libraries without usable files or with under 1M reads get a fixed reason."""
-    catalog = pairing.catalog()
+    catalog = catalog or pairing.catalog()
     chosen: dict[tuple[str, str], Candidate] = {}
     for study, items in by_study.items():
         kept = [c for c in items if c.unit and not c.reason]
@@ -412,8 +414,9 @@ def settle(
 ) -> list[dict[str, str]]:
     """Pair treatments with controls, probe the files the sheet would use, and repeat until
     the probe leaves no further library out; returns the sheet rows."""
+    rules = pairing.catalog().of(species.folder)
     while True:
-        assembled = assemble(species, link(by_study, libraries))
+        assembled = assemble(species, link(by_study, libraries, rules))
         if lengths is None:
             break
         urls = [u for row in assembled.rows for u in (row["read1_url"], row["read2_url"])]
@@ -449,11 +452,13 @@ class Pairs:
 
 
 def link(
-    by_study: dict[str, list[Candidate]], libraries: dict[tuple[str, str], Candidate]
+    by_study: dict[str, list[Candidate]],
+    libraries: dict[tuple[str, str], Candidate],
+    catalog: pairing.Catalog | None = None,
 ) -> Pairs:
     """Give each usable treatment its control library, or a reason; controls no treatment
     uses are left out unless the study keeps them."""
-    catalog = pairing.catalog()
+    catalog = catalog or pairing.catalog()
     for item in libraries.values():
         item.reason = item.fixed
     used: set[str] = set()
@@ -564,7 +569,7 @@ def runs_qc(candidates: Iterable[Candidate], reference: str) -> list[dict[str, s
                 "genotype": item.genotype,
                 "read_count": run.get("read_count", ""),
                 "base_count": run.get("base_count", ""),
-                "organism": run.get("scientific_name", ""),
+                "organism": organism(run),
                 "ena_layout": run.get("library_layout", ""),
                 "layout": item.reads.layout if unit and not item.reason else "",
                 "read_lengths": item.lengths,

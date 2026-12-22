@@ -43,7 +43,7 @@ terms:
     category: abiotic
     peak_hours: [1, 6]
     patterns:
-      - '\bheat(?:[- ]?(?:stress|shock|treat\w*|wave|acclimat\w*))?\b'
+      - '\bheat(?:[- ]?(?:stress|shock|treat\w*|wave|acclimat\w*))?\b(?![- ]resilien)'
       - '\bthermal[- ]?(stress|shock)\b'
       - '\bhigh[- ]?temp(?:erature)?\b'
       - '\belevated[- ]?temp(?:erature)?\b'

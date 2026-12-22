@@ -352,7 +352,7 @@ def absent_rows(absent: dict[str, dict[str, str]]) -> list[dict[str, str]]:
                 "reason_left_out": reason,
                 "experiments": row.get("experiment_accession", ""),
                 "biosample": row.get("biosample", ""),
-                "organism": row.get("scientific_name", ""),
+                "organism": row.get("species", ""),
                 "spots": row.get("spots", ""),
                 "chemistry": "NA",
                 "instruments": "NA",

@@ -18,7 +18,7 @@ from urllib.error import HTTPError
 from helpers import rejects
 
 from genesis_curation.sheets import atac, classify, files, processed, species, tss, writers
-from genesis_curation.sheets.archives import Archive, Sample
+from genesis_curation.sheets.archives import Archive, Sample, organism
 from genesis_curation.sheets.measure import atac as checks
 from genesis_curation.sheets.tables import load_runs_qc, load_sheet
 
@@ -367,7 +367,11 @@ def check_build() -> None:
         assert "SRR9900002" not in load_runs_qc(root / "out" / "atac-seq.runs-qc.tsv")
         sheet = load_sheet(root / "out" / "atac-seq.tsv", "atac-seq")
         qc = load_runs_qc(root / "out" / "atac-seq.runs-qc.tsv")
-        assert any(row["organism"] for row in qc.values()), "organism column"
+        # GSA runs take the tab's species; runs ENA serves without taxonomy, their NCBI organism.
+        assert all(row["organism"] for row in qc.values()), "organism column"
+        assert organism({"run_accession": "SRR36842027", "scientific_name": ""}) == (
+            "Solanum lycopersicum"
+        )
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
         kept = {"CRR145291", "CRR145292", "CRR145293", "SRR5748780", "SRR5748781"}
         kept |= {"SRR5748782", "SRR8742450", "SRR8742451"}

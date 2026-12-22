@@ -23,3 +23,10 @@ Oryza_sativa:
     why: >-
       The study is a drought-rehydration cycle (PRJCA038069); titles mark CK (control), DT
       (drought) and DTR (rehydration).
+  - study: PRJNA1463839
+    runs: [SRR38463539, SRR38463540, SRR38463541]
+    treatment: ShSDH1 protein elicitor, 6 h
+    why: >-
+      GSE330437: seedlings were treated for 6 h with ShSDH1, an "immunity elicitor" protein
+      purified from the endophyte Streptomyces hygroscopicus OsiSh-2, or with the control protein
+      pColdTF; no microbe was applied, so the study title's "Endophytic" is not the treatment.

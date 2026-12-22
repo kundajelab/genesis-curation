@@ -40,7 +40,7 @@ import yaml
 
 from . import adjudicate as adjudication
 from . import classify, files, genotype_terms, processed, treatment_ontology, writers
-from .archives import Archive, Run, Sample
+from .archives import Archive, Run, Sample, organism
 from .measure import atac as checks
 from .species import DATA, Species
 from .tabs import tab_rows
@@ -132,6 +132,7 @@ def gsa_run(row: dict[str, str], run: str, archive: Archive) -> tuple[Run, Sampl
         "run_accession": run,
         "study_accession": study,
         "sample_accession": row.get("biosample", ""),
+        "scientific_name": row.get("species", ""),
         "library_strategy": row.get("library_strategy", ""),
         "library_source": row.get("library_source", ""),
         "library_selection": "",
@@ -499,7 +500,7 @@ def sheet_rows(
                 "sample": run.get("sample_accession", ""),
                 "read_count": run.get("read_count", ""),
                 "base_count": run.get("base_count", ""),
-                "organism": run.get("scientific_name", ""),
+                "organism": organism(run),
                 "ena_layout": run.get("library_layout", ""),
                 "layout": item.reads.layout,
                 "pairs_sampled": str(metrics.pairs) if metrics and metrics.pairs else "NA",
