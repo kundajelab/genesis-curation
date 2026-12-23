@@ -99,6 +99,9 @@ def check_species() -> None:
         ("Cucumis_sativus", "ChineseLong_v3", "other accession / cultivar"),
         ("Brassica_rapa", "Chiifu", "reference (Chiifu-401-42)"),
         ("Brassica_rapa", "Chiifu-401-1", "other accession / cultivar"),
+        ("Panicum_miliaceum", "390", "reference (CGRIS 00000390)"),
+        ("Panicum_miliaceum", "1390", "other accession / cultivar"),
+        ("Panicum_miliaceum", "Longmi 390", "other accession / cultivar"),
         ("Brassica_rapa", "R-o-18", "other accession / cultivar"),
         ("Medicago_truncatula", "R108", "other accession / cultivar"),
     )
