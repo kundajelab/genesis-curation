@@ -12024,6 +12024,15 @@ Carica_papaya	stamens of mature male flower bud (size 15-20 mm) | stamens of mat
 Carica_papaya	stamens of post-meiotic male flower bud (size 7-12 mm) | stamens of post-meiotic male flower bud (size 7-12 mm)	flower	PO:0009029	claude-sonnet-5-5	2026-12-23
 Carica_papaya	stamens of pre-meiotic male flower bud (size 2-4.5 mm) | stamens of pre-meiotic male flower bud (size 2-4.5 mm)	flower	PO:0009029	claude-sonnet-5-5	2026-12-23
 Carica_papaya	stamens of pre-meiotic male flower bud (size 4.5-6.5 mm) | stamens of pre-meiotic male flower bud (size 4.5-6.5 mm)	flower	PO:0009029	claude-sonnet-5-5	2026-12-23
+Chamaelirium_luteum	rna-seq (pe150) of chamaelirium luteum root | rna-seq (pe150) of chamaelirium luteum root | rna-seq (pe150) of chamaelirium luteum root | illumina novaseq 6000 sequencing: raw reads: 2510668_1	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Chamaelirium_luteum	rna-seq (pe150) of chamaelirium luteum root | rna-seq (pe150) of chamaelirium luteum root | rna-seq (pe150) of chamaelirium luteum root | illumina novaseq 6000 sequencing: raw reads: 2510668_2	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Chamaelirium_luteum	rna-seq (pe150) of chamaelirium luteum root | rna-seq (pe150) of chamaelirium luteum root | rna-seq (pe150) of chamaelirium luteum root | illumina novaseq 6000 sequencing: raw reads: 2510668_3	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Chamaelirium_luteum	rnaseq (pe150) of chamaelirium luteum flower | rnaseq (pe150) of chamaelirium luteum flower | rnaseq (pe150) of chamaelirium luteum flower | illumina novaseq 6000 sequencing: raw reads: 3182742_1	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Chamaelirium_luteum	rnaseq (pe150) of chamaelirium luteum flower | rnaseq (pe150) of chamaelirium luteum flower | rnaseq (pe150) of chamaelirium luteum flower | illumina novaseq 6000 sequencing: raw reads: 3182742_2	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Chamaelirium_luteum	rnaseq (pe150) of chamaelirium luteum fruit | rnaseq (pe150) of chamaelirium luteum fruit | rnaseq (pe150) of chamaelirium luteum fruit | illumina novaseq 6000 sequencing: raw reads: 3366665	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Chamaelirium_luteum	rnaseq (pe150) of chamaelirium luteum leaves | rnaseq (pe150) of chamaelirium luteum leaves | rnaseq (pe150) of chamaelirium luteum leaves | illumina novaseq 6000 sequencing: raw reads: 2510669_1	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Chamaelirium_luteum	rnaseq (pe150) of chamaelirium luteum leaves | rnaseq (pe150) of chamaelirium luteum leaves | rnaseq (pe150) of chamaelirium luteum leaves | illumina novaseq 6000 sequencing: raw reads: 2510669_2	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Chamaelirium_luteum	rnaseq (pe150) of chamaelirium luteum leaves | rnaseq (pe150) of chamaelirium luteum leaves | rnaseq (pe150) of chamaelirium luteum leaves | illumina novaseq 6000 sequencing: raw reads: 2510669_3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Cicer_arietinum	40 dpa seed | 40 dpa seed	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
 Cicer_arietinum	bud | bud	not stated		claude-sonnet-5-5	2026-12-23
 Cicer_arietinum	buds | buds	not stated		claude-sonnet-5-5	2026-12-23
@@ -15088,6 +15097,38 @@ Hevea_brasiliensis	pbs-3 | pbs | pbs-3 | illumina novaseq 6000 sequencing: pbs-3
 Hevea_brasiliensis	primary embryo | primary embryo	seed	PO:0009009	claude-sonnet-5-5	2026-12-23
 Hevea_brasiliensis	withered abnormal embryo | withered abnormal embryo	seed	PO:0009009	claude-sonnet-5-5	2026-12-23
 Hevea_brasiliensis	xylem | xylem	stem	PO:0005352	claude-opus-5-6	2026-12-23
+Hordeum_euclaston	h_euclaston_ngb90233_atac | illumina novaseq 6000 sequencing: raw reads: 3310836	not stated		claude-sonnet-5-5	2026-12-23
+Hordeum_euclaston	seeds were sown in a mixture of 93 % (v/v) einheitserde ed73 , 6.6 % (v/v) sand, and 0.4 % (v/v) osmocote exact standard 3-4m. stratified at 4 °c before being placed in a growth chamber with long day	not stated		claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	d1 | keywords: gsc:mixs;migs:6.0 | d1 | illumina hiseq x sequencing: rna-seq of d1	not stated		claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	embryos | embryos	seed	PO:0009009	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower buds of the female precursor type | female flower buds of the female precursor type	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower buds of the male precursor type | female flower buds of the male precursor type	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower s1-1 | female flower s1-1	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower s1-2 | female flower s1-2	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower s1-3 | female flower s1-3	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower s2-1 | female flower s2-1	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower s2-2 | female flower s2-2	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower s2-3 | female flower s2-3	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower s3-1 | female flower s3-1	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower s3-2 | female flower s3-2	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	female flower s3-3 | female flower s3-3	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	green peel | green peel	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower buds of the female precursor type | male flower buds of the female precursor type	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower buds of the male precursor type | male flower buds of the male precursor type	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower s1-1 | male flower s1-1	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower s1-2 | male flower s1-2	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower s1-3 | male flower s1-3	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower s2-1 | male flower s2-1	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower s2-2 | male flower s2-2	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower s2-3 | male flower s2-3	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower s3-1 | male flower s3-1	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower s3-2 | male flower s3-2	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	male flower s3-3 | male flower s3-3	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	s1 | keywords: gsc:mixs;migs:6.0 | s1 | illumina hiseq x sequencing: rna-seq of s1	not stated		claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	t1 | keywords: gsc:mixs;migs:6.0 | t1 | illumina hiseq x sequencing: rna-seq of t1	not stated		claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	y2 | keywords: gsc:mixs;migs:6.0 | y2 | illumina hiseq x sequencing: rna-seq of y2	not stated		claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	y5 | keywords: gsc:mixs;migs:6.0 | y5 | illumina hiseq x sequencing: rna-seq of y5	not stated		claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	y8 | keywords: gsc:mixs;migs:6.0 | y8 | illumina hiseq x sequencing: rna-seq of y8	not stated		claude-sonnet-5-5	2026-12-23
 Juglans_regia	13w kernel biological replicate 1 | 13w kernel biological replicate 1	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
 Juglans_regia	13w kernel biological replicate 2 | 13w kernel biological replicate 2	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
 Juglans_regia	13w kernel biological replicate 3 | 13w kernel biological replicate 3	seed	PO:0009010	claude-sonnet-5-5	2026-12-23

@@ -14779,6 +14779,21 @@ Capsicum_chinense	isolate: male-3	not stated			claude-sonnet-5-5	2026-12-23
 Capsicum_chinense	isolate: offspring-1	not stated			claude-sonnet-5-5	2026-12-23
 Capsicum_chinense	isolate: offspring-2	not stated			claude-sonnet-5-5	2026-12-23
 Capsicum_chinense	isolate: offspring-3	not stated			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	CA255	accession	CA255		claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-10	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-11	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-12	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-16	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-17	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-18	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-22	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-23	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-24	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-4	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-5	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-6	accession			claude-sonnet-5-5	2026-12-23
+Capsicum_rhomboideum	Andean | isolate: CrT2T	not stated			claude-sonnet-5-5	2026-12-23
+Capsicum_rhomboideum	isolate: Bosh 4023	accession	Bosh 4023		claude-sonnet-5-5	2026-12-23
 Carallia_pectinifolia	isolate: Capect_2018_Guangzhou	not stated			claude-opus-5-6	2026-12-23
 Cardamine_hirsuta	Azores-1	accession	Azores-1		claude-sonnet-5-5	2026-12-23
 Cardamine_hirsuta	Cross between Oxford and Azores-1 followed by 6 rounds of selfing	cross or population	Oxford x Azores-1		claude-sonnet-5-5	2026-12-23
@@ -24586,6 +24601,11 @@ Gossypium_hirsutum	zhongzi640 | isolate: zhongzi640	accession	zhongzi640		claude
 Gossypium_hirsutum	zhongzi9196 | isolate: zhongzi9196	accession	zhongzi9196		claude-sonnet-5-5	2026-12-23
 Gossypium_hirsutum	zimian5hao | isolate: zimian5hao	accession	zimian5hao		claude-sonnet-5-5	2026-12-23
 Gossypium_hirsutum	zisemeimian | isolate: zisemeimian	accession	zisemeimian		claude-sonnet-5-5	2026-12-23
+Gossypium_longicalyx	G. longicalyx	not stated			claude-sonnet-5-5	2026-12-23
+Gossypium_longicalyx	X19	accession	X19		claude-sonnet-5-5	2026-12-23
+Gossypium_longicalyx	flower	not stated			claude-sonnet-5-5	2026-12-23
+Gossypium_longicalyx	leaf	not stated			claude-sonnet-5-5	2026-12-23
+Gossypium_longicalyx	stem	not stated			claude-sonnet-5-5	2026-12-23
 Gossypium_raimondii	D5	not stated			claude-sonnet-5-5	2026-12-23
 Gossypium_raimondii	D5-24 (PI 530921)	accession	D5-24		claude-sonnet-5-5	2026-12-23
 Gossypium_raimondii	X17	accession	X17		claude-sonnet-5-5	2026-12-23
@@ -24598,6 +24618,8 @@ Gossypium_raimondii	isolate: D5-3	accession	D5-3		claude-sonnet-5-5	2026-12-23
 Gossypium_raimondii	isolate: greenhouse	not stated			claude-sonnet-5-5	2026-12-23
 Gossypium_raimondii	local lab accession	not stated			claude-sonnet-5-5	2026-12-23
 Gossypium_raimondii	wild	not stated			claude-sonnet-5-5	2026-12-23
+Gossypium_rotundifolium	X21	accession	X21		claude-sonnet-5-5	2026-12-23
+Gossypium_rotundifolium	isolate: 2024-12-15	not stated			claude-sonnet-5-5	2026-12-23
 Gossypium_sturtianum	X16	accession	X16		claude-sonnet-5-5	2026-12-23
 Gossypium_sturtianum	isolate: 2024-12-15	not stated			claude-sonnet-5-5	2026-12-23
 Gynostemma_pentaphyllum	G.pentaphyllum	not stated			claude-sonnet-5-5	2026-12-23
@@ -24724,6 +24746,13 @@ Hevea_brasiliensis	reyan7-33-37	accession	reyan7-33-37		claude-sonnet-5-5	2026-1
 Hevea_brasiliensis	reyan7-33-97	accession	reyan7-33-97		claude-sonnet-5-5	2026-12-23
 Hevea_brasiliensis	rubber tree RY7-33-97	accession	RY7-33-97		claude-sonnet-5-5	2026-12-23
 Hevea_brasiliensis	wild type	wild type			claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	Flowers of Juglans mandshurica	not stated			claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	Harbin	not stated			claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	Juglans	not stated			claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	isolate: JM1	not stated			claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	isolate: JM2	not stated			claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	isolate: JM3	not stated			claude-sonnet-5-5	2026-12-23
+Juglans_mandshurica	mising | isolate: mising	not stated			claude-sonnet-5-5	2026-12-23
 Juglans_regia	"""Liao He 2"" | Liao He 2 | isolate: Walnut seeds storage at 0 day after 0 Gy gamma radiaiton"	accession	Liao He 2		claude-sonnet-5-5	2026-12-23
 Juglans_regia	"""Liao He 2"" | Liao He 2 | isolate: Walnut seeds storage at 0 day after 50 Gy gamma radiaiton"	accession	Liao He 2		claude-sonnet-5-5	2026-12-23
 Juglans_regia	"""Liao He 2"" | Liao He 2 | isolate: Walnut seeds storage at 12 days after 0 Gy gamma radiaiton"	accession	Liao He 2		claude-sonnet-5-5	2026-12-23

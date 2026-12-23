@@ -4426,6 +4426,7 @@ cold+jasmonate | 4 h	treatment	cold+jasmonate	claude-sonnet-5-5	2026-12-23
 cold+phosphate_supply	treatment	cold+phosphate_supply	claude-sonnet-5-5	2026-12-23
 cold+salt	treatment	cold+salt	claude-sonnet-5-5	2026-12-21
 cold+vernalization	treatment	cold+vernalization	claude-sonnet-5-5	2026-12-21
+cold+vernalization | 93%; 6.6% | 1344 h; 16 h	treatment	cold+vernalization	claude-sonnet-5-5	2026-12-23
 cold-hl_end-point	treatment	cold+high_light	claude-sonnet-5-5	2026-12-21
 cold-hl_recovery	treatment	cold+high_light	claude-sonnet-5-5	2026-12-21
 cold_end-point	treatment	cold	claude-sonnet-5-5	2026-12-21
@@ -12752,6 +12753,7 @@ t75-100	none		claude-sonnet-5-6	2026-12-22
 t8	none		claude-sonnet-5-5	2026-12-23
 t9	none		claude-sonnet-5-5	2026-12-23
 tag producer	none		claude-sonnet-5-5	2026-12-21
+tagment dna enzyme (tde1)	none		claude-sonnet-5-5	2026-12-23
 tak1 gemmae in 72 hours blue light rna-seq-1	treatment	light_quality	claude-sonnet-5-5	2026-12-23
 tak1 gemmae in 72 hours blue light rna-seq-2	treatment	light_quality	claude-sonnet-5-5	2026-12-23
 tak1 gemmae in 8 hours blue light rna-seq-1	treatment	light_quality	claude-sonnet-5-5	2026-12-23
