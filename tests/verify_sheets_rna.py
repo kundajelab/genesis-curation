@@ -7,6 +7,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import re
 import sys
 import tempfile
 import zlib
@@ -73,6 +74,29 @@ def check_species() -> None:
     )
     assert SB.references.organelle_contigs == "Pt,Mt" and SB.taxon == 4558
     rejects(lambda: species.load("Zea_mays_unknown"), "no species entry")
+    # Every entry: its own reference genotype is labelled reference, never mutant, and the
+    # organelle contigs agree with the reference file names we build (_PtMt, _Pt, _Mt).
+    for name in species.catalog():
+        entry = species.load(name)
+        assert genotype(entry, entry.reference_genotype).startswith("reference"), name
+        contigs = entry.references.organelle_contigs.split(",")
+        pt, mt = "Pt" in contigs, any(c.startswith("Mt") for c in contigs)
+        suffix = ("_Pt" if pt else "") + (("Mt" if pt else "_Mt") if mt else "")
+        if re.search(r"_(PtMt|Pt|Mt)\.fa\.gz$", entry.references.fasta):
+            assert entry.references.fasta.endswith(f"{suffix}.fa.gz"), name
+    # Species added from the checked research (Dec 2026): look-alike lines stay other.
+    cases = (
+        ("Arabidopsis_arenosa", "AARE701a", "reference (AARE701a)"),
+        ("Cucumis_sativus", "9930", "reference (9930)"),
+        ("Cucumis_sativus", "Chinese long", "other accession / cultivar"),
+        ("Cucumis_sativus", "ChineseLong_v3", "other accession / cultivar"),
+        ("Brassica_rapa", "Chiifu", "reference (Chiifu-401-42)"),
+        ("Brassica_rapa", "Chiifu-401-1", "other accession / cultivar"),
+        ("Brassica_rapa", "R-o-18", "other accession / cultivar"),
+        ("Medicago_truncatula", "R108", "other accession / cultivar"),
+    )
+    for name, text, expected in cases:
+        assert genotype(species.load(name), text) == expected, (name, text)
     print("PASS species table")
 
 

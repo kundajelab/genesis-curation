@@ -131,6 +131,144 @@ accessions:
     W05: []
   Marchantia_polymorpha:
     Tak-1: [Tak1, Takaragaike-1]
+  Brassica_rapa:
+    'Chiifu-401-42': []
+  Nicotiana_tabacum:
+    'K326': []
+  Camellia_sinensis:
+    'Yuwan Xiaoye': []
+  Malus_domestica:
+    'Golden Delicious': []
+  Medicago_truncatula:
+    'Jemalong A17': []
+  Manihot_esculenta:
+    'AM560-2': []
+  Cucumis_sativus:
+    '9930': []
+  Arachis_hypogaea:
+    'Tifrunner': []
+  Capsicum_annuum:
+    'CM334': []
+  Brachypodium_distachyon:
+    'Bd21': []
+  Setaria_italica:
+    'Yugu1': []
+  Arabidopsis_halleri:
+    'Auby-1': []
+  Cucumis_melo:
+    'DHL92': []
+  Phaseolus_vulgaris:
+    'G19833': []
+  Citrullus_lanatus:
+    '97103': []
+  Gossypium_arboreum:
+    'Shixiya-1': []
+  Fragaria_x_ananassa:
+    'Camarosa': []
+  Brassica_juncea:
+    'Sichuan Huangzi': []
+  Lotus_japonicus:
+    'Gifu B-129': []
+  Actinidia_chinensis:
+    'Red5': []
+  Panicum_hallii:
+    'FIL2': []
+  Juglans_regia:
+    'Chandler': []
+  Cicer_arietinum:
+    'CDC Frontier': []
+  Oryza_rufipogon:
+    'W1943': []
+  Setaria_viridis:
+    'A10.1': []
+  Mangifera_indica:
+    'Alphonso': []
+  Solanum_pennellii:
+    'LA0716': []
+  Lolium_perenne:
+    'Kyuss': []
+  Hevea_brasiliensis:
+    'MT/VB/25A 57/8': []
+  Pyrus_x_bretschneideri:
+    'Hongxiangsu': []
+  Vigna_unguiculata:
+    'IT97K-499-35': []
+  Panicum_miliaceum:
+    'CGRIS 00000390': []
+  Solanum_pimpinellifolium:
+    'LA1670': []
+  Vigna_radiata:
+    'VC1973A': []
+  Prunus_mume:
+    'Tortuosa': []
+  Rosa_chinensis:
+    'Old Blush': []
+  Pyrus_communis:
+    'Conference': []
+  Populus_tomentosa:
+    'GM15': []
+  Asparagus_officinalis:
+    'DH00/086': []
+  Carica_papaya:
+    'Zhongbai': []
+  Saccharum_spontaneum:
+    'AP85-441': []
+  Populus_alba:
+    'PAL-ZL1': []
+  Capsicum_chinense:
+    'PI159236': []
+  Eutrema_salsugineum:
+    'Shandong': []
+  Benincasa_hispida:
+    'pf3': []
+  Phtheirospermum_japonicum:
+    'Okayama': []
+  Artemisia_annua:
+    'Huhao 1': []
+  Cajanus_cajan:
+    'Asha': []
+  Selaginella_moellendorffii:
+    'Plant Delights': []
+  Paulownia_fortunei:
+    'PF2021': []
+  Gossypium_raimondii:
+    'GPD5lz': []
+  Amaranthus_hypochondriacus:
+    'Plainsman': []
+  Papaver_somniferum:
+    'HN1': []
+  Andrographis_paniculata:
+    'CXL003': []
+  Lactuca_serriola:
+    'US96UC23': []
+  Oryza_nivara:
+    'IRGC 100897': []
+  Cucurbita_maxima:
+    'Rimu': []
+  Capsicum_baccatum:
+    'PBC81': []
+  Arachis_duranensis:
+    'V14167': []
+  Gossypium_australe:
+    'PA1801': []
+  Aristolochia_fimbriata:
+    'IBCAS-2021': []
+  Arachis_ipaensis:
+    'K30076': []
+  Lablab_purpureus:
+    'Highworth': []
+  Nymphaea_micrantha:
+    'Paul Stetson': []
+  Gossypium_anomalum:
+    'JFW-Udall': []
+  Dovyalis_caffra:
+    'ICRAF 04990': []
+  Gossypium_darwinii:
+    '1808015.09': []
+  Capsicum_chacoense:
+    'PI260429': []
+  Rhynchospora_tenuis:
+    'rhyTen1mFocal': []
 # not_accessions: names a model may take for an accession that are none. SAGC is the Shanghai
 #   gene bank: PRJNA609211 gives it as the isolate of Nipponbare and of every other line.
 not_accessions: [SAGC]
