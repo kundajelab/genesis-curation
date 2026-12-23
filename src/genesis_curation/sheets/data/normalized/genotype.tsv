@@ -269,6 +269,16 @@ Actinidia_chinensis	wuhan | Donghong | isolate: The first biological replicate o
 Actinidia_chinensis	wuhan | Donghong | isolate: The second biological replicate of the control group	accession	Donghong		claude-sonnet-5-5	2026-12-23
 Actinidia_chinensis	wuhan | Donghong | isolate: The second biological replicate of the treatment group	accession	Donghong		claude-sonnet-5-5	2026-12-23
 Actinidia_chinensis	wuhan | Donghong | isolate: Treatment groups	accession	Donghong		claude-sonnet-5-5	2026-12-23
+Amaranthus_caudatus	Coral fountain	accession	Coral fountain		claude-sonnet-5-5	2026-12-23
+Amaranthus_caudatus	Emerald tassel	accession	Emerald tassel		claude-sonnet-5-5	2026-12-23
+Amaranthus_hybridus	Amaranthus hybridus | isolate: Cadmium stress,leaf tissue	not stated			claude-sonnet-5-5	2026-12-23
+Amaranthus_hybridus	Amaranthus hybridus | isolate: Cadmium stress,root tissue	not stated			claude-sonnet-5-5	2026-12-23
+Amaranthus_hybridus	Amaranthus hybridus | isolate: Cadmium stress,stem tissue	not stated			claude-sonnet-5-5	2026-12-23
+Amaranthus_hybridus	Amaranthus hybridus | isolate: normal growth,leaf tissue	not stated			claude-sonnet-5-5	2026-12-23
+Amaranthus_hybridus	Amaranthus hybridus | isolate: normal growth,root tissue	not stated			claude-sonnet-5-5	2026-12-23
+Amaranthus_hybridus	Amaranthus hybridus | isolate: normal growth,stem tissue	not stated			claude-sonnet-5-5	2026-12-23
+Amaranthus_hybridus	Mexico | isolate: Ahb_02	accession	Ahb_02		claude-sonnet-5-5	2026-12-23
+Amaranthus_hybridus	Wild Type	wild type			claude-sonnet-5-5	2026-12-23
 Amaranthus_hypochondriacus	India	not stated			claude-sonnet-5-5	2026-12-23
 Amaranthus_hypochondriacus	Mongolia | E94196 | isolate: Ames 22593	accession	Ames 22593		claude-opus-5-6	2026-12-23
 Amaranthus_hypochondriacus	NB, USA	not stated			claude-sonnet-5-5	2026-12-23
@@ -315,6 +325,8 @@ Amaranthus_hypochondriacus	isolate: R250_6h_3	not stated			claude-sonnet-5-5	202
 Amaranthus_hypochondriacus	isolate: R250_72h_1	not stated			claude-sonnet-5-5	2026-12-23
 Amaranthus_hypochondriacus	isolate: R250_72h_2	not stated			claude-sonnet-5-5	2026-12-23
 Amaranthus_hypochondriacus	isolate: R250_72h_3	not stated			claude-sonnet-5-5	2026-12-23
+Amaranthus_palmeri	Resistant	not stated			claude-opus-5-6	2026-12-23
+Amaranthus_palmeri	Susceptible	not stated			claude-opus-5-6	2026-12-23
 Andrographis_paniculata	Anand Local	accession	Anand Local		claude-sonnet-5-5	2026-12-23
 Andrographis_paniculata	CIM-Megha	accession	CIM-Megha		claude-sonnet-5-5	2026-12-23
 Andrographis_paniculata	CXL	accession	CXL		claude-sonnet-5-5	2026-12-23
@@ -5712,6 +5724,10 @@ Brachypodium_distachyon	wild type | Bd21-0	accession	Bd21-0		claude-sonnet-5-5	2
 Brachypodium_distachyon	wild type | Bd21-3	accession	Bd21-3		claude-sonnet-5-5	2026-12-23
 Brachypodium_distachyon	wild-type	wild type			claude-sonnet-5-5	2026-12-23
 Brachypodium_distachyon	wild-type | Bd 21-3	accession	Bd 21-3		claude-sonnet-5-5	2026-12-23
+Brachypodium_stacei	ABR114	accession	ABR114		claude-sonnet-5-5	2026-12-23
+Brachypodium_stacei	Bsta5	accession	Bsta5		claude-sonnet-5-5	2026-12-23
+Brachypodium_stacei	TE4.3	accession	TE4.3		claude-sonnet-5-5	2026-12-23
+Brachypodium_stacei	isolate: ABR114	accession	ABR114		claude-sonnet-5-5	2026-12-23
 Brassica_juncea	(0) JUNCEA	not stated			claude-sonnet-5-5	2026-12-23
 Brassica_juncea	11.3.12.2.8.1	accession	11.3.12.2.8.1		claude-sonnet-5-5	2026-12-23
 Brassica_juncea	11.6.1.5.1	accession	11.6.1.5.1		claude-sonnet-5-5	2026-12-23
@@ -13735,6 +13751,182 @@ Camellia_sinensis	zhongcha108	accession	zhongcha108		claude-sonnet-5-5	2026-12-2
 Camellia_sinensis	zhongchaxicha1hao	accession	zhongchaxicha1hao		claude-sonnet-5-5	2026-12-23
 Camellia_sinensis	zhongchaxicha4hao	accession	zhongchaxicha4hao		claude-sonnet-5-5	2026-12-23
 Camellia_sinensis	zhonghuang 2	accession	zhonghuang 2		claude-sonnet-5-5	2026-12-23
+Camptotheca_acuminata	isolate: CA1_1	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: CA1_2	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: CA1_3	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: CA2_1	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: CA2_2	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: CA2_3	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: CA3_1	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: CA3_2	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: CA3_3	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: WBCA16_1	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: WBCA16_2	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: WBCA16_3	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: WBCA28_1	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: WBCA28_2	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: WBCA28_3	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: WBCA4_1	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: WBCA4_2	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	isolate: WBCA4_3	not stated			claude-opus-5-6	2026-12-23
+Camptotheca_acuminata	plantlets	not stated			claude-sonnet-5-5	2026-12-23
+Camptotheca_acuminata	plantlets after AgNO3 treatment	not stated			claude-sonnet-5-5	2026-12-23
+Camptotheca_acuminata	plantlets after AgNO3 treatment re	not stated			claude-sonnet-5-5	2026-12-23
+Camptotheca_acuminata	plantlets after AgNO3 treatment replicate 1-1	not stated			claude-sonnet-5-5	2026-12-23
+Camptotheca_acuminata	plantlets after MeJa treatment	not stated			claude-sonnet-5-5	2026-12-23
+Camptotheca_acuminata	plantlets after PEG treatment	not stated			claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	100O | 0	accession	100O		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	101S | 0	accession	101S		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	102K | 0	accession	102K		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	103K | 0	accession	103K		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	105G	accession	105G		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	106A | 0	accession	106A		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	107B | 0	accession	107B		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	108B	accession	108B		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	109E | 0	accession	109E		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	10M | 0	accession	10M		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	110M | 0	accession	110M		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	111C | 0	accession	111C		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	112H | 0	accession	112H		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	113A | 0	accession	113A		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	114I	accession	114I		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	115L | 0	accession	115L		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	117R | 0	accession	117R		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	118W	accession	118W		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	11G | 0	accession	11G		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	121B | 0	accession	121B		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	123D | 0	accession	123D		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	124Y | 0	accession	124Y		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	125X | 0	accession	125X		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	126Z | 0	accession	126Z		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	128P	accession	128P		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	129Y | 0	accession	129Y		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	131X	accession	131X		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	132L	accession	132L		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	133V	accession	133V		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	135F	accession	135F		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	136R	accession	136R		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	137Q | 0	accession	137Q		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	138Q | 0	accession	138Q		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	139G | 0	accession	139G		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	13L	accession	13L		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	140S | 0	accession	140S		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	141P	accession	141P		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	142B	accession	142B		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	143Y | 0	accession	143Y		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	144Q | 0	accession	144Q		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	146J | 0	accession	146J		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	147Y | 0	accession	147Y		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	148Z	accession	148Z		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	14R | 0	accession	14R		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	151D | 0	accession	151D		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	152P | 0	accession	152P		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	153G | 0	accession	153G		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	154P | 0	accession	154P		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	155T	accession	155T		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	156R	accession	156R		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	157x | 0	accession	157x		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	158J | 0	accession	158J		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	15U	accession	15U		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	160R	accession	160R		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	161A | 0	accession	161A		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	162R	accession	162R		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	163J | 0	accession	163J		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	165I	accession	165I		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	167Q	accession	167Q		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	16A | 0	accession	16A		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	170V | 0	accession	170V		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	173Z	accession	173Z		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	174I | 0	accession	174I		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	175D | 0	accession	175D		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	176X	accession	176X		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	177K | 0	accession	177K		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	178M	accession	178M		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	17Q	accession	17Q		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	181Y | 0	accession	181Y		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	182Q	accession	182Q		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	183E | 0	accession	183E		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	184M	accession	184M		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	186W	accession	186W		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	187K | 0	accession	187K		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	18C	accession	18C		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	190U | 0	accession	190U		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	192H | 0	accession	192H		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	193N | 0	accession	193N		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	195L | 0	accession	195L		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	197L | 0	accession	197L		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	198A	accession	198A		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	19Y	accession	19Y		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	1N | 0	accession	1N		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	200U | 0	accession	200U		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	202I | 0	accession	202I		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	203A | 0	accession	203A		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	204O	accession	204O		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	20B	accession	20B		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	23Z | 0	accession	23Z		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	24F | 0	accession	24F		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	25I	accession	25I		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	26F	accession	26F		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	27K	accession	27K		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	28C	accession	28C		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	29A	accession	29A		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	30Y	accession	30Y		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	31T	accession	31T		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	33E	accession	33E		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	34D | 0	accession	34D		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	35F	accession	35F		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	36H	accession	36H		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	38B	accession	38B		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	39N | 0	accession	39N		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	41J	accession	41J		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	43F | 0	accession	43F		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	44W | 0	accession	44W		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	47K	accession	47K		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	49Z | 0	accession	49Z		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	4S	accession	4S		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	50S | 0	accession	50S		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	51N	accession	51N		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	52A	accession	52A		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	54T | 0	accession	54T		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	55Y	accession	55Y		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	58Y	accession	58Y		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	5S	accession	5S		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	61G | 0	accession	61G		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	63D | 0	accession	63D		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	64E | 0	accession	64E		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	65T | 0	accession	65T		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	66X	accession	66X		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	67R | 0	accession	67R		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	70V	accession	70V		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	71W | 0	accession	71W		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	72G | 0	accession	72G		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	74M | 0	accession	74M		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	75H	accession	75H		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	76J	accession	76J		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	78M | 0	accession	78M		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	79G | 0	accession	79G		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	7K | 0	accession	7K		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	80G | 0	accession	80G		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	81J | 0	accession	81J		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	82J	accession	82J		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	83Z | 0	accession	83Z		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	85I | 0	accession	85I		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	86I | 0	accession	86I		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	89L | 0	accession	89L		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	8U | 0	accession	8U		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	90E	accession	90E		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	91C | 0	accession	91C		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	92H | 0	accession	92H		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	93M | 0	accession	93M		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	94U | 0	accession	94U		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	95O | 0	accession	95O		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	96O | 0	accession	96O		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	97C | 0	accession	97C		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	98S | 0	accession	98S		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	99X	accession	99X		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	9C | 0	accession	9C		claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	Greece	not stated			claude-sonnet-5-5	2026-12-23
+Capsella_grandiflora	wt(Cg23.5)	accession	Cg23.5		claude-sonnet-5-5	2026-12-23
 Capsella_rubella	Greece	not stated			claude-sonnet-5-5	2026-12-23
 Capsella_rubella	crhtb	mutant or transgenic		crhtb	claude-sonnet-5-5	2026-12-23
 Capsella_rubella	crwt	wild type			claude-sonnet-5-5	2026-12-23
@@ -14528,6 +14720,7 @@ Capsicum_chinense	isolate: male-3	not stated			claude-sonnet-5-5	2026-12-23
 Capsicum_chinense	isolate: offspring-1	not stated			claude-sonnet-5-5	2026-12-23
 Capsicum_chinense	isolate: offspring-2	not stated			claude-sonnet-5-5	2026-12-23
 Capsicum_chinense	isolate: offspring-3	not stated			claude-sonnet-5-5	2026-12-23
+Carallia_pectinifolia	isolate: Capect_2018_Guangzhou	not stated			claude-opus-5-6	2026-12-23
 Cardamine_hirsuta	Azores-1	accession	Azores-1		claude-sonnet-5-5	2026-12-23
 Cardamine_hirsuta	Cross between Oxford and Azores-1 followed by 6 rounds of selfing	cross or population	Oxford x Azores-1		claude-sonnet-5-5	2026-12-23
 Cardamine_hirsuta	Wild Type	wild type			claude-sonnet-5-5	2026-12-23
@@ -15191,6 +15384,328 @@ Citrullus_lanatus	zaojia8424 | isolate: CK-1	accession	zaojia8424		claude-sonnet
 Citrullus_lanatus	zaojia8424 | isolate: CK-2	accession	zaojia8424		claude-sonnet-5-5	2026-12-23
 Citrullus_lanatus	zaojia8424 | isolate: CK-3	accession	zaojia8424		claude-sonnet-5-5	2026-12-23
 Citrullus_lanatus	zhengkang 1	accession	zhengkang 1		claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	DB	accession	DB		claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	Fortunella hindsii	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	Hongkong kumquat	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	LT	accession	LT		claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	MCK	not stated			claude-opus-5-6	2026-12-23
+Citrus_hindsii	PN	accession	PN		claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	QL	accession	QL		claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	S2S29 | DB02' Hongkong kumquat | isolate: fiower	accession	S2S29		claude-opus-5-6	2026-12-23
+Citrus_hindsii	S8S19 | PN02' Hongkong kumquat | isolate: fiower	accession	S8S19		claude-opus-5-6	2026-12-23
+Citrus_hindsii	SJG | isolate: SJG tree 1	accession	SJG		claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	SJG | isolate: SJG tree 2	accession	SJG		claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	SJG | isolate: SJG tree 3	accession	SJG		claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	SJG | isolate: SJG tree 4	accession	SJG		claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	SJG | isolate: SJG tree 5	accession	SJG		claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	isolate: Citrus root	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	isolate: Polyembryonic	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	isolate: monoembryonic	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	monoembryonic	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	polyembryonic	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_hindsii	transgenic	mutant or transgenic			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	"""Egan No.1"" ponkan | Egan No.1 ponkan"	accession	Egan No.1		claude-opus-5-6	2026-12-23
+Citrus_reticulata	BOWER	accession	BOWER		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	CRP-1	not stated			claude-opus-5-6	2026-12-23
+Citrus_reticulata	CRP-2	not stated			claude-opus-5-6	2026-12-23
+Citrus_reticulata	CRP-3	not stated			claude-opus-5-6	2026-12-23
+Citrus_reticulata	Cenxi Suanju 1	accession	Cenxi Suanju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cenxi Suanju 2	accession	Cenxi Suanju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cenxi Suanju 3	accession	Cenxi Suanju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 1 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 10 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 11 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 12 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 13 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 14 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 15 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 2 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 3 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 4 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 5 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 6 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 7 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 8 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Chachiensis | isolate: Pulp 9 of Citrus reticulata	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | BH-1 | isolate: Citrus reticulata 'Chachi' pericarp in yellow-green	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | BH-2 | isolate: Citrus reticulata 'Chachi' pericarp in yellow-green	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | BH-3 | isolate: Citrus reticulata 'Chachi' pericarp in yellow-green	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | Citrus reticulata 'Chachiensis' | isolate: Citrus	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | DH-1 | isolate: Citrus reticulata 'Chachi' pericarp in orange	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | DH-2 | isolate: Citrus reticulata 'Chachi' pericarp in orange	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | DH-3 | isolate: Citrus reticulata 'Chachi' pericarp in orange	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | EH-1 | isolate: Citrus reticulata 'Chachi' pericarp in yellow	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | EH-2 | isolate: Citrus reticulata 'Chachi' pericarp in yellow	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | EH-3 | isolate: Citrus reticulata 'Chachi' pericarp in yellow	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | QP-1 | isolate: Citrus reticulata 'Chachi' pericarp in dark green	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | QP-2 | isolate: Citrus reticulata 'Chachi' pericarp in dark green	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | QP-3 | isolate: Citrus reticulata 'Chachi' pericarp in dark green	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | WH-1 | isolate: Citrus reticulata 'Chachi' pericarp in light green	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | WH-2 | isolate: Citrus reticulata 'Chachi' pericarp in light green	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	China | WH-3 | isolate: Citrus reticulata 'Chachi' pericarp in light green	accession	Chachi		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus reticulata Blanco	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus reticulata Chachiensis	accession	Chachiensis		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus reticulata cv.'Ndorcott'	accession	Ndorcott		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: CK_R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: CK_R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: CK_R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck AMF and PGPB Leaf R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck AMF and PGPB Leaf R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck AMF and PGPB Leaf R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck Leaf R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck Leaf R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck Leaf R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck and AMF Leaf R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck and AMF Leaf R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck and AMF Leaf R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck and PGPB Leaf R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck and PGPB Leaf R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus Ck and PGPB Leaf R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D AMF and PGPB Leaf R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D AMF and PGPB Leaf R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D AMF and PGPB Leaf R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D Leaf R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D Leaf R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D Leaf R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D and AMF Leaf R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D and AMF Leaf R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D and AMF Leaf R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D and PGPB Leaf R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D and PGPB Leaf R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: Citrus D and PGPB Leaf R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: D_NP_R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: D_NP_R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: D_NP_R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: D_R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: D_R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: D_R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: NP_R1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: NP_R2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Citrus species | isolate: NP_R3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Clementine	accession	Clementine		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cleopatra	accession	Cleopatra		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cleopatra mandarin	accession	Cleopatra mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cleopatra | isolate: Cleopatra-12	accession	Cleopatra		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cleopatra | isolate: Cleopatra-15	accession	Cleopatra		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cleopatra | isolate: Cleopatra-17	accession	Cleopatra		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cleopatra | isolate: Cleopatra-18	accession	Cleopatra		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cleopatra | isolate: Cleopatra-2	accession	Cleopatra		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cleopatra | isolate: Cleopatra-5	accession	Cleopatra		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cleopatra | isolate: Cleopatra-6	accession	Cleopatra		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Cleopatra | isolate: Cleopatra-8	accession	Cleopatra		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	DF1T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	DF2T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	DF3T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	DL1T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	DL2T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	DL3T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	DXYJH	accession	DXYJH		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	DXYJY	accession	DXYJY		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Dancy	accession	Dancy		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Egan No.1 ponkan	accession	Egan No.1		claude-opus-5-6	2026-12-23
+Citrus_reticulata	FF1-5-213-1	accession	FF1-5-213-1		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	FF1-89-11	accession	FF1-89-11		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	FF1-89-84	accession	FF1-89-84		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	FF5-51-2	accession	FF5-51-2		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	FF5-6-36	accession	FF5-6-36		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	FTP-6-32-67	accession	FTP-6-32-67		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Fremont	accession	Fremont		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	GBTJH	accession	GBTJH		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	GBTJY	accession	GBTJY		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Gonggan-D1	accession	Gonggan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Gonggan-D2	accession	Gonggan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Gonggan-D3	accession	Gonggan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Gonggan-H1	accession	Gonggan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Gonggan-H2	accession	Gonggan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Gonggan-H3	accession	Gonggan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	HF1T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	HF2T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	HJ	accession	HJ		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	HL1T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	HL2T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	HL3T	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Haruka 1	accession	Haruka		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Haruka 2	accession	Haruka		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Haruka 3	accession	Haruka		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Hongjv	accession	Hongjv		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Huagan No.4 ponkan	accession	Huagan No.4		claude-opus-5-6	2026-12-23
+Citrus_reticulata	JYYJH	accession	JYYJH		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	JYYJYP	accession	JYYJYP		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	KLMD1-1	accession	KLMD1-1		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	KLMD1-2	accession	KLMD		claude-opus-5-6	2026-12-23
+Citrus_reticulata	KLMD2	accession	KLMD		claude-opus-5-6	2026-12-23
+Citrus_reticulata	Kinnow mandarin | isolate: K1S1	accession	Kinnow mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kinnow mandarin | isolate: K1S2	accession	Kinnow mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kinnow mandarin | isolate: K1S3	accession	Kinnow mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kinnow mandarin | isolate: K1S4	accession	Kinnow mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kinnow mandarin | isolate: K3S1	accession	Kinnow mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kinnow mandarin | isolate: K3S2	accession	Kinnow mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kinnow mandarin | isolate: K3S3	accession	Kinnow mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kinnow mandarin | isolate: K3S4	accession	Kinnow mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kinnow mandarin | isolate: KHS1	accession	Kinnow mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kunou unshu 1	accession	Kunou unshu		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kunou unshu 2	accession	Kunou unshu		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Kunou unshu 3	accession	Kunou unshu		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	MT	mutant or transgenic			claude-opus-5-6	2026-12-23
+Citrus_reticulata	Morita unshu 1	accession	Morita unshu		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Morita unshu 2	accession	Morita unshu		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Morita unshu 3	accession	Morita unshu		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Murcott	accession	Murcott		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Nanfeng mandarin	accession	Nanfeng mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	ORA	accession	ORA		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Orah mandarin | isolate: Xinping, Yunnan Province, China	accession	Orah mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Ougan 1	accession	Ougan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Ougan 2	accession	Ougan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Ougan 3	accession	Ougan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	PG1-1	accession	PG1-1		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	PG1-2	accession	PG		claude-opus-5-6	2026-12-23
+Citrus_reticulata	PG2	accession	PG		claude-opus-5-6	2026-12-23
+Citrus_reticulata	PK	accession	PK		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Ponkan	accession	Ponkan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Ponkan 'Huagan No.2'	accession	Huagan No.2		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Ponkan Huagan No. 2	accession	Huagan No. 2		claude-opus-5-6	2026-12-23
+Citrus_reticulata	Ponkan Mandarin	accession	Ponkan Mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	QTJH	accession	QTJH		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	QTJY	accession	QTJY		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Shatangju	accession	Shatangju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Shatangju | isolate: Citrus	accession	Shatangju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Shatangju-D1	accession	Shatangju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Shatangju-D2	accession	Shatangju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Shatangju-D3	accession	Shatangju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Shatangju-H1	accession	Shatangju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Shatangju-H2	accession	Shatangju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Shatangju-H3	accession	Shatangju		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Sun Chu Sha Kat	accession	Sun Chu Sha Kat		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	TOBIAS	accession	TOBIAS		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Taitai ponkan | isolate: Citrus	accession	Taitai ponkan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Tankan-D1	accession	Tankan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Tankan-D2	accession	Tankan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Tankan-D3	accession	Tankan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Tankan-H1	accession	Tankan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Tankan-H2	accession	Tankan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Tankan-H3	accession	Tankan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	US SunDragon	accession	US SunDragon		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	WT	wild type			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	WZMG	accession	WZMG		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Wangjingcheng	accession	Wangjingcheng		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Willowleaf	accession	Willowleaf		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Wogan	accession	Wogan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Xingan mandarin | isolate: CD-2024a	accession	Xingan mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Xingyidahongpao	accession	Xingyidahongpao		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Xipi Goushigan 1	accession	Xipi Goushigan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Xipi Goushigan 2	accession	Xipi Goushigan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	Xipi Goushigan 3	accession	Xipi Goushigan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	YP	accession	YP		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	bud mutant of Ehime 38 | isolate: MT_S2_replicate 1	mutant or transgenic	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	bud mutant of Ehime 38 | isolate: MT_S2_replicate 2	mutant or transgenic	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	bud mutant of Ehime 38 | isolate: MT_S2_replicate 3	mutant or transgenic	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	bud mutant of Ehime 38 | isolate: MT_S3_replicate 1	mutant or transgenic	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	bud mutant of Ehime 38 | isolate: MT_S3_replicate 2	mutant or transgenic	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	bud mutant of Ehime 38 | isolate: MT_S3_replicate 3	mutant or transgenic	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	cultivar | Ehime 38 | isolate: Ehime38 125DAF replicate 1	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	cultivar | Ehime 38 | isolate: Ehime38 125DAFreplicate 2	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	cultivar | Ehime 38 | isolate: Ehime38 125DAFreplicate 3	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	cultivar | Ehime 38 | isolate: Ehime38 155DAF replicate 1	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	cultivar | Ehime 38 | isolate: Ehime38 155DAF replicate 2	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	cultivar | Ehime 38 | isolate: Ehime38 155DAF replicate 3	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	"cv ""Sanhu"""	accession	Sanhu		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	guposhan	accession	guposhan		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Binchuan, Dali, Yunnan	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 10	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 11	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 12	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 13	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 14	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 15	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 16	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 17	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 18	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 19	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 20	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 21	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 22	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 23	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 24	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 25	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 26	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 27	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 4	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 5	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 6	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 7	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 8	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Citrus 9	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Mangshan tangerine	accession	Mangshan tangerine		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: May-23	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: May-24	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: May-28	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Red tangerine	accession	Red tangerine		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Soga mandarin	accession	Soga mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Z_0	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Z_1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Z_2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	isolate: Z_3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 1	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 10	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 11	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 12	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 13	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 14	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 15	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 2	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 3	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 4	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 5	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 6	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 7	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 8	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	leaf | isolate: not applicable 9	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 10_CZGD	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 10_CZGE	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 10_CZGF	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 10_GQYHG	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 10_GQYHH	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 10_GQYHI	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 11_CZGD	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 11_CZGE	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 11_CZGF	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 11_GQYHG	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 11_GQYHH	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 11_GQYHI	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 12_CZGD	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 12_CZGE	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 12_CZGF	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 12_GQYHA	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 12_GQYHB	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 12_GQYHC	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 8_CZGG	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 8_CZGH	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 8_CZGI	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 8_GQYHG	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 8_GQYHH	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 8_GQYHI	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 9_CZGG	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 9_CZGH	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 9_CZGI	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 9_GQYHG	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 9_GQYHH	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mandarin | isolate: 9_GQYHI	not stated			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	mutant | Qianyang seedless	mutant or transgenic	Qianyang seedless		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	not aplicable | C. clementina x C. reticulata | isolate: not aplicable	cross or population	C. clementina x C. reticulata		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	not aplicable | Sun Chu Sha Kat mandarin | isolate: not aplicable	accession	Sun Chu Sha Kat mandarin		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	staygreen mutant	mutant or transgenic			claude-opus-5-6	2026-12-23
+Citrus_reticulata	wild type	wild type			claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	wild type of Ehime 38 | isolate: WT_S2_replicate 1	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	wild type of Ehime 38 | isolate: WT_S2_replicate 2	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	wild type of Ehime 38 | isolate: WT_S2_replicate 3	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	wild type of Ehime 38 | isolate: WT_S3_replicate 1	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	wild type of Ehime 38 | isolate: WT_S3_replicate 2	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	wild type of Ehime 38 | isolate: WT_S3_replicate 3	accession	Ehime 38		claude-sonnet-5-5	2026-12-23
+Citrus_reticulata	wild-type | Egan NO.1	accession	Egan NO.1		claude-sonnet-5-5	2026-12-23
 Cucumis_melo	13-5A	accession	13-5A		claude-sonnet-5-5	2026-12-23
 Cucumis_melo	162	accession	162		claude-sonnet-5-5	2026-12-23
 Cucumis_melo	86-Wang	accession	86-Wang		claude-sonnet-5-5	2026-12-23
@@ -24258,6 +24773,496 @@ Lactuca_serriola	isolate: L2V	not stated			claude-sonnet-5-5	2026-12-23
 Lactuca_serriola	isolate: L3F	not stated			claude-sonnet-5-5	2026-12-23
 Lactuca_serriola	isolate: L3V	not stated			claude-sonnet-5-5	2026-12-23
 Lactuca_serriola	no collect	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	G22-ZF-1 | isolate: G22-ZF-1	accession	G22		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	G22-ZF-2 | isolate: G22-ZF-2	accession	G22		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	G22-ZF-3 | isolate: G22-ZF-3	accession	G22		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H-0-2.1 | isolate: H-0-2.1	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H-0-2.2 | isolate: H-0-2.2	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H-0-2.3 | isolate: H-0-2.3	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H0-2-0-5.1 | isolate: H0-2-0-5.1	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H0-2-0-5.2 | isolate: H0-2-0-5.2	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H0-5-0-6.1 | isolate: H0-5-0-6.1	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H0-5-0-6.2 | isolate: H0-5-0-6.2	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H0-5-1.1 | isolate: H0-5-1.1	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H0-5-1.2 | isolate: H0-5-1.2	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H0-5-1.3 | isolate: H0-5-1.3	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H0.2-0.5.3 | isolate: H0.2-0.5.3	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H0.5-0.6.3 | isolate: H0.5-0.6.3	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H1513.1 | isolate: H1513.1	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H1513.2 | isolate: H1513.2	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	H1513.3 | isolate: H1513.3	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	HZ-1 | isolate: HZ-1	accession	HZ		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	HZ-2 | isolate: HZ-2	accession	HZ		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	HZ-3 | isolate: HZ-3	accession	HZ		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	HZ-G-1 | isolate: HZ-G-1	accession	HZ		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	HZ-NG-1 | isolate: HZ-NG-1	accession	HZ		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	HZ-NG-2 | isolate: HZ-NG-2	accession	HZ		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	HZ-NG-3 | isolate: HZ-NG-3	accession	HZ		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	HZ-Y-1 | isolate: HZ-Y-1	accession	HZ		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	HZ-ZF-1 | isolate: HZ-ZF-1	accession	HZ		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	HZ-ZF-2 | isolate: HZ-ZF-2	accession	HZ		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	HZ-ZF-3 | isolate: HZ-ZF-3	accession	HZ		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	J104-NG-1 | isolate: J104-NG-1	accession	J104		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	J104-NG-2 | isolate: J104-NG-2	accession	J104		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	J104-NG-3 | isolate: J104-NG-3	accession	J104		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	J104-ZF-1 | isolate: J104-ZF-1	accession	J104		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	J104-ZF-2 | isolate: J104-ZF-2	accession	J104		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	J104-ZF-3 | isolate: J104-ZF-3	accession	J104		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	J129-1 | isolate: J129-1	accession	J129		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	J129-2 | isolate: J129-2	accession	J129		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	J129-3 | isolate: J129-3	accession	J129		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	Macis	accession	Macis		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	"N30 | Bottle gourd ""30"" | isolate: Bottle gourd plant sample HB1"	accession	N30		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	"N30 | Bottle gourd ""30"" | isolate: Bottle gourd plant sample HB2"	accession	N30		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	"N30 | Bottle gourd ""30"" | isolate: Bottle gourd plant sample HB3"	accession	N30		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	"N42 | Bottle gourd ""42"" | isolate: Bottle gourd plant sample HK1"	accession	N42		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	"N42 | Bottle gourd ""42"" | isolate: Bottle gourd plant sample HK2"	accession	N42		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	"N42 | Bottle gourd ""42"" | isolate: Bottle gourd plant sample HK3"	accession	N42		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	PS177-1SG-1 | isolate: PS177-1SG-1	accession	PS177		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	PS177-1SG-2 | isolate: PS177-1SG-2	accession	PS177		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	PS177-1XL-1 | isolate: PS177-1XL-1	accession	PS177		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	PS177-1XL-2 | isolate: PS177-1XL-2	accession	PS177		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	PS177-1XL-3 | isolate: PS177-1XL-3	accession	PS177		claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Pusa Santushti	accession	Pusa Santushti		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	USVL1	accession	USVL1		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	Y0-1-0-2.1 | isolate: Y0-1-0-2.1	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0-1-0-2.2 | isolate: Y0-1-0-2.2	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0-2-0-3.1 | isolate: Y0-2-0-3.1	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0-2-0-3.2 | isolate: Y0-2-0-3.2	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0-3-0-4.1 | isolate: Y0-3-0-4.1	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0-3-0-4.2 | isolate: Y0-3-0-4.2	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0-9-1.1 | isolate: Y0-9-1.1	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0-9-1.2 | isolate: Y0-9-1.2	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0.1-0.2.3 | isolate: Y0.1-0.2.3	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0.2-0.3.3 | isolate: Y0.2-0.3.3	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0.3-0.4.3 | isolate: Y0.3-0.4.3	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	Y0.9-1.3 | isolate: Y0.9-1.3	not stated			claude-opus-5-6	2026-12-23
+Lagenaria_siceraria	YD-4-1 | isolate: YD-4-1	accession	YD-4		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	YD-4-2 | isolate: YD-4-2	accession	YD-4		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	YD-4-3 | isolate: YD-4-3	accession	YD-4		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	china	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	china | microcarpa	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: 10 DAA mesocarp of Lagenaria siceraria	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: 10 DAA placenta of Lagenaria siceraria	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: 3 DAA mesocarp of Lagenaria siceraria	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: 3 DAA placenta of Lagenaria siceraria	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: BOG1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: BOG2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: BOG3	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: BOG4	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: BOG5	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: BOG6	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_CK_1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_CK_2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_CK_3	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_D_1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_D_2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_D_3	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_H_1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_H_2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_H_3	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_P_1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_P_2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: LL_P_3	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_CK_1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_CK_2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_CK_3	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_D_1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_D_2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_D_3	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_H_1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_H_2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_H_3	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_P_1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_P_2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: MF_P_3	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: ch-xshang24du-1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: ch-xshang24du-2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: ch-xshang6du-1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: ch-xshang6du-2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: ch-xxia24du-1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: ch-xxia24du-2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: ch-xxia6du-1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: ch-xxia6du-2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: chang-24du-1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: chang-24du-2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: chang-6du-1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: chang-6du-2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: xigua-24du-1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: xigua-24du-2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: xigua-6du-1	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	isolate: xigua-6du-2	not stated			claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	j73	accession	j73		claude-sonnet-5-5	2026-12-23
+Lagenaria_siceraria	j83	accession	j83		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	1	accession	1		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	10	accession	10		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	11	accession	11		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	12	accession	12		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	13	accession	13		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	14	accession	14		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	15	accession	15		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	2	accession	2		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	3	accession	3		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	4	accession	4		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	5	accession	5		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	6	accession	6		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	7	accession	7		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	8	accession	8		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	9	accession	9		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	991	accession	991		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	9918 | isolate: 9918	accession	9918		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Baibozaohong | isolate: Baibozaohong	accession	Baibozaohong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Baili | isolate: Baili	accession	Baili		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Baitangyin | isolate: Baitangyin	accession	Baitangyin		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Baitangying	accession	Baitangying		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Baodianli | isolate: Baodianli	accession	Baodianli		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Bedana	accession	Bedana		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Bengal | isolate: Bengal	accession	Bengal		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Brewster | isolate: WA3-18-46OPS	accession	Brewster		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Caikengrouwan | isolate: Caikengrouwan	accession	Caikengrouwan		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Calcuttia	accession	Calcuttia		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Caomeili | isolate: Caomeili	accession	Caomeili		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Casino | isolate: Casino	accession	Casino		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Chenzi | isolate: Chenzi	accession	Chenzi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-aril-65d-2	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-aril-65d-3	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-aril-75d-1	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-aril-75d-2	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-aril-75d-3	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-aril-85d-1	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-aril-85d-3	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-seed-65d-1	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-seed-65d-2	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-seed-65d-3	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-seed-75d-1	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-seed-75d-2	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-seed-75d-3	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-seed-85d-2	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis huaizhi | isolate: HZ-seed-85d-3	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis nuomici | isolate: NMC-aril-65d-1	accession	nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis nuomici | isolate: NMC-aril-65d-2	accession	nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis nuomici | isolate: NMC-aril-65d-3	accession	nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis nuomici | isolate: NMC-aril-75d-1	accession	nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis nuomici | isolate: NMC-aril-75d-2	accession	nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis nuomici | isolate: NMC-aril-75d-3	accession	nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis nuomici | isolate: NMC-aril-85d-1	accession	nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis nuomici | isolate: NMC-aril-85d-2	accession	nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	China | Litchi chinensis nuomici | isolate: NMC-aril-85d-3	accession	nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Congxing | isolate: Congxing	accession	Congxing		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Dahongpao | isolate: Dahongpao	accession	Dahongpao		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Dajinzhong | isolate: Dajinzhong	accession	Dajinzhong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Dazao | isolate: Dazao	accession	Dazao		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Desi	accession	Desi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Dongliuyihao | isolate: Dongliuyihao	accession	Dongliuyihao		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: BD1	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: BD2	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: BD3	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: EC1	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: EC2	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: EC3	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: F21	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: F22	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: F23	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: F51	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: F52	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: F53	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: F91	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: F92	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: F93	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: FF1	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: FF2	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: FF3	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: LF1	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: LF2	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: LF3	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: MF1	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: MF2	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: MF3	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: PU1	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: PU2	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: PU3	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: RT1	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: RT2	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: RT3	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: SD1	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: SD2	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	FZX | isolate: SD3	accession	FZX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Fenghua | isolate: Fenghua	accession	Fenghua		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Fenhongguiwei | isolate: Fenhongguiwei	accession	Fenhongguiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	GW	accession	GW		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Gongzai | isolate: Gongzai	accession	Gongzai		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Guanyinlu | isolate: Guanyinlu	accession	Guanyinlu		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Guilin | isolate: Guilin	accession	Guilin		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Guiwei	accession	Guiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Guiwei | Peronophythora litchii	accession	Guiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Guiwei | isolate: GW_S2_1	accession	Guiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Guiwei | isolate: GW_S2_2	accession	Guiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Guiwei | isolate: GW_S2_3	accession	Guiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Guiwei | isolate: Guiwei	accession	Guiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Guiwei | mock	accession	Guiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Haiken 5 | isolate: leaf	accession	Haiken 5		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Hainanli | isolate: Hainanli	accession	Hainanli		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Hehuadahongli; Nuomici; Heiye | Hehuadahongli Nuomici Heiye	cross or population	Hehuadahongli x Nuomici x Heiye		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Heiye	accession	Heiye		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Hemaoli	accession	Hemaoli		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Hexiachuan	accession	Hexiachuan		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Hexiachuan | isolate: Hexiachuan	accession	Hexiachuan		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Huaizhi	accession	Huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Huaizhi | isolate: Huaizhi	accession	Huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	JGHN	accession	JGHN		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Jianye | isolate: Jianye	accession	Jianye		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Jidi | isolate: Jidi	accession	Jidi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Jinganghongnuo | isolate: Jinganghongnuo	accession	Jinganghongnuo		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Jinzhong | isolate: Jinzhong	accession	Jinzhong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Jizuili | isolate: Jizuili	accession	Jizuili		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Kom | isolate: Kom	accession	Kom		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Kulin | isolate: Kulin	accession	Kulin		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Lanzhu | isolate: Lanzhu	accession	Lanzhu		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Large Early Red | isolate: WA3-24-67OPS	accession	Large Early Red		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Lingfengnuo | isolate: Lingfengnuo	accession	Lingfengnuo		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S01	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S02	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S03	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S04	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S05	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S06	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S07	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S08	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S09	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S10	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S11	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S12	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S13	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S14	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S15	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S16	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S17	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S18	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S19	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S20	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S21	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S22	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S23	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S24	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S25	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S26	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S27	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S28	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S29	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S30	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S31	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S32	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Litchi chinensis Sonn | isolate: Sapindaceae-S33	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Liuyuexue | isolate: Liuyuexue	accession	Liuyuexue		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Maguili | isolate: Maguili	accession	Maguili		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Mauritius | isolate: Mauritius W4-1-28-02.5	accession	Mauritius		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Mauritius | isolate: W4-1-28-02.5	accession	Mauritius		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Miaozhongli | isolate: Miaozhongli	accession	Miaozhongli		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Nanxizaosheng | isolate: Nanxizaosheng	accession	Nanxizaosheng		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Nongmei 5 hao | isolate: leaf	accession	Nongmei 5 hao		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Nuomichi	accession	Nuomichi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Nuomici	accession	Nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Nuomici | isolate: NMC_S2_1	accession	Nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Nuomici | isolate: NMC_S2_2	accession	Nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Nuomici | isolate: NMC_S2_3	accession	Nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Nuomici | isolate: Nuomici	accession	Nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Quanzhouzaohong | isolate: Quanzhouzaohong	accession	Quanzhouzaohong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Ruanzhizaohong | isolate: Ruanzhizaohong	accession	Ruanzhizaohong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	SFZ	accession	SFZ		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Salathial | isolate: Salathial	accession	Salathial		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Salathiel	accession	Salathiel		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong and Feizixiao-line 1 | isolate: Sanyuehong and Feizixiao-line 1	cross or population	Sanyuehong x Feizixiao		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong and Feizixiao-line 2 | isolate: Sanyuehong and Feizixiao-line 2	cross or population	Sanyuehong x Feizixiao		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong and Feizixiao-line 8 | isolate: Sanyuehong and Feizixiao-line 8	cross or population	Sanyuehong x Feizixiao		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong and Guiwei-line 10 | isolate: Sanyuehong and Guiwei-line 10	cross or population	Sanyuehong x Guiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong and Guiwei-line 11 | isolate: Sanyuehong and Guiwei-line 11	cross or population	Sanyuehong x Guiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong and Guiwei-line 8 | isolate: Sanyuehong and Guiwei-line 8	cross or population	Sanyuehong x Guiwei		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong and Nuomici-line 1 | isolate: Sanyuehong and Nuomici-line 1	cross or population	Sanyuehong x Nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong and Nuomici-line 2 | isolate: Sanyuehong and Nuomici-line 2	cross or population	Sanyuehong x Nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong and Nuomici-line 3 | isolate: Sanyuehong and Nuomici-line 3	cross or population	Sanyuehong x Nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong | isolate: SYH_S1_1	accession	Sanyuehong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong | isolate: SYH_S1_2	accession	Sanyuehong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong | isolate: SYH_S1_3	accession	Sanyuehong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong | isolate: SYH_S2_1	accession	Sanyuehong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong | isolate: SYH_S2_2	accession	Sanyuehong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong | isolate: SYH_S2_3	accession	Sanyuehong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong | isolate: SYH_S3_1	accession	Sanyuehong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong | isolate: SYH_S3_2	accession	Sanyuehong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong | isolate: SYH_S3_3	accession	Sanyuehong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Sanyuehong | isolate: Sanyuehong	accession	Sanyuehong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Seedless Late	accession	Seedless Late		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Shakengzhong | isolate: Shakengzhong	accession	Shakengzhong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Shiyueli | isolate: Shiyueli	accession	Shiyueli		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Shuilin | isolate: Shuilin	accession	Shuilin		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Shuimi | isolate: Shuimi	accession	Shuimi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Siliangguo | isolate: Siliangguo	accession	Siliangguo		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Songjiaxiang | isolate: Songjiaxiang	accession	Songjiaxiang		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Tongzai | isolate: Tongzai	accession	Tongzai		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Tukhmia | isolate: WA3-22-67OPS	accession	Tukhmia		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	WT	wild type			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Wanpu | isolate: Wanpu	accession	Wanpu		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Wu He	accession	Wu He		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Wuyejiu | isolate: Wuyejiu	accession	Wuyejiu		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Xiafanzhi | isolate: Xiafanzhi	accession	Xiafanzhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Xianjinfeng	accession	Xianjinfeng		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Xiaojingzhong | isolate: Xiaojingzhong	accession	Xiaojingzhong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Xiapuli | isolate: Xiapuli	accession	Xiapuli		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Xijiaozi | isolate: Xijiaozi	accession	Xijiaozi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Xuehuaizi | isolate: Xuehuaizi	accession	Xuehuaizi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Yingzhizaohong | isolate: Yingzhizaohong	accession	Yingzhizaohong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	YuHerPau	accession	YuHerPau		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Yuhebao | isolate: Yuhebao	accession	Yuhebao		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Yulindingxiang | isolate: Yulindingxiang	accession	Yulindingxiang		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Yurong1 | Peronophythora litchii	accession	Yurong1		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Yurong1 | mock	accession	Yurong1		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z121	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z122	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z123	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z21	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z22	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z23	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z51	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z52	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z53	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z81	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z82	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZNX | isolate: Z83	accession	ZNX		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	ZYH	accession	ZYH		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Zaoliguo | isolate: Zaoliguo	accession	Zaoliguo		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Zaopu | isolate: Zaopu	accession	Zaopu		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Zhuangyuanhong | isolate: Zhuangyuanhong	accession	Zhuangyuanhong		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Zhumuru | isolate: Zhumuru	accession	Zhumuru		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Zili | isolate: Zili	accession	Zili		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	Ziniangxi	accession	Ziniangxi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	cracking | Baitangying	accession	Baitangying		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	cultivar Feizixiao grafted on Huaizhi rootstock	accession	Feizixiao		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	eat	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	huaizhi-1	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	huaizhi-3	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	huaizhi-5	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	huaizhi-7	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	huaizhi-9	accession	huaizhi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 1 of CPPU treatment at four weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 1 of CPPU treatment at one week after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 1 of CPPU treatment at three weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 1 of CPPU treatment at two weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 1 of control treatment at four weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 1 of control treatment at one week after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 1 of control treatment at three weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 1 of control treatment at two weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 2 of CPPU treatment at four weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 2 of CPPU treatment at one week after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 2 of CPPU treatment at three weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 2 of CPPU treatment at two weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 2 of control treatment at four weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 2 of control treatment at one week after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 2 of control treatment at three weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 2 of control treatment at two weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 3 of CPPU treatment at four weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 3 of CPPU treatment at one week after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 3 of CPPU treatment at three weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 3 of CPPU treatment at two weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 3 of control treatment at four weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 3 of control treatment at one week after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 3 of control treatment at three weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Biological replicate 3 of control treatment at two weeks after treatment	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: C60-1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: C60-2	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: C60-3	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Nuomichi	accession	Nuomichi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Nuomici	accession	Nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: P60-1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: P60-2	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: P60-3	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: Ziniangxi	accession	Ziniangxi		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz1a_dpa55_162_t64_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz1a_dpa62_162_t67_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz1a_dpa69_162_t70_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz1p_dpa13_298_t61_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz1p_dpa26_298_t75_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz1p_dpa40_298_t67_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz1p_dpa47_298_t02_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz1p_dpa55_162_t28_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz1p_dpa62_162_t31_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz1p_dpa69_162_t34_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz2a_dpa55_162_t65_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz2a_dpa62_162_t68_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz2a_dpa69_162_t71_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz2p_dpa13_298_t62_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz2p_dpa26_298_t73_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz2p_dpa40_298_t68_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz2p_dpa47_298_t05_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz2p_dpa55_162_t29_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz2p_dpa62_162_t32_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz2p_dpa69_162_t35_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz3a_dpa55_162_t66_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz3a_dpa62_162_t69_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz3a_dpa69_162_t72_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz3p_dpa13_298_t63_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz3p_dpa26_298_t74_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz3p_dpa40_298_t69_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz3p_dpa47_298_t08_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz3p_dpa55_162_t30_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz3p_dpa62_162_t33_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: hz3p_dpa69_162_t36_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm1a_dpa55_162_t46_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm1a_dpa62_162_t49_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm1a_dpa69_162_t52_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm1p_dpa13_298_t65_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm1p_dpa26_298_t76_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm1p_dpa40_298_t70_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm1p_dpa47_298_t77_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm1p_dpa55_162_t10_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm1p_dpa62_162_t13_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm1p_dpa69_162_t16_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm2a_dpa55_162_t48_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm2a_dpa62_162_t51_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm2a_dpa69_162_t54_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm2p_dpa13_298_t64_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm2p_dpa26_298_t78_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm2p_dpa40_298_t71_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm2p_dpa47_298_t14_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm2p_dpa55_162_t12_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm2p_dpa62_162_t15_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm2p_dpa69_162_t18_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm3a_dpa55_162_t47_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm3a_dpa62_162_t50_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm3a_dpa69_162_t53_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm3p_dpa13_298_t66_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm3p_dpa26_298_t79_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm3p_dpa40_298_t72_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm3p_dpa47_298_t17_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm3p_dpa55_162_t11_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm3p_dpa62_162_t14_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: nm3p_dpa69_162_t17_1	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: red hairy roots overexpressing LcMYB1 of 'Zaoli No. 1' litchi	mutant or transgenic	Zaoli No. 1	LcMYB1	claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	isolate: red pericarps of 'Zaoli No. 1' litchi	accession	Zaoli No. 1		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	lychee	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	non-cracking | Baitangying	accession	Baitangying		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | caf | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | cap | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | cbf | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | cbp | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | ccf | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | ccp | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | cdf | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | cdp | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | cef | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | cep | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | waf | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | wap | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | wbf | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | wbp | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | wcf | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | wcp | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | wdf | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	not collect | wdp | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	red hairy root | Heiye	accession	Heiye		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	white hairy root | Heiye	accession	Heiye		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	wild | Nuomici	accession	Nuomici		claude-sonnet-5-5	2026-12-23
+Litchi_chinensis	wuheli | isolate: Wuheli	accession	Wuheli		claude-sonnet-5-5	2026-12-23
 Lolium_perenne	10319	accession	10319		claude-sonnet-5-5	2026-12-23
 Lolium_perenne	10954	accession	10954		claude-sonnet-5-5	2026-12-23
 Lolium_perenne	11109	accession	11109		claude-sonnet-5-5	2026-12-23
@@ -28454,6 +29459,10 @@ Nymphaea_micrantha	N_Paul_Stetson | isolate: LT3_2	accession	N_Paul_Stetson		cla
 Nymphaea_micrantha	N_Paul_Stetson | isolate: LT3_3	accession	N_Paul_Stetson		claude-sonnet-5-5	2026-12-23
 Nymphaea_micrantha	Tropical water lily | N. Paul Stetson	accession	N. Paul Stetson		claude-sonnet-5-5	2026-12-23
 Nymphaea_micrantha	wild type	wild type			claude-sonnet-5-5	2026-12-23
+Oropetium_thomaeum	isolate: collection of plants in pot 1	not stated			claude-sonnet-5-5	2026-12-23
+Oropetium_thomaeum	isolate: collection of plants in pot 2	not stated			claude-sonnet-5-5	2026-12-23
+Oropetium_thomaeum	isolate: collection of plants in pot 3	not stated			claude-sonnet-5-5	2026-12-23
+Oropetium_thomaeum	isolate: collection of plants in pot 4	not stated			claude-sonnet-5-5	2026-12-23
 Oryza_nivara	88812	accession	88812		claude-sonnet-5-5	2026-12-23
 Oryza_nivara	CX24	accession	CX24		claude-sonnet-5-5	2026-12-23
 Oryza_nivara	S162	accession	S162		claude-sonnet-5-5	2026-12-23
@@ -36547,6 +37556,11 @@ Phaseolus_vulgaris	rion | isolate: 10-plant- pool	accession	rion		claude-sonnet-
 Phaseolus_vulgaris	wild type | Pinto Saltillo	accession	Pinto Saltillo		claude-sonnet-5-5	2026-12-23
 Phaseolus_vulgaris	wild-type	wild type			claude-sonnet-5-5	2026-12-23
 Phaseolus_vulgaris	wt	wild type			claude-sonnet-5-5	2026-12-23
+Phtheirospermum_japonicum	Kanitz ecotype Okayama wild-type	accession	Okayama		claude-sonnet-5-5	2026-12-23
+Phtheirospermum_japonicum	P. japonicum wild type	wild type			claude-sonnet-5-5	2026-12-23
+Phtheirospermum_japonicum	P. japonicum wild type / Arabidopsis Col-0 | Columbia	wild type			claude-sonnet-5-5	2026-12-23
+Phtheirospermum_japonicum	Phtheirospermum Okayama	accession	Okayama		claude-sonnet-5-5	2026-12-23
+Phtheirospermum_japonicum	wt	wild type			claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	14a6 | Reute	accession	Reute		claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	15b5 | Reute	accession	Reute		claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	2a18 | Reute	accession	Reute		claude-sonnet-5-5	2026-12-23
@@ -36629,6 +37643,15 @@ Physcomitrium_patens	wild type (Gransden strain)	accession	Gransden		claude-sonn
 Physcomitrium_patens	"wild type | isolate: Physcomitrella patens ""Gransden 2004"""	accession	Gransden 2004		claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	wild-type	wild type			claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	wt | Grandsen	accession	Grandsen		claude-sonnet-5-5	2026-12-23
+Populus_adenopoda	isolate: PAD01	accession	PAD01		claude-sonnet-5-5	2026-12-23
+Populus_adenopoda	isolate: PAD02	accession	PAD02		claude-sonnet-5-5	2026-12-23
+Populus_adenopoda	isolate: PAD03	accession	PAD03		claude-sonnet-5-5	2026-12-23
+Populus_adenopoda	isolate: PAD04	accession	PAD04		claude-sonnet-5-5	2026-12-23
+Populus_adenopoda	isolate: PAD05	accession	PAD05		claude-sonnet-5-5	2026-12-23
+Populus_adenopoda	isolate: PAD06	accession	PAD06		claude-sonnet-5-5	2026-12-23
+Populus_adenopoda	isolate: PAD07	accession	PAD07		claude-sonnet-5-5	2026-12-23
+Populus_adenopoda	isolate: PAD08	accession	PAD08		claude-sonnet-5-5	2026-12-23
+Populus_adenopoda	isolate: adult_tree_adenopoda_1	not stated			claude-sonnet-5-5	2026-12-23
 Populus_alba	84K	accession	84K		claude-sonnet-5-5	2026-12-23
 Populus_alba	84k	accession	84k		claude-sonnet-5-5	2026-12-23
 Populus_alba	P. alba * P. glandulosa	cross or population	P. alba x P. glandulosa		claude-sonnet-5-5	2026-12-23
@@ -36713,6 +37736,27 @@ Populus_alba	virus-infected | \ | isolate: isolate4,leaf4	not stated			claude-so
 Populus_alba	virus-infected | \ | isolate: isolate4,leaf5	not stated			claude-sonnet-5-5	2026-12-23
 Populus_alba	virus-infected | \ | isolate: isolate4,leaf6	not stated			claude-sonnet-5-5	2026-12-23
 Populus_alba	wild	wild type			claude-opus-5-6	2026-12-23
+Populus_davidiana	Junguk6-2	accession	Junguk6-2		claude-opus-5-6	2026-12-23
+Populus_davidiana	Odea 19	accession	Odea 19		claude-opus-5-6	2026-12-23
+Populus_davidiana	Palgong1	accession	Palgong1		claude-opus-5-6	2026-12-23
+Populus_davidiana	Palgong2	accession	Palgong2		claude-opus-5-6	2026-12-23
+Populus_davidiana	Pda_M22	accession	Pda_M22		claude-sonnet-5-5	2026-12-23
+Populus_davidiana	Republic of Korea | isolate: Leaf	not stated			claude-sonnet-5-5	2026-12-23
+Populus_davidiana	Seogwang15	accession	Seogwang15		claude-opus-5-6	2026-12-23
+Populus_davidiana	Seogwang9	accession	Seogwang9		claude-opus-5-6	2026-12-23
+Populus_davidiana	isolate: adult_tree_davidiana_1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_davidiana	isolate: adult_tree_davidiana_2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_davidiana	isolate: adult_tree_davidiana_3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_koreana	not collect | isolate: not collect	not stated			claude-sonnet-5-5	2026-12-23
+Populus_simonii	L9	accession	L9		claude-sonnet-5-5	2026-12-23
+Populus_simonii	Populus simonii | isolate: root	not stated			claude-sonnet-5-5	2026-12-23
+Populus_simonii	Tongliao1	accession	Tongliao1		claude-sonnet-5-5	2026-12-23
+Populus_simonii	isolate: Populus simonii individual 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_simonii	isolate: Populus simonii individual 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_simonii	isolate: Populus simonii individual 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_simonii	isolate: from cuttings	not stated			claude-sonnet-5-5	2026-12-23
+Populus_simonii	isolate: populus	not stated			claude-sonnet-5-5	2026-12-23
+Populus_szechuanica	Populus szechuanica	not stated			claude-sonnet-5-5	2026-12-23
 Populus_tomentosa	1316	accession	1316		claude-sonnet-5-5	2026-12-23
 Populus_tomentosa	B385	accession	B385		claude-sonnet-5-5	2026-12-23
 Populus_tomentosa	Carr.	not stated			claude-sonnet-5-5	2026-12-23
@@ -36822,6 +37866,309 @@ Populus_tomentosa	wild type-1 | isolate: WT-1	wild type			claude-sonnet-5-5	2026
 Populus_tomentosa	wild type-2 | isolate: WT-2	wild type			claude-sonnet-5-5	2026-12-23
 Populus_tomentosa	wild type-3 | isolate: WT-3	wild type			claude-sonnet-5-5	2026-12-23
 Populus_tomentosa	wild type-4 | isolate: WT-4	wild type			claude-sonnet-5-5	2026-12-23
+Populus_tremula	1 | 5 | SWASP_001 | isolate: Block 2 Row 6	accession	SWASP_001		claude-sonnet-5-5	2026-12-23
+Populus_tremula	1 | 6 | SWASP_001 | isolate: Block 4 Row 16	accession	SWASP_001		claude-sonnet-5-5	2026-12-23
+Populus_tremula	10 | 2 | SWASP_010 | isolate: Block 4 Row 9	accession	SWASP_010		claude-sonnet-5-5	2026-12-23
+Populus_tremula	10 | 3 | SWASP_010 | isolate: Block 3 Row 15	accession	SWASP_010		claude-sonnet-5-5	2026-12-23
+Populus_tremula	10 | 5 | SWASP_010 | isolate: Block 4 Row 5	accession	SWASP_010		claude-sonnet-5-5	2026-12-23
+Populus_tremula	10 | 8 | SWASP_010 | isolate: Block 2 Row 13	accession	SWASP_010		claude-sonnet-5-5	2026-12-23
+Populus_tremula	102 | 6 | SWASP_102 | isolate: Block 2 Row 4	accession	SWASP_102		claude-sonnet-5-5	2026-12-23
+Populus_tremula	103 | 3 | SWASP_103 | isolate: Block 4 Row 2	accession	SWASP_103		claude-sonnet-5-5	2026-12-23
+Populus_tremula	103 | 4 | SWASP_103 | isolate: Block 2 Row 2	accession	SWASP_103		claude-sonnet-5-5	2026-12-23
+Populus_tremula	105 | 1 | SWASP_105 | isolate: Block 3 Row 14	accession	SWASP_105		claude-sonnet-5-5	2026-12-23
+Populus_tremula	105 | 6 | SWASP_105 | isolate: Block 1 Row 12	accession	SWASP_105		claude-sonnet-5-5	2026-12-23
+Populus_tremula	105 | 7 | SWASP_105 | isolate: Block 2 Row 1	accession	SWASP_105		claude-sonnet-5-5	2026-12-23
+Populus_tremula	106 | 1 | SWASP_106 | isolate: Block 3 Row 18	accession	SWASP_106		claude-sonnet-5-5	2026-12-23
+Populus_tremula	106 | 6 | SWASP_106 | isolate: Block 4 Row 3	accession	SWASP_106		claude-sonnet-5-5	2026-12-23
+Populus_tremula	106 | 8 | SWASP_106 | isolate: Block 1 Row 8	accession	SWASP_106		claude-sonnet-5-5	2026-12-23
+Populus_tremula	107 | 7 | SWASP_107 | isolate: Block 4 Row 16	accession	SWASP_107		claude-sonnet-5-5	2026-12-23
+Populus_tremula	108 | 1 | SWASP_108 | isolate: Block 4 Row 4	accession	SWASP_108		claude-sonnet-5-5	2026-12-23
+Populus_tremula	109 | 5 | SWASP_109 | isolate: Block 3 Row 8	accession	SWASP_109		claude-sonnet-5-5	2026-12-23
+Populus_tremula	109 | 8 | SWASP_109 | isolate: Block 1 Row 12	accession	SWASP_109		claude-sonnet-5-5	2026-12-23
+Populus_tremula	110 | 8 | SWASP_110 | isolate: Block 2 Row 12	accession	SWASP_110		claude-sonnet-5-5	2026-12-23
+Populus_tremula	111 | 2 | SWASP_111 | isolate: Block 2 Row 10	accession	SWASP_111		claude-sonnet-5-5	2026-12-23
+Populus_tremula	111 | 7 | SWASP_111 | isolate: Block 1 Row 11	accession	SWASP_111		claude-sonnet-5-5	2026-12-23
+Populus_tremula	113 | 1 | SWASP_113 | isolate: Block 3 Row 20	accession	SWASP_113		claude-sonnet-5-5	2026-12-23
+Populus_tremula	113 | 5 | SWASP_113 | isolate: Block 4 Row 2	accession	SWASP_113		claude-sonnet-5-5	2026-12-23
+Populus_tremula	115 | 1 | SWASP_115 | isolate: Block 4 Row 12	accession	SWASP_115		claude-sonnet-5-5	2026-12-23
+Populus_tremula	12 | 8 | SWASP_012 | isolate: Block 1 Row 2	accession	SWASP_012		claude-sonnet-5-5	2026-12-23
+Populus_tremula	13 | 1 | SWASP_013 | isolate: Block 3 Row 21	accession	SWASP_013		claude-sonnet-5-5	2026-12-23
+Populus_tremula	13 | 6 | SWASP_013 | isolate: Block 2 Row 3	accession	SWASP_013		claude-sonnet-5-5	2026-12-23
+Populus_tremula	13 | 8 | SWASP_013 | isolate: Block 4 Row 12	accession	SWASP_013		claude-sonnet-5-5	2026-12-23
+Populus_tremula	14	accession	14		claude-sonnet-5-5	2026-12-23
+Populus_tremula	14 | 5 | SWASP_014 | isolate: Block 3 Row 11	accession	SWASP_014		claude-sonnet-5-5	2026-12-23
+Populus_tremula	14 | 6 | SWASP_014 | isolate: Block 2 Row 5	accession	SWASP_014		claude-sonnet-5-5	2026-12-23
+Populus_tremula	15 | 5 | SWASP_015 | isolate: Block 2 Row 2	accession	SWASP_015		claude-sonnet-5-5	2026-12-23
+Populus_tremula	15 | 7 | SWASP_015 | isolate: Block 1 Row 16	accession	SWASP_015		claude-sonnet-5-5	2026-12-23
+Populus_tremula	16 | 4 | SWASP_016 | isolate: Block 1 Row 15	accession	SWASP_016		claude-sonnet-5-5	2026-12-23
+Populus_tremula	16 | 5 | SWASP_016 | isolate: Block 4 Row 15	accession	SWASP_016		claude-sonnet-5-5	2026-12-23
+Populus_tremula	18 | 2 | SWASP_018 | isolate: Block 1 Row 13	accession	SWASP_018		claude-sonnet-5-5	2026-12-23
+Populus_tremula	18 | 2 | SWASP_018 | isolate: Block 4 Row 16	accession	SWASP_018		claude-sonnet-5-5	2026-12-23
+Populus_tremula	18 | 5 | SWASP_018 | isolate: Block 3 Row 5	accession	SWASP_018		claude-sonnet-5-5	2026-12-23
+Populus_tremula	19 | 1 | SWASP_019 | isolate: Block 2 Row 6	accession	SWASP_019		claude-sonnet-5-5	2026-12-23
+Populus_tremula	19 | 4 | SWASP_019 | isolate: Block 3 Row 7	accession	SWASP_019		claude-sonnet-5-5	2026-12-23
+Populus_tremula	2 | 1 | SWASP_002 | isolate: Block 1 Row 16	accession	SWASP_002		claude-sonnet-5-5	2026-12-23
+Populus_tremula	2 | 1 | SWASP_002 | isolate: Block 3 Row 11	accession	SWASP_002		claude-sonnet-5-5	2026-12-23
+Populus_tremula	2 | SWASP_002 | isolate: Block 4 Row 12	accession	SWASP_002		claude-sonnet-5-5	2026-12-23
+Populus_tremula	20 | 1 | SWASP_020 | isolate: Block 3 Row 23	accession	SWASP_020		claude-sonnet-5-5	2026-12-23
+Populus_tremula	20 | 2 | SWASP_020 | isolate: Block 3 Row 10	accession	SWASP_020		claude-sonnet-5-5	2026-12-23
+Populus_tremula	20 | 3 | SWASP_020 | isolate: Block 1 Row 14	accession	SWASP_020		claude-sonnet-5-5	2026-12-23
+Populus_tremula	20 | 5 | SWASP_020 | isolate: Block 4 Row 10	accession	SWASP_020		claude-sonnet-5-5	2026-12-23
+Populus_tremula	20 | 8 | SWASP_020 | isolate: Block 2 Row 6	accession	SWASP_020		claude-sonnet-5-5	2026-12-23
+Populus_tremula	20 | 8 | SWASP_020 | isolate: Block 2 Row 7	accession	SWASP_020		claude-sonnet-5-5	2026-12-23
+Populus_tremula	20 | 8 | SWASP_020 | isolate: Block 4 Row 10	accession	SWASP_020		claude-sonnet-5-5	2026-12-23
+Populus_tremula	21 | 1 | SWASP_021 | isolate: Block 2 Row 12	accession	SWASP_021		claude-sonnet-5-5	2026-12-23
+Populus_tremula	21 | 1 | SWASP_021 | isolate: Block 3 Row 16	accession	SWASP_021		claude-sonnet-5-5	2026-12-23
+Populus_tremula	21 | 1 | SWASP_021 | isolate: Block 3 Row 17	accession	SWASP_021		claude-sonnet-5-5	2026-12-23
+Populus_tremula	22 | 2 | SWASP_022 | isolate: Block 4 Row 4	accession	SWASP_022		claude-sonnet-5-5	2026-12-23
+Populus_tremula	22 | 3 | SWASP_022 | isolate: Block 3 Row 13	accession	SWASP_022		claude-sonnet-5-5	2026-12-23
+Populus_tremula	22 | 4 | SWASP_022 | isolate: Block 4 Row 3	accession	SWASP_022		claude-sonnet-5-5	2026-12-23
+Populus_tremula	22 | 4 | SWASP_022 | isolate: Block 4 Row 4	accession	SWASP_022		claude-sonnet-5-5	2026-12-23
+Populus_tremula	23 | 3 | SWASP_023 | isolate: Block 2 Row 10	accession	SWASP_023		claude-sonnet-5-5	2026-12-23
+Populus_tremula	24 | 1 | SWASP_024 | isolate: Block 4 Row 11	accession	SWASP_024		claude-sonnet-5-5	2026-12-23
+Populus_tremula	24 | 2 | SWASP_024 | isolate: Block 3 Row 6	accession	SWASP_024		claude-sonnet-5-5	2026-12-23
+Populus_tremula	24 | 7 | SWASP_024 | isolate: Block 2 Row 10	accession	SWASP_024		claude-sonnet-5-5	2026-12-23
+Populus_tremula	25 | 5 | SWASP_025 | isolate: Block 2 Row 10	accession	SWASP_025		claude-sonnet-5-5	2026-12-23
+Populus_tremula	25 | 7 | SWASP_025 | isolate: Block 4 Row 5	accession	SWASP_025		claude-sonnet-5-5	2026-12-23
+Populus_tremula	26 | 6 | SWASP_026 | isolate: Block 4 Row 12	accession	SWASP_026		claude-sonnet-5-5	2026-12-23
+Populus_tremula	26 | 7 | SWASP_026 | isolate: Block 2 Row 8	accession	SWASP_026		claude-sonnet-5-5	2026-12-23
+Populus_tremula	28 | 3 | SWASP_028 | isolate: Block 4 Row 7	accession	SWASP_028		claude-sonnet-5-5	2026-12-23
+Populus_tremula	28 | 5 | SWASP_028 | isolate: Block 3 Row 15	accession	SWASP_028		claude-sonnet-5-5	2026-12-23
+Populus_tremula	29 | 5 | SWASP_029 | isolate: Block 1 Row 16	accession	SWASP_029		claude-sonnet-5-5	2026-12-23
+Populus_tremula	3 | 1 | SWASP_003 | isolate: Block 2 Row 2	accession	SWASP_003		claude-sonnet-5-5	2026-12-23
+Populus_tremula	3 | 5 | SWASP_003 | isolate: Block 3 Row 17	accession	SWASP_003		claude-sonnet-5-5	2026-12-23
+Populus_tremula	3 | 6 | SWASP_003 | isolate: Block 1 Row 15	accession	SWASP_003		claude-sonnet-5-5	2026-12-23
+Populus_tremula	30 | 4 | SWASP_030 | isolate: Block 3 Row 12	accession	SWASP_030		claude-sonnet-5-5	2026-12-23
+Populus_tremula	30 | 5 | SWASP_030 | isolate: Block 4 Row 14	accession	SWASP_030		claude-sonnet-5-5	2026-12-23
+Populus_tremula	31 | 1 | SWASP_031 | isolate: Block 4 Row 14	accession	SWASP_031		claude-sonnet-5-5	2026-12-23
+Populus_tremula	31 | 2 | SWASP_031 | isolate: Block 2 Row 5	accession	SWASP_031		claude-sonnet-5-5	2026-12-23
+Populus_tremula	31 | 2 | SWASP_031 | isolate: Block 4 Row 14	accession	SWASP_031		claude-sonnet-5-5	2026-12-23
+Populus_tremula	31 | 5 | SWASP_031 | isolate: Block 1 Row 5	accession	SWASP_031		claude-sonnet-5-5	2026-12-23
+Populus_tremula	31 | 5 | SWASP_031 | isolate: Block 3 Row 21	accession	SWASP_031		claude-sonnet-5-5	2026-12-23
+Populus_tremula	32 | 3 | SWASP_032 | isolate: Block 3 Row 8	accession	SWASP_032		claude-sonnet-5-5	2026-12-23
+Populus_tremula	32 | 4 | SWASP_032 | isolate: Block 1 Row 1	accession	SWASP_032		claude-sonnet-5-5	2026-12-23
+Populus_tremula	32 | 4 | SWASP_032 | isolate: Block 2 Row 5	accession	SWASP_032		claude-sonnet-5-5	2026-12-23
+Populus_tremula	32 | 7 | SWASP_032 | isolate: Block 1 Row 7	accession	SWASP_032		claude-sonnet-5-5	2026-12-23
+Populus_tremula	33 | 4 | SWASP_033 | isolate: Block 3 Row 6	accession	SWASP_033		claude-sonnet-5-5	2026-12-23
+Populus_tremula	33 | 7 | SWASP_033 | isolate: Block 2 Row 14	accession	SWASP_033		claude-sonnet-5-5	2026-12-23
+Populus_tremula	34	accession	34		claude-sonnet-5-5	2026-12-23
+Populus_tremula	34 | 1 | SWASP_034 | isolate: Block 3 Row 1	accession	SWASP_034		claude-sonnet-5-5	2026-12-23
+Populus_tremula	34 | 7 | SWASP_034 | isolate: Block 2 Row 6	accession	SWASP_034		claude-sonnet-5-5	2026-12-23
+Populus_tremula	34 | 7 | SWASP_034 | isolate: Block 4 Row 17	accession	SWASP_034		claude-sonnet-5-5	2026-12-23
+Populus_tremula	35 | 1 | SWASP_035 | isolate: Block 1 Row 8	accession	SWASP_035		claude-sonnet-5-5	2026-12-23
+Populus_tremula	35 | 2 | SWASP_035 | isolate: Block 4 Row 5	accession	SWASP_035		claude-sonnet-5-5	2026-12-23
+Populus_tremula	35 | 3 | SWASP_035 | isolate: Block 3 Row 12	accession	SWASP_035		claude-sonnet-5-5	2026-12-23
+Populus_tremula	35 | 4 | SWASP_035 | isolate: Block 3 Row 20	accession	SWASP_035		claude-sonnet-5-5	2026-12-23
+Populus_tremula	36 | 6 | SWASP_036 | isolate: Block 4 Row 14	accession	SWASP_036		claude-sonnet-5-5	2026-12-23
+Populus_tremula	37 | 1 | SWASP_037 | isolate: Block 4 Row 8	accession	SWASP_037		claude-sonnet-5-5	2026-12-23
+Populus_tremula	37 | 1 | SWASP_037 | isolate: Block 4 Row 9	accession	SWASP_037		claude-sonnet-5-5	2026-12-23
+Populus_tremula	37 | 2 | SWASP_037 | isolate: Block 2 Row 8	accession	SWASP_037		claude-sonnet-5-5	2026-12-23
+Populus_tremula	37 | 2 | SWASP_037 | isolate: Block 2 Row 9	accession	SWASP_037		claude-sonnet-5-5	2026-12-23
+Populus_tremula	37 | 3 | SWASP_037 | isolate: Block 4 Row 4	accession	SWASP_037		claude-sonnet-5-5	2026-12-23
+Populus_tremula	37 | 4 | SWASP_037 | isolate: Block 3 Row 15	accession	SWASP_037		claude-sonnet-5-5	2026-12-23
+Populus_tremula	37 | 4 | SWASP_037 | isolate: Block 3 Row 17	accession	SWASP_037		claude-sonnet-5-5	2026-12-23
+Populus_tremula	37 | 5 | SWASP_037 | isolate: Block 4 Row 3	accession	SWASP_037		claude-sonnet-5-5	2026-12-23
+Populus_tremula	38 | 3 | SWASP_038 | isolate: Block 3 Row 22	accession	SWASP_038		claude-sonnet-5-5	2026-12-23
+Populus_tremula	38 | 3 | SWASP_038 | isolate: Block 3 Row 23	accession	SWASP_038		claude-sonnet-5-5	2026-12-23
+Populus_tremula	38 | 4 | SWASP_038 | isolate: Block 4 Row 2	accession	SWASP_038		claude-sonnet-5-5	2026-12-23
+Populus_tremula	39 | 2 | SWASP_039 | isolate: Block 3 Row 4	accession	SWASP_039		claude-sonnet-5-5	2026-12-23
+Populus_tremula	39 | 5 | SWASP_039 | isolate: Block 1 Row 3	accession	SWASP_039		claude-sonnet-5-5	2026-12-23
+Populus_tremula	39 | 6 | SWASP_039 | isolate: Block 4 Row 6	accession	SWASP_039		claude-sonnet-5-5	2026-12-23
+Populus_tremula	4 | 8 | SWASP_004 | isolate: Block 1 Row 11	accession	SWASP_004		claude-sonnet-5-5	2026-12-23
+Populus_tremula	4 | 8 | SWASP_004 | isolate: Block 4 Row 14	accession	SWASP_004		claude-sonnet-5-5	2026-12-23
+Populus_tremula	40 | 2 | SWASP_040 | isolate: Block 1 Row 1	accession	SWASP_040		claude-sonnet-5-5	2026-12-23
+Populus_tremula	40 | 2 | SWASP_040 | isolate: Block 1 Row 16	accession	SWASP_040		claude-sonnet-5-5	2026-12-23
+Populus_tremula	40 | 2 | SWASP_040 | isolate: Block 3 Row 16	accession	SWASP_040		claude-sonnet-5-5	2026-12-23
+Populus_tremula	41	accession	41		claude-sonnet-5-5	2026-12-23
+Populus_tremula	41 | 2 | SWASP_041 | isolate: Block 4 Row 2	accession	SWASP_041		claude-sonnet-5-5	2026-12-23
+Populus_tremula	41 | 2 | SWASP_041 | isolate: Block 4 Row 3	accession	SWASP_041		claude-sonnet-5-5	2026-12-23
+Populus_tremula	41 | 4 | SWASP_041 | isolate: Block 2 Row 13	accession	SWASP_041		claude-sonnet-5-5	2026-12-23
+Populus_tremula	41 | 5 | SWASP_041 | isolate: Block 3 Row 13	accession	SWASP_041		claude-sonnet-5-5	2026-12-23
+Populus_tremula	42 | 2 | SWASP_042 | isolate: Block 1 Row 9	accession	SWASP_042		claude-sonnet-5-5	2026-12-23
+Populus_tremula	42 | 3 | SWASP_042 | isolate: Block 3 Row 21	accession	SWASP_042		claude-sonnet-5-5	2026-12-23
+Populus_tremula	42 | 6 | SWASP_042 | isolate: Block 4 Row 8	accession	SWASP_042		claude-sonnet-5-5	2026-12-23
+Populus_tremula	43 | 4 | SWASP_043 | isolate: Block 4 Row 1	accession	SWASP_043		claude-sonnet-5-5	2026-12-23
+Populus_tremula	43 | 6 | SWASP_043 | isolate: Block 1 Row 16	accession	SWASP_043		claude-sonnet-5-5	2026-12-23
+Populus_tremula	44 | 1 | SWASP_044 | isolate: Block 2 Row 10	accession	SWASP_044		claude-sonnet-5-5	2026-12-23
+Populus_tremula	44 | 2 | SWASP_044 | isolate: Block 4 Row 6	accession	SWASP_044		claude-sonnet-5-5	2026-12-23
+Populus_tremula	44 | 2 | SWASP_044 | isolate: Block 4 Row 7	accession	SWASP_044		claude-sonnet-5-5	2026-12-23
+Populus_tremula	44 | 5 | SWASP_044 | isolate: Block 1 Row 10	accession	SWASP_044		claude-sonnet-5-5	2026-12-23
+Populus_tremula	45	accession	45		claude-sonnet-5-5	2026-12-23
+Populus_tremula	45 | 1 | SWASP_045 | isolate: Block 1 Row 10	accession	SWASP_045		claude-sonnet-5-5	2026-12-23
+Populus_tremula	45 | 1 | SWASP_045 | isolate: Block 4 Row 3	accession	SWASP_045		claude-sonnet-5-5	2026-12-23
+Populus_tremula	45 | 3 | SWASP_045 | isolate: Block 3 Row 17	accession	SWASP_045		claude-sonnet-5-5	2026-12-23
+Populus_tremula	45 | 4 | SWASP_045 | isolate: Block 3 Row 16	accession	SWASP_045		claude-sonnet-5-5	2026-12-23
+Populus_tremula	45 | 5 | SWASP_045 | isolate: Block 3 Row 16	accession	SWASP_045		claude-sonnet-5-5	2026-12-23
+Populus_tremula	46 | 1 | SWASP_046 | isolate: Block 4 Row 17	accession	SWASP_046		claude-sonnet-5-5	2026-12-23
+Populus_tremula	46 | 3 | SWASP_046 | isolate: Block 3 Row 19	accession	SWASP_046		claude-sonnet-5-5	2026-12-23
+Populus_tremula	47	accession	47		claude-sonnet-5-5	2026-12-23
+Populus_tremula	47 | 1 | SWASP_047 | isolate: Block 3 Row 13	accession	SWASP_047		claude-sonnet-5-5	2026-12-23
+Populus_tremula	47 | 1 | SWASP_047 | isolate: Block 4 Row 15	accession	SWASP_047		claude-sonnet-5-5	2026-12-23
+Populus_tremula	47 | 2 | SWASP_047 | isolate: Block 1 Row 12	accession	SWASP_047		claude-sonnet-5-5	2026-12-23
+Populus_tremula	47 | 5 | SWASP_047 | isolate: Block 3 Row 9	accession	SWASP_047		claude-sonnet-5-5	2026-12-23
+Populus_tremula	47 | 7 | SWASP_047 | isolate: Block 1 Row 15	accession	SWASP_047		claude-sonnet-5-5	2026-12-23
+Populus_tremula	47 | 8 | SWASP_047 | isolate: Block 4 Row 7	accession	SWASP_047		claude-sonnet-5-5	2026-12-23
+Populus_tremula	49 | 2 | SWASP_049 | isolate: Block 1 Row 3	accession	SWASP_049		claude-sonnet-5-5	2026-12-23
+Populus_tremula	49 | 3 | SWASP_049 | isolate: Block 3 Row 3	accession	SWASP_049		claude-sonnet-5-5	2026-12-23
+Populus_tremula	49 | 8 | SWASP_049 | isolate: Block 4 Row 8	accession	SWASP_049		claude-sonnet-5-5	2026-12-23
+Populus_tremula	5 | 4 | SWASP_005 | isolate: Block 1 Row 11	accession	SWASP_005		claude-sonnet-5-5	2026-12-23
+Populus_tremula	5 | 4 | SWASP_005 | isolate: Block 3 Row 2	accession	SWASP_005		claude-sonnet-5-5	2026-12-23
+Populus_tremula	5 | 8 | SWASP_005 | isolate: Block 2 Row 5	accession	SWASP_005		claude-sonnet-5-5	2026-12-23
+Populus_tremula	5 | SWASP_005 | isolate: Block 1 Row 12	accession	SWASP_005		claude-sonnet-5-5	2026-12-23
+Populus_tremula	50 | 6 | SWASP_050 | isolate: Block 1 Row 11	accession	SWASP_050		claude-sonnet-5-5	2026-12-23
+Populus_tremula	50 | 8 | SWASP_050 | isolate: Block 4 Row 16	accession	SWASP_050		claude-sonnet-5-5	2026-12-23
+Populus_tremula	51	accession	51		claude-sonnet-5-5	2026-12-23
+Populus_tremula	51 | 1 | SWASP_051 | isolate: Block 3 Row 3	accession	SWASP_051		claude-sonnet-5-5	2026-12-23
+Populus_tremula	51 | 4 | SWASP_051 | isolate: Block 3 Row 4	accession	SWASP_051		claude-sonnet-5-5	2026-12-23
+Populus_tremula	51 | 5 | SWASP_051 | isolate: Block 3 Row 3	accession	SWASP_051		claude-sonnet-5-5	2026-12-23
+Populus_tremula	51 | 5 | SWASP_051 | isolate: Block 4 Row 9	accession	SWASP_051		claude-sonnet-5-5	2026-12-23
+Populus_tremula	51 | 6 | SWASP_051 | isolate: Block 2 Row 13	accession	SWASP_051		claude-sonnet-5-5	2026-12-23
+Populus_tremula	51 | 7 | SWASP_051 | isolate: Block 4 Row 9	accession	SWASP_051		claude-sonnet-5-5	2026-12-23
+Populus_tremula	52 | 2 | SWASP_052 | isolate: Block 1 Row 14	accession	SWASP_052		claude-sonnet-5-5	2026-12-23
+Populus_tremula	52 | 2 | SWASP_052 | isolate: Block 3 Row 19	accession	SWASP_052		claude-sonnet-5-5	2026-12-23
+Populus_tremula	52 | 2 | SWASP_052 | isolate: Block 3 Row 8	accession	SWASP_052		claude-sonnet-5-5	2026-12-23
+Populus_tremula	52 | 6 | SWASP_052 | isolate: Block 4 Row 5	accession	SWASP_052		claude-sonnet-5-5	2026-12-23
+Populus_tremula	53 | 1 | SWASP_053 | isolate: Block 2 Row 8	accession	SWASP_053		claude-sonnet-5-5	2026-12-23
+Populus_tremula	53 | 2 | SWASP_053 | isolate: Block 4 Row 10	accession	SWASP_053		claude-sonnet-5-5	2026-12-23
+Populus_tremula	54 | 2 | SWASP_054 | isolate: Block 2 Row 7	accession	SWASP_054		claude-sonnet-5-5	2026-12-23
+Populus_tremula	54 | 4 | SWASP_054 | isolate: Block 4 Row 12	accession	SWASP_054		claude-sonnet-5-5	2026-12-23
+Populus_tremula	55 | 3 | SWASP_055 | isolate: Block 3 Row 7	accession	SWASP_055		claude-sonnet-5-5	2026-12-23
+Populus_tremula	55 | 3 | SWASP_055 | isolate: Block 4 Row 5	accession	SWASP_055		claude-sonnet-5-5	2026-12-23
+Populus_tremula	56	accession	56		claude-sonnet-5-5	2026-12-23
+Populus_tremula	56 | 1 | SWASP_056 | isolate: Block 1 Row 14	accession	SWASP_056		claude-sonnet-5-5	2026-12-23
+Populus_tremula	56 | 1 | SWASP_056 | isolate: Block 4 Row 10	accession	SWASP_056		claude-sonnet-5-5	2026-12-23
+Populus_tremula	56 | 4 | SWASP_056 | isolate: Block 1 Row 6	accession	SWASP_056		claude-sonnet-5-5	2026-12-23
+Populus_tremula	56 | 5 | SWASP_056 | isolate: Block 4 Row 11	accession	SWASP_056		claude-sonnet-5-5	2026-12-23
+Populus_tremula	56 | 5 | SWASP_056 | isolate: Block 4 Row 12	accession	SWASP_056		claude-sonnet-5-5	2026-12-23
+Populus_tremula	56 | 6 | SWASP_056 | isolate: Block 1 Row 8	accession	SWASP_056		claude-sonnet-5-5	2026-12-23
+Populus_tremula	56 | 7 | SWASP_056 | isolate: Block 1 Row 2	accession	SWASP_056		claude-sonnet-5-5	2026-12-23
+Populus_tremula	56 | 8 | SWASP_056 | isolate: Block 1 Row 7	accession	SWASP_056		claude-sonnet-5-5	2026-12-23
+Populus_tremula	57 | 3 | SWASP_057 | isolate: Block 3 Row 9	accession	SWASP_057		claude-sonnet-5-5	2026-12-23
+Populus_tremula	57 | 5 | SWASP_057 | isolate: Block 4 Row 4	accession	SWASP_057		claude-sonnet-5-5	2026-12-23
+Populus_tremula	57 | 7 | SWASP_057 | isolate: Block 4 Row 3	accession	SWASP_057		claude-sonnet-5-5	2026-12-23
+Populus_tremula	57 | 8 | SWASP_057 | isolate: Block 2 Row 9	accession	SWASP_057		claude-sonnet-5-5	2026-12-23
+Populus_tremula	58 | 1 | SWASP_058 | isolate: Block 4 Row 13	accession	SWASP_058		claude-sonnet-5-5	2026-12-23
+Populus_tremula	58 | 5 | SWASP_058 | isolate: Block 3 Row 19	accession	SWASP_058		claude-sonnet-5-5	2026-12-23
+Populus_tremula	58 | 6 | SWASP_058 | isolate: Block 1 Row 9	accession	SWASP_058		claude-sonnet-5-5	2026-12-23
+Populus_tremula	58 | 8 | SWASP_058 | isolate: Block 2 Row 15	accession	SWASP_058		claude-sonnet-5-5	2026-12-23
+Populus_tremula	59 | 3 | SWASP_059 | isolate: Block 4 Row 6	accession	SWASP_059		claude-sonnet-5-5	2026-12-23
+Populus_tremula	59 | 4 | SWASP_059 | isolate: Block 2 Row 10	accession	SWASP_059		claude-sonnet-5-5	2026-12-23
+Populus_tremula	59 | 4 | SWASP_059 | isolate: Block 2 Row 9	accession	SWASP_059		claude-sonnet-5-5	2026-12-23
+Populus_tremula	59 | 4 | SWASP_059 | isolate: Block 4 Row 6	accession	SWASP_059		claude-sonnet-5-5	2026-12-23
+Populus_tremula	59 | 8 | SWASP_059 | isolate: Block 1 Row 9	accession	SWASP_059		claude-sonnet-5-5	2026-12-23
+Populus_tremula	6 | 5 | SWASP_006 | isolate: Block 3 Row 7	accession	SWASP_006		claude-sonnet-5-5	2026-12-23
+Populus_tremula	60	accession	60		claude-sonnet-5-5	2026-12-23
+Populus_tremula	60 | 1 | SWASP_060 | isolate: Block 3 Row 5	accession	SWASP_060		claude-sonnet-5-5	2026-12-23
+Populus_tremula	60 | 5 | SWASP_060 | isolate: Block 4 Row 17	accession	SWASP_060		claude-sonnet-5-5	2026-12-23
+Populus_tremula	60 | 7 | SWASP_060 | isolate: Block 2 Row 4	accession	SWASP_060		claude-sonnet-5-5	2026-12-23
+Populus_tremula	61 | 3 | SWASP_061 | isolate: Block 3 Row 18	accession	SWASP_061		claude-sonnet-5-5	2026-12-23
+Populus_tremula	61 | 4 | SWASP_061 | isolate: Block 4 Row 17	accession	SWASP_061		claude-sonnet-5-5	2026-12-23
+Populus_tremula	61 | 8 | SWASP_061 | isolate: Block 2 Row 8	accession	SWASP_061		claude-sonnet-5-5	2026-12-23
+Populus_tremula	63 | 6 | SWASP_063 | isolate: Block 4 Row 1	accession	SWASP_063		claude-sonnet-5-5	2026-12-23
+Populus_tremula	64 | 3 | SWASP_064 | isolate: Block 4 Row 10	accession	SWASP_064		claude-sonnet-5-5	2026-12-23
+Populus_tremula	64 | 4 | SWASP_064 | isolate: Block 3 Row 9	accession	SWASP_064		claude-sonnet-5-5	2026-12-23
+Populus_tremula	64 | 5 | SWASP_064 | isolate: Block 2 Row 9	accession	SWASP_064		claude-sonnet-5-5	2026-12-23
+Populus_tremula	65 | 1 | SWASP_065 | isolate: Block 3 Row 10	accession	SWASP_065		claude-sonnet-5-5	2026-12-23
+Populus_tremula	65 | 6 | SWASP_065 | isolate: Block 4 Row 11	accession	SWASP_065		claude-sonnet-5-5	2026-12-23
+Populus_tremula	65 | 8 | SWASP_065 | isolate: Block 1 Row 16	accession	SWASP_065		claude-sonnet-5-5	2026-12-23
+Populus_tremula	66 | 1 | SWASP_066 | isolate: Block 2 Row 9	accession	SWASP_066		claude-sonnet-5-5	2026-12-23
+Populus_tremula	66 | 4 | SWASP_066 | isolate: Block 4 Row 13	accession	SWASP_066		claude-sonnet-5-5	2026-12-23
+Populus_tremula	67 | 2 | SWASP_067 | isolate: Block 1 Row 2	accession	SWASP_067		claude-sonnet-5-5	2026-12-23
+Populus_tremula	67 | 4 | SWASP_067 | isolate: Block 4 Row 9	accession	SWASP_067		claude-sonnet-5-5	2026-12-23
+Populus_tremula	67 | 6 | SWASP_067 | isolate: Block 2 Row 2	accession	SWASP_067		claude-sonnet-5-5	2026-12-23
+Populus_tremula	68 | 2 | SWASP_068 | isolate: Block 4 Row 15	accession	SWASP_068		claude-sonnet-5-5	2026-12-23
+Populus_tremula	68 | 5 | SWASP_068 | isolate: Block 2 Row 13	accession	SWASP_068		claude-sonnet-5-5	2026-12-23
+Populus_tremula	69 | 7 | SWASP_069 | isolate: Block 2 Row 5	accession	SWASP_069		claude-sonnet-5-5	2026-12-23
+Populus_tremula	7 | 1 | SWASP_007 | isolate: Block 3 Row 19	accession	SWASP_007		claude-sonnet-5-5	2026-12-23
+Populus_tremula	7 | 3 | SWASP_007 | isolate: Block 3 Row 20	accession	SWASP_007		claude-sonnet-5-5	2026-12-23
+Populus_tremula	7 | 4 | SWASP_007 | isolate: Block 3 Row 19	accession	SWASP_007		claude-sonnet-5-5	2026-12-23
+Populus_tremula	7 | 5 | SWASP_007 | isolate: Block 2 Row 8	accession	SWASP_007		claude-sonnet-5-5	2026-12-23
+Populus_tremula	7 | 6 | SWASP_007 | isolate: Block 4 Row 2	accession	SWASP_007		claude-sonnet-5-5	2026-12-23
+Populus_tremula	70 | 7 | SWASP_070 | isolate: Block 2 Row 9	accession	SWASP_070		claude-sonnet-5-5	2026-12-23
+Populus_tremula	71 | 1 | SWASP_071 | isolate: Block 4 Row 6	accession	SWASP_071		claude-sonnet-5-5	2026-12-23
+Populus_tremula	717	accession	717		claude-sonnet-5-5	2026-12-23
+Populus_tremula	72 | 3 | SWASP_072 | isolate: Block 2 Row 5	accession	SWASP_072		claude-sonnet-5-5	2026-12-23
+Populus_tremula	72 | 5 | SWASP_072 | isolate: Block 3 Row 6	accession	SWASP_072		claude-sonnet-5-5	2026-12-23
+Populus_tremula	73 | 1 | SWASP_073 | isolate: Block 1 Row 9	accession	SWASP_073		claude-sonnet-5-5	2026-12-23
+Populus_tremula	73 | 4 | SWASP_073 | isolate: Block 3 Row 18	accession	SWASP_073		claude-sonnet-5-5	2026-12-23
+Populus_tremula	73 | 5 | SWASP_073 | isolate: Block 3 Row 18	accession	SWASP_073		claude-sonnet-5-5	2026-12-23
+Populus_tremula	73 | 6 | SWASP_073 | isolate: Block 2 Row 14	accession	SWASP_073		claude-sonnet-5-5	2026-12-23
+Populus_tremula	74 | 6 | SWASP_074 | isolate: Block 1 Row 6	accession	SWASP_074		claude-sonnet-5-5	2026-12-23
+Populus_tremula	76	accession	76		claude-sonnet-5-5	2026-12-23
+Populus_tremula	76 | 1 | SWASP_076 | isolate: Block 1 Row 2	accession	SWASP_076		claude-sonnet-5-5	2026-12-23
+Populus_tremula	76 | 1 | SWASP_076 | isolate: Block 1 Row 3	accession	SWASP_076		claude-sonnet-5-5	2026-12-23
+Populus_tremula	76 | 2 | SWASP_076 | isolate: Block 2 Row 2	accession	SWASP_076		claude-sonnet-5-5	2026-12-23
+Populus_tremula	76 | 3 | SWASP_076 | isolate: Block 3 Row 4	accession	SWASP_076		claude-sonnet-5-5	2026-12-23
+Populus_tremula	77 | 1 | SWASP_077 | isolate: Block 2 Row 7	accession	SWASP_077		claude-sonnet-5-5	2026-12-23
+Populus_tremula	77 | 7 | SWASP_077 | isolate: Block 1 Row 9	accession	SWASP_077		claude-sonnet-5-5	2026-12-23
+Populus_tremula	78 | 8 | SWASP_078 | isolate: Block 4 Row 3	accession	SWASP_078		claude-sonnet-5-5	2026-12-23
+Populus_tremula	79 | 1 | SWASP_079 | isolate: Block 1 Row 13	accession	SWASP_079		claude-sonnet-5-5	2026-12-23
+Populus_tremula	79 | 2 | SWASP_079 | isolate: Block 3 Row 13	accession	SWASP_079		claude-sonnet-5-5	2026-12-23
+Populus_tremula	79 | 3 | SWASP_079 | isolate: Block 4 Row 12	accession	SWASP_079		claude-sonnet-5-5	2026-12-23
+Populus_tremula	8 | 4 | SWASP_008 | isolate: Block 3 Row 24	accession	SWASP_008		claude-sonnet-5-5	2026-12-23
+Populus_tremula	8 | 7 | SWASP_008 | isolate: Block 1 Row 12	accession	SWASP_008		claude-sonnet-5-5	2026-12-23
+Populus_tremula	8 | 7 | SWASP_008 | isolate: Block 2 Row 2	accession	SWASP_008		claude-sonnet-5-5	2026-12-23
+Populus_tremula	81 | 4 | SWASP_081 | isolate: Block 2 Row 6	accession	SWASP_081		claude-sonnet-5-5	2026-12-23
+Populus_tremula	81 | 5 | SWASP_081 | isolate: Block 3 Row 10	accession	SWASP_081		claude-sonnet-5-5	2026-12-23
+Populus_tremula	82 | 2 | SWASP_082 | isolate: Block 1 Row 4	accession	SWASP_082		claude-sonnet-5-5	2026-12-23
+Populus_tremula	82 | 5 | SWASP_082 | isolate: Block 2 Row 5	accession	SWASP_082		claude-sonnet-5-5	2026-12-23
+Populus_tremula	83 | 2 | SWASP_083 | isolate: Block 2 Row 6	accession	SWASP_083		claude-sonnet-5-5	2026-12-23
+Populus_tremula	83 | 3 | SWASP_083 | isolate: Block 1 Row 7	accession	SWASP_083		claude-sonnet-5-5	2026-12-23
+Populus_tremula	84 | 1 | SWASP_084 | isolate: Block 2 Row 13	accession	SWASP_084		claude-sonnet-5-5	2026-12-23
+Populus_tremula	84 | 3 | SWASP_084 | isolate: Block 1 Row 11	accession	SWASP_084		claude-sonnet-5-5	2026-12-23
+Populus_tremula	85 | 2 | SWASP_085 | isolate: Block 1 Row 10	accession	SWASP_085		claude-sonnet-5-5	2026-12-23
+Populus_tremula	86 | 1 | SWASP_086 | isolate: Block 2 Row 5	accession	SWASP_086		claude-sonnet-5-5	2026-12-23
+Populus_tremula	86 | 1 | SWASP_086 | isolate: Block 3 Row 6	accession	SWASP_086		claude-sonnet-5-5	2026-12-23
+Populus_tremula	87 | 2 | SWASP_087 | isolate: Block 3 Row 1	accession	SWASP_087		claude-sonnet-5-5	2026-12-23
+Populus_tremula	87 | 4 | SWASP_087 | isolate: Block 1 Row 14	accession	SWASP_087		claude-sonnet-5-5	2026-12-23
+Populus_tremula	88 | 3 | SWASP_088 | isolate: Block 2 Row 3	accession	SWASP_088		claude-sonnet-5-5	2026-12-23
+Populus_tremula	88 | 4 | SWASP_088 | isolate: Block 4 Row 15	accession	SWASP_088		claude-sonnet-5-5	2026-12-23
+Populus_tremula	88 | 7 | SWASP_088 | isolate: Block 1 Row 3	accession	SWASP_088		claude-sonnet-5-5	2026-12-23
+Populus_tremula	89 | 2 | SWASP_089 | isolate: Block 3 Row 17	accession	SWASP_089		claude-sonnet-5-5	2026-12-23
+Populus_tremula	89 | 6 | SWASP_089 | isolate: Block 2 Row 12	accession	SWASP_089		claude-sonnet-5-5	2026-12-23
+Populus_tremula	89 | 8 | SWASP_089 | isolate: Block 4 Row 5	accession	SWASP_089		claude-sonnet-5-5	2026-12-23
+Populus_tremula	9 | 1 | SWASP_009 | isolate: Block 3 Row 15	accession	SWASP_009		claude-sonnet-5-5	2026-12-23
+Populus_tremula	9 | 2 | SWASP_009 | isolate: Block 2 Row 12	accession	SWASP_009		claude-sonnet-5-5	2026-12-23
+Populus_tremula	9 | 3 | SWASP_009 | isolate: Block 1 Row 2	accession	SWASP_009		claude-sonnet-5-5	2026-12-23
+Populus_tremula	9 | 5 | SWASP_009 | isolate: Block 3 Row 14	accession	SWASP_009		claude-sonnet-5-5	2026-12-23
+Populus_tremula	90 | 4 | SWASP_090 | isolate: Block 3 Row 21	accession	SWASP_090		claude-sonnet-5-5	2026-12-23
+Populus_tremula	91 | 2 | SWASP_091 | isolate: Block 3 Row 21	accession	SWASP_091		claude-sonnet-5-5	2026-12-23
+Populus_tremula	91 | 6 | SWASP_091 | isolate: Block 4 Row 13	accession	SWASP_091		claude-sonnet-5-5	2026-12-23
+Populus_tremula	92 | 5 | SWASP_092 | isolate: Block 3 Row 2	accession	SWASP_092		claude-sonnet-5-5	2026-12-23
+Populus_tremula	92 | 6 | SWASP_092 | isolate: Block 1 Row 2	accession	SWASP_092		claude-sonnet-5-5	2026-12-23
+Populus_tremula	93 | 5 | SWASP_093 | isolate: Block 4 Row 16	accession	SWASP_093		claude-sonnet-5-5	2026-12-23
+Populus_tremula	93 | 6 | SWASP_093 | isolate: Block 2 Row 10	accession	SWASP_093		claude-sonnet-5-5	2026-12-23
+Populus_tremula	95 | 4 | SWASP_095 | isolate: Block 1 Row 10	accession	SWASP_095		claude-sonnet-5-5	2026-12-23
+Populus_tremula	95 | 5 | SWASP_095 | isolate: Block 1 Row 9	accession	SWASP_095		claude-sonnet-5-5	2026-12-23
+Populus_tremula	96 | 3 | SWASP_096 | isolate: Block 1 Row 9	accession	SWASP_096		claude-sonnet-5-5	2026-12-23
+Populus_tremula	96 | 4 | SWASP_096 | isolate: Block 3 Row 13	accession	SWASP_096		claude-sonnet-5-5	2026-12-23
+Populus_tremula	96 | 4 | SWASP_096 | isolate: Block 4 Row 7	accession	SWASP_096		claude-sonnet-5-5	2026-12-23
+Populus_tremula	97 | 4 | SWASP_097 | isolate: Block 1 Row 2	accession	SWASP_097		claude-sonnet-5-5	2026-12-23
+Populus_tremula	97 | 4 | SWASP_097 | isolate: Block 3 Row 5	accession	SWASP_097		claude-sonnet-5-5	2026-12-23
+Populus_tremula	98 | 3 | SWASP_098 | isolate: Block 2 Row 9	accession	SWASP_098		claude-sonnet-5-5	2026-12-23
+Populus_tremula	98 | 7 | SWASP_098 | isolate: Block 1 Row 1	accession	SWASP_098		claude-sonnet-5-5	2026-12-23
+Populus_tremula	98 | 8 | SWASP_098 | isolate: Block 4 Row 13	accession	SWASP_098		claude-sonnet-5-5	2026-12-23
+Populus_tremula	99 | 3 | SWASP_099 | isolate: Block 3 Row 14	accession	SWASP_099		claude-sonnet-5-5	2026-12-23
+Populus_tremula	99 | 8 | SWASP_099 | isolate: Block 4 Row 9	accession	SWASP_099		claude-sonnet-5-5	2026-12-23
+Populus_tremula	N500-1	accession	N500-1		claude-sonnet-5-5	2026-12-23
+Populus_tremula	N500-3	accession	N500-3		claude-sonnet-5-5	2026-12-23
+Populus_tremula	N500-5	accession	N500-5		claude-sonnet-5-5	2026-12-23
+Populus_tremula	T222-3	accession	T222-3		claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_10	not stated			claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_23	not stated			claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_24	not stated			claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_29	not stated			claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_30	not stated			claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_33	not stated			claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_35	not stated			claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_36	not stated			claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_40	not stated			claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_5	accession	NR_5		claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_66	accession	NR_66		claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: NR_96	accession	NR_96		claude-sonnet-5-5	2026-12-23
+Populus_tremula	isolate: W100	accession	W100		claude-opus-5-6	2026-12-23
+Populus_tremula	isolate: W52	accession	W52		claude-opus-5-6	2026-12-23
+Populus_tremula	wild type genotype | Populus x canescens	wild type			claude-sonnet-5-5	2026-12-23
 Populus_trichocarpa	1024	accession	1024		claude-sonnet-5-5	2026-12-23
 Populus_trichocarpa	1025	accession	1025		claude-sonnet-5-5	2026-12-23
 Populus_trichocarpa	1036	accession	1036		claude-sonnet-5-5	2026-12-23
@@ -37213,6 +38560,41 @@ Populus_trichocarpa	wild type | Populus trichocarpa | isolate: Populus trichocar
 Populus_trichocarpa	wild type | Populus trichocarpa | isolate: Populus trichocarpa6	wild type			claude-sonnet-5-5	2026-12-23
 Populus_trichocarpa	wild type | Populus trichocarpa | isolate: Populus trichocarpa7	wild type			claude-sonnet-5-5	2026-12-23
 Populus_trichocarpa	wild type | Populus trichocarpa | isolate: Populus trichocarpa8	wild type			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	China,Yunnan province | seedlings of Populus yunnanensis	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Inverted sample 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Inverted sample 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Inverted sample 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position B of inverted sample 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position B of inverted sample 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position B of inverted sample 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position B of upright sample 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position B of upright sample 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position B of upright sample 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position C of inverted sample 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position C of inverted sample 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position C of inverted sample 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position C of upright sample 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position C of upright sample 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position C of upright sample 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position D of inverted sample 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position D of inverted sample 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position D of inverted sample 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position D of upright sample 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position D of upright sample 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position D of upright sample 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position E of inverted sample 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position E of inverted sample 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position E of inverted sample 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position E of upright sample 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position E of upright sample 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Position E of upright sample 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Upright sample 1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Upright sample 2	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	Kunming | Populus yunnanensis var. yunnanensis | isolate: Upright sample 3	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	isolate: Southwest Forestry University	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	southwest China | not application | isolate: Control	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	southwest China | not application | isolate: Treat1	not stated			claude-sonnet-5-5	2026-12-23
+Populus_yunnanensis	southwest China | not application | isolate: Treat4	not stated			claude-sonnet-5-5	2026-12-23
 Prunus_mume	'Fuban Tiaozhi' | isolate: Prunus mume 'Fuban Tiaozhi'	accession	Fuban Tiaozhi		claude-sonnet-5-5	2026-12-23
 Prunus_mume	Beijing Yudie | isolate: collected the blooming flower for RNA-seq	accession	Beijing Yudie		claude-sonnet-5-5	2026-12-23
 Prunus_mume	Changnong 17 | isolate: Anhui	accession	Changnong 17		claude-sonnet-5-5	2026-12-23
@@ -37539,6 +38921,25 @@ Pyrus_x_bretschneideri	shannongsu pear	accession	shannongsu		claude-sonnet-5-5	2
 Pyrus_x_bretschneideri	xinli No7	accession	xinli No7		claude-sonnet-5-5	2026-12-23
 Pyrus_x_bretschneideri	xinqihong	accession	xinqihong		claude-sonnet-5-5	2026-12-23
 Pyrus_x_bretschneideri	zaoguan	accession	zaoguan		claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG010	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG034	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG043	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG045	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG048	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG051	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG055	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG065	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG067	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG074	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG079	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG082	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Hainan | isolate: RAPG086	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	Qinlan Harbour	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	isolate: Qinglan harbor	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	isolate: Rap_dzg_01	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	isolate: Rhapic_2018_Haikou	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	isolate: culture in greenhouse	not stated			claude-sonnet-5-5	2026-12-23
+Rhizophora_apiculata	not aplicable | isolate: not aplicable	not stated			claude-sonnet-5-5	2026-12-23
 Rosa_chinensis	'Arctic Road' | isolate: AR, No.1	accession	Arctic Road		claude-sonnet-5-5	2026-12-23
 Rosa_chinensis	'Arctic Road' | isolate: AR, No.2	accession	Arctic Road		claude-sonnet-5-5	2026-12-23
 Rosa_chinensis	'Arctic Road' | isolate: AR, No.3	accession	Arctic Road		claude-sonnet-5-5	2026-12-23
@@ -45764,6 +47165,79 @@ Sorghum_bicolor	wild type | (L.) Moench BTx623	accession	BTx623		claude-sonnet-5
 Sorghum_bicolor	wild type | CMSXS101B	accession	CMSXS101B		claude-sonnet-5-6	2026-12-21
 Sorghum_bicolor	wild type | Hiro-1	accession	Hiro-1		claude-sonnet-5-6	2026-12-21
 Sorghum_bicolor	wild type | tiller bud	wild type			claude-sonnet-5-6	2026-12-21
+Spirodela_polyrhiza	0013_dip_G0 | isolate: Sp0013	accession	Sp0013		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	10AD-2_ILL | isolate: 10AD-2_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	10AD_ILL | isolate: 10AD_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	10AN-2_ILL | isolate: 10AN-2_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	10AN_ILL | isolate: 10AN_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	2PD-2_ILL | isolate: 2PD-2_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	2PD_ILL | isolate: 2PD_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	2PN-2_ILL | isolate: 2PN-2_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	2PN_ILL | isolate: 2PN_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	5510	accession	5510		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	5543	accession	5543		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	6AD-2_ILL | isolate: 6AD-2_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	6AD_ILL | isolate: 6AD_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	6AN-2_ILL | isolate: 6AN-2_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	6AN_ILL | isolate: 6AN_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	6PD-2_ILL | isolate: 6PD-2_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	6PD_ILL | isolate: 6PD_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	6PN-2_ILL | isolate: 6PN-2_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	6PN_ILL | isolate: 6PN_ILL	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	7498	accession	7498		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	7498 | isolate: Duckweed	accession	7498		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	AME | isolate: clone_004	accession	clone_004		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	AME | isolate: clone_011	accession	clone_011		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	AME | isolate: clone_032	accession	clone_032		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	AME | isolate: clone_085	accession	clone_085		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	AME | isolate: clone_087	accession	clone_087		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	ASIA | isolate: clone_072	accession	clone_072		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	ASIA | isolate: clone_115	accession	clone_115		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	ASIA | isolate: clone_150	accession	clone_150		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	ASIA | isolate: clone_165	accession	clone_165		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	ASIA | isolate: clone_182	accession	clone_182		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	China | duckweed | isolate: water	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	EUR | isolate: clone_015	accession	clone_015		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	EUR | isolate: clone_023	accession	clone_023		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	EUR | isolate: clone_031	accession	clone_031		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	EUR | isolate: clone_047	accession	clone_047		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	High temperature	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	IND | isolate: clone_039	accession	clone_039		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	IND | isolate: clone_043	accession	clone_043		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	IND | isolate: clone_059	accession	clone_059		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	IND | isolate: clone_227	accession	clone_227		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	IND | isolate: clone_236	accession	clone_236		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	KRIBB: BP1910790 | BP1910790 | isolate: 1. External tissue of half-emerged daughter frond from mother frond pouch	accession	BP1910790		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	KRIBB: BP1910790 | BP1910790 | isolate: 2. External tissue of half-emerged daughter frond from mother frond pouch	accession	BP1910790		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	KRIBB: BP1910790 | BP1910790 | isolate: 3. External tissue of half-emerged daughter frond from mother frond pouch	accession	BP1910790		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	KRIBB: BP1910790 | BP1910790 | isolate: 4. Internal tissue of half-emerged daughter frond inside mother frond pouch	accession	BP1910790		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	KRIBB: BP1910790 | BP1910790 | isolate: 5. Internal tissue of half-emerged daughter frond inside mother frond pouch	accession	BP1910790		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	KRIBB: BP1910790 | BP1910790 | isolate: 6. Internal tissue of half-emerged daughter frond inside mother frond pouch	accession	BP1910790		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	Middle temperature	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	Spirodela polyrhiza 4068 | isolate: A21005174a	accession	4068		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	Spirodela polyrhiza 4068 | isolate: A21005175a	accession	4068		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	Spirodela polyrhiza 4068 | isolate: A21005176a	accession	4068		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	Spirodela polyrhiza 4068 | isolate: A21005177a	accession	4068		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	Spirodela polyrhiza 4068 | isolate: A21005178a	accession	4068		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	Spirodela polyrhiza 4068 | isolate: A21005179a	accession	4068		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	Spirodela polyrrhiza 7498 | isolate: 7498	accession	7498		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	Spriodela polyrhiza 7498	accession	7498		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	common | Wild type | isolate: 7498	accession	7498		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	indoor temperature	not stated			claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	isolate: 7498	accession	7498		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	isolate: Sp7498	accession	Sp7498		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	isolate: Sp9242	accession	Sp9242		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	isolate: Sp9316	accession	Sp9316		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	isolate: Sp9346	accession	Sp9346		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	isolate: sp9512	accession	sp9512		claude-sonnet-5-5	2026-12-23
+Spirodela_polyrhiza	wild-type	wild type			claude-sonnet-5-5	2026-12-23
+Suaeda_aralocaspica	Xinjiang	not stated			claude-sonnet-5-5	2026-12-23
+Suaeda_aralocaspica	black dry seeds of Suaeda aralocaspica	not stated			claude-sonnet-5-5	2026-12-23
+Suaeda_aralocaspica	black imbibed seeds of Suaeda aralocaspica	not stated			claude-sonnet-5-5	2026-12-23
+Suaeda_aralocaspica	brown dry seeds of Suaeda aralocaspica	not stated			claude-sonnet-5-5	2026-12-23
+Suaeda_aralocaspica	brown imbibed seeds of Suaeda aralocaspica	not stated			claude-sonnet-5-5	2026-12-23
+Suaeda_aralocaspica	seedlings from black seeds of Suaeda aralocaspica	not stated			claude-sonnet-5-5	2026-12-23
+Suaeda_aralocaspica	seedlings from brown seeds of Suaeda aralocaspica	not stated			claude-sonnet-5-5	2026-12-23
 Vigna_radiata	'Zhonglu 1'	accession	Zhonglu 1		claude-sonnet-5-5	2026-12-23
 Vigna_radiata	A main variety (Jilv 1) of mung bean in Heilongjiang. | Jilv 1 | isolate: CK for Jilv 1 in flowering stage for repeated again.	accession	Jilv 1		claude-sonnet-5-5	2026-12-23
 Vigna_radiata	A main variety (Jilv 1) of mung bean in Heilongjiang. | Jilv 1 | isolate: CK for Jilv 1 in flowering stage for repeated.	accession	Jilv 1		claude-sonnet-5-5	2026-12-23
@@ -57951,3 +59425,15 @@ Zea_mays	zmnac130	mutant or transgenic		zmnac130	claude-sonnet-5-6	2026-12-21
 Zea_mays	zmnf-ya1 mutant	mutant or transgenic		zmnf-ya1	claude-sonnet-5-6	2026-12-21
 Zea_mays	zmnrl1-m, mutant	mutant or transgenic		zmnrl1	claude-sonnet-5-6	2026-12-21
 Zea_mays	zmuvr8-1 mutant	mutant or transgenic		zmuvr8-1	claude-sonnet-5-6	2026-12-21
+Zoysia_japonica	Meyer	accession	Meyer		claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	Nagirizaki	accession	Nagirizaki		claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	Palidade	accession	Palidade		claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	Victoria	accession	Victoria		claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	Z004 and Z011	cross or population	Z004 x Z011		claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	Zenith	accession	Zenith		claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	Zoysia japonica | Zoysia japonica Steud cv Duckchang	accession	Duckchang		claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	rust-resistant at 5 dpi	not stated			claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	rust-resistant line without inoculation	not stated			claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	rust-susceptible at 5 dpi	not stated			claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	rust-susceptible line without inoculation	not stated			claude-sonnet-5-5	2026-12-23
+Zoysia_japonica	zoysia japonica cv. zenith	accession	zenith		claude-sonnet-5-5	2026-12-23

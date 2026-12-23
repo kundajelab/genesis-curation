@@ -112,8 +112,21 @@ def check_species() -> None:
         ("Suaeda_aralocaspica", "Xinjiang", "other accession / cultivar"),
         ("Zoysia_japonica", "Meyer", "other accession / cultivar"),
     )
+    # Once by the patterns alone, once with the saved labels, which know that a region is no line.
+    saved = {("Suaeda_aralocaspica", "Xinjiang"): "not stated"}
+    with (
+        tempfile.TemporaryDirectory() as folder,
+        mock.patch.object(genotype_terms, "NORMALIZED", Path(folder)),
+    ):
+        genotype_terms.normalized.cache_clear()
+        try:
+            for name, text, expected in cases:
+                assert genotype(species.load(name), text) == expected, (name, text)
+        finally:
+            genotype_terms.normalized.cache_clear()
     for name, text, expected in cases:
-        assert genotype(species.load(name), text) == expected, (name, text)
+        label = genotype(species.load(name), text)
+        assert label == saved.get((name, text), expected), (name, text, label)
     print("PASS species table")
 
 
