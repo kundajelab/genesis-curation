@@ -1047,6 +1047,15 @@ TITLE_TREATMENT = re.compile(
 )
 
 
+def other_treatment(text: str) -> str:
+    """A treatment `text` names besides an infection or a time point: "Non-inoculated + water
+    deficit stress" was not infected but was drought-treated."""
+    for named in TITLE_TREATMENT.finditer(TITLE_UNINFECTED.sub(" ", text)):
+        if not re.match(r"infect|\d", named.group(1), re.I):
+            return named.group(1)
+    return ""
+
+
 # "wild-type T locus control for cbp80 mutant": the wild type of a mutant experiment.
 WILD_TYPE_CONTROL_FOR = re.compile(
     r"(?<![a-z])(wt|wild[- ]?type|wildtype)(?![a-z]).*\bcontrols? (for|of)\b", re.I
@@ -1082,14 +1091,17 @@ class StudyTitles:
             and len(values := {run.get(field, "") for run in study_runs}) == 1
         }
 
-    def treatment(self, run: Run) -> str:
-        """A treatment the titles show, or ''."""
+    def treatment(self, run: Run, sample_text: str = "") -> str:
+        """A treatment the titles show, or ''. A sample titled uninfected is a control unless its
+        title or its own treatment text (`sample_text`) names another treatment."""
         label = self.label(run)
-        if healthy := TITLE_UNINFECTED.search(run.get("sample_title", "")):
+        title = run.get("sample_title", "")
+        healthy = TITLE_UNINFECTED.search(title)
+        if healthy and not other_treatment(f"{title} | {sample_text}"):
             return f"title: {healthy.group(1)}"
         if TITLE_CONTROL.search(label):
             return ""
-        named = TITLE_TREATMENT.search(label)
+        named = TITLE_TREATMENT.search(TITLE_UNINFECTED.sub(" ", label))
         if named:
             return f"title: {named.group(1)}"
         return (
@@ -1101,7 +1113,7 @@ class StudyTitles:
     def record(self, value: SampleClass, run: Run) -> SampleClass:
         """The sample class with a treatment from the titles added, when the sample record
         states none."""
-        found = self.treatment(run) if value.treatment != "treated" else ""
+        found = self.treatment(run, value.treatment_text) if value.treatment != "treated" else ""
         if not found:
             return value
         new_text = joined(found, value.treatment_text)

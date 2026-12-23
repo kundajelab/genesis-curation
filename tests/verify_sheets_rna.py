@@ -634,6 +634,27 @@ def check_assays() -> None:
     sick = classify.StudyTitles(AT, blight)
     kinds = [sick.record(plain, item).treatment for item in blight]
     assert kinds == ["control / untreated"] * 2 + ["treated"] * 2, kinds
+    # Unless the sample's title or own text names another treatment (tomato PRJNA905675,
+    # A. thaliana PRJNA1364015).
+    seq = "Illumina NovaSeq 6000 sequencing: "
+    water = [
+        run(experiment_title=seq + t, sample_title=t)
+        for t in (
+            "R2 Non-inoculated + water deficit stress",
+            "R1 Non-inoculated + Irrigated",
+            "R1 Trichoderma inoculated + water deficit stress",
+        )
+    ]
+    dry = classify.StudyTitles(AT, water)
+    kinds = [dry.record(plain, item).treatment for item in water]
+    assert kinds == ["treated", "control / untreated", "treated"], kinds
+    salty = classify.SampleClass(
+        "reference (Col-0)", "not stated", "root", treatment_text="mock-inoculated, 50 mM NaCl"
+    )
+    salt = run(experiment_title="x", sample_title="Col-0 non-inoculated NaCl rep1")
+    assert classify.StudyTitles(AT, [salt]).record(salty, salt).treatment == "treated"
+    salt = run(experiment_title="x", sample_title="Col-0 non-inoculated rep1")
+    assert classify.StudyTitles(AT, [salt]).treatment(salt, salty.treatment_text) == ""
     assert "no wild-type marker" in rule.flag(study[2])
     # A wild type named as the control of a mutant experiment stays.
     control = [
