@@ -1219,3 +1219,722 @@ Rhynchospora_tenuis:
     annotation: Rhynchospora_tenuis.MPIPZ_rhyTen1m_1.GenBank_Mt.gff3.gz
     genes: Rhynchospora_tenuis.MPIPZ_rhyTen1m_1.GenBank_Mt.genes.bed
     organelle_contigs: Mt
+Amaranthus_caudatus:
+  scientific_name: Amaranthus caudatus
+  taxon: 3567
+  genome_size: 426724597
+  reference_genotype: 'CZ032'
+  reference_pattern: '(?<![a-z0-9])cz[ _-]?032(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ac(?!au\d|cession)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Amaranthus_caudatus.ASM5526604v1_Pt.fa.gz
+    annotation: Amaranthus_caudatus.ASM5526604v1.community_Pt.gff3.gz
+    genes: Amaranthus_caudatus.ASM5526604v1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Amaranthus_hybridus:
+  scientific_name: Amaranthus hybridus
+  taxon: 3565
+  genome_size: 437988107
+  reference_genotype: 'FT-21605-14'
+  reference_pattern: '(?<![a-z0-9])(?:ft[-_ ]?21605[-_ ]?14|iwgc[-_ ]?03[-_ ]?2024|smooth[-_ ]pigweed[-_ ]parent)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ah[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Amaranthus_hybridus.AmaHy_v01_Pt.fa.gz
+    annotation: Amaranthus_hybridus.AmaHy_v01.community_Pt.gff3.gz
+    genes: Amaranthus_hybridus.AmaHy_v01.community_Pt.genes.bed
+    organelle_contigs: Pt
+Amaranthus_palmeri:
+  scientific_name: Amaranthus palmeri
+  taxon: 107608
+  genome_size: 384100299
+  reference_genotype: 'PI 632235'
+  reference_pattern: '(?<![a-z0-9])(?:pi[-_ ]?632235|usda[-_]s|iwgc[-_ ]?01[-_ ]?2024)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ap[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Amaranthus_palmeri.AmaPa_v01_hap1_PtMt.fa.gz
+    annotation: Amaranthus_palmeri.AmaPa_v01_hap1.community_PtMt.gff3.gz
+    genes: Amaranthus_palmeri.AmaPa_v01_hap1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Aquilaria_sinensis:
+  scientific_name: Aquilaria sinensis
+  taxon: 210372
+  genome_size: 783886958
+  reference_genotype: 'Hc-2019'
+  reference_pattern: '(?<![a-z0-9])hc[-_ ]?2019(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])as(?!rs\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Aquilaria_sinensis.CUHK_Asin_1.0_Zenodo_3586032_aquilaria_sinensis_hic.v2_PtMt.fa.gz
+    annotation: Aquilaria_sinensis.CUHK_Asin_1.0_Zenodo_3586032_aquilaria_sinensis_hic.v2.community_PtMt.gff3.gz
+    genes: Aquilaria_sinensis.CUHK_Asin_1.0_Zenodo_3586032_aquilaria_sinensis_hic.v2.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Areca_catechu:
+  scientific_name: Areca catechu
+  taxon: 184783
+  genome_size: 2513067666
+  reference_genotype: 'Reyan No.1'
+  reference_pattern: '(?<![a-z0-9])re[-_ ]?yan(?:[-_ ]*(?:no\.?|#)?[-_ ]*1(?![0-9])|(?![-_ ]*(?:no\.?|#)?[-_ ]*[0-9]))(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])(?!accession|acclim|acid|activ|across|acet|acute)ac[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Areca_catechu.Areca_catechu_assembly_v1_PtMt.fa.gz
+    annotation: Areca_catechu.Areca_catechu_assembly_v1.community_PtMt.gff3.gz
+    genes: Areca_catechu.Areca_catechu_assembly_v1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Brachypodium_hybridum:
+  scientific_name: Brachypodium hybridum
+  taxon: 1071398
+  genome_size: 545268000
+  reference_genotype: 'Bhyb-ECI'
+  reference_pattern: '(?<![a-z0-9])(?:b(?:rachypodium)?[-_. ]{0,2}hybridum|bhyb)[-_ ]?eci(?![a-z0-9])(?![-_ ]?[0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])bh(?!yb)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Brachypodium_hybridum.Bhyb.v2.1_Bhyb-ECI_Pt.fa.gz
+    annotation: Brachypodium_hybridum.Bhyb.v2.1_Bhyb-ECI.community_Pt.gff3.gz
+    genes: Brachypodium_hybridum.Bhyb.v2.1_Bhyb-ECI.community_Pt.genes.bed
+    organelle_contigs: Pt
+Brachypodium_stacei:
+  scientific_name: Brachypodium stacei
+  taxon: 1071399
+  genome_size: 256710000
+  reference_genotype: 'Bsta-ECI'
+  reference_pattern: '(?<![a-z0-9])bsta[-_ ]?eci?(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])bs(?!ta?[-_ ]?\d|ta(?:abr|te)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Brachypodium_stacei.Bsta.v2.1_Bsta-ECI_Pt.fa.gz
+    annotation: Brachypodium_stacei.Bsta.v2.1_Bsta-ECI.community_Pt.gff3.gz
+    genes: Brachypodium_stacei.Bsta.v2.1_Bsta-ECI.community_Pt.genes.bed
+    organelle_contigs: Pt
+Camptotheca_acuminata:
+  scientific_name: Camptotheca acuminata
+  taxon: 16922
+  genome_size: 434089418
+  reference_genotype: 'Decne'
+  reference_pattern: '(?<![a-z0-9])(?<!acuminata )decne(?![a-z0-9])|(?<![a-z0-9])2002[-_ ]?0165(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ca(?!(?:llus|lli|mbium|lyx|rpels?|psules?|ses?)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Camptotheca_acuminata.Ca_v4.0_hapA_Pt.fa.gz
+    annotation: Camptotheca_acuminata.Ca_v4.0_hapA.community_Pt.gff3.gz
+    genes: Camptotheca_acuminata.Ca_v4.0_hapA.community_Pt.genes.bed
+    organelle_contigs: Pt
+Capsella_grandiflora:
+  scientific_name: Capsella grandiflora
+  taxon: 264402
+  genome_size: 277954653
+  reference_genotype: '83.17'
+  reference_pattern: '(?<![a-z0-9.])(cg[-_ ]?)?83[-_.]17(?![a-z0-9]|\.\d)'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])cg[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])', '(?<![a-z])(rdr|nrp[de])\d{1,2}([.-]\d{1,2})?(?![a-z0-9])']
+  references:
+    fasta: Capsella_grandiflora.Cgrandiflora_hapA_RAM_v1.1_PtMt.fa.gz
+    annotation: Capsella_grandiflora.Cgrandiflora_hapA_RAM_v1.1.community_PtMt.gff3.gz
+    genes: Capsella_grandiflora.Cgrandiflora_hapA_RAM_v1.1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Capsicum_pubescens:
+  scientific_name: Capsicum pubescens
+  taxon: 113210
+  genome_size: 3927469990
+  reference_genotype: 'Grif 1614'
+  reference_pattern: '(?<![a-z0-9])grif[-_ ]?1614(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])cp[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])', '(?<![a-z])ca(?!(?:llus|lli|ses?|lyx|rpels?|psules?|psicum|mbium)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Capsicum_pubescens.ASM3086421v1_PtMt.fa.gz
+    annotation: Capsicum_pubescens.ASM3086421v1.community_PtMt.gff3.gz
+    genes: Capsicum_pubescens.ASM3086421v1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Capsicum_rhomboideum:
+  scientific_name: Capsicum rhomboideum
+  taxon: 462292
+  genome_size: 1707653203
+  reference_genotype: 'PI 645680'
+  reference_pattern: '(?<![a-z0-9])(crt2t|pi[-_ ]?645680|andean(?![-_ ]?[a-z0-9]))(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])cr(?!own|oss|homb)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])', '(?<![a-z])ca(?!(?:llus|lli|ses?|lyx|rpels?|psules?|psicum|mbium)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Capsicum_rhomboideum.ASM3123210v1_CrT2T.fa.gz
+    annotation: Capsicum_rhomboideum.ASM3123210v1_CrT2T.community.gff3.gz
+    genes: Capsicum_rhomboideum.ASM3123210v1_CrT2T.community.genes.bed
+    organelle_contigs: '-'
+Carallia_pectinifolia:
+  scientific_name: Carallia pectinifolia
+  taxon: 98586
+  genome_size: 324513616
+  reference_genotype: 'Cape_2019_Guangzhou'
+  reference_pattern: '(?<![a-z0-9])cape(?:ct)?[-_ ]?2019(?:[-_ ]?guangzhou)?(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])cp[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Carallia_pectinifolia.SYSU_Capect_GenBank_FASTA_authors_gene_models_Figshare_25323121_v1.fa.gz
+    annotation: Carallia_pectinifolia.SYSU_Capect_GenBank_FASTA_authors_gene_models_Figshare_25323121_v1.community.gff3.gz
+    genes: Carallia_pectinifolia.SYSU_Capect_GenBank_FASTA_authors_gene_models_Figshare_25323121_v1.community.genes.bed
+    organelle_contigs: '-'
+Chamaelirium_luteum:
+  scientific_name: Chamaelirium luteum
+  taxon: 112831
+  genome_size: 744649400
+  reference_genotype: 'Chamaelirium luteum Plant-3'
+  reference_pattern: '(?<![a-z0-9])chamaelirium[-_ ]luteum[-_ ]plant[-_ ]?3(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])cl(?!(?:rye)?cenh\d|uster|one|ass|ade)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Chamaelirium_luteum.Chamaelirium_luteum_scaffolds_v3_Pt.fa.gz
+    annotation: Chamaelirium_luteum.Chamaelirium_luteum_scaffolds_v3.community_Pt.gff3.gz
+    genes: Chamaelirium_luteum.Chamaelirium_luteum_scaffolds_v3.community_Pt.genes.bed
+    organelle_contigs: Pt
+Citrus_hindsii:
+  scientific_name: Citrus hindsii
+  taxon: 159041
+  genome_size: 323733930
+  reference_genotype: 'Sy3-45'
+  reference_pattern: '(?<![a-z0-9])s(?:y3|3y)[-_ ]?45(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])fh[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])', '(?<![a-z])fhrwp(?![a-z])']
+  references:
+    fasta: Citrus_hindsii.Mini_citrus_Fortunella_hindsii_Sy3-45_chromosome-level_Wang_et_al._2022_Pt.fa.gz
+    annotation: Citrus_hindsii.Mini_citrus_Fortunella_hindsii_Sy3-45_chromosome-level_Wang_et_al._2022.community_Pt.gff3.gz
+    genes: Citrus_hindsii.Mini_citrus_Fortunella_hindsii_Sy3-45_chromosome-level_Wang_et_al._2022.community_Pt.genes.bed
+    organelle_contigs: Pt
+Citrus_reticulata:
+  scientific_name: Citrus reticulata
+  taxon: 85571
+  genome_size: 312974977
+  reference_genotype: 'Chachi'
+  reference_pattern: '(?<![a-z0-9])chachi(?:ensis?)?(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])cr[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Citrus_reticulata.Chachi_v1.0_Citrus_reticulata_Chachi_cv._Dazhongyoushen_gap-free_PtMt.fa.gz
+    annotation: Citrus_reticulata.Chachi_v1.0_Citrus_reticulata_Chachi_cv._Dazhongyoushen_gap-free.community_PtMt.gff3.gz
+    genes: Citrus_reticulata.Chachi_v1.0_Citrus_reticulata_Chachi_cv._Dazhongyoushen_gap-free.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Dendrobium_huoshanense:
+  scientific_name: Dendrobium huoshanense
+  taxon: 154293
+  genome_size: 1284285095
+  reference_genotype: 'K2B'
+  reference_pattern: '(?<![a-z0-9])k2b(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])dh[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Dendrobium_huoshanense.D.huoshanense.v20200604_ASM1661810v1_PtMt.fa.gz
+    annotation: Dendrobium_huoshanense.D.huoshanense.v20200604_ASM1661810v1.community_PtMt.gff3.gz
+    genes: Dendrobium_huoshanense.D.huoshanense.v20200604_ASM1661810v1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2,Mt3,Mt4,Mt5,Mt6,Mt7,Mt8,Mt9,Mt10,Mt11,Mt12,Mt13,Mt14,Mt15,Mt16,Mt17,Mt18,Mt19,Mt20
+Dendrocalamus_latiflorus:
+  scientific_name: Dendrocalamus latiflorus
+  taxon: 257763
+  genome_size: 2737181920
+  reference_genotype: 'YDM-20191121'
+  reference_pattern: '(?<![a-z0-9])ydm[-_ ]?20191121(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])dl[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Dendrocalamus_latiflorus.mabamboo_1.0_Pt.fa.gz
+    annotation: Dendrocalamus_latiflorus.mabamboo_1.0.community_Pt.gff3.gz
+    genes: Dendrocalamus_latiflorus.mabamboo_1.0.community_Pt.genes.bed
+    organelle_contigs: Pt
+Dimocarpus_longan:
+  scientific_name: Dimocarpus longan
+  taxon: 128017
+  genome_size: 483436306
+  reference_genotype: 'Shixia'
+  reference_pattern: '(?<![a-z0-9])shi[\s_-]?xia(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])dl(?:o)?-?[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Dimocarpus_longan.ASM2045787v1_Pt.fa.gz
+    annotation: Dimocarpus_longan.ASM2045787v1.community_Pt.gff3.gz
+    genes: Dimocarpus_longan.ASM2045787v1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Eragrostis_nindensis:
+  scientific_name: Eragrostis nindensis
+  taxon: 1262659
+  genome_size: 986199717
+  reference_genotype: 'PI 410063'
+  reference_pattern: '(?<![a-z0-9])(?:pi|en)[\s_:-]*410063(?![0-9])|^2366$'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])en[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Eragrostis_nindensis.MSU_Enin_2.1.fa.gz
+    annotation: Eragrostis_nindensis.MSU_Enin_2.1.community.gff3.gz
+    genes: Eragrostis_nindensis.MSU_Enin_2.1.community.genes.bed
+    organelle_contigs: '-'
+Fagopyrum_esculentum:
+  scientific_name: Fagopyrum esculentum
+  taxon: 3617
+  more_taxa: [180217]
+  genome_size: 1263710000
+  reference_genotype: 'Xinong9976'
+  reference_pattern: '(?<![a-z0-9])(xi[''’]?[-_ ]?nong|xn)[-_ ]?(no\.?[-_ ]?)?9976(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])fe(?!sc)(?!(?:cl|so|edta|eddha|dtpa)\d)(s-?)?(?!(?:male|males|rtil[a-z]*|ed|eding|rric|rrous|w)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Fagopyrum_esculentum.Xinong9976_haplotype_1_Fagopyrum_esculentum_hap1_PtMt.fa.gz
+    annotation: Fagopyrum_esculentum.Xinong9976_haplotype_1_Fagopyrum_esculentum_hap1.community_PtMt.gff3.gz
+    genes: Fagopyrum_esculentum.Xinong9976_haplotype_1_Fagopyrum_esculentum_hap1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2,Mt3,Mt4,Mt5,Mt6,Mt7,Mt8,Mt9,Mt10
+Gardenia_jasminoides:
+  scientific_name: Gardenia jasminoides
+  taxon: 114476
+  genome_size: 544578589
+  reference_genotype: 'Fuding'
+  reference_pattern: '(?<![a-z0-9])(?:fuding|fd[-_ ]?(?:rna|dna|hifi|ont))(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])gj(?!(?:ax|gd)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Gardenia_jasminoides.ASM5580169v1_Pt.fa.gz
+    annotation: Gardenia_jasminoides.ASM5580169v1.community_Pt.gff3.gz
+    genes: Gardenia_jasminoides.ASM5580169v1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Glycine_canescens:
+  scientific_name: Glycine canescens
+  taxon: 48924
+  genome_size: 938253710
+  reference_genotype: 'G1232'
+  reference_pattern: '(?<![a-z0-9])(g[-_ ]?1232|pi[-_ ]?446934)(?![a-z0-9])'
+  title_marker: '(?<![a-z0-9])((g[-_ ]?)?1232|pi[-_ ]?446934)(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])gc[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Glycine_canescens.Gcan.1.0_Pt.fa.gz
+    annotation: Glycine_canescens.Gcan.1.0.community_Pt.gff3.gz
+    genes: Glycine_canescens.Gcan.1.0.community_Pt.genes.bed
+    organelle_contigs: Pt
+Gossypium_longicalyx:
+  scientific_name: Gossypium longicalyx
+  taxon: 34280
+  genome_size: 1197668223
+  reference_genotype: 'GPF1lz'
+  reference_pattern: '(?<![a-z0-9])(?:gpf1lz|f1(?![-_ ]?\d)(?![-_ ]*(?:hybrids?|progeny|generation|seeds?|plants?)(?![a-z])))(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])gl[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Gossypium_longicalyx.ASM2569846v1_Pt.fa.gz
+    annotation: Gossypium_longicalyx.ASM2569846v1.community_Pt.gff3.gz
+    genes: Gossypium_longicalyx.ASM2569846v1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Gossypium_rotundifolium:
+  scientific_name: Gossypium rotundifolium
+  taxon: 47633
+  genome_size: 2444484509
+  reference_genotype: 'K201'
+  reference_pattern: '(?<![a-z0-9])(?:gp)?[\s_-]?k[\s_-]?201(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])gr(?!oup|owth|een|ain|ade|ot)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Gossypium_rotundifolium.Grotundifolium_genome_HAU_v1.0.fa.gz
+    annotation: Gossypium_rotundifolium.Grotundifolium_genome_HAU_v1.0.community.gff3.gz
+    genes: Gossypium_rotundifolium.Grotundifolium_genome_HAU_v1.0.community.genes.bed
+    organelle_contigs: '-'
+Gossypium_sturtianum:
+  scientific_name: Gossypium sturtianum
+  taxon: 34278
+  genome_size: 1903576288
+  reference_genotype: 'GPC1lz'
+  reference_pattern: '(?<![a-z0-9])gpc1[-_ ]?lz(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])gs[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Gossypium_sturtianum.C1_HAU_v1_Pt.fa.gz
+    annotation: Gossypium_sturtianum.C1_HAU_v1.community_Pt.gff3.gz
+    genes: Gossypium_sturtianum.C1_HAU_v1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Gynostemma_pentaphyllum:
+  scientific_name: Gynostemma pentaphyllum
+  taxon: 182084
+  genome_size: 623535357
+  reference_genotype: 'CZ-2024a'
+  reference_pattern: '(?<![a-z0-9])cz[-_ ]?2024a(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])gp[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Gynostemma_pentaphyllum.Gp_T2Tv1.0_PtMt.fa.gz
+    annotation: Gynostemma_pentaphyllum.Gp_T2Tv1.0.community_PtMt.gff3.gz
+    genes: Gynostemma_pentaphyllum.Gp_T2Tv1.0.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2,Mt3,Mt4,Mt5,Mt6,Mt7,Mt8
+Haberlea_rhodopensis:
+  scientific_name: Haberlea rhodopensis
+  taxon: 121481
+  genome_size: 1269708720
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])hr[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Haberlea_rhodopensis.Genome_assembly_of_Haberlea_rhodopensis_WGS_CAJQUN01_PtMt.fa.gz
+    annotation: Haberlea_rhodopensis.Genome_assembly_of_Haberlea_rhodopensis_WGS_CAJQUN01.community_PtMt.gff3.gz
+    genes: Haberlea_rhodopensis.Genome_assembly_of_Haberlea_rhodopensis_WGS_CAJQUN01.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Hordeum_euclaston:
+  scientific_name: Hordeum euclaston
+  taxon: 58927
+  genome_size: 2903084617
+  reference_genotype: 'NGB 90233'
+  reference_pattern: '(?<![a-z0-9])ngb[-_ ]?90233(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])heu(?!claston)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Hordeum_euclaston.lpHorEucl1.NGB90233.IPK.v1.fa.gz
+    annotation: Hordeum_euclaston.lpHorEucl1.NGB90233.IPK.v1.community.gff3.gz
+    genes: Hordeum_euclaston.lpHorEucl1.NGB90233.IPK.v1.community.genes.bed
+    organelle_contigs: '-'
+Juglans_mandshurica:
+  scientific_name: Juglans mandshurica
+  taxon: 91218
+  genome_size: 548694591
+  reference_genotype: 'NFU_2021'
+  reference_pattern: '(?<![a-z0-9])nfu[-_ ]?2021(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])jm[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Juglans_mandshurica.NFU_Jman_1.0_GWHBEUN00000000_Genome_assembly_of_Juglans_mandshurica_GenBank_GCA_022457165.1_holds_its_16_chromosomes_PtMt.fa.gz
+    annotation: Juglans_mandshurica.NFU_Jman_1.0_GWHBEUN00000000_Genome_assembly_of_Juglans_mandshurica_GenBank_GCA_022457165.1_holds_its_16_chromosomes.community_PtMt.gff3.gz
+    genes: Juglans_mandshurica.NFU_Jman_1.0_GWHBEUN00000000_Genome_assembly_of_Juglans_mandshurica_GenBank_GCA_022457165.1_holds_its_16_chromosomes.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2
+Lagenaria_siceraria:
+  scientific_name: Lagenaria siceraria
+  taxon: 3668
+  more_taxa: [2729090, 2726058]
+  genome_size: 297879142
+  reference_genotype: 'Hangzhou Gourd'
+  reference_pattern: '(?<![a-z0-9])(hangzhou[-_ ]?(bottle[-_ ]?)?gourd|hz|h-?0[-.][25]([-.]\d+){1,3}|h1513)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ls(?!micro)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Lagenaria_siceraria.ZAAS_Lsic_2.0_PtMt.fa.gz
+    annotation: Lagenaria_siceraria.ZAAS_Lsic_2.0.community_PtMt.gff3.gz
+    genes: Lagenaria_siceraria.ZAAS_Lsic_2.0.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Litchi_chinensis:
+  scientific_name: Litchi chinensis
+  taxon: 151069
+  genome_size: 470368600
+  reference_genotype: 'Feizixiao'
+  reference_pattern: '(?<![a-z0-9])(?<!sanyuehong and )(fei[ _-]?zi[ _-]?xiao|fzx)(?![a-z0-9])(?![ _-]*(line|grafted))'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])lc(?!hs\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Litchi_chinensis.SCAU_Lch_v2.0_PtMt.fa.gz
+    annotation: Litchi_chinensis.SCAU_Lch_v2.0.community_PtMt.gff3.gz
+    genes: Litchi_chinensis.SCAU_Lch_v2.0.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Malus_pumila:
+  scientific_name: Malus pumila
+  taxon: 283210
+  genome_size: 681095967
+  reference_genotype: 'Russian apple R12740-7A'
+  reference_pattern: '(?<![a-z0-9])(r[-_ ]?12740[-_ ]?7[-_ ]?a|pi[-_ ]?589312)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])m[dp][a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Malus_pumila.ASM62085934v1_authors_own_copy_R12740-7A_haplotype_1_Rhap1_Pt.fa.gz
+    annotation: Malus_pumila.ASM62085934v1_authors_own_copy_R12740-7A_haplotype_1_Rhap1.community_Pt.gff3.gz
+    genes: Malus_pumila.ASM62085934v1_authors_own_copy_R12740-7A_haplotype_1_Rhap1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Nicotiana_benthamiana:
+  scientific_name: Nicotiana benthamiana
+  taxon: 4100
+  genome_size: 2849299002
+  reference_genotype: 'LAB'
+  reference_pattern: '(?<![a-z0-9])(?:nb-1(?![0-9-])|(?:nb[-_ ]?)?lab(?:oratory)?(?:[-_ ]?3[._]?[56]0?|\d{1,2})?(?![a-z0-9])(?!-grown| and qld))'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])nb(?!lab|enth|wt|wound|leaf|root|ctrl|mock)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])', '(?<![a-z])delta[a-z]{2,8}\d{1,3}(?![a-z0-9])']
+  references:
+    fasta: Nicotiana_benthamiana.NbT2T_PtMt.fa.gz
+    annotation: Nicotiana_benthamiana.NbT2T.community_PtMt.gff3.gz
+    genes: Nicotiana_benthamiana.NbT2T.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Oropetium_thomaeum:
+  scientific_name: Oropetium thomaeum
+  taxon: 1148796
+  genome_size: 236375456
+  reference_genotype: 'Mockler 20141112'
+  reference_pattern: '(?<![a-z0-9])mockler[-_ ]?20141112(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ot[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Oropetium_thomaeum.Oropetium_thomaeum_V2.1_PLAZA_Monocots_5.0_copy_labelled_COGE_v2.0_Pt.fa.gz
+    annotation: Oropetium_thomaeum.Oropetium_thomaeum_V2.1_PLAZA_Monocots_5.0_copy_labelled_COGE_v2.0.community_Pt.gff3.gz
+    genes: Oropetium_thomaeum.Oropetium_thomaeum_V2.1_PLAZA_Monocots_5.0_copy_labelled_COGE_v2.0.community_Pt.genes.bed
+    organelle_contigs: Pt
+Orychophragmus_violaceus:
+  scientific_name: Orychophragmus violaceus
+  taxon: 71234
+  genome_size: 1334224007
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ov(?!ngs\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Orychophragmus_violaceus.Miniasm_GWH_assembly_name_Zhang_et_al._2022_2023_IVF-CAAS_ONT_Hi-C_Pt.fa.gz
+    annotation: Orychophragmus_violaceus.Miniasm_GWH_assembly_name_Zhang_et_al._2022_2023_IVF-CAAS_ONT_Hi-C.community_Pt.gff3.gz
+    genes: Orychophragmus_violaceus.Miniasm_GWH_assembly_name_Zhang_et_al._2022_2023_IVF-CAAS_ONT_Hi-C.community_Pt.genes.bed
+    organelle_contigs: Pt
+Osmanthus_fragrans:
+  scientific_name: Osmanthus fragrans
+  taxon: 93977
+  genome_size: 701583971
+  reference_genotype: 'Boyeyingui'
+  reference_pattern: '(?<![a-z0-9])(?:boye[ _-]?yin[ _-]?gui|byyg)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])of[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Osmanthus_fragrans.Osmanthus_fragrans.t2t_BYYG_T2T_PtMt.fa.gz
+    annotation: Osmanthus_fragrans.Osmanthus_fragrans.t2t_BYYG_T2T.community_PtMt.gff3.gz
+    genes: Osmanthus_fragrans.Osmanthus_fragrans.t2t_BYYG_T2T.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Panax_ginseng:
+  scientific_name: Panax ginseng
+  taxon: 4054
+  genome_size: 3352785466
+  reference_genotype: 'WZH-0002'
+  reference_pattern: '(?<![a-z0-9])wzh[-_ ]?0*2(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])pg(?!hr\d|rgf\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Panax_ginseng.P._ginseng_v1.0_GWHBEIL00000000.1_GenBank_ASM2020560v1_Pt.fa.gz
+    annotation: Panax_ginseng.P._ginseng_v1.0_GWHBEIL00000000.1_GenBank_ASM2020560v1.community_Pt.gff3.gz
+    genes: Panax_ginseng.P._ginseng_v1.0_GWHBEIL00000000.1_GenBank_ASM2020560v1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Phyllostachys_edulis:
+  scientific_name: Phyllostachys edulis
+  taxon: 38705
+  genome_size: 2034545953
+  reference_genotype: 'GZH03'
+  reference_pattern: '(?<![a-z0-9])gzh[-_ ]?0?3(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])phe?[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])', '(?<![a-z])pe[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Phyllostachys_edulis.KIB_Pedu_3_Pt.fa.gz
+    annotation: Phyllostachys_edulis.KIB_Pedu_3.community_Pt.gff3.gz
+    genes: Phyllostachys_edulis.KIB_Pedu_3.community_Pt.genes.bed
+    organelle_contigs: Pt
+Piper_sarmentosum:
+  scientific_name: Piper sarmentosum
+  taxon: 405319
+  genome_size: 547876583
+  reference_genotype: 'GD2021441581'
+  reference_pattern: '(?<![a-z0-9])gd[-_ ]?2021441581(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ps[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Piper_sarmentosum.ASM5061339v1_PtMt.fa.gz
+    annotation: Piper_sarmentosum.ASM5061339v1.community_PtMt.gff3.gz
+    genes: Piper_sarmentosum.ASM5061339v1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Populus_adenopoda:
+  scientific_name: Populus adenopoda
+  taxon: 1536645
+  genome_size: 383434813
+  reference_genotype: 'ZSP1910a-L'
+  reference_pattern: '(?<![a-z0-9])zsp[-_ ]?1910a(?:[-_ ]?l)?(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])pad[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Populus_adenopoda.ZSP1910a-L.LG_Populus_adenopoda_v1_GCA_982374805.1_PtMt.fa.gz
+    annotation: Populus_adenopoda.ZSP1910a-L.LG_Populus_adenopoda_v1_GCA_982374805.1.community_PtMt.gff3.gz
+    genes: Populus_adenopoda.ZSP1910a-L.LG_Populus_adenopoda_v1_GCA_982374805.1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2,Mt3,Mt4
+Populus_davidiana:
+  scientific_name: Populus davidiana
+  taxon: 266767
+  genome_size: 408135175
+  reference_genotype: 'Odae 19'
+  reference_pattern: '(?<![a-z0-9])od(?:ae|ea)[-_ ]?19(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])pd[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Populus_davidiana.NIFOS_PopDav_1.0_Odae_19_FASTA_and_GFF_from_Figshare_22688443_v2_PtMt.fa.gz
+    annotation: Populus_davidiana.NIFOS_PopDav_1.0_Odae_19_FASTA_and_GFF_from_Figshare_22688443_v2.community_PtMt.gff3.gz
+    genes: Populus_davidiana.NIFOS_PopDav_1.0_Odae_19_FASTA_and_GFF_from_Figshare_22688443_v2.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Populus_koreana:
+  scientific_name: Populus koreana
+  taxon: 1085088
+  genome_size: 401417285
+  reference_genotype: 'zsp193a-LH'
+  reference_pattern: '(?<![a-z0-9])zsp[-_ ]?193a(?:[-_ ]?lh(?:\.lg)?)?(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])pk[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Populus_koreana.zsp193a-LH.LG_Pt.fa.gz
+    annotation: Populus_koreana.zsp193a-LH.LG.community_Pt.gff3.gz
+    genes: Populus_koreana.zsp193a-LH.LG.community_Pt.genes.bed
+    organelle_contigs: Pt
+Populus_simonii:
+  scientific_name: Populus simonii
+  taxon: 295327
+  genome_size: 408015712
+  reference_genotype: 'ZSP195'
+  reference_pattern: '(?<![a-z0-9])zsp[-_ ]?195(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ps(?:im)?[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Populus_simonii.ZSP195-LH.LG_PtMt.fa.gz
+    annotation: Populus_simonii.ZSP195-LH.LG.community_PtMt.gff3.gz
+    genes: Populus_simonii.ZSP195-LH.LG.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2,Mt3
+Populus_szechuanica:
+  scientific_name: Populus szechuanica
+  taxon: 179740
+  more_taxa: [1423317]
+  genome_size: 429103428
+  reference_genotype: 'ZLP20-01-1R'
+  reference_pattern: '(?<![a-z0-9])zlp[-_ ]?20[-_ ]?0?1[-_ ]1r?(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])(?!psze\d)(?:posze|psz|ps)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Populus_szechuanica.ZLP20-01-1R.LG_Populus_szechuanica_v1_GCA_982374885.1_Pt.fa.gz
+    annotation: Populus_szechuanica.ZLP20-01-1R.LG_Populus_szechuanica_v1_GCA_982374885.1.community_Pt.gff3.gz
+    genes: Populus_szechuanica.ZLP20-01-1R.LG_Populus_szechuanica_v1_GCA_982374885.1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Populus_tremula:
+  scientific_name: Populus tremula
+  taxon: 113636
+  genome_size: 408644056
+  reference_genotype: 'EDTOL01350'
+  reference_pattern: '(?<![a-z0-9])(?:edtol[-_ ]?01350|ddpoptrem1)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])(?:potra|pt)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Populus_tremula.ddPopTrem1.hap1.1_PtMt.fa.gz
+    annotation: Populus_tremula.ddPopTrem1.hap1.1.community_PtMt.gff3.gz
+    genes: Populus_tremula.ddPopTrem1.hap1.1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Populus_yunnanensis:
+  scientific_name: Populus yunnanensis
+  taxon: 242124
+  genome_size: 433701815
+  reference_genotype: 'ZLP20-06-1R'
+  reference_pattern: '(?<![a-z0-9])zlp[-_ ]?20[-_ ]?0?6[-_ ]?1r?(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])(?:poyun|pyun|py(?!un))[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Populus_yunnanensis.Populus_yunnanensis_v1_ZLP20-06-1R.LG_GWHBJUD00000000_Pt.fa.gz
+    annotation: Populus_yunnanensis.Populus_yunnanensis_v1_ZLP20-06-1R.LG_GWHBJUD00000000.community_Pt.gff3.gz
+    genes: Populus_yunnanensis.Populus_yunnanensis_v1_ZLP20-06-1R.LG_GWHBJUD00000000.community_Pt.genes.bed
+    organelle_contigs: Pt
+Pyrus_betulifolia:
+  scientific_name: Pyrus betulifolia
+  taxon: 436086
+  genome_size: 532001786
+  reference_genotype: 'Shanxi Duli'
+  reference_pattern: '(?<![a-z0-9])shan[-_ ]?xi[-_ ]?du[-_ ]?li(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])pb[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Pyrus_betulifolia.Pbe-SD_GenBank_GCA_007844245.1_ASM784424v1_PtMt.fa.gz
+    annotation: Pyrus_betulifolia.Pbe-SD_GenBank_GCA_007844245.1_ASM784424v1.community_PtMt.gff3.gz
+    genes: Pyrus_betulifolia.Pbe-SD_GenBank_GCA_007844245.1_ASM784424v1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Rhizophora_apiculata:
+  scientific_name: Rhizophora apiculata
+  taxon: 106626
+  genome_size: 231999244
+  reference_genotype: 'Rhapic_2019_Wenchang'
+  reference_pattern: '(?<![a-z0-9])rhapic[-_ ]?2019[-_ ]?wenchang(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ra(?!(?:pg|sy|wc)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Rhizophora_apiculata.SYSU_Rhapic_HiC_Pt.fa.gz
+    annotation: Rhizophora_apiculata.SYSU_Rhapic_HiC.community_Pt.gff3.gz
+    genes: Rhizophora_apiculata.SYSU_Rhapic_HiC.community_Pt.genes.bed
+    organelle_contigs: Pt
+Salvia_sclarea:
+  scientific_name: Salvia sclarea
+  taxon: 38869
+  genome_size: 506686327
+  reference_genotype: 'PCGL'
+  reference_pattern: '(?<![a-z0-9])pcgl(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])ss(?![rd]na|rs?\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Salvia_sclarea.ASM4143036v1_PtMt.fa.gz
+    annotation: Salvia_sclarea.ASM4143036v1.community_PtMt.gff3.gz
+    genes: Salvia_sclarea.ASM4143036v1.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2
+Selenicereus_undatus:
+  scientific_name: Selenicereus undatus
+  taxon: 176265
+  genome_size: 1332500000
+  reference_genotype: 'David Bowie'
+  reference_pattern: '(?<![a-z0-9])david[\s_-]*bowie(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])hu[a-z]{3,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Selenicereus_undatus.ASM1758966v1_authors_original_Hund_FASTA_with_MAKER_models_Pt.fa.gz
+    annotation: Selenicereus_undatus.ASM1758966v1_authors_original_Hund_FASTA_with_MAKER_models.community_Pt.gff3.gz
+    genes: Selenicereus_undatus.ASM1758966v1_authors_original_Hund_FASTA_with_MAKER_models.community_Pt.genes.bed
+    organelle_contigs: Pt
+Solanum_habrochaites:
+  scientific_name: Solanum habrochaites
+  taxon: 62890
+  genome_size: 975239484
+  reference_genotype: 'LA1777'
+  reference_pattern: '(?<![a-z0-9])la?[-_ ]?17777?(?![0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])sl[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])', '(?<![a-z])sh(?!ab)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Solanum_habrochaites.LA1777_T2T_Pt.fa.gz
+    annotation: Solanum_habrochaites.LA1777_T2T.community_Pt.gff3.gz
+    genes: Solanum_habrochaites.LA1777_T2T.community_Pt.genes.bed
+    organelle_contigs: Pt
+Spirodela_polyrhiza:
+  scientific_name: Spirodela polyrhiza
+  taxon: 29656
+  genome_size: 138592155
+  reference_genotype: '9509'
+  reference_pattern: '(?<![a-z0-9])(?:sp[\s._-]?|clone[\s._-]?)?9509(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])sp(?!rout|ray|ike|ring|ore|ecies|lit|ot)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z0-9])']
+  references:
+    fasta: Spirodela_polyrhiza.Spirodela_polyrhiza_9509_v3_PtMt.fa.gz
+    annotation: Spirodela_polyrhiza.Spirodela_polyrhiza_9509_v3.community_PtMt.gff3.gz
+    genes: Spirodela_polyrhiza.Spirodela_polyrhiza_9509_v3.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt
+Suaeda_aralocaspica:
+  scientific_name: Suaeda aralocaspica
+  taxon: 224144
+  genome_size: 451676725
+  reference_genotype: 'FK81-2018'
+  reference_pattern: '(?<![a-z0-9])fk[-_ ]?81(?:[-_ ]?2018)?(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])sa(?!mple|mn\d|mea\d|lt|line|linity)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Suaeda_aralocaspica.Suaeda_aralocaspica_v1.0_GigaDB_100646_ASM1680808v1_at_NCBI_Pt.fa.gz
+    annotation: Suaeda_aralocaspica.Suaeda_aralocaspica_v1.0_GigaDB_100646_ASM1680808v1_at_NCBI.community_Pt.gff3.gz
+    genes: Suaeda_aralocaspica.Suaeda_aralocaspica_v1.0_GigaDB_100646_ASM1680808v1_at_NCBI.community_Pt.genes.bed
+    organelle_contigs: Pt
+Vitis_amurensis:
+  scientific_name: Vitis amurensis
+  taxon: 103351
+  genome_size: 504944082
+  reference_genotype: 'DB'
+  reference_pattern: '(?<![a-z0-9])(?:db|vam[ _-]?057)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])va[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Vitis_amurensis.ASM5674832v1_spt_N_hap1_Pt.fa.gz
+    annotation: Vitis_amurensis.ASM5674832v1_spt_N_hap1.community_Pt.gff3.gz
+    genes: Vitis_amurensis.ASM5674832v1_spt_N_hap1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Zoysia_japonica:
+  scientific_name: Zoysia japonica
+  taxon: 309978
+  genome_size: 327937125
+  reference_genotype: 'Compadre'
+  reference_pattern: '(?<![a-z0-9])comp(?:adre|dare)\d?(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])zj(?!(?:ck|wt|con|ctrl?|control)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Zoysia_japonica.Compadre_authors_copy_of_BJFU_zoysia2.1_GCA_040438285.1_Pt.fa.gz
+    annotation: Zoysia_japonica.Compadre_authors_copy_of_BJFU_zoysia2.1_GCA_040438285.1.community_Pt.gff3.gz
+    genes: Zoysia_japonica.Compadre_authors_copy_of_BJFU_zoysia2.1_GCA_040438285.1.community_Pt.genes.bed
+    organelle_contigs: Pt

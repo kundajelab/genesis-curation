@@ -269,6 +269,116 @@ accessions:
     'PI260429': []
   Rhynchospora_tenuis:
     'rhyTen1mFocal': []
+  Amaranthus_caudatus:
+    'CZ032': []
+  Amaranthus_hybridus:
+    'FT-21605-14': []
+  Amaranthus_palmeri:
+    'PI 632235': []
+  Aquilaria_sinensis:
+    'Hc-2019': []
+  Areca_catechu:
+    'Reyan No.1': []
+  Brachypodium_hybridum:
+    'Bhyb-ECI': []
+  Brachypodium_stacei:
+    'Bsta-ECI': []
+  Camptotheca_acuminata:
+    'Decne': []
+  Capsella_grandiflora:
+    '83.17': []
+  Capsicum_pubescens:
+    'Grif 1614': []
+  Capsicum_rhomboideum:
+    'PI 645680': []
+  Carallia_pectinifolia:
+    'Cape_2019_Guangzhou': []
+  Chamaelirium_luteum:
+    'Chamaelirium luteum Plant-3': []
+  Citrus_hindsii:
+    'Sy3-45': []
+  Citrus_reticulata:
+    'Chachi': []
+  Dendrobium_huoshanense:
+    'K2B': []
+  Dendrocalamus_latiflorus:
+    'YDM-20191121': []
+  Dimocarpus_longan:
+    'Shixia': []
+  Eragrostis_nindensis:
+    'PI 410063': []
+  Fagopyrum_esculentum:
+    'Xinong9976': []
+  Gardenia_jasminoides:
+    'Fuding': []
+  Glycine_canescens:
+    'G1232': []
+  Gossypium_longicalyx:
+    'GPF1lz': []
+  Gossypium_rotundifolium:
+    'K201': []
+  Gossypium_sturtianum:
+    'GPC1lz': []
+  Gynostemma_pentaphyllum:
+    'CZ-2024a': []
+  Haberlea_rhodopensis:
+    'the assembled plant': []
+  Hordeum_euclaston:
+    'NGB 90233': []
+  Juglans_mandshurica:
+    'NFU_2021': []
+  Lagenaria_siceraria:
+    'Hangzhou Gourd': []
+  Litchi_chinensis:
+    'Feizixiao': []
+  Malus_pumila:
+    'Russian apple R12740-7A': []
+  Nicotiana_benthamiana:
+    'LAB': []
+  Oropetium_thomaeum:
+    'Mockler 20141112': []
+  Orychophragmus_violaceus:
+    'the assembled plant': []
+  Osmanthus_fragrans:
+    'Boyeyingui': []
+  Panax_ginseng:
+    'WZH-0002': []
+  Phyllostachys_edulis:
+    'GZH03': []
+  Piper_sarmentosum:
+    'GD2021441581': []
+  Populus_adenopoda:
+    'ZSP1910a-L': []
+  Populus_davidiana:
+    'Odae 19': []
+  Populus_koreana:
+    'zsp193a-LH': []
+  Populus_simonii:
+    'ZSP195': []
+  Populus_szechuanica:
+    'ZLP20-01-1R': []
+  Populus_tremula:
+    'EDTOL01350': []
+  Populus_yunnanensis:
+    'ZLP20-06-1R': []
+  Pyrus_betulifolia:
+    'Shanxi Duli': []
+  Rhizophora_apiculata:
+    'Rhapic_2019_Wenchang': []
+  Salvia_sclarea:
+    'PCGL': []
+  Selenicereus_undatus:
+    'David Bowie': []
+  Solanum_habrochaites:
+    'LA1777': []
+  Spirodela_polyrhiza:
+    '9509': []
+  Suaeda_aralocaspica:
+    'FK81-2018': []
+  Vitis_amurensis:
+    'DB': []
+  Zoysia_japonica:
+    'Compadre': []
 # not_accessions: names a model may take for an accession that are none. SAGC is the Shanghai
 #   gene bank: PRJNA609211 gives it as the isolate of Nipponbare and of every other line.
 not_accessions: [SAGC]

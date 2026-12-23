@@ -104,6 +104,11 @@ def check_species() -> None:
         ("Panicum_miliaceum", "Longmi 390", "other accession / cultivar"),
         ("Brassica_rapa", "R-o-18", "other accession / cultivar"),
         ("Medicago_truncatula", "R108", "other accession / cultivar"),
+        ("Capsella_grandiflora", "83.17", "reference (83.17)"),
+        ("Capsella_grandiflora", "83.170", "other accession / cultivar"),
+        ("Litchi_chinensis", "Fei Zi Xiao", "reference (Feizixiao)"),
+        ("Suaeda_aralocaspica", "Xinjiang", "other accession / cultivar"),
+        ("Zoysia_japonica", "Meyer", "other accession / cultivar"),
     )
     for name, text, expected in cases:
         assert genotype(species.load(name), text) == expected, (name, text)
