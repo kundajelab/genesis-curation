@@ -107,6 +107,8 @@ def check_species() -> None:
         ("Capsella_grandiflora", "83.17", "reference (83.17)"),
         ("Capsella_grandiflora", "83.170", "other accession / cultivar"),
         ("Litchi_chinensis", "Fei Zi Xiao", "reference (Feizixiao)"),
+        ("Saccharum_officinarum", "LA-purple", "reference (LA Purple)"),
+        ("Saccharum_officinarum", "Badila", "other accession / cultivar"),
         ("Suaeda_aralocaspica", "Xinjiang", "other accession / cultivar"),
         ("Zoysia_japonica", "Meyer", "other accession / cultivar"),
     )
