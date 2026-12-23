@@ -1,4 +1,17 @@
 species	text	value	po_id	model	date
+Actinidia_chinensis	peel	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Actinidia_chinensis	pulp	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 558499 | leaf | pi 558499 | am_00583_1 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 558499 | leaf | pi 558499 | am_00583_2 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 558499 | leaf | pi 558499 | am_00590_1 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 558499 | leaf | pi 558499 | am_00590_2 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 558499 | leaf | pi 558499 | am_00590_3 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 558499 | seedling | pi 558499 | am_00351_1 | illumina novaseq 6000 sequencing	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 604581 | seedling | pi 604581 | am_01099_1 | illumina novaseq 6000 sequencing	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 604587 | leaf | pi 604587 | am_00577_1 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 604587 | seedling | pi 604587 | am_01105_1 | illumina novaseq 6000 sequencing	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 643070 | leaf | pi 643070 | am_00587_1 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Amaranthus_hypochondriacus	pi 643070 | seedling | pi 643070 | am_00360_1 | illumina novaseq 6000 sequencing	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
 Arabidopsis_arenosa	neol2young_r1_1_pet_atac | second generation neotetraploid line 2 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol2young_r1_1_pet_atac | neol2young_r1_1_pet_atac | ill	not stated		claude-sonnet-5-6	2026-12-22
 Arabidopsis_arenosa	neol2young_r1_2_pet_atac | second generation neotetraploid line 2 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol2young_r1_2_pet_atac | neol2young_r1_2_pet_atac | ill	not stated		claude-sonnet-5-6	2026-12-22
 Arabidopsis_arenosa	neol2young_r2_1_pet_atac | second generation neotetraploid line 2 (f1 of neo-4x x neo-4x, where neo-4x are colchicine-treated sno diploids). | neol2young_r2_1_pet_atac | neol2young_r2_1_pet_atac | ill	not stated		claude-sonnet-5-6	2026-12-22
@@ -7707,9 +7720,44 @@ Arabidopsis_thaliana	zt05oxtzpreplica3 | ox_tzp_zt_0.5 | zt05oxtzpreplica3 | nex
 Arabidopsis_thaliana	zt05tzp-1replica1 | tzp-1_zt_0.5 | zt05tzp-1replica1 | nextseq 500 sequencing	not stated		claude-sonnet-5-5	2026-12-21
 Arabidopsis_thaliana	zt05tzp-1replica2 | tzp-1_zt_0.5 | zt05tzp-1replica2 | nextseq 500 sequencing	not stated		claude-sonnet-5-5	2026-12-21
 Arabidopsis_thaliana	zt05tzp-1replica3 | tzp-1_zt_0.5 | zt05tzp-1replica3 | nextseq 500 sequencing	not stated		claude-sonnet-5-5	2026-12-21
+Arachis_duranensis	illumina novaseq 6000 sequencing: ad leaf rep1,atac	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Arachis_duranensis	illumina novaseq 6000 sequencing: ad leaf rep2,atac	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Arachis_duranensis	illumina novaseq 6000 sequencing: ad root rep1,atac	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Arachis_duranensis	illumina novaseq 6000 sequencing: ad root rep2,atac	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Arachis_hypogaea	illumina novaseq 6000 sequencing: ah leaf rep1,atac	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Arachis_hypogaea	illumina novaseq 6000 sequencing: ah leaf rep2,atac	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Arachis_hypogaea	illumina novaseq 6000 sequencing: ah root rep1,atac	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Arachis_hypogaea	illumina novaseq 6000 sequencing: ah root rep2,atac	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Arachis_ipaensis	illumina novaseq 6000 sequencing: ai leaf rep1,atac	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Arachis_ipaensis	illumina novaseq 6000 sequencing: ai leaf rep2,atac	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Arachis_ipaensis	illumina novaseq 6000 sequencing: ai root rep1,atac	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Arachis_ipaensis	illumina novaseq 6000 sequencing: ai root rep2,atac	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Artemisia_annua	glandular_trichome2 | glandular_trichome2	not stated		claude-sonnet-5-5	2026-12-23
 Brassica_napus	young flower bud | young flower bud | microspore	pollen	PO:0020048	claude-sonnet-5-6	2026-12-22
 Brassica_napus	young leaf | young leaf | 14d young leaves cells | 14d young leaves cells	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Brassica_oleracea	young leaf | young leaf | 14d young leaves cells | 14d young leaves cells	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
+Brassica_rapa	illumina novaseq 6000 sequencing: gsm9247854: monoploid atac-seq replicate 1 brassica rapa atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Brassica_rapa	illumina novaseq 6000 sequencing: gsm9247855: monoploid atac-seq replicate 2 brassica rapa atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Brassica_rapa	illumina novaseq 6000 sequencing: gsm9247856: diploid atac-seq replicate 1 brassica rapa atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Brassica_rapa	illumina novaseq 6000 sequencing: gsm9247857: diploid atac-seq replicate 2 brassica rapa atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Brassica_rapa	illumina novaseq 6000 sequencing: gsm9247858: tetraploid atac-seq replicate 1 brassica rapa atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Brassica_rapa	illumina novaseq 6000 sequencing: gsm9247859: tetraploid atac-seq replicate 2 brassica rapa atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Brassica_rapa	shoot apex	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Brassica_rapa	young leaf | young leaf | 14d young leaves cells | 14d young leaves cells	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Cajanus_cajan	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Camellia_sinensis	shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Capsicum_annuum	illumina novaseq x plus sequencing: atac of pepper fruit pericarp	seed	PO:0009084	claude-sonnet-5-5	2026-12-23
+Cicer_arietinum	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Citrullus_lanatus	placenta | placenta	seed	PO:0009010	claude-opus-5-6	2026-12-23
+Cucumis_sativus	illumina novaseq x plus sequencing: f13_4h_mn-2_atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	illumina novaseq x plus sequencing: f13_4h_pn-1_atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	illumina novaseq x plus sequencing: f13_4h_pn-2_atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	illumina novaseq x plus sequencing: f52_4h-pn-1_atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	illumina novaseq x plus sequencing: f52_4h-pn-2_atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	illumina novaseq x plus sequencing: f52_4h_mn-1_atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	illumina novaseq x plus sequencing: f52_4h_mn-2_atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	placenta | placenta	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Cucurbita_maxima	placenta | placenta	seed	PO:0009010	claude-opus-5-6	2026-12-23
 Glycine_max	09s1t309 | glycine max whole shoot; mock seed priming with water; day 7 after drought initiation; severe drought; replicate 1 | 09s1t309 | hiseq x ten sequencing	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Glycine_max	09s2t306 | glycine max whole shoot; seed priming with aph_1036, 2 ml l-1 formulation; day 7 after drought initiation; severe drought; replicate 1 | 09s2t306 | hiseq x ten sequencing	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Glycine_max	09s3t307 | glycine max whole shoot; seed priming with aph_1076 hcl, 2 ml l-1 formulation (150 g l-1 stock); day 7 after drought initiation; severe drought; replicate 1 | 09s3t307 | hiseq x ten sequenc	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
@@ -8978,8 +9026,12 @@ Glycine_max	young pod | young pod	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
 Glycine_max	young pods | young pods	seed	PO:0009001	claude-sonnet-5-6	2026-12-22
 Glycine_soja	true leaf	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Gossypium_hirsutum	anther, fiber_10dpa, fiber_20dpa, hypocotyl, ovule, petal, radicle, stigma | anther, fiber_10dpa, fiber_20dpa, hypocotyl, ovule, petal, radicle, stigma	not stated		claude-sonnet-5-6	2026-12-22
+Lablab_purpureus	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Marchantia_polymorpha	gemmalings | gemmalings	seedling	PO:0008037	claude-sonnet-5-6	2026-12-22
 Marchantia_polymorpha	thallus | thallus	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
+Medicago_truncatula	4 week-old composite plant 1 cm root tips | 4 week-old composite plant 1 cm root tips	root	PO:0000025	claude-sonnet-5-5	2026-12-23
+Medicago_truncatula	dried radicles | dried radicles	root	PO:0020031	claude-sonnet-5-5	2026-12-23
+Nicotiana_tabacum	vitro tissue | vitro tissue	not stated		claude-sonnet-5-5	2026-12-23
 Oryza_sativa	0 seed germination stage	not stated		claude-sonnet-5-5	2026-12-21
 Oryza_sativa	0-0.5cm panicle | 0-0.5cm panicle	flower	PO:0009049	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	0.5mm anthers | 0.5mm anthers	flower	PO:0009066	claude-sonnet-5-5	2026-12-21
@@ -11172,8 +11224,12 @@ Oryza_sativa	zs97 panicle leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	zs97 root	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	zs97 young leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	~10cm panicles | ~10cm panicles	flower	PO:0009049	claude-sonnet-5-5	2026-12-21
+Papaver_somniferum	capsule_atac_rep11 | capsule_atac_rep11	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Papaver_somniferum	capsule_atac_rep21 | capsule_atac_rep21	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Phaseolus_vulgaris	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	protonema	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
 Physcomitrium_patens	protonema | protonema	whole plant	PO:0000003	claude-sonnet-5-6	2026-12-22
+Prunus_mume	illumina novaseq x plus sequencing: atac-seq of prunus mume	not stated		claude-sonnet-5-5	2026-12-23
 Solanum_lycopersicum	-2daa ovary | -2daa ovary	flower	PO:0009072	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	0.5h wounded leaves | 0.5h wounded leaves	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	0d | 0d | illumina hiseq 2000 paired end sequencing: control tomato sample (0d)	not stated		claude-sonnet-5-6	2026-12-22
@@ -16296,6 +16352,9 @@ Sorghum_bicolor	xvh-inoculated sorghum leaves | xvh-inoculated sorghum leaves	le
 Sorghum_bicolor	xylem sclerenchyma	not stated		claude-sonnet-5-5	2026-12-20
 Sorghum_bicolor	youngest fully expanded leaf | youngest fully expanded leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Sorghum_bicolor	youngestleaf | youngestleaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
+Vigna_radiata	leaf | leaf | protoplast | protoplast	cell culture	PO:0000004	claude-sonnet-5-5	2026-12-23
+Vigna_radiata	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Vigna_unguiculata	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Zea_mays	"""zea mays, 04033v rnaseq"" | zea mays, 04033v rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, 04033v rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	"""zea mays, 33-16 rnaseq"" | zea mays, 33-16 rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, 33-16 rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20
 Zea_mays	"""zea mays, 38-11 rnaseq"" | zea mays, 38-11 rnaseq | illumina hiseq 2000 paired end sequencing: ""zea mays, 38-11 rnaseq"""	not stated		claude-sonnet-5-5	2026-12-20

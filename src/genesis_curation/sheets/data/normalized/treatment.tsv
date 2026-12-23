@@ -514,6 +514,8 @@ text	kind	stimuli	model	date
 1m nitrate	treatment	nitrogen_supply	claude-sonnet-5-5	2026-12-21
 1m nitrate+polyaspartic acid	treatment	nitrogen_supply	claude-sonnet-5-5	2026-12-21
 1mm kno3	treatment	nitrogen_supply	claude-sonnet-5-5	2026-12-21
+1mm radicle+desiccation	treatment	drought	claude-sonnet-5-5	2026-12-23
+1mm radicle+peg treat.+desiccation	treatment	drought+osmotic	claude-sonnet-5-5	2026-12-23
 1mm sham for 1h	control		claude-sonnet-5-5	2026-12-21
 1mm sham for 2h	control		claude-sonnet-5-5	2026-12-21
 1mm sham for 3h	control		claude-sonnet-5-5	2026-12-21
@@ -1230,6 +1232,7 @@ text	kind	stimuli	model	date
 5mm kcl	treatment	nutrient_stress	claude-sonnet-5-5	2026-12-21
 5mm kno3	treatment	nitrogen_supply	claude-sonnet-5-5	2026-12-21
 5mm nh4cl	treatment	nitrogen_supply	claude-sonnet-5-5	2026-12-21
+5mm radicle+desiccation	treatment	drought	claude-sonnet-5-5	2026-12-23
 5ms + sucrose agar plates, then transfered to plates without sucrose and inoculated with 2ul of 10e6 diluted bacterial culture close to the root tip	treatment	beneficial_microbe	claude-sonnet-5-5	2026-12-21
 5µm iaa, 4 hr	treatment	auxin	claude-sonnet-5-5	2026-12-21
 5µm methionine sulfoxime treatment for 48h	treatment	chemical_inhibitor	claude-sonnet-5-5	2026-12-21
@@ -2821,6 +2824,7 @@ cold acclimation four times	treatment	cold	claude-sonnet-5-5	2026-12-21
 cold acclimation once	treatment	cold	claude-sonnet-5-5	2026-12-21
 cold for 24h	treatment	cold	claude-sonnet-5-5	2026-12-21
 cold for 6h	treatment	cold	claude-sonnet-5-5	2026-12-21
+cold hardening	treatment	cold	claude-sonnet-5-5	2026-12-23
 cold psyllids	treatment	insect_herbivory	claude-sonnet-5-6	2026-12-22
 cold stress	treatment	cold	claude-sonnet-5-5	2026-12-21
 cold stress at 4deg celsius	treatment	cold	claude-sonnet-5-5	2026-12-21
@@ -3473,6 +3477,7 @@ dexamethasone/cycloheximide treatment	treatment	chemical_inhibitor+inducible_che
 dexamethasone_cycloheximide	treatment	chemical_inhibitor+inducible_chemical	claude-sonnet-5-5	2026-12-21
 dh2o	control		claude-sonnet-5-6	2026-12-22
 dimethyl sulfoxide (dmso)	control		claude-sonnet-5-5	2026-12-21
+direct salt stress	treatment	salt	claude-sonnet-5-5	2026-12-23
 distilled water	control		claude-sonnet-5-6	2026-12-22
 distilled water containing 0.02% (v/v) of tween20	control		claude-sonnet-5-5	2026-12-21
 diurnal serries; light intensity: 250; days: 0.083	treatment	circadian_photoperiod	claude-sonnet-5-5	2026-12-21
@@ -4131,6 +4136,7 @@ fr(dark) conditions	treatment	darkness+light_quality	claude-sonnet-5-5	2026-12-2
 fr_r	treatment	light_quality	claude-sonnet-5-5	2026-12-21
 free fe	treatment	iron_deficiency	claude-sonnet-5-6	2026-12-22
 free fe+s	treatment	iron_deficiency+sulfur_deficiency	claude-sonnet-5-6	2026-12-22
+freezing after cold hardening	treatment	cold	claude-sonnet-5-5	2026-12-23
 freezing stress at -4 c; sampled 0 h after the chamber reached -4 c	treatment	cold	claude-sonnet-5-5	2026-12-21
 freezing stress at -4 c; sampled 12 h after the chamber reached -4 c	treatment	cold	claude-sonnet-5-5	2026-12-21
 freezing stress at -4 c; sampled 24 h after the chamber reached -4 c	treatment	cold	claude-sonnet-5-5	2026-12-21
@@ -5259,6 +5265,7 @@ lbd33-1	none		claude-sonnet-5-5	2026-12-21
 lbd33-2	none		claude-sonnet-5-5	2026-12-21
 lbd5-1	none		claude-sonnet-5-5	2026-12-21
 lbd5-2	none		claude-sonnet-5-5	2026-12-21
+lco	treatment	beneficial_microbe	claude-sonnet-5-5	2026-12-23
 ld	control		claude-sonnet-5-5	2026-12-21
 ld (long day)	treatment	circadian_photoperiod	claude-sonnet-5-5	2026-12-21
 ld conditions	control		claude-sonnet-5-5	2026-12-21
@@ -6856,6 +6863,7 @@ ppz plus dpi and h2o2 condition	treatment	chemical_inhibitor+oxidative	claude-so
 ppz plus dpi condition	none		claude-sonnet-5-5	2026-12-21
 pq stress	treatment	oxidative	claude-sonnet-5-5	2026-12-21
 pre anoxia	control		claude-sonnet-5-5	2026-12-21
+pre-conditioned salt stress	treatment	salt	claude-sonnet-5-5	2026-12-23
 pre-treatment	control		claude-sonnet-5-5	2026-12-21
 pre-treqatemnt by w+os on leaf 3 for 4 days and seven days of relaxation_ systemic samples	treatment	insect_herbivory+wounding	claude-sonnet-5-5	2026-12-21
 pre-treqatemnt on leaf 3 for 4 days and seven days of relaxation then w+os treatment on 4th leaves_ priming samples	treatment	insect_herbivory+wounding	claude-sonnet-5-5	2026-12-21
@@ -7452,6 +7460,9 @@ salt | 168 h	treatment	salt	claude-sonnet-5-5	2026-12-21
 salt | 18 h	treatment	salt	claude-sonnet-5-5	2026-12-21
 salt | 2 h	treatment	salt	claude-sonnet-5-5	2026-12-21
 salt | 200 mm	treatment	salt	claude-sonnet-5-5	2026-12-21
+salt | 200 mm | 27 h	treatment	salt	claude-sonnet-5-5	2026-12-23
+salt | 200 mm | 48 h	treatment	salt	claude-sonnet-5-5	2026-12-23
+salt | 200 mm | 96 h	treatment	salt	claude-sonnet-5-5	2026-12-23
 salt | 24 h	treatment	salt	claude-sonnet-5-5	2026-12-21
 salt | 250 mm	treatment	salt	claude-sonnet-5-5	2026-12-21
 salt | 3 h	treatment	salt	claude-sonnet-5-5	2026-12-21
@@ -8653,6 +8664,7 @@ title lacks the control marker of the study's other titles | field condition	con
 title lacks the control marker of the study's other titles | flown	treatment	microgravity_spaceflight	claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | four days in submergence	treatment	hypoxia_flooding	claude-sonnet-5-6	2026-12-22
 title lacks the control marker of the study's other titles | fp	treatment	fungal_pathogen	claude-sonnet-5-5	2026-12-21
+title lacks the control marker of the study's other titles | freezing	treatment	cold	claude-sonnet-5-5	2026-12-23
 title lacks the control marker of the study's other titles | fusarium oxysporum 5176	treatment	fungal_pathogen	claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | g	none		claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | ga	treatment	gibberellin	claude-sonnet-5-5	2026-12-21
@@ -8795,6 +8807,7 @@ title lacks the control marker of the study's other titles | l-kyn 6h	treatment	
 title lacks the control marker of the study's other titles | lack	none		claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | lanthanum	treatment	chemical_inhibitor	claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | larval feeding	treatment	insect_herbivory	claude-sonnet-5-5	2026-12-21
+title lacks the control marker of the study's other titles | lco	treatment	beneficial_microbe	claude-sonnet-5-5	2026-12-23
 title lacks the control marker of the study's other titles | lcos	treatment	beneficial_microbe	claude-sonnet-5-6	2026-12-22
 title lacks the control marker of the study's other titles | leaf fed by caged spodoptera exigua larvae	treatment	insect_herbivory	claude-sonnet-5-5	2026-12-21
 title lacks the control marker of the study's other titles | leaf fed by caged spodoptera frugiperda larvae	treatment	insect_herbivory	claude-sonnet-5-5	2026-12-21
@@ -9451,6 +9464,7 @@ title: 14h | cnqx	treatment	chemical_inhibitor	claude-sonnet-5-5	2026-12-21
 title: 14h | wnt	none		claude-sonnet-5-6	2026-12-22
 title: 15 dpi	treatment		claude-sonnet-5-5	2026-12-21
 title: 15 min	none		claude-sonnet-5-5	2026-12-21
+title: 15 min | lco	treatment	beneficial_microbe	claude-sonnet-5-5	2026-12-23
 title: 15 min | nip_rep142 °c for 15 min	treatment	heat	claude-sonnet-5-5	2026-12-21
 title: 15 min | nip_rep242 °c for 15 min	treatment	heat	claude-sonnet-5-5	2026-12-21
 title: 15 min | nip_rep342 °c for 15 min	treatment	heat	claude-sonnet-5-5	2026-12-21
@@ -11094,6 +11108,8 @@ title: treatments | weedy	treatment		claude-sonnet-5-5	2026-12-21
 tl1-1-v3	none		claude-sonnet-5-6	2026-12-22
 tl1-2-v3	none		claude-sonnet-5-6	2026-12-22
 tl1-3-v3	none		claude-sonnet-5-6	2026-12-22
+tobacco explants were harvested from the media containing 0.1 mg/l or 0.5 mg/l naa after 2 weeks culture	treatment	auxin+tissue_regeneration	claude-sonnet-5-5	2026-12-23
+tobacco explants were harvested from the media containing 0.1 mg/l or 0.5 mg/l naa after 3 weeks culture	treatment	auxin+tissue_regeneration	claude-sonnet-5-5	2026-12-23
 tocsv-infected (v30 infectious clone)	treatment	viral_pathogen	claude-sonnet-5-6	2026-12-22
 tocv infection	treatment	viral_pathogen	claude-sonnet-5-6	2026-12-22
 tomato seedlings treated with sppip1	treatment	peptide_hormone	claude-sonnet-5-6	2026-12-22

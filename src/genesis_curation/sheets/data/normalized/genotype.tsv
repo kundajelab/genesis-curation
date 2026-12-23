@@ -1,4 +1,7 @@
 species	text	kind	accession	genes	model	date
+Actinidia_chinensis	Hongyang	accession	Hongyang		claude-sonnet-5-5	2026-12-23
+Actinidia_chinensis	chinensis | Donghong | isolate: leaf organ	accession	Donghong		claude-sonnet-5-5	2026-12-23
+Andrographis_paniculata	SW001	accession	SW001		claude-sonnet-5-5	2026-12-23
 Arabidopsis_thaliana	027144C | isolate: 144_1	accession	027144C		claude-sonnet-5-6	2026-12-21
 Arabidopsis_thaliana	027144C | isolate: 144_2	accession	027144C		claude-sonnet-5-6	2026-12-21
 Arabidopsis_thaliana	027144C | isolate: 144_3	accession	027144C		claude-sonnet-5-6	2026-12-21
@@ -4157,6 +4160,12 @@ Arabidopsis_thaliana	yak1 lst8 mutant (Col0)	mutant or transgenic	Col0	yak1|lst8
 Arabidopsis_thaliana	yak1 mutant (Col0)	mutant or transgenic	Col0	yak1	claude-sonnet-5-6	2026-12-21
 Arabidopsis_thaliana	yb2 yb3 mutant	mutant or transgenic		yb2|yb3	claude-sonnet-5-6	2026-12-21
 Arabidopsis_thaliana	yuc2589	mutant or transgenic		yuc2589	claude-sonnet-5-6	2026-12-21
+Arachis_hypogaea	Spanish | H2014, normal | isolate: H2014, replicate 2	accession	H2014		claude-sonnet-5-5	2026-12-23
+Artemisia_annua	isolate: wild_type2	wild type			claude-sonnet-5-5	2026-12-23
+Asparagus_officinalis	Gijnlim	accession	Gijnlim		claude-sonnet-5-5	2026-12-23
+Brachypodium_distachyon	Bd21-3	accession	Bd21-3		claude-sonnet-5-5	2026-12-23
+Brachypodium_distachyon	Bdi21	accession	Bdi21		claude-sonnet-5-5	2026-12-23
+Brassica_juncea	var. shaanbei huangjie (HJ)	accession	shaanbei huangjie		claude-sonnet-5-5	2026-12-23
 Brassica_napus	2063A	accession	2063A		claude-sonnet-5-6	2026-12-22
 Brassica_napus	9Bao22 | isolate: 9Bao22_r1_ATACseq	accession	9Bao22		claude-sonnet-5-6	2026-12-22
 Brassica_napus	9Bao22 | isolate: 9Bao22_r2_ATACseq	accession	9Bao22		claude-sonnet-5-6	2026-12-22
@@ -4190,6 +4199,38 @@ Brassica_napus	Zhongyou821 (ZY821)	accession	Zhongyou821		claude-sonnet-5-6	2026
 Brassica_oleracea	A12DhD	accession	A12DhD		claude-sonnet-5-6	2026-12-22
 Brassica_oleracea	GDDH33	accession	GDDH33		claude-sonnet-5-6	2026-12-22
 Brassica_oleracea	GDDH33 x A12DhD Hybrid	cross or population	GDDH33 x A12DhD		claude-sonnet-5-6	2026-12-22
+Brassica_rapa	Brassica rapa	not stated			claude-sonnet-5-5	2026-12-23
+Brassica_rapa	Chiifu	accession	Chiifu		claude-sonnet-5-5	2026-12-23
+Cajanus_cajan	SM01	accession	SM01		claude-sonnet-5-5	2026-12-23
+Camellia_sinensis	Ganlu 1	accession	Ganlu 1		claude-sonnet-5-5	2026-12-23
+Camellia_sinensis	Huangdan	accession	Huangdan		claude-sonnet-5-5	2026-12-23
+Camellia_sinensis	Huangguanyin	accession	Huangguanyin		claude-sonnet-5-5	2026-12-23
+Camellia_sinensis	Jinguanyin	accession	Jinguanyin		claude-sonnet-5-5	2026-12-23
+Camellia_sinensis	Tieguanyin	accession	Tieguanyin		claude-sonnet-5-5	2026-12-23
+Camellia_sinensis	Yinghong NO.9	accession	Yinghong NO.9		claude-sonnet-5-5	2026-12-23
+Camellia_sinensis	oolong tea	not stated			claude-sonnet-5-5	2026-12-23
+Capsicum_annuum	CA253	accession	CA253		claude-sonnet-5-5	2026-12-23
+Capsicum_annuum	Q94	accession	Q94		claude-sonnet-5-5	2026-12-23
+Capsicum_annuum	Q95	accession	Q95		claude-sonnet-5-5	2026-12-23
+Capsicum_annuum	ST-8	accession	ST-8		claude-sonnet-5-5	2026-12-23
+Capsicum_baccatum	CA272	accession	CA272		claude-sonnet-5-5	2026-12-23
+Capsicum_chacoense	CA258	accession	CA258		claude-sonnet-5-5	2026-12-23
+Capsicum_chinense	C179	accession	C179		claude-sonnet-5-5	2026-12-23
+Cicer_arietinum	PBA	accession	PBA		claude-sonnet-5-5	2026-12-23
+Cicer_arietinum	XJ01	accession	XJ01		claude-sonnet-5-5	2026-12-23
+Citrullus_lanatus	isolate: 10 DAA mesocarp of Citrullus lanatus	not stated			claude-sonnet-5-5	2026-12-23
+Citrullus_lanatus	isolate: 10 DAA placenta of Citrullus lanatus	not stated			claude-sonnet-5-5	2026-12-23
+Citrullus_lanatus	isolate: 3 DAA mesocarp of Citrullus lanatus	not stated			claude-sonnet-5-5	2026-12-23
+Citrullus_lanatus	isolate: 3 DAA placenta of Citrullus lanatus	not stated			claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	isolate: 2 DAA mesocarp of Cucumis sativus	not stated			claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	isolate: 2 DAA placenta of Cucumis sativus	not stated			claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	isolate: 8 DAA mesocarp of Cucumis sativus	not stated			claude-sonnet-5-5	2026-12-23
+Cucumis_sativus	isolate: 8 DAA placenta of Cucumis sativus	not stated			claude-sonnet-5-5	2026-12-23
+Cucurbita_maxima	isolate: 10 DAA placenta of Cucurbita maxima	not stated			claude-sonnet-5-5	2026-12-23
+Cucurbita_maxima	isolate: 3 DAA mesocarp of Cucurbita maxima	not stated			claude-sonnet-5-5	2026-12-23
+Cucurbita_maxima	isolate: 3 DAA placenta of Cucurbita maxima	not stated			claude-sonnet-5-5	2026-12-23
+Fragaria_x_ananassa	NINGYU s2	accession	NINGYU		claude-sonnet-5-5	2026-12-23
+Fragaria_x_ananassa	NINGYU s4	accession	NINGYU		claude-sonnet-5-5	2026-12-23
 Glycine_max	(Shinsei)	accession	Shinsei		claude-sonnet-5-6	2026-12-21
 Glycine_max	0877	accession	0877		claude-sonnet-5-6	2026-12-21
 Glycine_max	1	not stated			claude-sonnet-5-6	2026-12-21
@@ -7285,6 +7326,11 @@ Glycine_max	wt | GL3510	accession	GL3510		claude-sonnet-5-6	2026-12-21
 Glycine_max	yll mutant | Zheng59-Luo8C01-mutant | isolate: YL_1	mutant or transgenic	Zheng59-Luo8C01	yll	claude-sonnet-5-6	2026-12-21
 Glycine_max	yll mutant | Zheng59-Luo8C01-mutant | isolate: YL_2	mutant or transgenic	Zheng59-Luo8C01	yll	claude-sonnet-5-6	2026-12-21
 Glycine_max	yll mutant | Zheng59-Luo8C01-mutant | isolate: YL_3	mutant or transgenic	Zheng59-Luo8C01	yll	claude-sonnet-5-6	2026-12-21
+Gossypium_anomalum	X15	accession	X15		claude-sonnet-5-5	2026-12-23
+Gossypium_arboreum	X1	accession	X1		claude-sonnet-5-5	2026-12-23
+Gossypium_arboreum	X14	accession	X14		claude-sonnet-5-5	2026-12-23
+Gossypium_arboreum	X2	accession	X2		claude-sonnet-5-5	2026-12-23
+Gossypium_australe	X20	accession	X20		claude-sonnet-5-5	2026-12-23
 Gossypium_hirsutum	G.hirsutum acc. J668	accession	J668		claude-sonnet-5-6	2026-12-22
 Gossypium_hirsutum	Jin668	accession	Jin668		claude-sonnet-5-6	2026-12-22
 Gossypium_hirsutum	X5	accession	X5		claude-sonnet-5-6	2026-12-22
@@ -7293,10 +7339,28 @@ Gossypium_hirsutum	YZ1	accession	YZ1		claude-sonnet-5-6	2026-12-22
 Gossypium_hirsutum	ZB1092	accession	ZB1092		claude-sonnet-5-6	2026-12-22
 Gossypium_hirsutum	ZM113	accession	ZM113		claude-sonnet-5-6	2026-12-22
 Gossypium_hirsutum	xinluzao 52	accession	xinluzao 52		claude-sonnet-5-6	2026-12-22
+Gossypium_raimondii	X17	accession	X17		claude-sonnet-5-5	2026-12-23
+Gossypium_raimondii	X3	accession	X3		claude-sonnet-5-5	2026-12-23
+Gossypium_raimondii	X4	accession	X4		claude-sonnet-5-5	2026-12-23
+Juglans_regia	English walnut	not stated			claude-sonnet-5-5	2026-12-23
+Juglans_regia	isolate: JR1	not stated			claude-sonnet-5-5	2026-12-23
+Juglans_regia	isolate: JR2	not stated			claude-sonnet-5-5	2026-12-23
+Lablab_purpureus	Bianhong 01	accession	Bianhong 01		claude-sonnet-5-5	2026-12-23
+Malus_domestica	GL3 | Malus domestica	accession	GL3		claude-opus-5-6	2026-12-23
+Malus_domestica	RAD5B | Malus domestica	mutant or transgenic		RAD5B	claude-opus-5-6	2026-12-23
+Manihot_esculenta	Cassava Xinxuan048 | isolate: 2X	accession	Xinxuan048		claude-sonnet-5-5	2026-12-23
+Manihot_esculenta	Cassava Xinxuan048 | isolate: 3X	accession	Xinxuan048		claude-sonnet-5-5	2026-12-23
 Marchantia_polymorpha	Tak-1, wt	accession	Tak-1		claude-sonnet-5-6	2026-12-22
 Marchantia_polymorpha	hsfa1, ko	mutant or transgenic		hsfa1	claude-sonnet-5-6	2026-12-22
 Marchantia_polymorpha	hsfa1/hsfb1, ko	mutant or transgenic		hsfa1|hsfb1	claude-sonnet-5-6	2026-12-22
 Marchantia_polymorpha	hsfb1, ko	mutant or transgenic		hsfb1	claude-sonnet-5-6	2026-12-22
+Medicago_truncatula	35S:NTF injection transformed root tips | Medicago truncatula Jemalong A17	reporter line	Jemalong A17		claude-sonnet-5-5	2026-12-23
+Medicago_truncatula	A17	accession	A17		claude-sonnet-5-5	2026-12-23
+Oryza_nivara	CX24	accession	CX24		claude-sonnet-5-5	2026-12-23
+Oryza_nivara	S162	accession	S162		claude-sonnet-5-5	2026-12-23
+Oryza_nivara	S207	accession	S207		claude-sonnet-5-5	2026-12-23
+Oryza_nivara	ZCH3	accession	ZCH3		claude-sonnet-5-5	2026-12-23
+Oryza_rufipogon	GW7	accession	GW7		claude-sonnet-5-5	2026-12-23
 Oryza_sativa	#241 Pi21-RNAi transgenic rice line	mutant or transgenic		Pi21	claude-sonnet-5-6	2026-12-21
 Oryza_sativa	02428 | isolate: 2X4_En_RNA	accession	02428		claude-sonnet-5-6	2026-12-21
 Oryza_sativa	02428 | isolate: 4X2_En_RNA	accession	02428		claude-sonnet-5-6	2026-12-21
@@ -14251,9 +14315,21 @@ Oryza_sativa	yuenongsimiao	accession	yuenongsimiao		claude-sonnet-5-6	2026-12-21
 Oryza_sativa	zimi	accession	zimi		claude-sonnet-5-6	2026-12-22
 Oryza_sativa	zyk-lm	mutant or transgenic			claude-sonnet-5-6	2026-12-21
 Oryza_sativa	zyk639	accession	zyk639		claude-sonnet-5-6	2026-12-21
+Panicum_hallii	HAL2 | Inland	accession	HAL2		claude-sonnet-5-5	2026-12-23
+Panicum_miliaceum	390	accession	390		claude-sonnet-5-5	2026-12-23
+Phaseolus_vulgaris	G18842	accession	G18842		claude-sonnet-5-5	2026-12-23
+Phaseolus_vulgaris	Sucaidou 19-17	accession	Sucaidou 19-17		claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	DELTAstemin1DELTAstemin2DELTAstemin3#6-48-1	mutant or transgenic		stemin1|stemin2|stemin3	claude-sonnet-5-6	2026-12-22
 Physcomitrium_patens	Wild type	wild type			claude-sonnet-5-6	2026-12-22
+Populus_tomentosa	Populus	not stated			claude-sonnet-5-5	2026-12-23
 Populus_trichocarpa	Stettler	accession	Stettler		claude-sonnet-5-6	2026-12-22
+Prunus_mume	Zao_Lve | isolate: Branch of Prunus mume	accession	Zao_Lve		claude-sonnet-5-5	2026-12-23
+Pyrus_communis	Early red Doyene du Comice	accession	Early red Doyene du Comice		claude-sonnet-5-5	2026-12-23
+Pyrus_x_bretschneideri	Dangshansuli	accession	Dangshansuli		claude-sonnet-5-5	2026-12-23
+Pyrus_x_bretschneideri	zaoguan	accession	zaoguan		claude-sonnet-5-5	2026-12-23
+Rosa_chinensis	yueyuehong	accession	yueyuehong		claude-sonnet-5-5	2026-12-23
+Saccharum_spontaneum	SES-208	accession	SES-208		claude-sonnet-5-5	2026-12-23
+Setaria_viridis	A10	accession	A10		claude-sonnet-5-5	2026-12-23
 Solanum_lycopersicum	'Battito'	accession	Battito		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	'Cuore di Bue'	accession	Cuore di Bue		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	1 | CK	not stated			claude-sonnet-5-6	2026-12-22
@@ -18064,6 +18140,24 @@ Solanum_lycopersicum	wildtype | Alisa Craing | isolate: tomato fruit	accession	A
 Solanum_lycopersicum	wt | Ailsa	accession	Ailsa		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	wt | VF36	accession	VF36		claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	xh49(KO)	mutant or transgenic		xh49	claude-sonnet-5-6	2026-12-22
+Solanum_pimpinellifolium	isolate: Sp_fruit_S1_R1	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S1_R2	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S1_R3	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S2_R1	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S2_R2	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S2_R3	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S3_R1	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S3_R2	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S3_R3	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S4_R1	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S4_R2	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S4_R3	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S5_R1	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S5_R2	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S5_R3	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S6_R1	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S6_R2	not stated			claude-sonnet-5-5	2026-12-23
+Solanum_pimpinellifolium	isolate: Sp_fruit_S6_R3	not stated			claude-sonnet-5-5	2026-12-23
 Solanum_tuberosum	Atlantic	accession	Atlantic		claude-sonnet-5-6	2026-12-22
 Solanum_tuberosum	Solanum tuberosum	not stated			claude-sonnet-5-6	2026-12-22
 Sorghum_bicolor	296B	accession	296B		claude-sonnet-5-6	2026-12-21
@@ -19309,6 +19403,9 @@ Sorghum_bicolor	wild type | (L.) Moench BTx623	accession	BTx623		claude-sonnet-5
 Sorghum_bicolor	wild type | CMSXS101B	accession	CMSXS101B		claude-sonnet-5-6	2026-12-21
 Sorghum_bicolor	wild type | Hiro-1	accession	Hiro-1		claude-sonnet-5-6	2026-12-21
 Sorghum_bicolor	wild type | tiller bud	wild type			claude-sonnet-5-6	2026-12-21
+Vigna_radiata	Sulvdou 07	accession	Sulvdou 07		claude-sonnet-5-5	2026-12-23
+Vigna_radiata	Wild type	wild type			claude-sonnet-5-5	2026-12-23
+Vigna_unguiculata	Sujiangdou 01	accession	Sujiangdou 01		claude-sonnet-5-5	2026-12-23
 Vitis_vinifera	Pinot Noir	accession	Pinot Noir		claude-sonnet-5-6	2026-12-22
 Vitis_vinifera	Zuijinxiang	accession	Zuijinxiang		claude-sonnet-5-6	2026-12-22
 Zea_mays	'+/+	wild type			claude-sonnet-5-6	2026-12-21
