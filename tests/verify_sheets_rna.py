@@ -794,6 +794,14 @@ def check_strand() -> None:
         gtf_dir.mkdir()
         gtf = strand.annotation_gtf(gff, strand.Tools("star", "fc", str(fake_gffread)), gtf_dir)
         assert gtf.read_text().splitlines() == ["chr1\t.\tgene\t1\t10", "chr2\t.\tgene\t1\t10"]
+        # A gene whose exons hang on the gene itself has no gene_id in gffread's GTF (RefSeq
+        # Brassica napus): it is its own gene. A GTF cached before is repaired too.
+        exon = 'chr1\tRefSeq\texon\t1\t10\t.\t+\t.\ttranscript_id "gene-LOC1"; gene_name "LOC1";'
+        named = 'chr1\tRefSeq\texon\t20\t30\t.\t+\t.\ttranscript_id "rna-X1"; gene_id "gene-X";'
+        gtf.write_text(f"{exon}\n{named}\n")
+        gtf = strand.annotation_gtf(gff, strand.Tools("star", "fc", str(fake_gffread)), gtf_dir)
+        fixed = exon.replace("transcript_id", 'gene_id "gene-LOC1"; transcript_id')
+        assert gtf.read_text().splitlines() == [fixed, named]
     rejects(
         lambda: strand.Tools.find(star="/missing/STAR", featurecounts="/x", gffread="/x"), "STAR"
     )

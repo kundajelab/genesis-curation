@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import gzip
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -206,7 +207,30 @@ def annotation_gtf(annotation: Path, tools: Tools, work: Path) -> Path:
         )
         Path(str(gtf) + ".part").replace(gtf)
         plain.unlink()
+    gene_ids(gtf)
     return gtf
+
+
+TRANSCRIPT_ID = re.compile(r'transcript_id "([^"]*)"')
+
+
+def gene_ids(gtf: Path) -> None:
+    """featureCounts needs a gene_id on every line. gffread gives none to a gene whose exons hang
+    on the gene itself (RefSeq pseudogenes and some RNA genes): such a gene is its own transcript.
+    A GTF cached before this is repaired in place."""
+    with gtf.open() as lines:
+        if all('gene_id "' in line or not TRANSCRIPT_ID.search(line) for line in lines):
+            return
+    part = gtf.with_name(gtf.name + ".ids")
+    with gtf.open() as lines, part.open("w") as out:
+        for line in lines:
+            fields = line.rstrip("\n").split("\t")
+            found = TRANSCRIPT_ID.search(line)
+            if len(fields) == 9 and found and 'gene_id "' not in fields[8]:
+                fields[8] = f'gene_id "{found.group(1)}"; {fields[8]}'
+                line = "\t".join(fields) + "\n"
+            out.write(line)
+    part.replace(gtf)
 
 
 def count_batch(
