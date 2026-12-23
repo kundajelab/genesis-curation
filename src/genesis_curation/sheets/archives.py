@@ -26,9 +26,10 @@ from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from ..web.mining_sources import ENA as PORTAL
+from .connect import open_url
 
 BROWSER_XML = "https://www.ebi.ac.uk/ena/browser/api/xml/"
 SAMPLE_BATCH = 80
@@ -154,7 +155,7 @@ Fetcher = Callable[[str, bytes | None], str]
 
 def http_fetch(url: str, data: bytes | None) -> str:
     request = Request(url, data=data, headers={"User-Agent": "genesis-curation"})
-    with urlopen(request, timeout=600) as response:
+    with open_url(request, timeout=600) as response:
         return response.read().decode()
 
 

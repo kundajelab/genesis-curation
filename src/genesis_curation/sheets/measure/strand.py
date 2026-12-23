@@ -24,7 +24,9 @@ from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request
+
+from ..connect import open_url
 
 READS = 20_000
 MIN_GENE_READS = 2_000
@@ -134,7 +136,7 @@ def fastq_records(chunks: Iterator[bytes]) -> Iterator[tuple[bytes, bytes, bytes
 
 def http_chunks(url: str, size: int = 1 << 16) -> Iterator[bytes]:
     request = Request(url, headers={"User-Agent": "genesis-curation"})
-    with urlopen(request, timeout=300) as response:
+    with open_url(request, timeout=300) as response:
         while chunk := response.read(size):
             yield chunk
 
@@ -340,7 +342,7 @@ def measure(
     sampled.mkdir(exist_ok=True)
     gtf = annotation_gtf(annotation, tools, work)
     header = [f.name for f in fields(StrandCall)]
-    new = not store.exists()
+    new = not store.exists() or not store.stat().st_size  # empty: stopped before its first batch
     with store.open("a", newline="") as handle:
         writer = csv.DictWriter(handle, header, delimiter="\t", lineterminator="\n")
         if new:

@@ -17,7 +17,9 @@ from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request
+
+from .connect import open_url
 
 PROBE_BYTES = 200_000
 PROBE_READS = 100
@@ -57,7 +59,7 @@ def http_range(url: str, size: int) -> bytes:
     request = Request(
         url, headers={"User-Agent": "genesis-curation", "Range": f"bytes=0-{size - 1}"}
     )
-    with urlopen(request, timeout=120) as response:
+    with open_url(request, timeout=120) as response:
         return response.read(size)
 
 

@@ -586,7 +586,7 @@ Panicum_hallii:
     fasta: Panicum_hallii.PHallii_v3.1.fa.gz
     annotation: Panicum_hallii.PHallii_v3.1.63.gff3.gz
     genes: Panicum_hallii.PHallii_v3.1.63.genes.bed
-    organelle_contigs: ''
+    organelle_contigs: '-'
 Juglans_regia:
   scientific_name: Juglans regia
   taxon: 51240
@@ -1127,7 +1127,7 @@ Arachis_ipaensis:
     fasta: Arachis_ipaensis.ASM5945349v1.fa.gz
     annotation: Arachis_ipaensis.ASM5945349v1.RefSeq.gff3.gz
     genes: Arachis_ipaensis.ASM5945349v1.RefSeq.genes.bed
-    organelle_contigs: ''
+    organelle_contigs: '-'
 Lablab_purpureus:
   scientific_name: Lablab purpureus
   taxon: 35936

@@ -12,13 +12,15 @@ import sys
 import tempfile
 import zlib
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from email.message import Message
+from http.client import HTTPResponse
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, cast
 from unittest import mock
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
+from urllib.request import Request
 
 import yaml
 from helpers import rejects
@@ -26,9 +28,12 @@ from helpers import rejects
 from genesis_curation.registry import store
 from genesis_curation.sheets import (
     adjudicate,
+    archives,
     classify,
+    connect,
     files,
     genotype_terms,
+    probes,
     rna,
     species,
     treatment_ontology,
@@ -80,6 +85,8 @@ def check_species() -> None:
         entry = species.load(name)
         assert genotype(entry, entry.reference_genotype).startswith("reference"), name
         contigs = entry.references.organelle_contigs.split(",")
+        # The pipeline takes "-" for a genome without organelle contigs, never an empty cell.
+        assert contigs == ["-"] or all(re.fullmatch(r"[A-Za-z0-9_.:|]+", c) for c in contigs), name
         pt, mt = "Pt" in contigs, any(c.startswith("Mt") for c in contigs)
         suffix = ("_Pt" if pt else "") + (("Mt" if pt else "_Mt") if mt else "")
         if re.search(r"_(PtMt|Pt|Mt)\.fa\.gz$", entry.references.fasta):
@@ -991,6 +998,68 @@ def fixture_fetch(url: str, data: bytes | None) -> str:
     if "/browser/api/xml/" in url:
         return (FIXTURES / "ena-samples.xml").read_text()
     raise AssertionError(url)
+
+
+def check_stopped_measuring() -> None:
+    """A build stopped before its first batch leaves an empty calls.tsv: the next one writes the
+    header, so its own calls can be read back."""
+    with tempfile.TemporaryDirectory() as folder:
+        work = Path(folder)
+        (work / "calls.tsv").touch()
+        batches: list[int] = []
+
+        def count(batch: dict[str, int], *_: object) -> list[strand.StrandCall]:
+            batches.append(len(batch))
+            return [strand.result(run, reads, 0, 0) for run, reads in batch.items()]
+
+        def measure() -> dict[str, strand.StrandCall]:
+            urls = {"SRR1": "u", "SRR2": "u"}
+            tools = strand.Tools("STAR", "featureCounts", "gffread", 1)
+            return strand.measure(urls, work, work, work, tools, log=lambda _: None)
+
+        with (
+            mock.patch.object(strand, "annotation_gtf", lambda *_: work),
+            mock.patch.object(strand, "sample_reads", lambda *_: 20000),
+            mock.patch.object(strand, "count_batch", count),
+        ):
+            assert set(measure()) == set(measure()) == {"SRR1", "SRR2"}
+        assert batches == [2]  # the second build measured nothing again
+    print("PASS an empty results file gets its header")
+
+
+def check_refused_connections() -> None:
+    """A refused connection is tried again, up to a limit; any other error is raised at once.
+    Every download of the sheets goes through it (ENA refused half of them on 2026-12-22)."""
+    waits: list[float] = []
+    calls: list[int] = []
+    answer = cast(HTTPResponse, object())
+
+    def server(refusals: int, reason: OSError) -> Callable[..., HTTPResponse]:
+        def opener(_request: Request, timeout: float) -> HTTPResponse:
+            calls.append(1)
+            assert timeout == 7
+            if len(calls) <= refusals:
+                raise URLError(reason)
+            return answer
+
+        return opener
+
+    def fetch(refusals: int, reason: OSError, attempts: int = 12) -> HTTPResponse:
+        calls.clear()
+        waits.clear()
+        opener = server(refusals, reason)
+        return connect.open_url(Request("http://x"), 7, attempts, opener, waits.append)
+
+    refused = ConnectionRefusedError(111, "Connection refused")
+    assert fetch(8, refused) is answer and len(calls) == 9
+    assert waits == [1, 2, 3, 4, 5, 5, 5, 5]
+    rejects(lambda: fetch(99, refused, attempts=3), "refused")
+    assert len(calls) == 3
+    rejects(lambda: fetch(1, TimeoutError("timed out")), "timed out")
+    assert len(calls) == 1 and not waits
+    for module in (archives, probes, strand):
+        assert not hasattr(module, "urlopen") and module.open_url is connect.open_url
+    print("PASS refused connections are tried again; other errors are not")
 
 
 def check_archive_retries() -> None:
@@ -2059,6 +2128,8 @@ def main() -> None:
     check_unindexed_runs()
     check_writers()
     check_archive_retries()
+    check_stopped_measuring()
+    check_refused_connections()
     check_build()
     check_alias_candidates()
     check_tissue_terms()
