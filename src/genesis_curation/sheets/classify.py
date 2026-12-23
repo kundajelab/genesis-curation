@@ -21,6 +21,7 @@ import yaml
 from . import genotype_terms, tissue_terms, treatment_ontology
 from .archives import Run, Sample
 from .species import DATA, Species
+from .species import catalog as species_catalog
 
 SHORT_READ = {"ILLUMINA", "DNBSEQ", "BGISEQ", "ELEMENT"}
 EMPTY = {"missing", "not applicable", "n/a", "na", "-", "not collected", "not provided"}
@@ -1200,10 +1201,23 @@ def tissue_match(sources: Sequence[str], species: str = "") -> tuple[str, str, s
     return tissue, term, basis
 
 
+def _seed_plant(species: str) -> bool:
+    """A species in the table that is no moss or liverwort."""
+    entry = species_catalog().get(species)
+    return entry is not None and not entry.gametophyte_plant
+
+
 def _source_tissue(sources: Sequence[str], species: str) -> tuple[str, str, str]:
     # A 'whole plant' ("plant", "whole organism") yields to a later field that names a tissue
     # ("plant | ... seedlings").
     weak: tuple[str, str, str] | None = None
+    # A moss or liverwort word in a seed plant's record ("Gemmalings" for 8-day-old A. thaliana
+    # seedlings, PRJNA917430) names nothing: the reviewed or model answer stands.
+    seed = _seed_plant(species)
+
+    def plant(found: tuple[str, str]) -> tuple[str, str]:
+        return ("", "") if seed and found[1] in tissue_terms.GAMETOPHYTE else found
+
     for idx, raw in enumerate(sources):
         if not raw:
             continue
@@ -1218,10 +1232,10 @@ def _source_tissue(sources: Sequence[str], species: str) -> tuple[str, str, str]
             and not re.search(r"seedling|seeding\b", source, re.I)
         ):
             return "whole plant", tissue_terms.CLASS_PO["whole plant"], tissue_terms.BASIS_POOL
-        found = (idx < 3 and tissue_terms.term_match(source, exact=True)) or ("", "")
+        found = plant((idx < 3 and tissue_terms.term_match(source, exact=True)) or ("", ""))
         basis = tissue_terms.BASIS_ONTOLOGY
         if not found[0]:
-            found, basis = tissue_terms.model_match(species, raw), tissue_terms.BASIS_MODEL
+            found, basis = plant(tissue_terms.model_match(species, raw)), tissue_terms.BASIS_MODEL
         if found[0] and found[0] != "whole plant":
             return found[0], found[1], basis
         for name, pattern in TISSUES:
@@ -1233,7 +1247,7 @@ def _source_tissue(sources: Sequence[str], species: str) -> tuple[str, str, str]
             return "shoot", "PO:0020148", tissue_terms.BASIS_PATTERN  # shoot apical meristem
         # Terms read by a phrase's last words: a guess until the model reads the text.
         if not found[0] and idx < 3:
-            found, basis = tissue_terms.term_match(source), tissue_terms.BASIS_PATTERN
+            found, basis = plant(tissue_terms.term_match(source)), tissue_terms.BASIS_PATTERN
             if found[0] and found[0] != "whole plant":
                 return found[0], found[1], basis
         if found[0]:

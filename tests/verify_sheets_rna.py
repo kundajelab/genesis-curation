@@ -1498,6 +1498,11 @@ def check_tissue_terms() -> None:
     assert terms.term_match("gemmalings") == ("whole plant", "PO:0030027")
     assert terms.term_match("Gametophore enriched") == ("shoot", "PO:0030018")
     assert tissue(["thallus", "", "2-week-old"]) == "whole plant"
+    assert tissue(["thallus", "", "2-week-old"], "Marchantia_polymorpha") == "whole plant"
+    assert tissue(["gemmalings"], "Marchantia_polymorpha") == "whole plant"
+    # In a seed plant's record such a word names nothing (8-day-old A. thaliana, PRJNA917430).
+    assert tissue(["Gemmalings | Gemmalings"], "Arabidopsis_thaliana") == "not stated"
+    assert tissue(["thallus", "", "2-week-old"], "Arabidopsis_thaliana") == "seedling"
     assert tissue(["whole plant", "", "2-week-old"]) == "seedling"
     # "index" in a library title is no dexamethasone
     assert not classify.TREATED.search("10x Genomics Multiome ATAC, index SI-NA-B4")

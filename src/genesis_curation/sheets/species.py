@@ -41,6 +41,7 @@ class Species:
     genome_size: int = 0
     reference_lines: re.Pattern[str] | None = None
     more_taxa: tuple[int, ...] = ()
+    gametophyte_plant: bool = False  # moss or liverwort
 
     @property
     def taxa(self) -> tuple[int, ...]:
@@ -81,6 +82,7 @@ def parse(folder: str, entry: dict[str, Any]) -> Species:
         if entry.get("reference_lines")
         else None,
         more_taxa=tuple(int(t) for t in entry.get("more_taxa") or ()),
+        gametophyte_plant=bool(entry.get("gametophyte_plant", False)),
     )
 
 
