@@ -81,6 +81,8 @@ MIN_GENOME_DEPTH: dict[str, float] = {
 
 NOT_STATED = {"", "not stated", "-", "na", "n/a"}
 NOISE = re.compile(r"^(isolate|ecotype|cultivar|genotype|strain)\s*:\s*", re.I)
+# "_3", " 3", "_rep3", "-rep3": which sample of the line, never an allele.
+SAMPLE_NUMBER = re.compile(r"(?:[_ ]\d{1,2}|[-_ .]*(?:rep|replicate)[-_ .]?\d{1,2})$")
 EMPTY_PART = {"not applicable", "not collected", "missing", "none", "na", "n/a", "unknown"}
 # Replicate suffixes in DAP-seq labels: "_rep2", " rep1", "-R1", "_col_a", "_colamp_b".
 # Single-letter "r<n>" requires a leading separator so TF names like MYBR21/MYBR26 stay distinct.
@@ -91,6 +93,23 @@ DAP_PLATE = re.compile(r"_DAPi\w+$")
 # PCR-amplified (unmethylated gDNA) ampDAP-seq libraries are biologically distinct from native
 # methylated DAP-seq for the same TF and must not compete for the same replicate slot.
 DAP_AMP = re.compile(r"(?<![a-z0-9])(?:colamp|amp[-_ ]?dap(?:[-_ ]?seq)?|amp)(?![a-z0-9])", re.I)
+
+
+def without_sample_numbers(text: str) -> str:
+    """Genotype text without an isolate that only numbers the samples of a line named beside it.
+
+    "TBLMR1.1 | isolate: TBLMR1.1_3" is line TBLMR1.1. A number after a hyphen stays, because it
+    may be an allele or a line ("epr3 | isolate: epr3-1")."""
+    parts = [part.strip() for part in text.split("|")]
+    names = [part.lower() for part in parts if not part.lower().startswith("isolate:")]
+    kept = []
+    for part in parts:
+        if part.lower().startswith("isolate:"):
+            line = SAMPLE_NUMBER.sub("", part[len("isolate:") :].strip().lower())
+            if line != part[len("isolate:") :].strip().lower() and line in names:
+                continue
+        kept.append(part)
+    return " | ".join(kept)
 
 
 def normalize(text: str) -> str:
@@ -114,7 +133,7 @@ def genotype_key(row: dict[str, str]) -> tuple[str, ...]:
     label = row.get("genotype_class", "") or row.get("genotype", "")
     if label.startswith("reference"):
         return ("reference",)
-    raw_text = row.get("genotype_text", "")
+    raw_text = without_sample_numbers(row.get("genotype_text", ""))
     note = row.get("genotype_note", "")
     if label == "mutant / transgenic" and (
         classify.neutral_reporter_label(raw_text) or classify.neutral_reporter_label(note)

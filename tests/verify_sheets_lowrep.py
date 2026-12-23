@@ -113,6 +113,20 @@ def check_groups() -> None:
         assert lowrep.genotype_key(row) != ("reference",), row
     assert lowrep.genotype_key(mut_a) != lowrep.genotype_key(mut_b)
     assert lowrep.genotype_key(unc_1) != lowrep.genotype_key(unc_2)
+    # Isolates that only number the samples of a named line are one line; alleles are not.
+    numbered = {
+        text: lowrep.genotype_key({"genotype_class": "mutant / transgenic", "genotype_text": text})
+        for text in (
+            "TBLMR1.1 | TBLMR1.1",
+            "TBLMR1.1 | TBLMR1.1 | isolate: TBLMR1.1_3",
+            "TBLMR1.1 | isolate: TBLMR1.1 rep4",
+            "epr3 | isolate: epr3-1",
+            "epr3 | isolate: epr3-2",
+            "TBLMR1.1 | isolate: TBLMR1.2_3",
+        )
+    }
+    assert len(set(numbered.values())) == 4, numbered
+    assert numbered["TBLMR1.1 | TBLMR1.1"] == numbered["TBLMR1.1 | isolate: TBLMR1.1 rep4"]
     print("PASS groups: reference and controls shared, unknowns per study, lines by name")
 
 
