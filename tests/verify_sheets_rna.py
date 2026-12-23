@@ -84,6 +84,8 @@ def check_species() -> None:
     for name in species.catalog():
         entry = species.load(name)
         assert genotype(entry, entry.reference_genotype).startswith("reference"), name
+        # File systems take no name over 255 bytes; the index folder's name joins the other two.
+        assert len(entry.references.star_index) <= 255, name
         contigs = entry.references.organelle_contigs.split(",")
         # The pipeline takes "-" for a genome without organelle contigs, never an empty cell.
         assert contigs == ["-"] or all(re.fullmatch(r"[A-Za-z0-9_.:|]+", c) for c in contigs), name

@@ -1594,9 +1594,9 @@ Juglans_mandshurica:
   gene_names_mean_mutant: false
   mutant_terms: ['(?<![a-z])jm[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
   references:
-    fasta: Juglans_mandshurica.NFU_Jman_1.0_GWHBEUN00000000_Genome_assembly_of_Juglans_mandshurica_GenBank_GCA_022457165.1_holds_its_16_chromosomes_PtMt.fa.gz
-    annotation: Juglans_mandshurica.NFU_Jman_1.0_GWHBEUN00000000_Genome_assembly_of_Juglans_mandshurica_GenBank_GCA_022457165.1_holds_its_16_chromosomes.community_PtMt.gff3.gz
-    genes: Juglans_mandshurica.NFU_Jman_1.0_GWHBEUN00000000_Genome_assembly_of_Juglans_mandshurica_GenBank_GCA_022457165.1_holds_its_16_chromosomes.community_PtMt.genes.bed
+    fasta: Juglans_mandshurica.NFU_Jman_1.0_PtMt.fa.gz
+    annotation: Juglans_mandshurica.NFU_Jman_1.0.community_PtMt.gff3.gz
+    genes: Juglans_mandshurica.NFU_Jman_1.0.community_PtMt.genes.bed
     organelle_contigs: Pt,Mt1,Mt2
 Lagenaria_siceraria:
   scientific_name: Lagenaria siceraria
