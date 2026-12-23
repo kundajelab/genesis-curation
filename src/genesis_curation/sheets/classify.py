@@ -1048,6 +1048,19 @@ TITLE_TREATMENT = re.compile(
 )
 
 
+TITLE_INFECTED = re.compile(r"(?<![a-z])(infect\w*)", re.I)
+TITLE_MOCK = re.compile(r"(?<![a-z])mock(?![a-z])", re.I)
+TITLE_CONTROL_WORD = re.compile(r"(?<![a-z])(control|ctrl|untreated)(?![a-z])", re.I)
+
+
+def infection_cell(label: str) -> tuple[bool, bool] | None:
+    """(names a control word, infected) for a title that says whether it was infected."""
+    healthy = bool(TITLE_UNINFECTED.search(label))
+    if not healthy and not TITLE_INFECTED.search(label):
+        return None
+    return bool(TITLE_CONTROL_WORD.search(label)), not healthy
+
+
 def other_treatment(text: str) -> str:
     """A treatment `text` names besides an infection or a time point: "Non-inoculated + water
     deficit stress" was not infected but was drought-treated."""
@@ -1083,6 +1096,10 @@ class StudyTitles:
         labels = [label(run) for run in study_runs]
         self.study_wild_type = any(self.wild_type.search(label) for label in labels)
         self.study_control = any(TITLE_CONTROL.search(label) for label in labels)
+        # PsJN or control, each with or without Botrytis (A. thaliana PRJNA1177658): titles with
+        # and without a control word each come infected and not infected, so the control word
+        # speaks for one factor and the infection words for the other.
+        self.factorial = len({infection_cell(label) for label in labels} - {None}) == 4
         # Sample titles or aliases every run of a multi-run study shares describe the study
         # ("RNA-seq analysis of WT, pskr1 and stop1"), not the sample.
         self.shared = {
@@ -1098,10 +1115,13 @@ class StudyTitles:
         label = self.label(run)
         title = run.get("sample_title", "")
         healthy = TITLE_UNINFECTED.search(title)
-        if healthy and not other_treatment(f"{title} | {sample_text}"):
+        if healthy and not self.factorial and not other_treatment(f"{title} | {sample_text}"):
             return f"title: {healthy.group(1)}"
         if TITLE_CONTROL.search(label):
-            return ""
+            # In a factorial study, "control Bc infected" was infected; a mock infection is not.
+            infected = self.factorial and not TITLE_MOCK.search(label)
+            named = infected and TITLE_INFECTED.search(TITLE_UNINFECTED.sub(" ", label))
+            return f"title: {named.group(1)}" if named else ""
         named = TITLE_TREATMENT.search(TITLE_UNINFECTED.sub(" ", label))
         if named:
             return f"title: {named.group(1)}"
@@ -1123,6 +1143,9 @@ class StudyTitles:
             run.get("experiment_title"),
             _short_sample_label(run.get("sample_description")),
         )
+        if self.factorial:
+            # "PsJN non infected": not infected, but not the study's control either.
+            fallback = TITLE_UNINFECTED.sub(" ", fallback)
         canon = treatment_ontology.canonicalize(
             "treated",
             new_text,

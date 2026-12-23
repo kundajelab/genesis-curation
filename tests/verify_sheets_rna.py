@@ -648,6 +648,18 @@ def check_assays() -> None:
     dry = classify.StudyTitles(AT, water)
     kinds = [dry.record(plain, item).treatment for item in water]
     assert kinds == ["treated", "control / untreated", "treated"], kinds
+    # A factorial design (A. thaliana PRJNA1177658): PsJN or control, each with or without
+    # Botrytis. Only "control non infected" is the control; a mock infection stays a control.
+    seq = "Illumina NovaSeq X Plus sequencing: RNA-seq of arabidopsis leaves "
+    cells = [
+        run(experiment_title=seq + t, sample_title="Plant sample from Arabidopsis thaliana")
+        for t in ("PsJN Bc infected 1", "control Bc infected 1", "PsJN non infected 1")
+        + ("control non infected 1", "mock infected 1")
+    ]
+    both = classify.StudyTitles(AT, cells)
+    kinds = [both.record(plain, item).treatment for item in cells]
+    assert kinds == ["treated"] * 3 + [plain.treatment] * 2, kinds
+    assert both.record(plain, cells[1]).treatment_text.startswith("title: infected")
     salty = classify.SampleClass(
         "reference (Col-0)", "not stated", "root", treatment_text="mock-inoculated, 50 mM NaCl"
     )
