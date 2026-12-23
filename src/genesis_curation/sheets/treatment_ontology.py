@@ -33,6 +33,8 @@ ONTOLOGY_PATH = DATA / "treatment_ontology.yaml"
 NORMALIZED_PATH = DATA / "normalized" / "treatment.tsv"
 BASIS_MODEL = "model"
 BASIS_PATTERN = "pattern"
+# A stimulus named in data/treatments.yaml with its evidence (classify.curated_stimulus).
+BASIS_CURATED = "curated"
 # The kinds of treatment text the model tells apart (`normalize`).
 KIND_CONTROL, KIND_TREATMENT, KIND_NONE = "control", "treatment", "none"
 PECO_PATH = DATA / "peco_terms.tsv"

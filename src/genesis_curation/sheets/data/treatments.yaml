@@ -1,7 +1,9 @@
-# Treatments that sample records do not state (the study description or paper does). These
-# runs are kept, like every treated sample (issue #13); the treatment is recorded in the
-# runs-qc table's treatment columns and in the curated metadata. Without `runs`, an entry
-# applies to every run of the study.
+# Treatments that sample records do not state (the study description or paper does), or state
+# in words the cached model answer and the patterns misread. These runs are kept, like every
+# treated sample (issue #13); the treatment is recorded in the runs-qc table's treatment columns
+# and in the curated metadata. Without `runs`, an entry applies to every run of the study. An
+# entry may name its `stimulus` (an id of treatment_ontology.yaml, or "other"), which is then the
+# run's `treatment_canonical` with `treatment_basis` "curated".
 Sorghum_bicolor:
   - study: PRJNA1173527
     runs: [SRR31020447]
@@ -30,3 +32,39 @@ Oryza_sativa:
       GSE330437: seedlings were treated for 6 h with ShSDH1, an "immunity elicitor" protein
       purified from the endophyte Streptomyces hygroscopicus OsiSh-2, or with the control protein
       pColdTF; no microbe was applied, so the study title's "Endophytic" is not the treatment.
+  - study: PRJNA1067651
+    runs: [SRR27683499, SRR27683500, SRR27683501, SRR27683505, SRR27683506, SRR27683507]
+    treatment: phosphate starvation (NP, Non-Pi stress of day 3)
+    stimulus: phosphate_deficiency
+    why: >-
+      Titles 'phr2, NP' and 'ZH11, NP' beside 'phr2, CK' and 'ZH11, CK' (treatment 'No
+      treatment'); study 'The PHR2-DGP1 Signaling Integrates Carbon and Nitrogen Assimilatory
+      Metabolisms under Phosphorus Deficiency'. The cached model answer read "Non-Pi stress" as
+      no stress (2026-12-22).
+  - study: PRJNA1453995
+    runs: [SRR38114561, SRR38114562, SRR38114563, SRR38114567, SRR38114568, SRR38114569]
+    treatment: 25% PEG
+    stimulus: osmotic
+    why: >-
+      Titles 'slr_25PEG_R1-3' and 'WT_25PEG_R1-3' beside 'slr_mock_R1-3' and 'WT_mock_R1-3'.
+      The treatment text gives only the growth conditions (28C), which the cached model answer
+      read as a control and the patterns as heat (2026-12-22).
+Zea_mays:
+  - study: PRJNA485551
+    runs: [SRR7716556, SRR7716557, SRR7716569]
+    treatment: 6 h WW treatment (sample titles)
+    stimulus: other
+    why: >-
+      Titles 'Leaf4_6 h_WW_ Replication_1-3' beside 'leaf 4_control-Replication_1-3'. Their
+      treatment text, '6 h WO treatment', the cached model answer read as a control, while it
+      reads '2 h WO treatment' as a treatment (2026-12-22).
+Solanum_lycopersicum:
+  - study: PRJNA1079540
+    runs: [SRR28116412, SRR28116413, SRR28116414, SRR28116415, SRR28116416, SRR28116423,
+      SRR28116427, SRR28116428, SRR28116429, SRR28116430, SRR28116431, SRR28116432]
+    treatment: endophyte GRCS301 or GRCS202, not cold-stressed
+    stimulus: beneficial_microbe
+    why: >-
+      Titles 'GRCS301_NonStressed' and 'GRCS202_NonStressed' beside 'Mock_NonStressed' (the
+      controls); study 'Transcriptional response of tomato plants inoculated with cold-tolerant
+      endophytes'. The cached model answers read "NonStressed" as a control (2026-12-22).

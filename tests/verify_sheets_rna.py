@@ -30,6 +30,7 @@ from genesis_curation.sheets import (
     genotype_terms,
     rna,
     species,
+    treatment_ontology,
     writers,
 )
 from genesis_curation.sheets.archives import Archive, Sample
@@ -699,11 +700,25 @@ def check_assays() -> None:
     rule = classify.StudyTitles(AT, own)
     assert rule.flag(own[0]) != "" and rule.flag(own[1]) == ""
     # issue #13: a treatment stated only in the study text comes from data/treatments.yaml
+    known = treatment_ontology.term_ids() | {"other"}
     treated = run(run_accession="DRR737566", study_accession="PRJDB36269")
     assert "nitrogen deprivation" in classify.curated_treatment("Oryza_sativa", treated)
     assert classify.curated_treatment("Oryza_sativa", run(run_accession="DRR1")) == ""
     for folder, entries in yaml.safe_load((DATA / "treatments.yaml").read_text()).items():
         assert all(e.get("why") and e.get("treatment") for e in entries), folder
+        assert all(e.get("stimulus", "other") in known for e in entries), folder
+    # A stimulus the cached model answer misread ("Non-Pi stress" as no stress, rice
+    # PRJNA1067651) is named in data/treatments.yaml, with its evidence.
+    starved = run(run_accession="SRR27683499", study_accession="PRJNA1067651")
+    sample = Sample("SAMN2", attributes={"treatment": "Non-Pi stress of day 3"})
+    named = classify.classify_sample(species.load("Oryza_sativa"), sample, starved)
+    assert (named.treatment, named.treatment_canonical, named.treatment_basis) == (
+        "treated",
+        "phosphate_deficiency",
+        "curated",
+    ), named
+    assert "Non-Pi stress of day 3" in named.treatment_text, named
+    assert classify.curated_stimulus("Oryza_sativa", treated) == ""
     print("PASS assay flags (lookarounds, not \\b), transgene and within-study title rules")
 
 
@@ -1699,6 +1714,7 @@ def check_treatment_normalizer() -> None:
         {"in_sheet": "yes", "treatment_text": "replicate 2", "treatment_basis": ""},
         {"in_sheet": "yes", "treatment_text": "decided", "treatment_basis": "model"},
         {"in_sheet": "yes", "treatment_text": "reviewed", "treatment_basis": "review"},
+        {"in_sheet": "yes", "treatment_text": "25% PEG | 28C", "treatment_basis": "curated"},
         {"in_sheet": "no", "treatment_text": "left out", "treatment_basis": ""},
         {"in_sheet": "yes", "treatment_text": "", "treatment_basis": ""},
     ]

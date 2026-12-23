@@ -744,6 +744,19 @@ def classify_sample(
         fallback_text=treatment_fallback,
         study_text=run.get("study_title", ""),
     )
+    stimulus = curated_stimulus(species.folder, run) if curated else ""
+    if stimulus:
+        # Named with the evidence: the cached model answer or the patterns misread the text
+        # ("Non-Pi stress" as no stress, "28C" growth conditions as heat).
+        alone = treatment_ontology.by_patterns("treated", curated)
+        canon = replace(
+            canon,
+            canonical=stimulus,
+            dose=alone.dose,
+            timepoint=alone.timepoint,
+            is_control=False,
+            basis=treatment_ontology.BASIS_CURATED,
+        )
     if canon.is_control and not curated:
         treatment = "control / untreated"
     elif canon.basis == treatment_ontology.BASIS_MODEL and treatment == "control / untreated":
@@ -807,6 +820,31 @@ def curated_treatments(folder: str) -> dict[str, str]:
 def curated_treatment(folder: str, run: Run) -> str:
     """A treatment that only the study text states, from data/treatments.yaml, or ''."""
     table = curated_treatments(folder)
+    return table.get(run.get("run_accession", ""), "") or table.get(
+        run.get("study_accession", ""), ""
+    )
+
+
+@cache
+def curated_stimuli(folder: str) -> dict[str, str]:
+    """data/treatments.yaml for one species: run or study accession -> the stimulus an entry
+    names, for a treatment whose text the cached model answer and the patterns misread."""
+    data = yaml.safe_load((DATA / "treatments.yaml").read_text()) or {}
+    known = treatment_ontology.term_ids() | {"other"}
+    table: dict[str, str] = {}
+    for entry in data.get(folder) or []:
+        if not (stimulus := entry.get("stimulus")):
+            continue
+        if stimulus not in known:
+            raise ValueError(f"treatments.yaml: unknown stimulus {stimulus!r} ({entry['study']})")
+        for key in entry.get("runs") or [entry["study"]]:
+            table[key] = stimulus
+    return table
+
+
+def curated_stimulus(folder: str, run: Run) -> str:
+    """The stimulus data/treatments.yaml names for the run, or ''."""
+    table = curated_stimuli(folder)
     return table.get(run.get("run_accession", ""), "") or table.get(
         run.get("study_accession", ""), ""
     )

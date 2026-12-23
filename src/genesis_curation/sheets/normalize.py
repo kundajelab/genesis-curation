@@ -235,15 +235,19 @@ def po_id(value: str, po_term: str) -> str:
 
 
 def unresolved_treatments(rows: Iterable[Mapping[str, str]]) -> list[str]:
-    """The `treatment_text` values of kept runs-qc rows that no model answer or metadata review
-    decided (`treatment_basis` other than 'model' or 'review'), as cache keys, most frequent
-    first."""
+    """The `treatment_text` values of kept runs-qc rows that no model answer, metadata review or
+    curated stimulus decided (`treatment_basis` other than 'model', 'review' or 'curated'), as
+    cache keys, most frequent first."""
     counts: dict[str, int] = {}
     for row in rows:
         text = treatment_ontology.text_key(row.get("treatment_text") or "")
         if row.get("in_sheet") != "yes" or not text:
             continue
-        if row.get("treatment_basis") in (treatment_ontology.BASIS_MODEL, "review"):
+        if row.get("treatment_basis") in (
+            treatment_ontology.BASIS_MODEL,
+            treatment_ontology.BASIS_CURATED,
+            "review",
+        ):
             continue
         counts[text] = counts.get(text, 0) + 1
     return sorted(counts, key=lambda text: (-counts[text], text))
