@@ -108,6 +108,10 @@ Amaranthus_hypochondriacus	seed developmental tissue | seed developmental tissue
 Amaranthus_palmeri	meristem youngest leaf | meristem youngest leaf	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Andrographis_paniculata	seed pod | seed pod	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
 Andrographis_paniculata	seeding | seeding	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Aquilaria_sinensis	developing into fruit | developing into fruit	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Aquilaria_sinensis	steam | steam	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Aquilaria_sinensis	xylem | xylem	not stated		claude-sonnet-5-5	2026-12-23
+Aquilaria_sinensis	young shoot | young shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Arabidopsis_arenosa	aa_10_9_e | rna isolated from a. arenosa endosperm in the early-torpedo stage of the embryo. | aa_10_9_e | illumina novaseq 6000 sequencing: raw reads: aa_10_9_e_l2	seed	PO:0009089	claude-sonnet-5-5	2026-12-23
 Arabidopsis_arenosa	aa_10_9_e | rna isolated from a. arenosa endosperm in the early-torpedo stage of the embryo. | aa_10_9_e | illumina novaseq 6000 sequencing: raw reads: aa_10_9_e_l4	seed	PO:0009089	claude-sonnet-5-5	2026-12-23
 Arabidopsis_arenosa	aa_11_12_e | rna isolated from a. arenosa endosperm in the early-torpedo stage of the embryo. | aa_11_12_e | illumina novaseq 6000 sequencing: raw reads: aa_11_12_e_l1_1	seed	PO:0009089	claude-sonnet-5-5	2026-12-23
@@ -8318,6 +8322,9 @@ Arachis_ipaensis	illumina novaseq 6000 sequencing: ai leaf rep2,atac	leaf	PO:002
 Arachis_ipaensis	illumina novaseq 6000 sequencing: ai root rep1,atac	root	PO:0009005	claude-sonnet-5-5	2026-12-23
 Arachis_ipaensis	illumina novaseq 6000 sequencing: ai root rep2,atac	root	PO:0009005	claude-sonnet-5-5	2026-12-23
 Arachis_ipaensis	leaf, pod, root | leaf, pod, root	not stated		claude-sonnet-5-5	2026-12-23
+Areca_catechu	fruit core | fruit core	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Areca_catechu	peel | peel	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Areca_catechu	youngest leaf | youngest leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Aristolochia_fimbriata	gynostemium | gynostemium	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
 Aristolochia_fimbriata	limb | limb	not stated		claude-sonnet-5-5	2026-12-23
 Aristolochia_fimbriata	tube | tube	not stated		claude-sonnet-5-5	2026-12-23
@@ -9410,6 +9417,158 @@ Brachypodium_distachyon	wt_60-3 | protocols: samples were collected at the speci
 Brachypodium_distachyon	wt_rep1 | wt rep1 | wt_rep1 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00182900	not stated		claude-sonnet-5-5	2026-12-23
 Brachypodium_distachyon	wt_rep2 | wt rep2 | wt_rep2 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00182901	not stated		claude-sonnet-5-5	2026-12-23
 Brachypodium_distachyon	wt_rep3 | wt rep3 | wt_rep3 | illumina hiseq 4000 paired end sequencing: illumina hiseq 4000 paired end sequencing of samd00182902	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	abr113_spike_rna_replicate1 | abr113_spike_rna_replicate1	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	abr113_spike_rna_replicate2 | abr113_spike_rna_replicate2	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	aerial | aerial	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.10.rep1 | b. hybridum sampling at 10:00 (rep1) | b. hybridum.10.rep1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181740	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.10.rep2 | b. hybridum sampling at 10:00 (rep2) | b. hybridum.10.rep2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181746	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.10.rep3 | b. hybridum sampling at 10:00 (rep3) | b. hybridum.10.rep3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181752	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.14.rep1 | b. hybridum sampling at 14:00 (rep1) | b. hybridum.14.rep1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181741	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.14.rep2 | b. hybridum sampling at 14:00 (rep2) | b. hybridum.14.rep2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181747	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.14.rep3 | b. hybridum sampling at 14:00 (rep3) | b. hybridum.14.rep3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181753	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.18.rep1 | b. hybridum sampling at 18:00 (rep1) | b. hybridum.18.rep1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181742	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.18.rep2 | b. hybridum sampling at 18:00 (rep2) | b. hybridum.18.rep2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181748	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.18.rep3 | b. hybridum sampling at 18:00 (rep3) | b. hybridum.18.rep3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181754	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.2.rep1 | b. hybridum sampling at 2:00 (rep1) | b. hybridum.2.rep1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181744	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.2.rep2 | b. hybridum sampling at 2:00 (rep2) | b. hybridum.2.rep2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181750	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.2.rep3 | b. hybridum sampling at 2:00 (rep3) | b. hybridum.2.rep3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181756	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.22.rep1 | b. hybridum sampling at 22:00 (rep1) | b. hybridum.22.rep1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181743	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.22.rep2 | b. hybridum sampling at 22:00 (rep2) | b. hybridum.22.rep2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181749	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.22.rep3 | b. hybridum sampling at 22:00 (rep3) | b. hybridum.22.rep3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181755	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.6.rep1 | b. hybridum sampling at 6:00 (rep1) | b. hybridum.6.rep1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181745	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.6.rep2 | b. hybridum sampling at 6:00 (rep2) | b. hybridum.6.rep2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181751	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	b. hybridum.6.rep3 | b. hybridum sampling at 6:00 (rep3) | b. hybridum.6.rep3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00181757	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_1_c | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum abr113 gene expre	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_1_n | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum abr113 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_1_p | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum abr113 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_2_c | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum abr113 gene expre	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_2_n | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum abr113 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_2_p | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum abr113 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_3_c | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum abr113 gene expre	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_3_n | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum abr113 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_3_p | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum abr113 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_4_c | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum abr113 gene expre	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 gene expression profiling - abr113_4_p | brachypodium hybridum abr113 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum abr113 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum abr113 | keywords: gsc:mixs;migs:5.0 | brachypodium hybridum abr113 | illumina hiseq 2000 sequencing: brachypodium hybridum abr113 gene expression profiling	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_1_c | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, control | b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_1_n | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_1_p | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_2_c | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, control | b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_2_n | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_2_p | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_3_c | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, control | b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_3_n | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_3_p | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_4_n | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_1 gene expression profiling - bd3-1xbsta5_1_4_p | brachypodium hybridum bd3-1xbsta5_1 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_1_c | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, control | b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_1_n | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_1_p | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_2_c | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, control | b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_2_n | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_2_p | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_3_c | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, control | b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_3_n | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_3_p | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_4_c | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, control | b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bd3-1xbsta5_2 gene expression profiling - bd3-1xbsta5_2_4_n | brachypodium hybridum bd3-1xbsta5_2 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit |	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_1_c | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb118-	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_1_n | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_1_p | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_2_c | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb118-	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_2_n | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_2_p | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_3_c | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb118-	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_3_n | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_3_p | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_4_c | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb118-	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-5 gene expression profiling - bhyb118-5_4_n | brachypodium hybridum bhyb118-5 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_1_c | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb118-	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_1_n | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_1_p | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_2_c | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb118-	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_2_n | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_3_c | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb118-	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_3_n | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_3_p | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_4_c | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb118-	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_4_n | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb118-8 gene expression profiling - bhyb118-8_4_p | brachypodium hybridum bhyb118-8 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum bhyb11	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_1_c | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb26 gene expre	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_1_n | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb26 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_1_p | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum bhyb26 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_2_c | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb26 gene expre	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_2_n | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb26 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_2_p | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum bhyb26 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_3_c | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb26 gene expre	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_3_n | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb26 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_3_p | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum bhyb26 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_4_c | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bhyb26 gene expre	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_4_n | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum bhyb26 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 gene expression profiling - bhyb26_4_p | brachypodium hybridum bhyb26 gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum bhyb26 gene exp	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 transcriptome - bhyb26_floret | brachypodium hybridum bhyb26 transcriptome; sample from floret | brachypodium hybridum bhyb26 transcriptome - bhyb26_floret | illumina nova	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 transcriptome - bhyb26_leaf | brachypodium hybridum bhyb26 transcriptome; sample from leaf | brachypodium hybridum bhyb26 transcriptome - bhyb26_leaf | illumina novaseq 60	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bhyb26 transcriptome - bhyb26_root | brachypodium hybridum bhyb26 transcriptome; sample from root | brachypodium hybridum bhyb26 transcriptome - bhyb26_root | illumina novaseq 60	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_1_c | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bst	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_1_n | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_1_p | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_2_c | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bst	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_2_n | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_2_p | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_3_c | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bst	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_3_n | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_3_p | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_4_c | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, control | brachypodium hybridum bst	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_4_n | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, n deficit | brachypodium hybridum b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	brachypodium hybridum bsta7 gene expression profiling - bsta7_4_p | brachypodium hybridum bsta7 nutrient deficit gene expression profiling; sample from leaf tissue, p deficit | brachypodium hybridum b	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	infleaf1 | infleaf1 | illumina hiseq 2000 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	infleaf2 | infleaf2 | illumina hiseq 2000 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	infleaf3 | infleaf3 | illumina hiseq 2000 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	infstem1 | infstem1 | illumina hiseq 2500 paired end sequencing	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	infstem2 | infstem2 | illumina hiseq 2000 paired end sequencing	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	infstem3 | infstem3 | illumina hiseq 2000 paired end sequencing	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	mockleaf1 | mockleaf1 | illumina hiseq 2000 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	mockleaf2 | mockleaf2 | illumina hiseq 2000 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	mockleaf3 | mockleaf3 | illumina hiseq 2000 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	mockstem1 | mockstem1 | illumina hiseq 2000 paired end sequencing	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	mockstem2 | mockstem2 | illumina hiseq 2000 paired end sequencing	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	mockstem3 | mockstem3 | illumina hiseq 2000 paired end sequencing	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_037.bd14-1.1st_day.10.rep1 | b. hybridum sampling at 10:00 on the 1st day (rep1) | n_037.bd14-1.1st_day.10.rep1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_038.bd14-1.1st_day.10.2 | b. hybridum sampling at 10:00 on the 1st day (rep2) | n_038.bd14-1.1st_day.10.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_039.bd14-1.1st_day.10.3 | b. hybridum sampling at 10:00 on the 1st day (rep3) | n_039.bd14-1.1st_day.10.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_040.bd14-1.1st_day.14.1 | b. hybridum sampling at 14:00 on the 1st day (rep1) | n_040.bd14-1.1st_day.14.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_041.bd14-1.1st_day.14.2 | b. hybridum sampling at 14:00 on the 1st day (rep2) | n_041.bd14-1.1st_day.14.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_042.bd14-1.1st_day.14.3 | b. hybridum sampling at 14:00 on the 1st day (rep3) | n_042.bd14-1.1st_day.14.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_043.bd14-1.1st_day.18.1 | b. hybridum sampling at 18:00 on the 1st day (rep1) | n_043.bd14-1.1st_day.18.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_044.bd14-1.1st_day.18.2 | b. hybridum sampling at 18:00 on the 1st day (rep2) | n_044.bd14-1.1st_day.18.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_045.bd14-1.1st_day.18.3 | b. hybridum sampling at 18:00 on the 1st day (rep3) | n_045.bd14-1.1st_day.18.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_046.bd14-1.1st_day.22.1 | b. hybridum sampling at 22:00 on the 1st day (rep1) | n_046.bd14-1.1st_day.22.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_047.bd14-1.1st_day.22.2 | b. hybridum sampling at 22:00 on the 1st day (rep2) | n_047.bd14-1.1st_day.22.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_048.bd14-1.1st_day.22.3 | b. hybridum sampling at 22:00 on the 1st day (rep3) | n_048.bd14-1.1st_day.22.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_049.bd14-1.1st_day.2.1 | b. hybridum sampling at 2:00 on the 1st day (rep1) | n_049.bd14-1.1st_day.2.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_050.bd14-1.1st_day.2.2 | b. hybridum sampling at 2:00 on the 1st day (rep2) | n_050.bd14-1.1st_day.2.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_051.bd14-1.1st_day.2.3 | b. hybridum sampling at 2:00 on the 1st day (rep3) | n_051.bd14-1.1st_day.2.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_052.bd14-1.1st_day.6.1 | b. hybridum sampling at 6:00 on the 1st day (rep1) | n_052.bd14-1.1st_day.6.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_053.bd14-1.1st_day.6.2 | b. hybridum sampling at 6:00 on the 1st day (rep2) | n_053.bd14-1.1st_day.6.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_054.bd14-1.1st_day.6.3 | b. hybridum sampling at 6:00 on the 1st day (rep3) | n_054.bd14-1.1st_day.6.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_055.bd14-1.2nd_day.10.1 | b. hybridum sampling at 10:00 on the 2nd day (rep1) | n_055.bd14-1.2nd_day.10.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_056.bd14-1.2nd_day.10.2 | b. hybridum sampling at 10:00 on the 2nd day (rep2) | n_056.bd14-1.2nd_day.10.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_057.bd14-1.2nd_day.10.3 | b. hybridum sampling at 10:00 on the 2nd day (rep3) | n_057.bd14-1.2nd_day.10.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_058.bd14-1.2nd_day.14.1 | b. hybridum sampling at 14:00 on the 2nd day (rep1) | n_058.bd14-1.2nd_day.14.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_059.bd14-1.2nd_day.14.2 | b. hybridum sampling at 14:00 on the 2nd day (rep2) | n_059.bd14-1.2nd_day.14.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_060.bd14-1.2nd_day.14.3 | b. hybridum sampling at 14:00 on the 2nd day (rep3) | n_060.bd14-1.2nd_day.14.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_061.bd14-1.2nd_day.18.1 | b. hybridum sampling at 18:00 on the 2nd day (rep1) | n_061.bd14-1.2nd_day.18.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_062.bd14-1.2nd_day.18.2 | b. hybridum sampling at 18:00 on the 2nd day (rep2) | n_062.bd14-1.2nd_day.18.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_063.bd14-1.2nd_day.18.3 | b. hybridum sampling at 18:00 on the 2nd day (rep3) | n_063.bd14-1.2nd_day.18.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_064.bd14-1.2nd_day.22.1 | b. hybridum sampling at 22:00 on the 2nd day (rep1) | n_064.bd14-1.2nd_day.22.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_065.bd14-1.2nd_day.22.2 | b. hybridum sampling at 22:00 on the 2nd day (rep2) | n_065.bd14-1.2nd_day.22.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_066.bd14-1.2nd_day.22.3 | b. hybridum sampling at 22:00 on the 2nd day (rep3) | n_066.bd14-1.2nd_day.22.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of sa	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_067.bd14-1.2nd_day.2.1 | b. hybridum sampling at 2:00 on the 2nd day (rep1) | n_067.bd14-1.2nd_day.2.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_068.bd14-1.2nd_day.2.2 | b. hybridum sampling at 2:00 on the 2nd day (rep2) | n_068.bd14-1.2nd_day.2.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_069.bd14-1.2nd_day.2.3 | b. hybridum sampling at 2:00 on the 2nd day (rep3) | n_069.bd14-1.2nd_day.2.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_070.bd14-1.2nd_day.6.1 | b. hybridum sampling at 6:00 on the 2nd day (rep1) | n_070.bd14-1.2nd_day.6.1 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_071.bd14-1.2nd_day.6.2 | b. hybridum sampling at 6:00 on the 2nd day (rep2) | n_071.bd14-1.2nd_day.6.2 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
+Brachypodium_hybridum	n_072.bd14-1.2nd_day.6.3 | b. hybridum sampling at 6:00 on the 2nd day (rep3) | n_072.bd14-1.2nd_day.6.3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd0	not stated		claude-sonnet-5-5	2026-12-23
 Brachypodium_stacei	abr114_spike_rna_replicate1 | abr114_spike_rna_replicate1	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
 Brachypodium_stacei	abr114_spike_rna_replicate2 | abr114_spike_rna_replicate2	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
 Brachypodium_stacei	abr114_spike_rna_replicate3 | abr114_spike_rna_replicate3	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
@@ -12403,6 +12562,30 @@ Cucurbita_maxima	leaf vein | leaf vein	leaf	PO:0025034	claude-sonnet-5-5	2026-12
 Cucurbita_maxima	placenta | placenta	seed	PO:0009010	claude-opus-5-6	2026-12-23
 Cucurbita_maxima	pumpkin phloem sap | phloem sap tissues collected from the main stem located in the central region of 6-week-old pumpkin (cv. big max) plants. | pumpkin phloem sap | illumina hiseq 2000 sequencing: tr	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
 Cucurbita_maxima	pumpkin vascular bundle | vascular tissues collected from the main stem located in the central region of 6-week-old pumpkin (cv. big max) plants. | pumpkin vascular bundle | illumina hiseq 2000 sequen	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Dendrobium_huoshanense	stem and leaf | stem and leaf	not stated		claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	abortive_shoot | abortive_shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	bamboo shoot | bamboo shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	bamboo shoots | bamboo shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	internode | internode	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	lateral_bud | lateral_bud	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	leaf and stem | leaf and stem	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	shoot_shell | shoot_shell	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	transcriptome sequencing for ma bamboo | d. latiflorus munro was obtained from from nanjing bamboo garden, fujian province. seeds, flowers and tissues including leaves, stem, shoots and root were diss	not stated		claude-sonnet-5-5	2026-12-23
+Dendrocalamus_latiflorus	transcriptome_flower_dendrocalamus_latiflorus | transcriptome_flower_dendrocalamus_latiflorus | transcriptome_flower_dendrocalamus_latiflorus | illumina genome analyzer iix sequencing: transcriptome_f	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	apical bud | apical bud	shoot	PO:0004713	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	embryogenic cultures | embryogenic cultures	cell culture	PO:0000004	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	embryonic callus | embryonic callus	cell culture	PO:0005052	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	flesh | flesh	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	globular embryos | globular embryos	cell culture	PO:0000004	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	incomplete compact pro-embryogenic cultures | incomplete compact pro-embryogenic cultures	cell culture	PO:0000004	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	leaf bud | leaf bud	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	longan somatic embryo | longan somatic embryo	cell culture	PO:0000004	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	pistils | pistils	flower	PO:0009062	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	pulp | pulp	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	somatic embryo | somatic embryo	cell culture	PO:0000004	claude-sonnet-5-5	2026-12-23
+Dimocarpus_longan	tropical crop germplasm research institute | tropical crop germplasm research institute	not stated		claude-sonnet-5-5	2026-12-23
 Dovyalis_caffra	dclb | leaf bud | dclb | illumina hiseq 2500 sequencing: raw reads: dca_wgs_project_rna_sample_2	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Dovyalis_caffra	dcml | mature leaf | dcml | illumina hiseq 2500 sequencing: raw reads: dca_wgs_project_rna_sample_3	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Dovyalis_caffra	dcob | old bark | dcob | illumina hiseq 2500 sequencing: raw reads: dca_wgs_project_rna_sample_4	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
@@ -12418,6 +12601,72 @@ Eutrema_salsugineum	seedlings before salt stress | seedlings before salt stress	
 Eutrema_salsugineum	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Eutrema_salsugineum	stem leaves | stem leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Eutrema_salsugineum	vegetative apex | vegetative apex	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	developing seeds of fagopyrum esculentum | transcriptome sequencing of fagopyrum esculentum developing seeds | developing seeds of fagopyrum esculentum | illumina genome analyzer iix sequencing: devel	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	dry seeds | dry seeds	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	experimental line bc1f6 | keywords: gsc:mixs;migs:6.0 | experimental line bc1f6 | illumina hiseq 2000 paired end sequencing: illumina hiseq 2000 paired end sequencing of samd00041197	not stated		claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_10_shat_stage1 | early buds stage, shattering phenotype | fesc_10_shat_stage1 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_11_nonshat_stage1 | early buds stage, non-shattering phenotype | fesc_11_nonshat_stage1 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_12_nonshat_stage1 | early buds stage, non-shattering phenotype | fesc_12_nonshat_stage1 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_13_shat_stage3 | flower stage, shattering phenotype | fesc_13_shat_stage3 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_14_shat_stage3 | flower stage, shattering phenotype | fesc_14_shat_stage3 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_15_nonshat_stage3 | flower stage, non-shattering phenotype | fesc_15_nonshat_stage3 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_16_nonshat_stage3 | flower stage, non-shattering phenotype | fesc_16_nonshat_stage3 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_17_shat_stage4 | fruit stage, shattering phenotype | fesc_17_shat_stage4 | illumina hiseq 4000 sequencing	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_18_shat_stage4 | fruit stage, shattering phenotype | fesc_18_shat_stage4 | illumina hiseq 4000 sequencing	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_19_nonshat_stage4 | fruit stage, non-shattering phenotype | fesc_19_nonshat_stage4 | illumina hiseq 4000 sequencing	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_20_nonshat_stage4 | fruit stage, non-shattering phenotype | fesc_20_nonshat_stage4 | illumina hiseq 4000 sequencing	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_5_shat_stage2 | late buds stage, shattering phenotype | fesc_5_shat_stage2 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_6_shat_stage2 | late buds stage, shattering phenotype | fesc_6_shat_stage2 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_7_nonshat_stage2 | late buds stage, non-shattering phenotype | fesc_7_nonshat_stage2 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_8_nonshat_stage2 | late buds stage, non-shattering phenotype | fesc_8_nonshat_stage2 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	fesc_9_shat_stage1 | early buds stage, shattering phenotype | fesc_9_shat_stage1 | illumina hiseq 4000 sequencing	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	germinated tartary buckwheat | germinated tartary buckwheat	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	germinating seeds | germinating seeds	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	green internode | green internode	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	inflorescence 1-3mm | inflorescence 1-3mm	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	inflorescence 5-6mm | inflorescence 5-6mm	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	inflorescences of buckwheat at the beginning of flower | mixed inflorescences of common , tartary buckwheat and f. cymosum complex at the beginning of flower | inflorescences of buckwheat at the begin	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	leaf lamina, intermediate1 | leaf lamina, intermediate1	leaf	PO:0020039	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	leaf lamina, intermediate2 | leaf lamina, intermediate2	leaf	PO:0020039	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	leaf lamina, large | leaf lamina, large	leaf	PO:0020039	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	leaf petiole, intermediate1 | leaf petiole, intermediate1	leaf	PO:0020038	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	leaf petiole, intermediate2 | leaf petiole, intermediate2	leaf	PO:0020038	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	leaf petiole, large | leaf petiole, large	leaf	PO:0020038	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	leaf vein, large | leaf vein, large	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	leaves of buckwheat | mixed leaves of common , tartary buckwheat and f. cymosum complex | leaves of buckwheat | illumina genome analyzer iix sequencing: leaves of buckwheat	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	mature carpel, long style flower | mature carpel, long style flower	flower	PO:0009030	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	mature carpel, short style flower | mature carpel, short style flower	flower	PO:0009030	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	mature filaments, short style flower | mature filaments, short style flower	flower	PO:0009067	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	mature flower, long style | mature flower, long style	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	mature flower, short style | mature flower, short style	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	mature receptacle | mature receptacle	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	maturefilaments, long style flower | maturefilaments, long style flower	flower	PO:0009067	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	meristem 1 | meristem 1	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	meristem 2 | meristem 2	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	middle part of hypocotyl | middle part of hypocotyl	stem	PO:0020100	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	mrna from long styles1 | mrna sequence from long styles of buckwheat (fagopyrum esculentum) | mrna from long styles1 | illumina genome analyzer iix sequencing: mrna sequence from long styles1	flower	PO:0009074	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	mrna from long styles2 | mrna sequence from long styles of buckwheat (fagopyrum esculentum) | mrna from long styles2 | illumina genome analyzer iix sequencing: mrna sequence from long styles2	flower	PO:0009074	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	mrna from short styles | mrna sequence from short styles of buckwheat (fagopyrum esculentum) | mrna from short styles | illumina genome analyzer iix sequencing: mrna sequence from short styles1	flower	PO:0009074	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	root aerial | root aerial	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	root apex | root apex	root	PO:0000025	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	roots of common buckwheat | annual roots of common buckwheat at the flowering stage | roots of common buckwheat | illumina genome analyzer iix sequencing: roots of common buckwheat	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	seed hull 1 | seed hull 1	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	seedling cotyledon | seedling cotyledon	leaf	PO:0020030	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	seedling root | seedling root	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	senescent internode | senescent internode	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	transcriptomic analysis of buckwheat (fagopyrum esculentum moench.) seed development and ripening using rna-seq. | transcriptomic analysis of buckwheat (fagopyrum esculentum moench.) seed development	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	vegetative | vegetative	not stated		claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	whole small leaf | whole small leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	whole very small leaf | whole very small leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	young carpel, long style flower | young carpel, long style flower	flower	PO:0009030	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	young carpel, short style flower | young carpel, short style flower	flower	PO:0009030	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	young flower, long style | young flower, long style	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	young flower, short style | young flower, short style	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	young inflorescence, long style flower | young inflorescence, long style flower	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	young inflorescence, short style flower | young inflorescence, short style flower	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	young ovules | young ovules	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Fagopyrum_esculentum	young receptacle | young receptacle	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
 Fragaria_vesca	4cbc51d6-7fd8-436c-851e-182a88fd5455-dtol | 4cbc51d6-7fd8-436c-851e-182a88fd5455-dtol | illumina novaseq x paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
 Fragaria_vesca	adult axm | adult axm	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Fragaria_vesca	anther_7-8-a | anthers from stage 7 or 8 flowers, replicate 1 | anther_7-8-a | illumina hiseq 2000 sequencing: illumina sequencing of floral transcriptomes in woodland strawberry	flower	PO:0009066	claude-sonnet-5-5	2026-12-23
@@ -12716,6 +12965,12 @@ Fragaria_x_ananassa	wild type red stage replica # 3 | sample of red receptacle f
 Fragaria_x_ananassa	wild type white stage replica # 1 | sample of white receptacle from wild type 'camarosa' strawberry. replica 1. | wild type white stage replica # 1 | illumina genome analyzer sequencing	seed	PO:0009001	claude-opus-5-6	2026-12-23
 Fragaria_x_ananassa	wild type white stage replica # 2 | sample of white receptacle from wild type 'camarosa' strawberry. replica 2. | wild type white stage replica # 2 | illumina genome analyzer sequencing	seed	PO:0009001	claude-opus-5-6	2026-12-23
 Fragaria_x_ananassa	wild type white stage replica # 3 | sample of white receptacle from wild type 'camarosa' strawberry. replica 3. | wild type white stage replica # 3 | illumina genome analyzer sequencing	seed	PO:0009001	claude-opus-5-6	2026-12-23
+Gardenia_jasminoides	fruits | fruits | notprovided	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Gardenia_jasminoides	leaf, fruit | leaf, fruit	not stated		claude-sonnet-5-5	2026-12-23
+Gardenia_jasminoides	peel | peel	seed	PO:0009084	claude-sonnet-5-5	2026-12-23
+Gardenia_jasminoides	sarcocarp | sarcocarp	seed	PO:0009087	claude-sonnet-5-5	2026-12-23
+Glycine_canescens	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Glycine_canescens	young fully expanded leaves | young fully expanded leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Glycine_max	09s1t309 | glycine max whole shoot; mock seed priming with water; day 7 after drought initiation; severe drought; replicate 1 | 09s1t309 | hiseq x ten sequencing	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Glycine_max	09s2t306 | glycine max whole shoot; seed priming with aph_1036, 2 ml l-1 formulation; day 7 after drought initiation; severe drought; replicate 1 | 09s2t306 | hiseq x ten sequencing	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Glycine_max	09s3t307 | glycine max whole shoot; seed priming with aph_1076 hcl, 2 ml l-1 formulation (150 g l-1 stock); day 7 after drought initiation; severe drought; replicate 1 | 09s3t307 | hiseq x ten sequenc	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
@@ -14686,6 +14941,36 @@ Gossypium_raimondii	meristems | meristems	shoot	PO:0009006	claude-sonnet-5-5	202
 Gossypium_raimondii	polyploidy and the petal transcriptome and of gossypium raimondii | polyploidy and the petal transcriptome and of gossypium raimondii | illumina hiseq 2000 sequencing: polyploidy and the petal transcr	flower	PO:0009032	claude-sonnet-5-5	2026-12-23
 Gossypium_raimondii	rna-seq for gr | rna-seq for gr | hiseq x ten paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
 Gossypium_raimondii	squares | squares	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Gynostemma_pentaphyllum	leaf 0h | leaf 0h	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Gynostemma_pentaphyllum	leaf 24h | leaf 24h	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Gynostemma_pentaphyllum	leaf 6h | leaf 6h	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Gynostemma_pentaphyllum	leaf12h | leaf12h	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Gynostemma_pentaphyllum	leaves, stems, flowers, shoot tips and developing seeds | leaves, stems, flowers, shoot tips and developing seeds	not stated		claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	chilling_freezing_rep1 | mrna sequencing of h. rhodopensis leaves: chilling_freezing_rep1 | chilling_freezing_rep1 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	chilling_freezing_rep2 | mrna sequencing of h. rhodopensis leaves: chilling_freezing_rep2 | chilling_freezing_rep2 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	chilling_freezing_rep3 | mrna sequencing of h. rhodopensis leaves: chilling_freezing_rep3 | chilling_freezing_rep3 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	chilling_rep1 | mrna sequencing of h. rhodopensis leaves: chilling_rep1 | chilling_rep1 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	chilling_rep2 | mrna sequencing of h. rhodopensis leaves: chilling_rep2 | chilling_rep2 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	chilling_rep3 | mrna sequencing of h. rhodopensis leaves: chilling_rep3 | chilling_rep3 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	control_cold_rep1 | mrna sequencing of h. rhodopensis leaves: control_cold_rep1 | control_cold_rep1 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	control_cold_rep2 | mrna sequencing of h. rhodopensis leaves: control_cold_rep2 | control_cold_rep2 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	control_cold_rep3 | mrna sequencing of h. rhodopensis leaves: control_cold_rep3 | control_cold_rep3 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_chilling_freezing_rep1 | mrna sequencing of h. rhodopensis leaves: desiccation_chilling_freezing_rep1 | desiccation_chilling_freezing_rep1 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_chilling_freezing_rep2 | mrna sequencing of h. rhodopensis leaves: desiccation_chilling_freezing_rep2 | desiccation_chilling_freezing_rep2 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_chilling_freezing_rep3 | mrna sequencing of h. rhodopensis leaves: desiccation_chilling_freezing_rep3 | desiccation_chilling_freezing_rep3 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_chilling_rep1 | mrna sequencing of h. rhodopensis leaves: desiccation_chilling_rep1 | desiccation_chilling_rep1 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_chilling_rep2 | mrna sequencing of h. rhodopensis leaves: desiccation_chilling_rep2 | desiccation_chilling_rep2 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_chilling_rep3 | mrna sequencing of h. rhodopensis leaves: desiccation_chilling_rep3 | desiccation_chilling_rep3 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_freezing_rep1 | mrna sequencing of h. rhodopensis leaves: desiccation_freezing_rep1 | desiccation_freezing_rep1 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_freezing_rep2 | mrna sequencing of h. rhodopensis leaves: desiccation_freezing_rep2 | desiccation_freezing_rep2 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_freezing_rep3 | mrna sequencing of h. rhodopensis leaves: desiccation_freezing_rep3 | desiccation_freezing_rep3 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_rep1 | mrna sequencing of h. rhodopensis leaves: desiccation_rep1 | desiccation_rep1 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_rep2 | mrna sequencing of h. rhodopensis leaves: desiccation_rep2 | desiccation_rep2 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	desiccation_rep3 | mrna sequencing of h. rhodopensis leaves: desiccation_rep3 | desiccation_rep3 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	freezing_rep1 | mrna sequencing of h. rhodopensis leaves: freezing_rep1 | freezing_rep1 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	freezing_rep2 | mrna sequencing of h. rhodopensis leaves: freezing_rep2 | freezing_rep2 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	freezing_rep3 | mrna sequencing of h. rhodopensis leaves: freezing_rep3 | freezing_rep3 | dnbseq-t7 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Haberlea_rhodopensis	rosette leaves | rosette leaves	leaf	PO:0000014	claude-sonnet-5-5	2026-12-23
 Hevea_brasiliensis	0h-1 | 0h | 0h-1 | illumina novaseq 6000 sequencing: 0h-1	not stated		claude-sonnet-5-5	2026-12-23
 Hevea_brasiliensis	0h-2 | 0h | 0h-2 | illumina novaseq 6000 sequencing: 0h-2	not stated		claude-sonnet-5-5	2026-12-23
 Hevea_brasiliensis	0h-3 | 0h | 0h-3 | illumina novaseq 6000 sequencing: 0h-3	not stated		claude-sonnet-5-5	2026-12-23
@@ -15503,6 +15788,27 @@ Malus_domestica	white middle flesh | white middle flesh	seed	PO:0009010	claude-s
 Malus_domestica	white-flesh mesocarp | white-flesh mesocarp	seed	PO:0009087	claude-sonnet-5-5	2026-12-23
 Malus_domestica	whole plant flowering stage	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-23
 Malus_domestica	wijcik_txn_1 | total rna extracted from leaves of adult columnar mcintosh wijcik trees | wijcik_txn_1 | illumina hiseq 2000 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Malus_pumila	1 | 1	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	11 | 11	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	13 | 13	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	15 | 15	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	17 | 17	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	19 | 19	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	21 | 21	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	23 | 23	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	25 | 25	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	27 | 27	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	29 | 29	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	3 | 3	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	31 | 31	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	33 | 33	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	35 | 35	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	5 | 5	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	7 | 7	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	9 | 9	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	flesh | flesh	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Malus_pumila	phloem | phloem	not stated		claude-sonnet-5-5	2026-12-23
+Malus_pumila	sarcocarp | sarcocarp	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
 Mangifera_indica	bud | bud	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Mangifera_indica	coticule and pericarp | coticule and pericarp	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
 Mangifera_indica	developing flesh | developing flesh	seed	PO:0009087	claude-sonnet-5-5	2026-12-23
@@ -16691,6 +16997,223 @@ Medicago_truncatula	wt3-pos-meja | protocols: collection of medicago truncatula 
 Medicago_truncatula	wt57-neg-meja | protocols: collection of medicago truncatula hairy root lines grown in vitro at the vib-ugent center for plant systems biology in gent, belgium. sterilization of m. truncatula seeds (e	root	PO:0009005	claude-sonnet-5-5	2026-12-23
 Medicago_truncatula	wt58-neg-meja | protocols: collection of medicago truncatula hairy root lines grown in vitro at the vib-ugent center for plant systems biology in gent, belgium. sterilization of m. truncatula seeds (e	root	PO:0009005	claude-sonnet-5-5	2026-12-23
 Medicago_truncatula	wt60-neg-meja | protocols: collection of medicago truncatula hairy root lines grown in vitro at the vib-ugent center for plant systems biology in gent, belgium. sterilization of m. truncatula seeds (e	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	1-leaves | 1-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	10-leaves | 10-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	11-leaves | 11-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	12-leaves | 12-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	13-leaves | 13-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	14-leaves | 14-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	15-leaves | 15-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	16-leaves | 16-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	17-leaves | 17-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	18-leaves | 18-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	2-3 leaf pair	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	2-leaves | 2-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	3-leaves | 3-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	347-ni-0d-hel-upm-a | 347-ni-0d-hel-upm-a | 347-ni-0d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732794_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	348-ni-0d-hel-upm-b | 348-ni-0d-hel-upm-b | 348-ni-0d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732795_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	349-ni-0d-hel-upm-c | 349-ni-0d-hel-upm-c | 349-ni-0d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732796_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	350-p19-2d-hel-upm-a | 350-p19-2d-hel-upm-a | 350-p19-2d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732797_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	351-p19-2d-hel-upm-b | 351-p19-2d-hel-upm-b | 351-p19-2d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732798_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	352-p19-2d-hel-upm-c | 352-p19-2d-hel-upm-c | 352-p19-2d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732799_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	353-p19-3d-hel-upm-a | 353-p19-3d-hel-upm-a | 353-p19-3d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732800_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	354-p19-3d-hel-upm-b | 354-p19-3d-hel-upm-b | 354-p19-3d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732801_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	355-p19-3d-hel-upm-c | 355-p19-3d-hel-upm-c | 355-p19-3d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732802_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	356-p19-4d-hel-upm-a | 356-p19-4d-hel-upm-a | 356-p19-4d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732803_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	357-p19-4d-hel-upm-b | 357-p19-4d-hel-upm-b | 357-p19-4d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732804_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	358-p19-4d-hel-upm-c | 358-p19-4d-hel-upm-c | 358-p19-4d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732805_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	359-p19-5d-hel-upm-a | 359-p19-5d-hel-upm-a | 359-p19-5d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732806_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	360-p19-5d-hel-upm-b | 360-p19-5d-hel-upm-b | 360-p19-5d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732807_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	361-p19-5d-hel-upm-c | 361-p19-5d-hel-upm-c | 361-p19-5d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732808_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	362-p19-6d-hel-upm-a | 362-p19-6d-hel-upm-a | 362-p19-6d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732809_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	363-p19-6d-hel-upm-b | 363-p19-6d-hel-upm-b | 363-p19-6d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732810_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	364-p19-6d-hel-upm-c | 364-p19-6d-hel-upm-c | 364-p19-6d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732811_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	365-sarscov2-2d-hel-upm-a | 365-sarscov2-2d-hel-upm-a | 365-sarscov2-2d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732812_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	366-sarscov2-2d-hel-upm-b | 366-sarscov2-2d-hel-upm-b | 366-sarscov2-2d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732813_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	367-sarscov2-2d-hel-upm-c | 367-sarscov2-2d-hel-upm-c | 367-sarscov2-2d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732814_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	368-sarscov2-3d-hel-upm-a | 368-sarscov2-3d-hel-upm-a | 368-sarscov2-3d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732815_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	369-sarscov2-3d-hel-upm-b | 369-sarscov2-3d-hel-upm-b | 369-sarscov2-3d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732816_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	370-sarscov2-3d-hel-upm-c | 370-sarscov2-3d-hel-upm-c | 370-sarscov2-3d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732817_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	371-sarscov2-4d-hel-upm-a | 371-sarscov2-4d-hel-upm-a | 371-sarscov2-4d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732818_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	372-sarscov2-4d-hel-upm-b | 372-sarscov2-4d-hel-upm-b | 372-sarscov2-4d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732819_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	373-sarscov2-4d-hel-upm-c | 373-sarscov2-4d-hel-upm-c | 373-sarscov2-4d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732820_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	374-sarscov2-5d-hel-upm-a | 374-sarscov2-5d-hel-upm-a | 374-sarscov2-5d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732821_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	375-sarscov2-5d-hel-upm-b | 375-sarscov2-5d-hel-upm-b | 375-sarscov2-5d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732822_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	376-sarscov2-5d-hel-upm-c | 376-sarscov2-5d-hel-upm-c | 376-sarscov2-5d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732823_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	377-sarscov2-6d-hel-upm-a | 377-sarscov2-6d-hel-upm-a | 377-sarscov2-6d-hel-upm-a | illumina novaseq 6000 sequencing: raw reads: s-000732824_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	378-sarscov2-6d-hel-upm-b | 378-sarscov2-6d-hel-upm-b | 378-sarscov2-6d-hel-upm-b | illumina novaseq 6000 sequencing: raw reads: s-000732825_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	379-sarscov2-6d-hel-upm-c | 379-sarscov2-6d-hel-upm-c | 379-sarscov2-6d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732826	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	379-sarscov2-6d-hel-upm-c | 379-sarscov2-6d-hel-upm-c | 379-sarscov2-6d-hel-upm-c | illumina novaseq 6000 sequencing: raw reads: s-000732826_2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	4-leaves | 4-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	4th and 5th true leaves | 4th and 5th true leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	5-leaves | 5-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	6-leaves | 6-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	7-leaves | 7-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	8-leaves | 8-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	9-leaves | 9-leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	apex	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	apical | apical	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	b1_dpi2_18 | rna-seq of n. benthamiana with different whitefly effectors | b1_dpi2_18 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	b1_dpi2_26 | rna-seq of n. benthamiana with different whitefly effectors | b1_dpi2_26 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	b1_dpi2_34 | rna-seq of n. benthamiana with different whitefly effectors | b1_dpi2_34 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	b1_dpi5_20 | rna-seq of n. benthamiana with different whitefly effectors | b1_dpi5_20 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	b1_dpi5_28 | rna-seq of n. benthamiana with different whitefly effectors | b1_dpi5_28 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	b1_dpi5_36 | rna-seq of n. benthamiana with different whitefly effectors | b1_dpi5_36 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi2_01 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi2_01 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi2_05 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi2_05 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi2_09 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi2_09 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi2_17 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi2_17 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi2_25 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi2_25 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi2_33 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi2_33 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi2_37 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi2_37 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi2_45 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi2_45 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi2_53 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi2_53 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi5_03 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi5_03 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi5_07 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi5_07 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi5_11 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi5_11 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi5_19 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi5_19 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi5_27 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi5_27 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi5_35 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi5_35 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi5_39 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi5_39 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi5_47 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi5_47 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	control_dpi5_55 | rna-seq of n. benthamiana with different whitefly effectors | control_dpi5_55 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	cym19stop | cym19stop	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	ev inf1: nicotiana benthamiana control treated with elicitor protein inf1 rep1 | ev inf1: nicotiana benthamiana control treated with elicitor protein inf1 rep1 | nextseq 500 sequencing: nextseq 500 se	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	ev inf1: nicotiana benthamiana control treated with elicitor protein inf1 rep2 | ev inf1: nicotiana benthamiana control treated with elicitor protein inf1 rep2 | nextseq 500 sequencing: nextseq 500 se	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	ev inf1: nicotiana benthamiana control treated with elicitor protein inf1 rep3 | ev inf1: nicotiana benthamiana control treated with elicitor protein inf1 rep3 | nextseq 500 sequencing: nextseq 500 se	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	generic sample from nicotiana benthamiana | bn3 infected nicotiana benthamiana | generic sample from nicotiana benthamiana | illumina hiseq 2000 sequencing: the transcriptome of nicotiana benthamiana	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	generic sample from nicotiana benthamiana | bn34 infected nicotiana benthamiana | generic sample from nicotiana benthamiana | illumina hiseq 2000 sequencing: the transcriptome of nicotiana benthamiana	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	generic sample from nicotiana benthamiana | virus uninfected nicotiana benthamiana | generic sample from nicotiana benthamiana | illumina hiseq 2000 sequencing: the transcriptome of nicotiana benthami	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	gfp-transgenic plant which had gfp-partitioned expression. | illumina hiseq 2000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	gfp-transgenic plant which had gfp-partitioned silencing. | illumina hiseq 2000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	grafted graft site | grafted graft site	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	grafted shoot apical region | grafted shoot apical region	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	grafted stem (0_3 cm) | grafted stem (0_3 cm)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	grafted stem (3_6 cm) | grafted stem (3_6 cm)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	grafted stem (6_9 cm) | grafted stem (6_9 cm)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	grafted stem (9_12 cm) | grafted stem (9_12 cm)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	illumina novaseq x plus sequencing: gsm9202836: nicotiana benthamiana, atac-seq library nicotiana benthamiana atac-seq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	injured shoot apical region (upper) | injured shoot apical region (upper)	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	injured stem (0_3 cm, upper) | injured stem (0_3 cm, upper)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	injured stem (3_6 cm uper) | injured stem (3_6 cm uper)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	injured stem (6_9 cm, lower) | injured stem (6_9 cm, lower)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	injured stem (9_12 cm, lower) | injured stem (9_12 cm, lower)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	injured wound site (lower) | injured wound site (lower)	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	injured wound site (upper) | injured wound site (upper)	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	inner area of stem | inner area of stem	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact flowers | intact flowers	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact mature leaves | intact mature leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact mature petioles | intact mature petioles	leaf	PO:0020038	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact roots | intact roots	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact shoot apical region | intact shoot apical region	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact stem (0_3 cm) | intact stem (0_3 cm)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact stem (3_6 cm) | intact stem (3_6 cm)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact stem (6_9 cm) | intact stem (6_9 cm)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact stem (9_12 cm) | intact stem (9_12 cm)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact young leaves | intact young leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	intact young petioles | intact young petioles	leaf	PO:0020038	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	laboratory | laboratory	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	leaf drought stressed	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	leaf phloem | leaf phloem	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	leaf, lpi4-5 | leaf, lpi4-5 | n/ap | n/ap	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	leaves and stems | leaves and stems	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	leaves of transgenic plants | leaves of transgenic plants	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	leaves | leaves | tissue | tissue	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	meristem | meristem	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	mock-rep2-12 | mock infected plant | mock-rep2-12 | illumina novaseq x plus sequencing: raw reads: trv-mock-rep2-12_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	mock-rep2-13 | mock infected plant | mock-rep2-13 | illumina novaseq x plus sequencing: raw reads: trv-mock-rep2-13_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	mock-rep2-7 | mock infected plant | mock-rep2-7 | illumina novaseq x plus sequencing: raw reads: trv-mock-rep2-7_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	mock-rep2-8 | mock infected plant | mock-rep2-8 | illumina novaseq x plus sequencing: raw reads: trv-mock-rep2-8_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	mock-rep3-1 | mock infected plant | mock-rep3-1 | illumina novaseq x plus sequencing: raw reads: trv-mock-rep3-1_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	mock-rep3-15 | mock infected plant | mock-rep3-15 | illumina novaseq x plus sequencing: raw reads: trv-mock-rep3-15_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	mock-rep3-3 | mock infected plant | mock-rep3-3 | illumina novaseq x plus sequencing: raw reads: trv-mock-rep3-3_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	mock-rep3-9 | mock infected plant | mock-rep3-9 | illumina novaseq x plus sequencing: raw reads: trv-mock-rep3-9_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	mp_cnl_dv_48 | 4-week old wild-type n. benthamiana plants were infiltrated with agrobacteria gv3101 carrying autoactive dv mutant constructs of a cnl from marchantia polymorpha | mp_cnl_dv_48 | illumi	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	mpcnl_wt_48 | 4-week old wild-type n. benthamiana plants were infiltrated with agrobacteria gv3101 carrying wild-type constructs of a cnl from marchantia polymorpha | mpcnl_wt_48 | illumina novaseq 60	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	n. benthamiana nrc234 crispr knockout plants | approx. 4 week-old seedlings in cer b51 under healthy conditions 3 replicates, each replicate was pooled from 2 independent plants. position 5 leaf from	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	n. benthamiana wt flowering plants | the plants were grown in cer b51 under 16/8 hr day/night cycles at 20-22 c until they are 6 weeks old. | n. benthamiana wt flowering plants | illumina novaseq 6000	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	n. benthamiana wt leaf | approx.4 weeks old seedlings in cer b51 under healthy conditions 3 replicates, each replicate was pooled from 2 independent plants. position 5 leaf from cotyledon (we generall	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nbenthamiana_infiltrations | rna-seq of nicotiana benthamiana (nb wt,nrg1-5,epss,epssna), with 6 hours post infiltration of mgcl2,pf0-1 ev,pf0-1 xopq, leaf discs collected | nbenthamiana_infiltrations	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nbenthamiana_wt_mgcl2_infiltrations | rna-seq of nicotiana benthamiana (wt), with 6 hours post infiltration of mgcl2 leaf discs collected | nbenthamiana_wt_mgcl2_infiltrations | illumina novaseq 6000	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nbncr4_l17e-dv_48 | rna-seq data from nrc2/3/4 ko n. benthamiana expressing activated nlrs | nbncr4_l17e-dv_48 | illumina novaseq 6000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nbnrc2_l17e-hr_48 | rna-seq data from nrc2/3/4 ko n. benthamiana expressing activated nlrs | nbnrc2_l17e-hr_48 | illumina novaseq 6000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nbnrc2_l17e-wt_48 | rna-seq data from nrc2/3/4 ko n. benthamiana expressing activated nlrs | nbnrc2_l17e-wt_48 | illumina novaseq 6000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nbnrc4_l17e-wt_48 | rna-seq data from nrc2/3/4 ko n. benthamiana expressing activated nlrs | nbnrc4_l17e-wt_48 | illumina novaseq 6000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nbroq1_dv_48 | nbroq1_dv_48 | illumina novaseq 6000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nbroq1_wt_48 | nbroq1_wt_48 | illumina novaseq 6000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nicotiana benthamiana control treated with water rep1 | nicotiana benthamiana control treated with water rep1 | nextseq 500 sequencing: nextseq 500 sequencing of samd00204668	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nicotiana benthamiana control treated with water rep2 | nicotiana benthamiana control treated with water rep2 | nextseq 500 sequencing: nextseq 500 sequencing of samd00204669	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nicotiana benthamiana control treated with water rep3 | nicotiana benthamiana control treated with water rep3 | nextseq 500 sequencing: nextseq 500 sequencing of samd00204670	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	nicotiana benthamiana leaves | nicotiana benthamiana leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	non-inoculated systemic leaves | non-inoculated systemic leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	p19syn_nb.mock.mrna	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	p1_dpi2_38 | rna-seq of n. benthamiana with different whitefly effectors | p1_dpi2_38 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	p1_dpi2_46 | rna-seq of n. benthamiana with different whitefly effectors | p1_dpi2_46 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	p1_dpi2_54 | rna-seq of n. benthamiana with different whitefly effectors | p1_dpi2_54 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	p1_dpi5_40 | rna-seq of n. benthamiana with different whitefly effectors | p1_dpi5_40 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	p1_dpi5_48 | rna-seq of n. benthamiana with different whitefly effectors | p1_dpi5_48 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	p1_dpi5_56 | rna-seq of n. benthamiana with different whitefly effectors | p1_dpi5_56 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	pith area of graft junction | pith area of graft junction	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	plant apex | plant apex	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	rnaseq_nbe_r1 | rnaseq_nbe_r1 | illumina novaseq 6000 sequencing: illumina novaseq 6000 paired end sequencing of samd00595413	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	rnaseq_nbe_r2 | rnaseq_nbe_r2 | illumina novaseq 6000 sequencing: illumina novaseq 6000 paired end sequencing of samd00595414	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	rx_cp-egfp_48 | rx_cp-egfp_48 | illumina novaseq 6000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	rx_dv_egfp_48 | rna-seq data from nrc2/3/4 ko n. benthamiana expressing activated nlrs | rx_dv_egfp_48 | illumina novaseq 6000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	rx_egfp_48 | rna-seq data from nrc2/3/4 ko n. benthamiana expressing activated nlrs | rx_egfp_48 | illumina novaseq 6000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	s1_dpi2_02 | rna-seq of n. benthamiana with different whitefly effectors | s1_dpi2_02 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	s1_dpi2_06 | rna-seq of n. benthamiana with different whitefly effectors | s1_dpi2_06 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	s1_dpi2_10 | rna-seq of n. benthamiana with different whitefly effectors | s1_dpi2_10 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	s1_dpi5_04 | rna-seq of n. benthamiana with different whitefly effectors | s1_dpi5_04 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	s1_dpi5_08 | rna-seq of n. benthamiana with different whitefly effectors | s1_dpi5_08 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	s1_dpi5_12 | rna-seq of n. benthamiana with different whitefly effectors | s1_dpi5_12 | nextseq 550 sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	scion leaf | scion leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	seedling cotyledons | seedling cotyledons	leaf	PO:0020030	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	seedling roots | seedling roots	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	seedling shoot apical regions | seedling shoot apical regions	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	shoot apex-cmt3/3-2 | shoot apex-cmt3/3-2	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	shoot apex-ve | shoot apex-ve	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	shoot apical meristem region | shoot apical meristem region	shoot	PO:0020148	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	sw h2o: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with water rep1 | sw h2o: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with water rep1 | nextseq 500 sequencing: nextseq 500 sequ	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	sw h2o: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with water rep2 | sw h2o: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with water rep2 | nextseq 500 sequencing: nextseq 500 sequ	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	sw h2o: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with water rep3 | sw h2o: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with water rep3 | nextseq 500 sequencing: nextseq 500 sequ	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	sw inf1: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with elicitor protein inf1 rep1 | sw inf1: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with elicitor protein inf1 rep1 | nextse	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	sw inf1: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with elicitor protein inf1 rep2 | sw inf1: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with elicitor protein inf1 rep2 | nextse	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	sw inf1: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with elicitor protein inf1 rep3 | sw inf1: wipk/sipk/ntf4-silenced nicotiana benthamiana treated with elicitor protein inf1 rep3 | nextse	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	systemic leaf | systemic leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	tissue culture	cell culture	PO:0000004	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	tissue1 | tissue1	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	tissue2 | tissue2	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	tissue3 | tissue3	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	tissue4 | tissue4	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	tissue5 | tissue5	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	tissue6 | tissue6	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-gus-rep2-2 | trv gus infected plant | trv-gus-rep2-2 | illumina novaseq x plus sequencing: raw reads: trv-gus-rep2-2_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-gus-rep2-6 | trv gus infected plant | trv-gus-rep2-6 | illumina novaseq x plus sequencing: raw reads: trv-gus-rep2-6_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-gus-rep2-8 | trv gus infected plant | trv-gus-rep2-8 | illumina novaseq x plus sequencing: raw reads: trv-gus-rep2-8_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-gus-rep2-9 | trv gus infected plant | trv-gus-rep2-9 | illumina novaseq x plus sequencing: raw reads: trv-gus-rep2-9_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-gus-rep3-14 | trv gus infected plant | trv-gus-rep3-14 | illumina novaseq x plus sequencing: raw reads: trv-gus-rep3-14_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-gus-rep3-16 | trv gus infected plant | trv-gus-rep3-16 | illumina novaseq x plus sequencing: raw reads: trv-gus-rep3-16_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-gus-rep3-5 | trv gus infected plant | trv-gus-rep3-5 | illumina novaseq x plus sequencing: raw reads: trv-gus-rep3-5_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-gus-rep3-9 | trv gus infected plant | trv-gus-rep3-9 | illumina novaseq x plus sequencing: raw reads: trv-gus-rep3-9_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-nov11-rep2-4 | trv-nov infected plant | trv-nov11-rep2-4 | illumina novaseq x plus sequencing: raw reads: trv-nov11-rep2-4_rnaseq	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-nov11-rep2-5 | trv-nov infected plant | trv-nov11-rep2-5 | illumina novaseq x plus sequencing: raw reads: trv-nov11-rep2-5_rnaseq	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-nov11-rep2-7 | trv-nov infected plant | trv-nov11-rep2-7 | illumina novaseq x plus sequencing: raw reads: trv-nov11-rep2-7_rnaseq	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-nov11-rep3-14 | trv-nov infected plant | trv-nov11-rep3-14 | illumina novaseq x plus sequencing: raw reads: trv-nov11-rep3-14_rnaseq	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-nov11-rep3-15 | trv-nov infected plant | trv-nov11-rep3-15 | illumina novaseq x plus sequencing: raw reads: trv-nov11-rep3-15_rnaseq	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-nov11-rep3-2 | trv-nov infected plant | trv-nov11-rep3-2 | illumina novaseq x plus sequencing: raw reads: trv-nov11-rep3-2_rnaseq	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	trv-nov11-rep3-3 | trv-nov infected plant | trv-nov11-rep3-3 | illumina novaseq x plus sequencing: raw reads: trv-nov11-rep3-3_rnaseq	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	upper uninoculated leaves of nicotiana benthamiana | upper uninoculated leaves of nicotiana benthamiana	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	vascular | vascular	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	wt0 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep1 | wt0 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep1 | nextseq 500 sequencing: nextseq 500 se	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	wt0 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep2 | wt0 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep2 | nextseq 500 sequencing: nextseq 500 se	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	wt0 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep3 | wt0 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep3 | nextseq 500 sequencing: nextseq 500 se	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	wt24 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep1 | wt24 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep1 | nextseq 500 sequencing: nextseq 500	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	wt24 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep2 | wt24 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep2 | nextseq 500 sequencing: nextseq 500	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	wt24 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep3 | wt24 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep3 | nextseq 500 sequencing: nextseq 500	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	wt48 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep1 | wt48 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep1 | nextseq 500 sequencing: nextseq 500	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	wt48 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep2 | wt48 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep2 | nextseq 500 sequencing: nextseq 500	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	wt48 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep3 | wt48 nicotiana benthamiana inoculated with phytophthora infestans 48 hours rep3 | nextseq 500 sequencing: nextseq 500	not stated		claude-sonnet-5-5	2026-12-23
+Nicotiana_benthamiana	young leaves, mature leaves, young fruits, mature fruits, flowers, flower buds, roots, sepals, leaf buds and stems | young leaves, mature leaves, young fruits, mature fruits, flowers, flower buds, roo	not stated		claude-sonnet-5-5	2026-12-23
 Nicotiana_tabacum	2-celled proembryo | 2-celled proembryo	seed	PO:0009009	claude-sonnet-5-5	2026-12-23
 Nicotiana_tabacum	2391551_lamina_t-5_before_bolting | nicotiana tabacum l.k326 v. | 2391551_lamina_t-5_before_bolting | illumina novaseq 6000 sequencing: raw reads: ngs14319_s10_l002_r1	leaf	PO:0020039	claude-sonnet-5-5	2026-12-23
 Nicotiana_tabacum	2391553_lamina_t-5_before_bolting | nicotiana tabacum l.k326 v. | 2391553_lamina_t-5_before_bolting | illumina novaseq 6000 sequencing: raw reads: ngs14273_s31_l001_r1	leaf	PO:0020039	claude-sonnet-5-5	2026-12-23
@@ -20335,6 +20858,52 @@ Oryza_sativa	zs97 panicle leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	zs97 root	root	PO:0009005	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	zs97 young leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-21
 Oryza_sativa	~10cm panicles | ~10cm panicles	flower	PO:0009049	claude-sonnet-5-5	2026-12-21
+Osmanthus_fragrans	bud | bud	not stated		claude-sonnet-5-5	2026-12-23
+Osmanthus_fragrans	buds | buds	not stated		claude-sonnet-5-5	2026-12-23
+Osmanthus_fragrans	flower petals | flower petals	flower	PO:0009032	claude-sonnet-5-5	2026-12-23
+Osmanthus_fragrans	green leaf of osmanthus fragrans | green leaf of osmanthus fragrans	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Osmanthus_fragrans	leaf-like carpels | leaf-like carpels	flower	PO:0009030	claude-sonnet-5-5	2026-12-23
+Osmanthus_fragrans	mesophyll cells | mesophyll cells	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Osmanthus_fragrans	njfu | njfu	not stated		claude-sonnet-5-5	2026-12-23
+Osmanthus_fragrans	plant cell	not stated		claude-sonnet-5-5	2026-12-23
+Osmanthus_fragrans	red leaf of osmanthus fragrans | red leaf of osmanthus fragrans	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Osmanthus_fragrans	yellow-green leaf of osmanthus fragrans | yellow-green leaf of osmanthus fragrans	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	adventitious root | adventitious root	root	PO:0000042	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	adventitious roots | adventitious roots	root	PO:0000042	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	arm root | arm root	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	basal | basal	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	cortex | cortex	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	cp adventitious root | cp adventitious root | illumina hiseq 2000 paired end sequencing: cp adventitious root	root	PO:0000042	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	embryogenic calli | embryogenic calli	cell culture	PO:0005052	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	fiber root | fiber root	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	fibrous roots | fibrous roots	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	fine root | fine root	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	fruit peduncle | fruit peduncle	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	geo accession gsm5434495 is currently private and is scheduled to be released on jul 10, 2023. | geo accession gsm5434495 is currently private and is scheduled to be released on jul 10, 2023. | illumi	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	geo accession gsm5434496 is currently private and is scheduled to be released on jul 10, 2023. | geo accession gsm5434496 is currently private and is scheduled to be released on jul 10, 2023. | illumi	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	geo accession gsm5434497 is currently private and is scheduled to be released on jul 10, 2023. | geo accession gsm5434497 is currently private and is scheduled to be released on jul 10, 2023. | illumi	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	geo accession gsm5434498 is currently private and is scheduled to be released on jul 10, 2023. | geo accession gsm5434498 is currently private and is scheduled to be released on jul 10, 2023. | illumi	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	geo accession gsm5434499 is currently private and is scheduled to be released on jul 10, 2023. | geo accession gsm5434499 is currently private and is scheduled to be released on jul 10, 2023. | illumi	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	geo accession gsm5434500 is currently private and is scheduled to be released on jul 10, 2023. | geo accession gsm5434500 is currently private and is scheduled to be released on jul 10, 2023. | illumi	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	hair root | hair root	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	hairy root | hairy root	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	hairy root | hairy root | hairy root tissue of ginseng | hairy root tissue of ginseng	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	hairy roots | hairy roots	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	leaf blade | leaf blade	leaf	PO:0020039	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	leaf peduncle | leaf peduncle	leaf	PO:0020038	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	leaflet pedicel | leaflet pedicel	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	leg root | leg root	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	main root cortex | main root cortex	root	PO:0000258	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	main root epiderm | main root epiderm	root	PO:0006036	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	migs eukaryotic sample from panax ginseng | keywords: gsc:mixs;migs:5.0 | migs eukaryotic sample from panax ginseng | hiseq x ten sequencing: transcriptome analysis of cultivated ginseng and wild gins	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	migs eukaryotic sample from panax ginseng | keywords: gsc:mixs;migs:6.0 | migs eukaryotic sample from panax ginseng | hiseq x ten sequencing: transcriptome analysis of cultivated ginseng and wild gins	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	overwintering buds | overwintering buds	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	perennial bud | perennial bud	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	periderm | periderm	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	root core | root core	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Panax_ginseng	stele | stele	not stated		claude-sonnet-5-5	2026-12-23
+Panax_ginseng	taproot | taproot	root	PO:0020127	claude-sonnet-5-5	2026-12-23
 Panicum_hallii	3rd leaf bundle sheath | 3rd leaf bundle sheath	leaf	PO:0006023	claude-sonnet-5-5	2026-12-23
 Panicum_hallii	3rd leaf mesophyll | 3rd leaf mesophyll	leaf	PO:0005645	claude-sonnet-5-5	2026-12-23
 Panicum_hallii	gene expression analysis of panicum hallii var. filipes fil2 - leaf - 041-i02 | keywords: gsc:mixs;migs:5.0 | gene expression analysis of panicum hallii var. filipes fil2 - leaf - 041-i02 | illumina h	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
@@ -20595,6 +21164,68 @@ Phtheirospermum_japonicum	rnaseq_pja_ctrl_r2 | rnaseq_pja_ctrl_r2 | illumina nov
 Phtheirospermum_japonicum	rnaseq_pja_sya_r1 | rnaseq_pja_sya_r1 | illumina novaseq 6000 sequencing: illumina novaseq 6000 paired end sequencing of samd00595421	not stated		claude-sonnet-5-5	2026-12-23
 Phtheirospermum_japonicum	rnaseq_pja_sya_r2 | rnaseq_pja_sya_r2 | illumina novaseq 6000 sequencing: illumina novaseq 6000 paired end sequencing of samd00595422	not stated		claude-sonnet-5-5	2026-12-23
 Phtheirospermum_japonicum	whole shoot harvested from the root-hypocotyl junction | whole shoot harvested from the root-hypocotyl junction	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	0.2m-culms	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	0.5m-culms	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	1.0m-culms	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	2.0m-culms	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	3.0m-culms	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	5.0m-culms	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	6.0m-culms	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	7.0m-culms	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	?bamboo shoots | ?bamboo shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	a single internode | a single internode	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	bamboo shoot | bamboo shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	bamboo shoot | bamboo shoot | mersitem cell	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	bamboo shoots | bamboo shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	bambooroot | bambooroot	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	basal lateral bud | basal lateral bud	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	bud | bud	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	culm (stem) | culm (stem)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	flower florets | flower florets	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	flowering leaf | flowering leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	front lateral bud | front lateral bud	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	internodes | internodes	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	leaf and stem | leaf and stem	not stated		claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	leaf growing at the high temperature of phyllostachys edulis | leaf growing at the high temperature of phyllostachys edulis	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	leaf growing at the low temperature of phyllostachys edulis | leaf growing at the low temperature of phyllostachys edulis	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	leptomorph rhizome tip | leptomorph rhizome tip	stem	PO:0004542	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	middle lateral bud | middle lateral bud	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	mitochondria isolated from bamboo shoots | mitochondria isolated from bamboo shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	new shoot tip | new shoot tip	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	non-flowering leaf | non-flowering leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	one-month-old seedlings | one-month-old seedlings	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	outer skin of green slot at early coloring stage | outer skin of green slot at early coloring stage | intercalary meristem	shoot	PO:0006073	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	outer skin of green slot at late coloring stage | outer skin of green slot at late coloring stage | intercalary meristem	shoot	PO:0006073	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	outer skin of green wall at early coloring stage | outer skin of green wall at early coloring stage | intercalary meristem	shoot	PO:0006073	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	outer skin of green wall at late coloring stage | outer skin of green wall at late coloring stage | intercalary meristem	shoot	PO:0006073	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	outer skin of yellow slot at early coloring stage | outer skin of yellow slot at early coloring stage | intercalary meristem	shoot	PO:0006073	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	outer skin of yellow slot at late coloring stage | outer skin of yellow slot at late coloring stage | intercalary meristem	shoot	PO:0006073	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	outer skin of yellow wall at early coloring stage | outer skin of yellow wall at early coloring stage | intercalary meristem	shoot	PO:0006073	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	outer skin of yellow wall at late coloring stage | outer skin of yellow wall at late coloring stage | intercalary meristem	shoot	PO:0006073	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	rhizome lateral buds	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	rhizome tip | rhizome tip	stem	PO:0004542	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	root treated by n0-1 | root treated by n0-1	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	root treated by n0-2 | root treated by n0-2	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	root treated by n0-3 | root treated by n0-3	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	root treated by n18-1 | root treated by n18-1	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	root treated by n18-2 | root treated by n18-2	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	root treated by n18-3 | root treated by n18-3	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	root treated by n6-1 | root treated by n6-1	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	root treated by n6-3 | root treated by n6-3	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	roots growing from new shoot | roots growing from new shoot	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	sample from phyllostachys edulis | sample from phyllostachys edulis | illumina hiseq 4000 paired end sequencing: phyllostachys edulis transcriptome	not stated		claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	sheath base | sheath base	leaf	PO:0020104	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	sheath blade | sheath blade	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	sheath upper | sheath upper	leaf	PO:0020104	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	shoots | shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	spica | spica	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	t1-1 | t1-1	not stated		claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	t3-2 | t3-2	not stated		claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	t7-1 | t7-1	not stated		claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	the base of bamboo shoot | the base of bamboo shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	the top of bamboo shoot | the top of bamboo shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Phyllostachys_edulis	young shoots apex | young shoots apex	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	0.5 day post inoculation	not stated		claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	1 day post inoculation	not stated		claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	14-15 dai	not stated		claude-sonnet-5-5	2026-12-23
@@ -22582,6 +23213,8 @@ Prunus_mume	pmendodor_22 | pmendodor_22	not stated		claude-sonnet-5-5	2026-12-23
 Prunus_mume	pmendodor_23 | pmendodor_23	not stated		claude-sonnet-5-5	2026-12-23
 Prunus_mume	self-pollinated pistils of japanese apricot 'nanko' | pistils were sampled from unopened flowers of japanese apricot 'nanko' at the balloon stage of development. forty pistils were placed on 1% (w/v)	flower	PO:0009062	claude-sonnet-5-5	2026-12-23
 Prunus_mume	unpollinated pistils of japanese apricot 'nanko' | pistils were sampled from unopened flowers of japanese apricot 'nanko' at the balloon stage of development. forty pistils were placed on 1% (w/v) aga	flower	PO:0009062	claude-sonnet-5-5	2026-12-23
+Pyrus_betulifolia	fruit pulp | fruit pulp	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Pyrus_betulifolia	root tip | root tip | root tip cell | root tip cell	root	PO:0000025	claude-sonnet-5-5	2026-12-23
 Pyrus_communis	98495de6-0347-45f6-be22-98c893f31162-dtol | 98495de6-0347-45f6-be22-98c893f31162-dtol | illumina novaseq 6000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
 Pyrus_communis	cortex | cortex	not stated		claude-sonnet-5-5	2026-12-23
 Pyrus_communis	expanding leaf | expanding leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
@@ -22753,6 +23386,7 @@ Saccharum_spontaneum	replicate 3 of sugarcane leaf of in84-58 | replicate 3 of s
 Saccharum_spontaneum	replicate 3 of sugarcane leaf of ses205a | replicate 3 of sugarcane leaf of ses205a | illumina hiseq 2500 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	rind | rind	not stated		claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	upper internode | upper internode	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Salvia_sclarea	illumina hiseq 2000 sequencing: atacseq salvia sclarea	not stated		claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	aerial parts | aerial parts	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	aerial tissues	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	first branching root	root	PO:0009005	claude-sonnet-5-5	2026-12-23
@@ -22804,6 +23438,23 @@ Selaginella_moellendorffii	sporophyte dormant stage	not stated		claude-sonnet-5-
 Selaginella_moellendorffii	stem & leaves | stem & leaves	not stated		claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	the complete plant | the complete plant	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	young microphyll	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	fruit pulp | fruit pulp	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	i-0 | i-0 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115774	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	i-3 | i-3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115775	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	i-30 | i-30 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115776	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	i-7 | i-7 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115777	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	ii-0 | ii-0 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115778	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	ii-3 | ii-3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115779	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	ii-30 | ii-30 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115780	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	ii-7 | ii-7 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115781	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	iii-0 | iii-0 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115782	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	iii-3 | iii-3 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115783	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	iii-30 | iii-30 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115784	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	iii-7 | iii-7 | illumina hiseq 2500 paired end sequencing: illumina hiseq 2500 paired end sequencing of samd00115785	not stated		claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	peel | peel	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	pulp | pulp	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Selenicereus_undatus	thorn seat of the stem | thorn seat of the stem	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
 Setaria_italica	3rd leaf bundle sheath | 3rd leaf bundle sheath	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Setaria_italica	3rd leaf mesophyll | 3rd leaf mesophyll	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Setaria_italica	above ground tissue | above ground tissue	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
@@ -23434,6 +24085,40 @@ Setaria_viridis	the edited transformation plants for biological replicate 2 of y
 Setaria_viridis	the edited transformation plants for biological replicate 3 of young panicle | the edited transformation plants for biological replicate 3 of young panicle	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
 Setaria_viridis	upper region (stem) | upper region (stem)	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
 Setaria_viridis	upper tissue of the az | upper tissue of the az	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	distal part of p4 leaf primordia | distal part of p4 leaf primordia	shoot	PO:0000017	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	distal part of p5 leaf primordia | distal part of p5 leaf primordia	shoot	PO:0000017	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	distal part of p6 leaf primordia | distal part of p6 leaf primordia	shoot	PO:0000017	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	hirsutumb | crop wild relative | hirsutumb | illumina hiseq 2500 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	inflorescenses 12 | inflorescenses 12	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	inflorescenses 13 | inflorescenses 13	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	inflorescenses 14 | inflorescenses 14	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	la1223 | crop wild relative | la1223 | illumina hiseq 2500 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	la1777 | crop wild relative | la1777 | illumina hiseq 2500 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	la3863 | crop wild relative | la3863 | illumina hiseq 2500 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	ovule | ovule	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	pi247087 | crop wild relative | pi247087 | illumina hiseq 2500 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	pollinated style | pollinated style	flower	PO:0009074	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	proximal part of p4 leaf primordia | proximal part of p4 leaf primordia	shoot	PO:0000017	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	proximal part of p5 leaf primordia | proximal part of p5 leaf primordia	shoot	PO:0000017	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	proximal part of p6 leaf primordia | proximal part of p6 leaf primordia	shoot	PO:0000017	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s. habrochaites la1352 stem/petiole trichomes | total trichomes from stems and petioles of solaum habrochaites la1352 | s. habrochaites la1352 stem/petiole trichomes | illumina genome analyzer ii pair	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s. habrochaites la1777 stem/petiole trichomes | total trichomes from stems and petioles of solaum habrochaites la1777 | s. habrochaites la1777 stem/petiole trichomes | illumina genome analyzer ii pair	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s. habrochaites la2098 stem/petiole trichomes | total trichomes from stems and petioles of solaum habrochaites la2098 | s. habrochaites la2098 stem/petiole trichomes | illumina genome analyzer ii pair	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s. habrochaites la2106 stem/petiole trichome ests | total trichomes from stems and petioles of solaum habrochaites la2106 | s. habrochaites la2106 stem/petiole trichome ests | illumina genome analyzer	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s. habrochaites la2107 stem/petiole trichomes | total trichomes from stems and petioles of solaum habrochaites la2107 | s. habrochaites la2107 stem/petiole trichomes | illumina genome analyzer ii pair	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s. habrochaites la2196 stem/petiole trichomes | total trichomes from stems and petioles of solaum habrochaites la2196 | s. habrochaites la2196 stem/petiole trichomes | illumina genome analyzer ii pair	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s. habrochaites la2975 stem/petiole trichomes | total trichomes from stems and petioles of solaum habrochaites la2975 | s. habrochaites la2975 stem/petiole trichomes | illumina genome analyzer ii pair	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s01_pi127826_typevi_leaf_gland_trichome_rep1 | s01_pi127826_typevi_leaf_gland_trichome_rep1 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s02_pi127826_typevi_leaf_gland_trichome_rep2 | s02_pi127826_typevi_leaf_gland_trichome_rep2 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s03_pi127826_typevi_leaf_gland_trichome_rep3 | s03_pi127826_typevi_leaf_gland_trichome_rep3 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	s04_pi127826_typevi_leaf_gland_trichome_rep4 | s04_pi127826_typevi_leaf_gland_trichome_rep4 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	sample 1 | protocols: seeds of s. lycopersicum cv. moneymaker and s. habrochaites la1777 were germinated in a climate-controlled room at 23°c as described above. five-day-old germinated seedlings were	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	sample 2 | protocols: seeds of s. lycopersicum cv. moneymaker and s. habrochaites la1777 were germinated in a climate-controlled room at 23°c as described above. five-day-old germinated seedlings were	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	sample 3 | protocols: seeds of s. lycopersicum cv. moneymaker and s. habrochaites la1777 were germinated in a climate-controlled room at 23°c as described above. five-day-old germinated seedlings were	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	sample 7 | protocols: seeds of s. lycopersicum cv. moneymaker and s. habrochaites la1777 were germinated in a climate-controlled room at 23°c as described above. five-day-old germinated seedlings were	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	sample 8 | protocols: seeds of s. lycopersicum cv. moneymaker and s. habrochaites la1777 were germinated in a climate-controlled room at 23°c as described above. five-day-old germinated seedlings were	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	sample 9 | protocols: seeds of s. lycopersicum cv. moneymaker and s. habrochaites la1777 were germinated in a climate-controlled room at 23°c as described above. five-day-old germinated seedlings were	not stated		claude-sonnet-5-5	2026-12-23
+Solanum_habrochaites	shoot apical meristem and smaller than p3 leaf primordia | shoot apical meristem and smaller than p3 leaf primordia	shoot	PO:0020148	claude-sonnet-5-5	2026-12-23
 Solanum_lycopersicum	-2daa ovary | -2daa ovary	flower	PO:0009072	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	0.5h wounded leaves | 0.5h wounded leaves	leaf	PO:0025034	claude-sonnet-5-6	2026-12-22
 Solanum_lycopersicum	0d | 0d | illumina hiseq 2000 paired end sequencing: control tomato sample (0d)	not stated		claude-sonnet-5-6	2026-12-22
@@ -29780,6 +30465,13 @@ Vigna_unguiculata	pod | pod	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
 Vigna_unguiculata	trifoliate | trifoliate	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Vigna_unguiculata	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Vigna_unguiculata	vegetative stage leaf | vegetative stage leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Vitis_amurensis	dormant bud | dormant bud	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Vitis_amurensis	grape berry | grape berry	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Vitis_amurensis	leaf-treatment | leaf-treatment	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Vitis_amurensis	phloem of branches | phloem of branches	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Vitis_amurensis	phloem | phloem	not stated		claude-sonnet-5-5	2026-12-23
+Vitis_amurensis	rna extracted from leaves | rna extracted from leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Vitis_amurensis	tendril1 | tendril1	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
 Vitis_vinifera	1 month	not stated		claude-sonnet-5-5	2026-12-23
 Vitis_vinifera	10g | 10 green leaf tissues | 10g | nextseq 550 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Vitis_vinifera	10y | 10 yellow leaf tissues | 10y | nextseq 550 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
