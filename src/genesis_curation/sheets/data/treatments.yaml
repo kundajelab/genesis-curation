@@ -49,6 +49,15 @@ Oryza_sativa:
       Titles 'slr_25PEG_R1-3' and 'WT_25PEG_R1-3' beside 'slr_mock_R1-3' and 'WT_mock_R1-3'.
       The treatment text gives only the growth conditions (28C), which the cached model answer
       read as a control and the patterns as heat (2026-12-22).
+  - study: PRJNA886841
+    runs: [SRR21796860, SRR21796861, SRR21796862, SRR21796863, SRR21796864, SRR21796865,
+      SRR21796867, SRR21796868, SRR21796869, SRR21796870, SRR21796871, SRR21796872]
+    treatment: Rhizoctonia solani, 24 or 48 h after inoculation
+    stimulus: fungal_pathogen:rhizoctonia
+    why: >-
+      Sample aliases 'GD66at24hourspostinoculation' and the like, beside
+      'GD66beforeinoculation'; study 'RNA-seq data of rice sheath after infection by
+      Rhizoctonia solani'. The titles say nothing.
 Zea_mays:
   - study: PRJNA485551
     runs: [SRR7716556, SRR7716557, SRR7716569]
@@ -58,6 +67,14 @@ Zea_mays:
       Titles 'Leaf4_6 h_WW_ Replication_1-3' beside 'leaf 4_control-Replication_1-3'. Their
       treatment text, '6 h WO treatment', the cached model answer read as a control, while it
       reads '2 h WO treatment' as a treatment (2026-12-22).
+  - study: PRJNA853857
+    runs: [SRR19891819, SRR19891820, SRR19891821, SRR19891822, SRR19891823, SRR19891824,
+      SRR19891826, SRR19891827, SRR19891828, SRR19891829, SRR19891830, SRR19891831]
+    treatment: Bipolaris maydis, 1 or 3 days after infection
+    stimulus: fungal_pathogen
+    why: >-
+      Sample aliases 'RK13-1dR1' to 'SK37-3dR3' beside 'RK13-0dR1' (before infection); study
+      'Sweet corn RNA-sequencing after Bipolaris maydis Infection'. The titles say nothing.
 Solanum_lycopersicum:
   - study: PRJNA1079540
     runs: [SRR28116412, SRR28116413, SRR28116414, SRR28116415, SRR28116416, SRR28116423,
@@ -68,3 +85,20 @@ Solanum_lycopersicum:
       Titles 'GRCS301_NonStressed' and 'GRCS202_NonStressed' beside 'Mock_NonStressed' (the
       controls); study 'Transcriptional response of tomato plants inoculated with cold-tolerant
       endophytes'. The cached model answers read "NonStressed" as a control (2026-12-22).
+Vitis_vinifera:
+  - study: PRJNA336064
+    runs: [SRR3992661, SRR3992662, SRR3992663, SRR3992664, SRR3992665, SRR3992666,
+      SRR3992667, SRR3992668, SRR3992669, SRR3992670, SRR3992671, SRR3992672]
+    treatment: Neofusicoccum parvum, 2 to 12 weeks after inoculation
+    stimulus: fungal_pathogen
+    why: >-
+      Titles 'N. parvum in planta 2 wpi' to '12 wpi' beside '0 hpi'; no rule reads the
+      fungus or weeks after inoculation as a treatment.
+Fagopyrum_esculentum:
+  - study: PRJDB3060
+    runs: [DRR023025, DRR023032]
+    treatment: aluminium chloride (20 uM, 6 h, or 24 uM, 24 h) in 0.5 mM CaCl2, pH 4.5
+    stimulus: heavy_metal
+    why: >-
+      Titles 'Buckwheat root (+Al)' and 'Buckwheat leaf (+Al)' beside '(-Al)'; the
+      descriptions give the AlCl3 concentration.
