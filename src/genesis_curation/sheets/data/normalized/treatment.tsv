@@ -13944,6 +13944,10 @@ tc_heat_3h	treatment	heat	claude-sonnet-5-5	2026-12-21
 tc_heat_4h	treatment	heat	claude-sonnet-5-5	2026-12-21
 tc_heat_8h	treatment	heat	claude-sonnet-5-5	2026-12-21
 tdz	treatment	cytokinin	claude-sonnet-5-5	2026-12-23
+technical replicate 1	none		claude-sonnet-5-5	2026-12-24
+technical replicate 2	none		claude-sonnet-5-5	2026-12-24
+technical replicate 3	none		claude-sonnet-5-5	2026-12-24
+technical replicate 4	none		claude-sonnet-5-5	2026-12-24
 tedna	none		claude-sonnet-5-5	2026-12-21
 temperature	treatment		claude-sonnet-5-5	2026-12-21
 temperature 0ªc	treatment	cold	claude-sonnet-5-5	2026-12-21

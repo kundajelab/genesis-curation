@@ -206,16 +206,22 @@ def write_cache(
 
 def unresolved_tissues(rows: Iterable[Mapping[str, str]]) -> list[str]:
     """The `tissue_text` values of kept runs-qc rows that no Plant Ontology term, curated word
-    or model answer placed (`tissue_basis` empty or 'pattern'; in an older table without that
-    column, a tissue still not stated), and that the terms cannot place, as cache keys, most
-    frequent first."""
+    or model answer placed (`tissue_basis` empty, 'pattern', or 'ontology' for another field's
+    text; in an older table without that column, a tissue still not stated), and that the terms
+    cannot place, as cache keys, most frequent first."""
     counts: dict[str, int] = {}
     for row in rows:
         text = row.get("tissue_text") or ""
         if row.get("in_sheet") != "yes":
             continue
         if "tissue_basis" in row:
-            if row["tissue_basis"] not in ("", tissue_terms.BASIS_PATTERN):
+            # "ontology" may come from a later field: "Developing pod" of a plant whose stage is
+            # "seedling". The terms are asked about this text below.
+            if row["tissue_basis"] not in (
+                "",
+                tissue_terms.BASIS_PATTERN,
+                tissue_terms.BASIS_ONTOLOGY,
+            ):
                 continue
         elif row.get("tissue") != tissue_terms.NOT_STATED:
             continue

@@ -1834,18 +1834,20 @@ def check_normalize_cache() -> None:
     assert normalize.po_id("root", "flag leaf") == tissue_terms.CLASS_PO["root"]
     assert normalize.po_id("not stated", "") == ""
     # With a tissue_basis column, texts a pattern placed are sent too; ontology, model and
-    # review placements are not.
+    # review placements are not. "Developing pod" was placed by the stage field ("seedling").
     based = [
         {"in_sheet": "yes", "tissue": "leaf", "tissue_basis": basis, "tissue_text": text}
         for basis, text in (
             ("pattern", "Total mRNAs from callus, leaf, panicle"),
             ("", "sample 12"),
             ("ontology", "flag leaf"),
+            ("ontology", "Developing pod"),
             ("model", "gall tissue"),
             ("review", "xyz"),
         )
     ]
     assert normalize.unresolved_tissues(based) == [
+        "developing pod",
         "sample 12",
         "total mrnas from callus, leaf, panicle",
     ], normalize.unresolved_tissues(based)
