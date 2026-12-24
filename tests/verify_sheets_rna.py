@@ -792,6 +792,11 @@ def check_assays() -> None:
         told = run(run_accession=accession, study_accession="PRJNA926343")
         named = classify.classify_sample(millet, heat, told)
         assert (named.treatment, named.treatment_canonical) == expected, named
+    # Hours of zeocin damage DNA (moss PRJDB8603); the class for transformant selection is excluded.
+    moss = Sample("SAMN4", attributes={"treatment": "medium with zeocin for 6 hours"})
+    told = run(run_accession="DRR186556", study_accession="PRJDB8603")
+    named = classify.classify_sample(species.load("Physcomitrium_patens"), moss, told)
+    assert named.treatment_canonical == "chemical_inhibitor", named
     print("PASS assay flags (lookarounds, not \\b), transgene and within-study title rules")
 
 

@@ -115,3 +115,22 @@ Pennisetum_glaucum:
     why: >-
       Sample aliases 'ICMB00555_leaf_boot_stage_25_degreesC_water_bath_rep2' and the like, beside
       '42_degreesC'; the treatment field says 'heat' for both.
+Hordeum_vulgare:
+  - study: PRJNA984259
+    runs: [SRR24941341, SRR24941342, SRR24941343, SRR24941347, SRR24941348, SRR24941349]
+    treatment: zeocin 500 ug/ml, 6 h
+    stimulus: chemical_inhibitor
+    why: >-
+      A few hours of zeocin, beside 'zeocin 0 ug/ml, 6h', is a DNA-damage treatment; the saved
+      answer read the antibiotic as selection of transformants.
+Physcomitrium_patens:
+  - study: PRJDB8603
+    runs: [DRR186556, DRR186557, DRR186558, DRR186559, DRR186560, DRR186561, DRR186562,
+      DRR186563, DRR186564, DRR186565, DRR186566, DRR186567, DRR186568, DRR186569,
+      DRR186570, DRR186571, DRR186572, DRR186573, DRR186574, DRR186575, DRR186576,
+      DRR186577, DRR186578, DRR186579]
+    treatment: zeocin, up to 6 h, then sampled up to 48 h after washing
+    stimulus: chemical_inhibitor
+    why: >-
+      Gametophores in medium with zeocin beside medium without it: a DNA-damage treatment, which
+      the saved answers read as selection of transformants.

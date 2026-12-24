@@ -18080,6 +18080,10 @@ title: heat | ht	treatment	heat	claude-sonnet-5-5	2026-12-21
 title: heat | ht for 8 h	treatment	heat	claude-sonnet-5-5	2026-12-23
 title: heat | non heat stress	control		claude-sonnet-5-5	2026-12-21
 title: heat | none	control		claude-opus-5-6	2026-12-23
+title: heat | none (kept at 25 c) | plants were grown in a growth chamber under a 28 degreesc day/20 degreesc night condition. florets in a middle part of their panicles were sampled two days after an	control		claude-sonnet-5-5	2026-12-24
+title: heat | none (kept at 25 c) | plants were grown in a growth chamber under a 28 degreesc day/20 degreesc night condition. florets in a middle part of their panicles were sampled two days after th	control		claude-sonnet-5-5	2026-12-24
+title: heat | none (kept at 25 c) | plants were grown in a growth chamber under a 28 degreesc day/20 degreesc night condition. when their heads of panicles emerged from the flag leaf, the panicles wer	control		claude-sonnet-5-5	2026-12-24
+title: heat | none (kept at 25 c) | plants were grown in a growth chamber under a 28 degreesc day/20 degreesc night condition. when their heads of panicles were about to emerge from the flag leaf, the	control		claude-sonnet-5-5	2026-12-24
 title: heat | optimal temp autoclaved soil root	control		claude-sonnet-5-6	2026-12-22
 title: heat | optimal temp microbial soil root	control		claude-sonnet-5-6	2026-12-22
 title: heat | optimal temperature	control		claude-sonnet-5-6	2026-12-22

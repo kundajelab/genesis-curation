@@ -65,6 +65,7 @@ Actinidia_valvata	plant root3 | plant root3	root	PO:0009005	claude-sonnet-5-5	20
 Actinidia_valvata	plant root5 | plant root5	root	PO:0009005	claude-sonnet-5-5	2026-12-24
 Actinidia_valvata	plant root7 | plant root7	root	PO:0009005	claude-sonnet-5-5	2026-12-24
 Actinidia_valvata	plant root9 | plant root9	root	PO:0009005	claude-sonnet-5-5	2026-12-24
+Actinidia_valvata	pulp	seed	PO:0009001	claude-sonnet-5-5	2026-12-24
 Aegilops_tauschii	5dd+10dd+15dd+20dd+27dd+30dd | 5dd+10dd+15dd+20dd+27dd+30dd	not stated		claude-sonnet-5-5	2026-12-23
 Aegilops_tauschii	60156-tol | 60156-tol | illumina novaseq x paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
 Aegilops_tauschii	60158-tol | 60158-tol | illumina novaseq x paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
@@ -13037,6 +13038,7 @@ Gardenia_jasminoides	peel | peel	seed	PO:0009084	claude-sonnet-5-5	2026-12-23
 Gardenia_jasminoides	sarcocarp | sarcocarp	seed	PO:0009087	claude-sonnet-5-5	2026-12-23
 Glycine_canescens	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Glycine_canescens	young fully expanded leaves | young fully expanded leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Glycine_falcata	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-24
 Glycine_max	09s1t309 | glycine max whole shoot; mock seed priming with water; day 7 after drought initiation; severe drought; replicate 1 | 09s1t309 | hiseq x ten sequencing	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Glycine_max	09s2t306 | glycine max whole shoot; seed priming with aph_1036, 2 ml l-1 formulation; day 7 after drought initiation; severe drought; replicate 1 | 09s2t306 | hiseq x ten sequencing	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
 Glycine_max	09s3t307 | glycine max whole shoot; seed priming with aph_1076 hcl, 2 ml l-1 formulation (150 g l-1 stock); day 7 after drought initiation; severe drought; replicate 1 | 09s3t307 | hiseq x ten sequenc	shoot	PO:0009006	claude-sonnet-5-6	2026-12-22
@@ -14374,6 +14376,7 @@ Glycine_soja	zyd03247 | zyd03247 | illumina hiseq 2000 paired end sequencing: rn
 Glycine_soja	zyd03247 | zyd03247 | illumina hiseq 2500 sequencing: rna-seq of glycine soja: gsojad	not stated		claude-sonnet-5-5	2026-12-23
 Glycine_soja	zyd04569 | zyd04569 | illumina hiseq 2000 paired end sequencing: rnaseq rawdata for gsojaa gene expression	not stated		claude-sonnet-5-5	2026-12-23
 Glycine_soja	zyd04569 | zyd04569 | illumina hiseq 2500 sequencing: rna-seq of glycine soja: gsojaa	not stated		claude-sonnet-5-5	2026-12-23
+Glycine_stenophita	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-24
 Glycine_stenophita	young fully expanded leaves | young fully expanded leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-24
 Gossypium_arboreum	10 dpa ovule | 10 dpa ovule	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
 Gossypium_arboreum	15 dpa fiber replicate1 | 15 dpa fiber replicate1	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
