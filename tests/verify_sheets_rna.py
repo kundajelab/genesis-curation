@@ -1241,6 +1241,7 @@ def check_control_words() -> None:
             ("own", ("treatment", "drought")),
         )
     ]
+    rows += [["title: treated_rep1 | na2seo3", "treatment", "heavy_metal", "m", "d"]]
     rows += [["title: 24h | mixed", "treatment", "drought", "m", "d"]]
     rows += [["own", "control", "", "m", "d"], ["hnt", "none", "", "m", "d"]]
     rows += [["title: 6hr | hnt", "treatment", "heat", "m", "d"]]
@@ -1261,6 +1262,7 @@ def check_control_words() -> None:
     assert known["plain"] == ("control", ()), known
     assert "mixed" not in known and known["own"] == ("control", ()), known
     assert known["hnt"] == ("treatment", ("heat",)), known
+    assert known["na2seo3"] == ("treatment", ("heavy_metal",)), known
     # Time zero is a control; the end of "10d", "20h" or "2.0h" is not.
     word = classify.TITLE_CONTROL
     for title in ("ATAC_0d_1", "00h_1", "T00", "0h", "0 h rep1", "T0", "Day 0", "x-0min"):

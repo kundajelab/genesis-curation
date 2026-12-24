@@ -154,10 +154,10 @@ TITLE_LACKS_CONTROL = re.compile(
     r"\btitle lacks the control marker of the study's other titles\b\s*\|?\s*",
     re.I,
 )
-# The same marker, or a bare time from the title, written before a sample's own text.
+# The same marker, or a bare time or "treated" from the title, before a sample's own text.
 TITLE_NOTE = re.compile(
     r"^(?:title lacks the control marker of the study's other titles|"
-    r"title: \d+ ?(?:h|hr|min)) \| ",
+    r"title: (?:\d+ ?(?:h|hr|min)|treat\w*)) \| ",
     re.I,
 )
 # Zero-concentration non-nutrient chemical clauses (e.g. "0 uM AlCl3" in a pH 4.5 control buffer).

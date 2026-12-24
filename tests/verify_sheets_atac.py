@@ -152,9 +152,12 @@ def check_assays() -> None:
         classify.classify_sample(
             cotton, sample, run(run_accession=name, study_accession="PRJNA1041939")
         ).tissue
-        for name in ("SRR26894170", "SRR26894174", "SRR26894182")
+        for name in ("SRR26894170", "SRR26894174", "SRR26894182", "SRR26894181")
     ]
-    assert tissues == ["root", "stem", "flower"], tissues
+    assert tissues == ["root", "stem", "flower", "seed"], tissues
+    eti = run(study_accession="PRJNA807671", sample_title="Leaves, DEPs_ETI_1h, Rep2")
+    value = classify.classify_sample(AT, Sample("SAMN7", attributes={"treatment": "50 μM Ed"}), eti)
+    assert (value.treatment, value.treatment_canonical) == ("treated", "inducible_chemical"), value
     text = {"treatment": "ATAC_rep1", "tissue": "endosperm"}
     maize = species.load("Zea_mays")
     value = classify.classify_sample(
