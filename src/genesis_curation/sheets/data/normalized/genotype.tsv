@@ -269,6 +269,107 @@ Actinidia_chinensis	wuhan | Donghong | isolate: The first biological replicate o
 Actinidia_chinensis	wuhan | Donghong | isolate: The second biological replicate of the control group	accession	Donghong		claude-sonnet-5-5	2026-12-23
 Actinidia_chinensis	wuhan | Donghong | isolate: The second biological replicate of the treatment group	accession	Donghong		claude-sonnet-5-5	2026-12-23
 Actinidia_chinensis	wuhan | Donghong | isolate: Treatment groups	accession	Donghong		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	AS2386	accession	AS2386		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	AS2399	accession	AS2399		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	AT1042 | RM	accession	AT1042		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	AT1042 | RP	accession	AT1042		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	AT1049 | SM	accession	AT1049		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	AT1049 | SP	accession	AT1049		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	AT47	accession	AT47		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	Aegilops tauschii | TQ27 | isolate: Control	accession	TQ27		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	Aegilops tauschii | TQ27 | isolate: Hyper-osmatic	accession	TQ27		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	Aegilops tauschii | TQ27 | isolate: Salinity	accession	TQ27		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	As60-1 | isolate: Red1	accession	As60		claude-opus-5-6	2026-12-23
+Aegilops_tauschii	As77-1 | isolate: White1	accession	As77		claude-opus-5-6	2026-12-23
+Aegilops_tauschii	CIae1	accession	CIae1		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	CIae15	accession	CIae15		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	CIae27	accession	CIae27		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	CIae3	accession	CIae3		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	Clae23	accession	Clae23		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	DD	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	ENT331	accession	ENT331		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	F1 hybrid of RM220 X Y177	cross or population	RM220 x Y177		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	F1 hybrid of Y177 X RM220	cross or population	Y177 x RM220		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	KU-2074	accession	KU-2074		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	KU-2076	accession	KU-2076		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	Not applicabl | AS2407 | isolate: Aegilops tauschii subsp. strangulata	accession	AS2407		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	Not applicabl | AS65 | isolate: Aegilops tauschii subsp. tauschii	accession	AS65		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI 511384	accession	PI 511384		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI220326	accession	PI220326		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI220642	accession	PI220642		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI317392	accession	PI317392		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI431600	accession	PI431600		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI431603	accession	PI431603		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI452130	accession	PI452130		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI452131	accession	PI452131		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI486277	accession	PI486277		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI508262	accession	PI508262		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI508263	accession	PI508263		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI511367	accession	PI511367		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI511369	accession	PI511369		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI554309	accession	PI554309		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI603225	accession	PI603225		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	PI603233	accession	PI603233		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	RM220	accession	RM220		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TA10132	accession	TA10132		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TA10171	accession	TA10171		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TA1675	accession	TA1675		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TA2450xTA10132 F3 | Aegilops tauschii strangulata	cross or population	TA2450 x TA10132		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TA2450xTA2433 F3 | Aegilops tauschii strangulata	cross or population	TA2450 x TA2433		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TA2576	accession	TA2576		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TN-01-1970	accession	TN-01-1970		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TN-01-2017	accession	TN-01-2017		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TQ18	accession	TQ18		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TQ18 | isolate: DD RNA-seq repeat 1	accession	TQ18		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TQ18 | isolate: DD RNA-seq repeat 2	accession	TQ18		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TQ27	accession	TQ27		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TQ27 | isolate: RNA-seq of TQ27 endosperm	accession	TQ27		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	TQ27 | isolate: RNA-seq of TQ27 seedling root	accession	TQ27		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	Y177	accession	Y177		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	clf28 | isolate: Diploid	mutant or transgenic		clf	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	diploid grass (TA101132, D genome)	accession	TA101132		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 02-IC1	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 02-IC2	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 02-MC1	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 02-MC2	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 02-MC3	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 71-IC1	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 71-IC2	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 71-MC1	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 71-MC2	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 71-MC3	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 71-MC4	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 77-IC1	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 77-IC2	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 77-MC1	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 77-MC2	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 77-MC3	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 77-MC4	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 99-IC1	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 99-IC2	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 99-IC3	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 99-IC4	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 99-MC1	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: 99-MC2	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: Aegilops tauschii pau 14138	accession	pau 14138		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: Aegilops tauschii pau 14232	accession	pau 14232		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: Diploid	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T1	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T10	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T11	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T12	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T2	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T3	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T4	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T5	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T6	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T7	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T8	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: T9	not stated			claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	isolate: TQ27	accession	TQ27		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	lhp1 | isolate: Tetraploid	mutant or transgenic		lhp1	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	tauschii - 109	accession	tauschii - 109		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	tauschii - 87	accession	tauschii - 87		claude-sonnet-5-5	2026-12-23
 Amaranthus_caudatus	Coral fountain	accession	Coral fountain		claude-sonnet-5-5	2026-12-23
 Amaranthus_caudatus	Emerald tassel	accession	Emerald tassel		claude-sonnet-5-5	2026-12-23
 Amaranthus_hybridus	Amaranthus hybridus | isolate: Cadmium stress,leaf tissue	not stated			claude-sonnet-5-5	2026-12-23
@@ -39163,6 +39264,255 @@ Physcomitrium_patens	"wild type | isolate: Physcomitrella patens ""Gransden 2004
 Physcomitrium_patens	wild-type	wild type			claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	wt | Grandsen	accession	Grandsen		claude-sonnet-5-5	2026-12-23
 Piper_sarmentosum	isolate: Piper	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	00-5001, 00-5003, 00-5004, 00-5007	cross or population	00-5001 x 00-5003 x 00-5004 x 00-5007		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	11HP302-12HO-1	accession	11HP302-12HO-1		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	AeD3	accession	AeD3		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	AeD99OSW- 49-5-7	accession	AeD99OSW- 49-5-7		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	AeD99OSW-49-5-7	accession	AeD99OSW-49-5-7		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	AeD99OSW-50-2-5	accession	AeD99OSW-50-2-5		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	AeD99QU-04-4-6-1	accession	AeD99QU-04-4-6-1		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Alberta | 5001	accession	5001		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Alberta | CDC Meadow	accession	CDC Meadow		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Alberta | PI 557500	accession	PI 557500		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Alberta | PI 660729	accession	PI 660729		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Alberta | PI 660736	accession	PI 660736		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Angela	accession	Angela		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Aragorn, Banner, Bolero, and DSP	cross or population	Aragorn x Banner x Bolero x DSP		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Arka Chaitra	accession	Arka Chaitra		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CE101 = FP	accession	CE101		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CE101=FP	accession	CE101		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CHEROKEE	accession	CHEROKEE		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ1A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ1B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ1C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ2A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ2B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ2C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ3A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ3B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ3C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ4A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ4B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ4C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ5A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ5B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CJ5C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ1A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ1B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ1C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ2A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ2B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ2C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ3A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ3B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ3C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ4A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ4B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ4C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ5A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ5B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	CZ5C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Cameor Wild Type	accession	Cameor		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Champagne	accession	Champagne		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	China | White Pea | isolate: UV irradiation was performed daily for 15 min after 1 cm of bud emergence	accession	White Pea		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	China | White Pea | isolate: UV irradiation was performed daily for 5 min after 1 cm of bud emergence	accession	White Pea		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	China | White Peas | isolate: Normal germination of peas at a constant temperature of 25C	accession	White Peas		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	China | White Peas | isolate: Peas were germinated at a constant temperature of 25C and received supplemental UV irradiation when the shoots were 1 cm long	accession	White Peas		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Classic | isolate: PsT_0265	accession	Classic		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Classic | isolate: PsT_0266	accession	Classic		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Classic | isolate: PsT_0270	accession	Classic		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Classic | isolate: PsT_0275	accession	Classic		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Classic | isolate: PsT_0276	accession	Classic		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Classic | isolate: PsT_0282	accession	Classic		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Classic | isolate: PsT_0287	accession	Classic		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Classic | isolate: PsT_0288	accession	Classic		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Classic | isolate: PsT_0294	accession	Classic		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Classic | isolate: PsT_0299	accession	Classic		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Ding wan 10 | isolate: D10L11	accession	Ding wan 10		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Ding wan 10 | isolate: D10L12	accession	Ding wan 10		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Ding wan 10 | isolate: D10L13	accession	Ding wan 10		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Ding wan 10 | isolate: D10L21	accession	Ding wan 10		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Ding wan 10 | isolate: D10L22	accession	Ding wan 10		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Ding wan 10 | isolate: D10L23	accession	Ding wan 10		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Ding wan 10 | isolate: D10Z1	accession	Ding wan 10		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Ding wan 10 | isolate: D10Z2	accession	Ding wan 10		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Ding wan 10 | isolate: D10Z3	accession	Ding wan 10		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	"Field pea | hybrid progeny of ""Wuxu 1"" (green pod) and ""W023"" (purple pod) | isolate: Pisum sativum L."	cross or population	Wuxu 1 x W023		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Field pea | hybrid progeny of Chengwan 8 (green pod) and Q131 (yellow pod)	cross or population	Chengwan 8 x Q131		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Frisson	accession	Frisson		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Hebei drawf	accession	Hebei drawf		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Inca	accession	Inca		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	JI1794	accession	JI1794		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	JI1794_1	accession	JI1794		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	JI1794_2	accession	JI1794		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	JI261	accession	JI261		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	JI2822	accession	JI2822		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	JI64	accession	JI64		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	JI92	accession	JI92		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	JI92_1	accession	JI92		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	JI92_2	accession	JI92		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	K-3358	accession	K-3358		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	K-8274	accession	K-8274		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	KAZAR	accession	KAZAR		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Kaspa	accession	Kaspa		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Kaspa (PSL4)	accession	Kaspa		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ1A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ1B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ1C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ2A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ2B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ2C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ3A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ3B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ3C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ4A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ4B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ4C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ5A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ5B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LJ5C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ1A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ1B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ1C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ2A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ2B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ2C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ3A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ3B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ3C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ4A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ4B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ4C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ5A	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ5B	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	LZ5C	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Lifter	accession	Lifter		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Little Marvel	accession	Little Marvel		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Long wan No.1 | isolate: CK-1	accession	Long wan No.1		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Long wan No.1 | isolate: CK-2	accession	Long wan No.1		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Long wan No.1 | isolate: CK-3	accession	Long wan No.1		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Long wan No.1 | isolate: T-1	accession	Long wan No.1		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Long wan No.1 | isolate: T-2	accession	Long wan No.1		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Long wan No.1 | isolate: T-3	accession	Long wan No.1		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 3 (S3008)	accession	Longwan 3		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 3 (S3009)	accession	Longwan 3		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 3 (S3010)	accession	Longwan 3		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 3 (S3014)	accession	Longwan 3		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 3 (S3015)	accession	Longwan 3		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 3 (S3016)	accession	Longwan 3		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 3 (S3020)	accession	Longwan 3		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 3 (S3021)	accession	Longwan 3		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 3 (S3022)	accession	Longwan 3		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 5 (X9002)	accession	Longwan 5		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 5 (X9003)	accession	Longwan 5		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Longwan 5 (X9004)	accession	Longwan 5		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Matar Ageta	accession	Matar Ageta		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Messire	accession	Messire		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	OZP1604	accession	OZP1604		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	P665	accession	P665		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	PI420515	accession	PI420515		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Parafield	accession	Parafield		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	RIL_A58_rep1	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_A58_rep2	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_A70A_rep1	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_A70A_rep2	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_B25A_rep1	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_B25A_rep2	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_B32_rep1	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_B32_rep2	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_B48	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_B59	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_B76_rep1	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_B76_rep2	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_B89_rep1	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	RIL_B89_rep2	cross or population			claude-opus-5-6	2026-12-23
+Pisum_sativum	Rondo	accession	Rondo		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	SGE	accession	SGE		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	SGEFix-1	mutant or transgenic	SGE	SGEFix-1	claude-opus-5-6	2026-12-23
+Pisum_sativum	SGEFix-2	mutant or transgenic	SGE	SGEFix-2	claude-opus-5-6	2026-12-23
+Pisum_sativum	Sprint-2	accession	Sprint-2		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Stirone	accession	Stirone		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Sugar Snap	accession	Sugar Snap		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Sugar snap	accession	Sugar snap		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Suwandou 08	accession	Suwandou 08		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	TWILIGHT	accession	TWILIGHT		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Tan	accession	Tan		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Terese	accession	Terese		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Torsdag | JI992 | isolate: young leaves	accession	Torsdag		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0264	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0269	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0273	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0274	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0279	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0280	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0285	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0291	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0292	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0297	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0298	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0331	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Triumph | isolate: PsT_0332	accession	Triumph		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Trse	accession	Trse		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0267	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0268	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0271	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0272	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0277	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0278	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0283	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0289	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0290	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0295	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0296	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Vendevil | isolate: PsT_0333	accession	Vendevil		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	WHARTON	accession	WHARTON		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	WT | Frisson	accession	Frisson		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Weitor	accession	Weitor		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Yun wan 8 | isolate: Y8L11	accession	Yun wan 8		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Yun wan 8 | isolate: Y8L12	accession	Yun wan 8		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Yun wan 8 | isolate: Y8L13	accession	Yun wan 8		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Yun wan 8 | isolate: Y8L21	accession	Yun wan 8		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Yun wan 8 | isolate: Y8L22	accession	Yun wan 8		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Yun wan 8 | isolate: Y8L23	accession	Yun wan 8		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Yun wan 8 | isolate: Y8Z1	accession	Yun wan 8		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Yun wan 8 | isolate: Y8Z2	accession	Yun wan 8		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Yun wan 8 | isolate: Y8Z3	accession	Yun wan 8		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	ZW1	accession	ZW1		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Zhejiang semi-tall	accession	Zhejiang semi-tall		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Zhewan 1	accession	Zhewan 1		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Zhongwan 11	accession	Zhongwan 11		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Zhongwan 6	accession	Zhongwan 6		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Zhongwan 6 pea | isolate: China	accession	Zhongwan 6		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Zhongwan No.6	accession	Zhongwan No.6		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	Zhongwan6	accession	Zhongwan6		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	coch JI-2165	mutant or transgenic	JI-2165	coch	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	fri	accession	fri		claude-opus-5-6	2026-12-23
+Pisum_sativum	isolate: 35d-NB-1	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 35d-NB-2	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 35d-NB-3	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 35d-PB-1	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 35d-PB-2	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 35d-PB-3	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 7d-NB-1	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 7d-NB-2	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 7d-NB-3	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 7d-PB-1	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 7d-PB-2	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: 7d-PB-3	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: Embryo samples of pea seeds were collected after soaking for 12h in 0.3 M mannitol (30mL)	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: Embryo samples of pea seeds were collected after soaking for 12h in 100mg/L fullerol (30mL)	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: Embryo samples of pea seeds were collected after soaking for 12h in 100mg/L fullerol dissolved in 0.3 M mannitol (30mL)	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: Embryo samples of pea seeds were collected after soaking for 12h in water (30mL)	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: Pisum sativum root	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	isolate: water	not stated			claude-sonnet-5-5	2026-12-23
+Pisum_sativum	pim-2 | NGB5839	mutant or transgenic	NGB5839	pim	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	rogue | Sutton’s Hundredfold wt x Sutton’s Early Giant rogue	cross or population	Sutton’s Hundredfold x Sutton’s Early Giant	rogue	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	rogue | Thomas Laxton	mutant or transgenic	Thomas Laxton	rogue	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	veg1/psful-1 | NGB5839	mutant or transgenic	NGB5839	veg1|psful	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	veg2-1 | NGB5839	mutant or transgenic	NGB5839	veg2	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	wild type genotype | Caméor	accession	Caméor		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	wild type genotype | Thomas Laxton	accession	Thomas Laxton		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	wild-type | NGB5839	accession	NGB5839		claude-sonnet-5-5	2026-12-23
 Populus_adenopoda	isolate: PAD01	accession	PAD01		claude-sonnet-5-5	2026-12-23
 Populus_adenopoda	isolate: PAD02	accession	PAD02		claude-sonnet-5-5	2026-12-23
 Populus_adenopoda	isolate: PAD03	accession	PAD03		claude-sonnet-5-5	2026-12-23
@@ -40596,6 +40946,148 @@ Rosa_chinensis	isolate: violet3	accession	violet		claude-sonnet-5-5	2026-12-23
 Rosa_chinensis	samantha	accession	samantha		claude-sonnet-5-5	2026-12-23
 Rosa_chinensis	wild type | garden	wild type			claude-sonnet-5-5	2026-12-23
 Rosa_chinensis	yueyuehong	accession	yueyuehong		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	'Fiji 1'	accession	Fiji 1		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	'LA purple F'	accession	LA purple F		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Badila	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Badila | isolate: Elongation stage immature stem	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Badila | isolate: Mature stage immature stem	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Badila | isolate: Mature stage mature stem	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	CP79-318	accession	CP79-318		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	China	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	China | Badila | isolate: sugarcane leaf	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	China | Badila | isolate: sugarcane root	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	CoC 671	accession	CoC 671		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT42	accession	GT42		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT49	accession	GT49		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT55	accession	GT55		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT56	accession	GT56		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT57	accession	GT57		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT59	accession	GT59		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT60	accession	GT60		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT61	accession	GT61		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT62	accession	GT62		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT63	accession	GT63		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	GT64	accession	GT64		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Guire 2	accession	Guire 2		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	LA purple P	accession	LA purple P		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Mentor4745	accession	Mentor4745		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Muntok Java	accession	Muntok Java		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Oi Deng	accession	Oi Deng		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	SES208	accession	SES208		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Saccharum officinarum L. | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	YZ05-51	accession	YZ05-51		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	YZ08-1609	accession	YZ08-1609		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Yellow Caledonia	accession	Yellow Caledonia		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Yuetang 91-976	accession	Yuetang 91-976		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Leaf_1 | isolate: int_s_Leaf_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Leaf_2 | isolate: int_s_Leaf_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Leaf_3 | isolate: int_s_Leaf_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Leaf_4 | isolate: int_s_Leaf_4	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Root_1 | isolate: int_s_Root_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Root_2 | isolate: int_s_Root_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Root_3 | isolate: int_s_Root_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Root_4 | isolate: int_s_Root_4	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Stem_1 | isolate: int_s_Stem_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Stem_2 | isolate: int_s_Stem_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Stem_3 | isolate: int_s_Stem_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	int_s_Stem_4 | isolate: int_s_Stem_4	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_0d_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_0d_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_0d_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_1d_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_1d_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_1d_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_3d_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_3d_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_3d_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_5d_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_5d_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_5d_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_7d_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_7d_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_7d_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_9d_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_9d_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: IBA_9d_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204Lreplicate1	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204Lreplicate2	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204Lreplicate3	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204SiLeafreplicate1	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204SiLeafreplicate2	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204SiLeafreplicate3	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204SiStemreplicate1	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204SiStemreplicate2	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204SiStemreplicate3	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204Sreplicate1	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204Sreplicate2	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseq165204Sreplicate3	accession	165204		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41Lreplicate1	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41Lreplicate2	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41Lreplicate3	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41SiLeafreplicate1	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41SiLeafreplicate2	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41SiLeafreplicate3	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41SiStemreplicate1	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41SiStemreplicate2	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41SiStemreplicate3	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41Sreplicate1	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41Sreplicate2	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: RNAseqFN41Sreplicate3	accession	FN41		claude-opus-5-6	2026-12-23
+Saccharum_officinarum	isolate: Southwest University	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: healthy susceptible plants: biological replicate 2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: mechanical damaged resistant plants: biological replicate 1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: oral secretion at 1 hour in resistant plants: biological replicate 1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: oral secretion at 1 hour in resistant plants: biological replicate 2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: oral secretion at 1 hour in susceptible plants: biological replicate 1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: oral secretion at 4 hour in resistant plants: biological replicate 3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: oral secretion at 4 hour in susceptible plants: biological replicate 2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: oral secretion at 4 hour in susceptible plants: biological replicate 3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: oral secretion at 8 hour in resistant plants: biological replicate 1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: oral secretion at 8 hour in resistant plants: biological replicate 2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: oral secretion at 8 hour in susceptible plants: biological replicate 2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	ledong2hao	accession	ledong2hao		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Leaf_1 | isolate: mono_s_Leaf_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Leaf_2 | isolate: mono_s_Leaf_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Leaf_3 | isolate: mono_s_Leaf_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Leaf_4 | isolate: mono_s_Leaf_4	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Root_1 | isolate: mono_s_Root_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Root_2 | isolate: mono_s_Root_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Root_3 | isolate: mono_s_Root_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Root_4 | isolate: mono_s_Root_4	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Stem_1 | isolate: mono_s_Stem_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Stem_2 | isolate: mono_s_Stem_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Stem_3 | isolate: mono_s_Stem_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	mono_s_Stem_4 | isolate: mono_s_Stem_4	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	narenga	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	not applicale | GGZ001	accession	GGZ001		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	not applicale | LC05-136	accession	LC05-136		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	null | isolate: null	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	resistant to SCMV | Fuguo 1 | isolate: 18h after SCMV infection	accession	Fuguo 1		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	resistant to SCMV | Fuguo 1 | isolate: 192h after SCMV infection	accession	Fuguo 1		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	resistant to SCMV | Fuguo 1 | isolate: 48h after SCMV infection	accession	Fuguo 1		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	resistant to SCMV | Fuguo 1 | isolate: 6h after SCMV infection	accession	Fuguo 1		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	resistant to SCMV | Fuguo 1 | isolate: without infection	accession	Fuguo 1		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	separation_int_s_Root_1 | isolate: separation_int_s_Root_1	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	separation_int_s_Root_2 | isolate: separation_int_s_Root_2	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	separation_int_s_Root_3 | isolate: separation_int_s_Root_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	separation_int_s_Root_4 | isolate: separation_int_s_Root_4	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B22) | isolate: 0h	accession	B22		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B22) | isolate: 1h	accession	B22		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B22) | isolate: 6h	accession	B22		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B22) | isolate: ABA treatment, 0h	accession	B22		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B22) | isolate: ABA treatment, 1h	accession	B22		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B22) | isolate: ABA treatment, 6h	accession	B22		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B42) | isolate: 0h	accession	B42		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B42) | isolate: 1h	accession	B42		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B42) | isolate: 6h	accession	B42		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B42) | isolate: ABA treatment, 0h	accession	B42		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B42) | isolate: ABA treatment, 1h	accession	B42		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane bud(B42) | isolate: ABA treatment, 6h	accession	B42		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	susceptible to SCMV | Badila | isolate: 18h after SCMV infection	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	susceptible to SCMV | Badila | isolate: 192h after SCMV infection	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	susceptible to SCMV | Badila | isolate: 48h after SCMV infection	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	susceptible to SCMV | Badila | isolate: 6h after SCMV infection	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	susceptible to SCMV | Badila | isolate: without infection	accession	Badila		claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	China	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	F134 | isolate: F134	accession	F134		claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	F172 | isolate: F172	accession	F172		claude-sonnet-5-5	2026-12-23
@@ -40751,6 +41243,61 @@ Saccharum_spontaneum	SES208	accession	SES208		claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	YT71/210 | isolate: YT71/210	accession	YT71/210		claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	YT93/159 | isolate: YT93/159	accession	YT93/159		claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	isolate: GXS87-16	accession	GXS87-16		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Beria	accession	Beria		claude-sonnet-5-5	2026-12-23
+Secale_cereale	CIse 12	accession	CIse 12		claude-sonnet-5-5	2026-12-23
+Secale_cereale	China | Imperil | isolate: Department of Agriculture, Yangtze University	accession	Imperil		claude-sonnet-5-5	2026-12-23
+Secale_cereale	D33	accession	D33		claude-sonnet-5-5	2026-12-23
+Secale_cereale	D39	accession	D39		claude-sonnet-5-5	2026-12-23
+Secale_cereale	DS2_1	accession	DS2		claude-sonnet-5-5	2026-12-23
+Secale_cereale	DS2_2	accession	DS2		claude-sonnet-5-5	2026-12-23
+Secale_cereale	DS2bw1	accession	DS2bw		claude-sonnet-5-5	2026-12-23
+Secale_cereale	DS2bw2	accession	DS2bw		claude-sonnet-5-5	2026-12-23
+Secale_cereale	DS2bw3	accession	DS2bw		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Genotype1 | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Secale_cereale	Genotype10 | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Secale_cereale	Genotype2 | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Secale_cereale	Genotype3 | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Secale_cereale	Genotype4 | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Secale_cereale	Genotype5 | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Secale_cereale	Genotype6 | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Secale_cereale	Genotype7 | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Secale_cereale	Genotype8 | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Secale_cereale	Genotype9 | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Secale_cereale	HYB201	accession	HYB201		claude-sonnet-5-5	2026-12-23
+Secale_cereale	HYB202	accession	HYB202		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Horton	accession	Horton		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Jingzhou	accession	Jingzhou		claude-sonnet-5-5	2026-12-23
+Secale_cereale	K3	accession	K3		claude-sonnet-5-5	2026-12-23
+Secale_cereale	L318	accession	L318		claude-sonnet-5-5	2026-12-23
+Secale_cereale	L35_3	accession	L35		claude-sonnet-5-5	2026-12-23
+Secale_cereale	L35bw	accession	L35bw		claude-sonnet-5-5	2026-12-23
+Secale_cereale	L35bw3	accession	L35bw		claude-sonnet-5-5	2026-12-23
+Secale_cereale	L9	accession	L9		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Lo37-PxLo55-N	cross or population	Lo37-P x Lo55-N		claude-sonnet-5-5	2026-12-23
+Secale_cereale	M12bw1	accession	M12bw		claude-sonnet-5-5	2026-12-23
+Secale_cereale	M12bw2	accession	M12bw		claude-sonnet-5-5	2026-12-23
+Secale_cereale	M12bw3	accession	M12bw		claude-sonnet-5-5	2026-12-23
+Secale_cereale	M12wn2	accession	M12wn		claude-sonnet-5-5	2026-12-23
+Secale_cereale	M12wn3	accession	M12wn		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Marusenka	accession	Marusenka		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Ogonek	accession	Ogonek		claude-sonnet-5-5	2026-12-23
+Secale_cereale	PI 374441	accession	PI 374441		claude-sonnet-5-5	2026-12-23
+Secale_cereale	PI 440654	accession	PI 440654		claude-sonnet-5-5	2026-12-23
+Secale_cereale	PI 535033	accession	PI 535033		claude-sonnet-5-5	2026-12-23
+Secale_cereale	PI 618665	accession	PI 618665		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Petkus	accession	Petkus		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Prima	accession	Prima		claude-sonnet-5-5	2026-12-23
+Secale_cereale	R 549	accession	R 549		claude-sonnet-5-5	2026-12-23
+Secale_cereale	RXL1	accession	RXL		claude-sonnet-5-5	2026-12-23
+Secale_cereale	RXL2	accession	RXL		claude-sonnet-5-5	2026-12-23
+Secale_cereale	RXLbw1	accession	RXLbw		claude-sonnet-5-5	2026-12-23
+Secale_cereale	RXLbw2	accession	RXLbw		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Tatarskaya-1	accession	Tatarskaya-1		claude-sonnet-5-5	2026-12-23
+Secale_cereale	Weining	accession	Weining		claude-sonnet-5-5	2026-12-23
+Secale_cereale	XXXPuma	accession	Puma		claude-opus-5-6	2026-12-23
+Secale_cereale	inbred line 7415	accession	7415		claude-sonnet-5-5	2026-12-23
+Secale_cereale	isolate: PI618664	accession	PI618664		claude-sonnet-5-5	2026-12-23
+Secale_cereale	self-fertile inbred line 7415	accession	7415		claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	China	not stated			claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	WT	wild type			claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	wild type	wild type			claude-sonnet-5-5	2026-12-23

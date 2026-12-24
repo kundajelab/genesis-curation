@@ -52,6 +52,31 @@ Actinidia_chinensis	scpzh inoculated stem 3 | scpzh inoculated stem 3	stem	PO:00
 Actinidia_chinensis	shoot apices | shoot apices	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Actinidia_chinensis	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Actinidia_chinensis	zhengzhou fruit research institute, caas | zhengzhou fruit research institute, caas	not stated		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	5dd+10dd+15dd+20dd+27dd+30dd | 5dd+10dd+15dd+20dd+27dd+30dd	not stated		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	60156-tol | 60156-tol | illumina novaseq x paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	60158-tol | 60158-tol | illumina novaseq x paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	60163-tol | 60163-tol | illumina novaseq x paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	60171-tol | 60171-tol | illumina novaseq x paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	above-ground plant | above-ground plant	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	developing grain tissue 10dd | developing grain tissue 10dd	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	developing grain tissue 27dd | developing grain tissue 27dd	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	embryo | embryo	seed	PO:0009009	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	endorsperm | endorsperm	seed	PO:0009089	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	head at boot | head at boot	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	leaf 30d | leaf 30d	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	leaf and stem | leaf and stem	not stated		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	leaf tissue 14dd | leaf tissue 14dd	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	mix of flower and leaf | mix of flower and leaf	not stated		claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	pistil one day after anthesis | pistil one day after anthesis	flower	PO:0009062	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	pistil when anthers are immature | pistil when anthers are immature	flower	PO:0009062	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	pistil when anthers are mature | pistil when anthers are mature	flower	PO:0009062	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	root tissue 14dd | root tissue 14dd	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	sc (pericarp) | sc (pericarp)	seed	PO:0009084	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	seedling root | seedling root	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	seedling tissue 4dd | seedling tissue 4dd	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	shoot leaf | shoot leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Aegilops_tauschii	tiller bud | tiller bud	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
 Amaranthus_caudatus	pi 490518 | leaf | pi 490518 | am_00586_2 | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Amaranthus_caudatus	pi 490518 | seedling | pi 490518 | am_00356_1 | illumina novaseq 6000 sequencing	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
 Amaranthus_caudatus	pi 490612 | seedling | pi 490612 | am_00354_1 | illumina novaseq 6000 sequencing	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
@@ -21553,6 +21578,55 @@ Physcomitrium_patens	wt_bap_1 | wt control + bap 1 | wt_bap_1 | illumina novaseq
 Physcomitrium_patens	wt_bap_2 | wt control + bap 2 | wt_bap_2 | illumina novaseq x plus sequencing	not stated		claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	wt_bap_3 | wt control + bap 3 | wt_bap_3 | illumina novaseq x plus sequencing	not stated		claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	young sporophyte | young sporophyte	whole plant	PO:0000003	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	aerial part | aerial part	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	aerial parts | aerial parts	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	cauline tissue | cauline tissue	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	developing nodule | developing nodule	root	PO:0003023	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	embryo | embryo	seed	PO:0009009	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	embryonic axis | embryonic axis	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	immature pod | immature pod	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	inflorescence apex | inflorescence apex	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	ji128 | keywords: gsc:mixs;migs:6.0 | ji128 | nextseq 500 paired end sequencing: nextseq 500 paired end sequencing of samd00246357	not stated		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	ji4 | keywords: gsc:mixs;migs:6.0 | ji4 | nextseq 500 paired end sequencing: nextseq 500 paired end sequencing of samd00246358	not stated		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	lp.03 three leaves visible stage	not stated		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	mature nodule | mature nodule	root	PO:0003023	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	myc | myc	not stated		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	nodulated roots | nodulated roots	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	nodule | nodule	root	PO:0003023	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	nodules | nodules	root	PO:0003023	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	old leaf bract | old leaf bract	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	old leaf leaflet | old leaf leaflet	leaf	PO:0020049	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	old stem | old stem	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	pistil | pistil	flower	PO:0009062	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	plant nodule tissue infected with bacterial cells.	root	PO:0003023	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	pod 10-dap | pod 10-dap	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	pod 15-dap | pod 15-dap	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	pod 20-dap | pod 20-dap	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	pod 25-dap | pod 25-dap	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	pod 5-dap | pod 5-dap	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	pod | pod	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	pods | pods	seed	PO:0009001	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	root and nodule | root and nodule	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	root primordia | root primordia	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	root-tip | root-tip	root	PO:0000025	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	roots with nodules | roots with nodules	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	seed 10-dap | seed 10-dap	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	seed 15-dap | seed 15-dap	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	seed 20-dap | seed 20-dap	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	seed 25-dap | seed 25-dap	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	seed 5-dap | seed 5-dap	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	shoot apex | shoot apex	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	shoots | shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	stems and leaves | stems and leaves	not stated		claude-sonnet-5-5	2026-12-23
+Pisum_sativum	tendril | tendril	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	tendrils | tendrils	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	tenth leaflet	leaf	PO:0020049	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	total seed tissue | total seed tissue	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	whole three top secondary roots | whole three top secondary roots	root	PO:0020121	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	young leaf bract | young leaf bract	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Pisum_sativum	young leaf leaflet | young leaf leaflet	leaf	PO:0020049	claude-sonnet-5-5	2026-12-23
 Populus_alba	apex | apex	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Populus_alba	ba4ce26a-f176-4e18-b911-f0896d866d0b-dtol | ba4ce26a-f176-4e18-b911-f0896d866d0b-dtol | illumina novaseq x paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
 Populus_alba	bud | bud	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
@@ -23372,6 +23446,107 @@ Rosa_chinensis	tangerine-colored petals in the flower bud, no.2 | tangerine-colo
 Rosa_chinensis	tangerine-colored petals in the flower bud, no.3 | tangerine-colored petals in the flower bud, no.3	flower	PO:0009032	claude-sonnet-5-5	2026-12-23
 Rosa_chinensis	the abaxial side of petal | the abaxial side of petal	flower	PO:0009032	claude-sonnet-5-5	2026-12-23
 Rosa_chinensis	the adaxial side of petal | the adaxial side of petal	flower	PO:0009032	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	female gametophyte development in sugarcane | the expression profiles of female gametophyte at five different stages in sugarcane | female gametophyte development in sugarcane | illumina hiseq 2000 pa	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	female gametophyte development in sugarcane | the expression profiles of female gametophyte at five different stages in sugarcane | female gametophyte development in sugarcane | illumina hiseq 2500 pa	flower	PO:0009046	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	null	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseq165204lreplicate1	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseq165204lreplicate2	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseq165204lreplicate3	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseq165204sreplicate1	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseq165204sreplicate2	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseq165204sreplicate3	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseqfn41lreplicate1	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseqfn41lreplicate2	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseqfn41lreplicate3	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseqfn41sreplicate1	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseqfn41sreplicate2	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	plant sample from saccharum officinarum | plant sample from saccharum officinarum | illumina hiseq 2500 sequencing: rnaseqfn41sreplicate3	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	rna-seq sequence for np-x and la-purple | rna-seq sequence for np-x and la-purple | hiseq x ten paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_bb_1 | saccharum officinarum 'fiji 1' gene expression profiling; sample from basal bud | saccharum officinarum 'fiji 1' gene expr	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_bb_2 | saccharum officinarum 'fiji 1' gene expression profiling; sample from basal bud | saccharum officinarum 'fiji 1' gene expr	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_bb_3 | saccharum officinarum 'fiji 1' gene expression profiling; sample from basal bud | saccharum officinarum 'fiji 1' gene expr	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_bi_1 | saccharum officinarum 'fiji 1' gene expression profiling; sample from bottom internode | saccharum officinarum 'fiji 1' ge	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_bi_2 | saccharum officinarum 'fiji 1' gene expression profiling; sample from bottom internode | saccharum officinarum 'fiji 1' ge	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_bi_3 | saccharum officinarum 'fiji 1' gene expression profiling; sample from bottom internode | saccharum officinarum 'fiji 1' ge	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_lf_1 | saccharum officinarum 'fiji 1' gene expression profiling; sample from leaf | saccharum officinarum 'fiji 1' gene expressio	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_lf_2 | saccharum officinarum 'fiji 1' gene expression profiling; sample from leaf | saccharum officinarum 'fiji 1' gene expressio	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_lf_3 | saccharum officinarum 'fiji 1' gene expression profiling; sample from leaf | saccharum officinarum 'fiji 1' gene expressio	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_ssa_1 | saccharum officinarum 'fiji 1' gene expression profiling; sample from shoot sub-apex | saccharum officinarum 'fiji 1' gen	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_ssa_2 | saccharum officinarum 'fiji 1' gene expression profiling; sample from shoot sub-apex | saccharum officinarum 'fiji 1' gen	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'fiji 1' gene expression profiling - off1_fiji 1_ssa_3 | saccharum officinarum 'fiji 1' gene expression profiling; sample from shoot sub-apex | saccharum officinarum 'fiji 1' gen	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'la purple f' gene expression profiling - la purple f_bb_1 | saccharum officinarum 'la purple f' gene expression profiling; sample from basal bud | saccharum officinarum 'la purp	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'la purple f' gene expression profiling - la purple f_bb_2 | saccharum officinarum 'la purple f' gene expression profiling; sample from basal bud | saccharum officinarum 'la purp	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'la purple f' gene expression profiling - la purple f_bi_1 | saccharum officinarum 'la purple f' gene expression profiling; sample from bottom internode | saccharum officinarum '	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'la purple f' gene expression profiling - la purple f_bi_2 | saccharum officinarum 'la purple f' gene expression profiling; sample from bottom internode | saccharum officinarum '	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'la purple f' gene expression profiling - la purple f_bi_3 | saccharum officinarum 'la purple f' gene expression profiling; sample from bottom internode | saccharum officinarum '	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'la purple f' gene expression profiling - la purple f_lf_2 | saccharum officinarum 'la purple f' gene expression profiling; sample from leaf | saccharum officinarum 'la purple f'	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'la purple f' gene expression profiling - la purple f_lf_3 | saccharum officinarum 'la purple f' gene expression profiling; sample from leaf | saccharum officinarum 'la purple f'	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'la purple f' gene expression profiling - la purple f_ssa_1 | saccharum officinarum 'la purple f' gene expression profiling; sample from shoot sub-apex | saccharum officinarum 'l	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'la purple f' gene expression profiling - la purple f_ssa_2 | saccharum officinarum 'la purple f' gene expression profiling; sample from shoot sub-apex | saccharum officinarum 'l	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum 'la purple f' gene expression profiling - la purple f_ssa_3 | saccharum officinarum 'la purple f' gene expression profiling; sample from shoot sub-apex | saccharum officinarum 'l	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_bb_1 | saccharum officinarum la purple p gene expression profiling; sample from basal bud | saccharum officinarum la purple p	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_bb_3 | saccharum officinarum la purple p gene expression profiling; sample from basal bud | saccharum officinarum la purple p	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_bi_1 | saccharum officinarum la purple p gene expression profiling; sample from bottom internode | saccharum officinarum la pu	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_bi_2 | saccharum officinarum la purple p gene expression profiling; sample from bottom internode | saccharum officinarum la pu	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_bi_3 | saccharum officinarum la purple p gene expression profiling; sample from bottom internode | saccharum officinarum la pu	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_lf_1 | saccharum officinarum la purple p gene expression profiling; sample from leaf | saccharum officinarum la purple p gene	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_lf_2 | saccharum officinarum la purple p gene expression profiling; sample from leaf | saccharum officinarum la purple p gene	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_lf_3 | saccharum officinarum la purple p gene expression profiling; sample from leaf | saccharum officinarum la purple p gene	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_ssa_1 | saccharum officinarum la purple p gene expression profiling; sample from shoot sub-apex | saccharum officinarum la pur	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_ssa_2 | saccharum officinarum la purple p gene expression profiling; sample from shoot sub-apex | saccharum officinarum la pur	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum la purple p gene expression profiling - la purple p_ssa_3 | saccharum officinarum la purple p gene expression profiling; sample from shoot sub-apex | saccharum officinarum la pur	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_bb_1 | saccharum officinarum mentor4745 gene expression profiling; sample from basal bud | saccharum officinarum mentor4745	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_bb_2 | saccharum officinarum mentor4745 gene expression profiling; sample from basal bud | saccharum officinarum mentor4745	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_bb_3 | saccharum officinarum mentor4745 gene expression profiling; sample from basal bud | saccharum officinarum mentor4745	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_bi_1 | saccharum officinarum mentor4745 gene expression profiling; sample from bottom internode | saccharum officinarum men	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_bi_2 | saccharum officinarum mentor4745 gene expression profiling; sample from bottom internode | saccharum officinarum men	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_bi_3 | saccharum officinarum mentor4745 gene expression profiling; sample from bottom internode | saccharum officinarum men	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_lf_1 | saccharum officinarum mentor4745 gene expression profiling; sample from leaf | saccharum officinarum mentor4745 gene	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_lf_2 | saccharum officinarum mentor4745 gene expression profiling; sample from leaf | saccharum officinarum mentor4745 gene	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_lf_3 | saccharum officinarum mentor4745 gene expression profiling; sample from leaf | saccharum officinarum mentor4745 gene	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_ssa_1 | saccharum officinarum mentor4745 gene expression profiling; sample from shoot sub-apex | saccharum officinarum ment	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_ssa_2 | saccharum officinarum mentor4745 gene expression profiling; sample from shoot sub-apex | saccharum officinarum ment	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum mentor4745 gene expression profiling - off2_mentor4745_ssa_3 | saccharum officinarum mentor4745 gene expression profiling; sample from shoot sub-apex | saccharum officinarum ment	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum muntok java gene expression profiling - off3_muntok java_bb_1 | saccharum officinarum muntok java gene expression profiling; sample from basal bud | saccharum officinarum muntok	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum muntok java gene expression profiling - off3_muntok java_bb_2 | saccharum officinarum muntok java gene expression profiling; sample from basal bud | saccharum officinarum muntok	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum muntok java gene expression profiling - off3_muntok java_bi_1 | saccharum officinarum muntok java gene expression profiling; sample from bottom internode | saccharum officinarum	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum muntok java gene expression profiling - off3_muntok java_bi_2 | saccharum officinarum muntok java gene expression profiling; sample from bottom internode | saccharum officinarum	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum muntok java gene expression profiling - off3_muntok java_bi_3 | saccharum officinarum muntok java gene expression profiling; sample from bottom internode | saccharum officinarum	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum muntok java gene expression profiling - off3_muntok java_lf_1 | saccharum officinarum muntok java gene expression profiling; sample from leaf | saccharum officinarum muntok java	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum muntok java gene expression profiling - off3_muntok java_lf_2 | saccharum officinarum muntok java gene expression profiling; sample from leaf | saccharum officinarum muntok java	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum muntok java gene expression profiling - off3_muntok java_lf_3 | saccharum officinarum muntok java gene expression profiling; sample from leaf | saccharum officinarum muntok java	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum muntok java gene expression profiling - off3_muntok java_ssa_1 | saccharum officinarum muntok java gene expression profiling; sample from shoot sub-apex | saccharum officinarum m	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum muntok java gene expression profiling - off3_muntok java_ssa_3 | saccharum officinarum muntok java gene expression profiling; sample from shoot sub-apex | saccharum officinarum m	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_bb_1 | saccharum officinarum oi deng gene expression profiling; sample from basal bud | saccharum officinarum oi deng gene expres	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_bb_2 | saccharum officinarum oi deng gene expression profiling; sample from basal bud | saccharum officinarum oi deng gene expres	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_bb_3 | saccharum officinarum oi deng gene expression profiling; sample from basal bud | saccharum officinarum oi deng gene expres	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_bi_1 | saccharum officinarum oi deng gene expression profiling; sample from bottom internode | saccharum officinarum oi deng gene	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_bi_2 | saccharum officinarum oi deng gene expression profiling; sample from bottom internode | saccharum officinarum oi deng gene	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_bi_3 | saccharum officinarum oi deng gene expression profiling; sample from bottom internode | saccharum officinarum oi deng gene	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_lf_1 | saccharum officinarum oi deng gene expression profiling; sample from leaf | saccharum officinarum oi deng gene expression	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_lf_2 | saccharum officinarum oi deng gene expression profiling; sample from leaf | saccharum officinarum oi deng gene expression	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_lf_3 | saccharum officinarum oi deng gene expression profiling; sample from leaf | saccharum officinarum oi deng gene expression	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_ssa_1 | saccharum officinarum oi deng gene expression profiling; sample from shoot sub-apex | saccharum officinarum oi deng gene	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_ssa_2 | saccharum officinarum oi deng gene expression profiling; sample from shoot sub-apex | saccharum officinarum oi deng gene	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum oi deng gene expression profiling - off4_oi deng_ssa_3 | saccharum officinarum oi deng gene expression profiling; sample from shoot sub-apex | saccharum officinarum oi deng gene	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_bb_1 | saccharum officinarum yellow caledonia gene expression profiling; sample from basal bud | saccharum officinar	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_bb_2 | saccharum officinarum yellow caledonia gene expression profiling; sample from basal bud | saccharum officinar	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_bb_3 | saccharum officinarum yellow caledonia gene expression profiling; sample from basal bud | saccharum officinar	shoot	PO:0004709	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_bi_1 | saccharum officinarum yellow caledonia gene expression profiling; sample from bottom internode | saccharum of	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_bi_2 | saccharum officinarum yellow caledonia gene expression profiling; sample from bottom internode | saccharum of	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_bi_3 | saccharum officinarum yellow caledonia gene expression profiling; sample from bottom internode | saccharum of	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_lf_1 | saccharum officinarum yellow caledonia gene expression profiling; sample from leaf | saccharum officinarum ye	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_lf_2 | saccharum officinarum yellow caledonia gene expression profiling; sample from leaf | saccharum officinarum ye	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_lf_3 | saccharum officinarum yellow caledonia gene expression profiling; sample from leaf | saccharum officinarum ye	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_ssa_1 | saccharum officinarum yellow caledonia gene expression profiling; sample from shoot sub-apex | saccharum off	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_ssa_2 | saccharum officinarum yellow caledonia gene expression profiling; sample from shoot sub-apex | saccharum off	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	saccharum officinarum yellow caledonia gene expression profiling - off5_y.caledonia_ssa_3 | saccharum officinarum yellow caledonia gene expression profiling; sample from shoot sub-apex | saccharum off	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	seedcane stem | seedcane stem	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	shoot | shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	stalk | stalk	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	sugarcane stalk | sugarcane stalk	stem	PO:0009047	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	tiller seedling | tiller seedling	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	tiller | tiller	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	internode +1 of in84-58 | very low ºbrix | internode +1 of in84-58 | illumina hiseq 2500 paired end sequencing	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	internode +1 of krakatau | very low ºbrix | internode +1 of krakatau | illumina hiseq 2500 paired end sequencing	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	internode +1 of ses205a | very low ºbrix | internode +1 of ses205a | illumina hiseq 2500 paired end sequencing	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
@@ -23428,6 +23603,39 @@ Saccharum_spontaneum	replicate 3 of sugarcane leaf of ses205a | replicate 3 of s
 Saccharum_spontaneum	rind | rind	not stated		claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	upper internode | upper internode	stem	PO:0020142	claude-sonnet-5-5	2026-12-23
 Salvia_sclarea	illumina hiseq 2000 sequencing: atacseq salvia sclarea	not stated		claude-sonnet-5-5	2026-12-23
+Secale_cereale	5dd401c8c69a9700018e9402:sample:complete spike (complete heading) | 5dd401c8c69a9700018e9402:sample:complete spike (complete heading) | illumina novaseq 6000 sequencing: secale cereale l. inbred line	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
+Secale_cereale	5dd401c8c69a9700018e9402:sample:flag leaf (7 days post anthesis) | 5dd401c8c69a9700018e9402:sample:flag leaf (7 days post anthesis) | illumina novaseq 6000 sequencing: secale cereale l. inbred line 'l	leaf	PO:0020103	claude-sonnet-5-5	2026-12-23
+Secale_cereale	5dd401c8c69a9700018e9402:sample:whole aerial organs (3 leaf stage) | 5dd401c8c69a9700018e9402:sample:whole aerial organs (3 leaf stage) | illumina novaseq 6000 sequencing: secale cereale l. inbred lin	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Secale_cereale	5dd401c8c69a9700018e9402:sample:whole aerial organs (sampled at dusk) | 5dd401c8c69a9700018e9402:sample:whole aerial organs (sampled at dusk) | illumina novaseq 6000 sequencing: secale cereale l. inbr	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Secale_cereale	5dd401c8c69a9700018e9402:sample:whole grains (15 days post anthesis) | 5dd401c8c69a9700018e9402:sample:whole grains (15 days post anthesis) | illumina novaseq 6000 sequencing: secale cereale l. inbred	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
+Secale_cereale	5dd401c8c69a9700018e9402:sample:whole root (3 leaf stage) | 5dd401c8c69a9700018e9402:sample:whole root (3 leaf stage) | illumina novaseq 6000 sequencing: secale cereale l. inbred line 'lo7' genome ass	root	PO:0009005	claude-sonnet-5-5	2026-12-23
+Secale_cereale	9-day-old seedling | 9-day-old seedling	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Secale_cereale	anth 0b | totalrna extracted from antheres without b chromosome | anth 0b | illumina hiseq 2000 paired end sequencing	flower	PO:0009066	claude-sonnet-5-5	2026-12-23
+Secale_cereale	anth 4b | totalrna extracted from antheres containing the 4 b chromosome | anth 4b | illumina hiseq 2000 paired end sequencing	flower	PO:0009066	claude-sonnet-5-5	2026-12-23
+Secale_cereale	ear, flag, leaf, shoot | ear, flag, leaf, shoot	not stated		claude-sonnet-5-5	2026-12-23
+Secale_cereale	elongation | elongation	not stated		claude-sonnet-5-5	2026-12-23
+Secale_cereale	leaf and stem | leaf and stem	not stated		claude-sonnet-5-5	2026-12-23
+Secale_cereale	m112 sample 1 | high-quality rna was extracted from cut, deep-frozen leaves of the two nils each with five biological replicates during shooting stage using rneasy plant mini kit (qiagen). the samples	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	m112 sample 2 | high-quality rna was extracted from cut, deep-frozen leaves of the two nils each with five biological replicates during shooting stage using rneasy plant mini kit (qiagen). the samples	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	m112 sample 3 | high-quality rna was extracted from cut, deep-frozen leaves of the two nils each with five biological replicates during shooting stage using rneasy plant mini kit (qiagen). the samples	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	m112 sample 4 | high-quality rna was extracted from cut, deep-frozen leaves of the two nils each with five biological replicates during shooting stage using rneasy plant mini kit (qiagen). the samples	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	m112 sample 5 | high-quality rna was extracted from cut, deep-frozen leaves of the two nils each with five biological replicates during shooting stage using rneasy plant mini kit (qiagen). the samples	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	m112dw sample 1 | high-quality rna was extracted from cut, deep-frozen leaves of the two nils each with five biological replicates during shooting stage using rneasy plant mini kit (qiagen). the sampl	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	m112dw sample 2 | high-quality rna was extracted from cut, deep-frozen leaves of the two nils each with five biological replicates during shooting stage using rneasy plant mini kit (qiagen). the sampl	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	m112dw sample 3 | high-quality rna was extracted from cut, deep-frozen leaves of the two nils each with five biological replicates during shooting stage using rneasy plant mini kit (qiagen). the sampl	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	m112dw sample 4 | high-quality rna was extracted from cut, deep-frozen leaves of the two nils each with five biological replicates during shooting stage using rneasy plant mini kit (qiagen). the sampl	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	m112dw sample 5 | high-quality rna was extracted from cut, deep-frozen leaves of the two nils each with five biological replicates during shooting stage using rneasy plant mini kit (qiagen). the sampl	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	mature | mature	not stated		claude-sonnet-5-5	2026-12-23
+Secale_cereale	meristem | meristem	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Secale_cereale	rye leaves (cv. matador) infected with b.g. secalis s-1391, 48h post infection	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	rye leaves (cv. matador) infected with b.g. secalis s-1459, 48h post infection	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Secale_cereale	staged anthers at the first pollen grain mitosis were harvested, immediately frozen in liquid nitrogen and stored at -80 °c until rna extraction. | illumina hiseq 2500 paired end sequencing	flower	PO:0009066	claude-sonnet-5-5	2026-12-23
+Secale_cereale	the plants were vernalized at 4 degree c for two months at the third leaf stage and then moved back to the greenhouse. the vicinal anthers were immediately frozen in liquid nitrogen and stored at����	flower	PO:0009066	claude-sonnet-5-5	2026-12-23
+Secale_cereale	total shoots | total shoots	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Secale_cereale	trsc 0b | totalrna extracted from leaf/root without b chromosome | trsc 0b | illumina hiseq 2000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Secale_cereale	trsc 4b | totalrna extracted from leaf/root containing the 4 b chromosome | trsc 4b | illumina hiseq 2000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
+Secale_cereale	two-week-old seedlings, crosslinked, frozen, nuclei isolation by chopping 75,000 sorted nuclei per reaction for transposition, dna purified using minelute column | two-week-old seedlings, crosslinked,	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Secale_cereale	whole grains rye | whole grains rye	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	aerial parts | aerial parts	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	aerial tissues	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	first branching root	root	PO:0009005	claude-sonnet-5-5	2026-12-23
