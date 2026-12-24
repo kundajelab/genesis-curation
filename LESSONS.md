@@ -14,7 +14,7 @@ in [evals/README.md](evals/README.md).
 | Few cells pass barcode matching in some runs | One study mixes MiSeq/NovaSeq and other instruments, whose barcode reads have opposite orientation | Probe the barcode orientation for each run | `scatac-interleaved-instruments` |
 | Seed RNA libraries appear as DAP-seq | "DAP" in a title means days after pollination | Require DAP-seq context, not the bare word | `dap-days-after-pollination`, `dap-days-after-pollination-lowercase` |
 | TSS libraries kept as RNA-seq | Smar2C2 runs are submitted with library strategy RNA-Seq | Flag 5'-end methods by title, whatever the strategy | `rna-smar2c2-labelled-rna-seq` |
-| The same reads are counted twice | Studies resubmitted under a new accession (e.g. PRJNA377558 = PRJNA376779) | Compare read counts and first reads; keep the earliest | `rna-duplicate-submissions`, `rna-duplicate-keeps-earliest` |
+| The same reads are counted twice | Studies resubmitted under a new accession (e.g. PRJNA377558 = PRJNA376779), to another archive, or topped up with more reads (ATAC) | Compare read counts and first reads (RNA) or the measurements of the first pairs (ATAC); keep one | `rna-duplicate-submissions`, `rna-duplicate-keeps-earliest` |
 | A same-title library is dropped as a duplicate | A matching title is not proof of the same reads | Call a duplicate only when the reads match | `tss-same-title-not-duplicate` |
 | Bulk ATAC passes the sample check but fails the full run | 200k-pair TSS enrichment can't predict a FRiP of 0.07 | Record full-run QC in `sheets/data/exceptions.yaml` | `atac-low-frip-gsa` |
 | PAT-seq kept as RNA-seq | Submitted as RNA-Seq with oligo-dT selection; only the title says PAT-seq | Flag PAT-seq in titles as another assay | `rna-pat-seq-labelled-rna-seq` |

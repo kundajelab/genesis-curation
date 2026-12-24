@@ -472,8 +472,66 @@ def check_processed() -> None:
     print("PASS processed studies: listed by any study accession; only run problems leave them out")
 
 
+def check_saved_metrics() -> None:
+    """Runs measured before need no references, chromap or index."""
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp) / "atac" / SB.folder
+        folder.mkdir(parents=True)
+        (folder / "metrics.tsv").write_text(
+            "run\tpairs\tmapped_fragments\tmapped_fraction\nSRR1\t200000\t80000\t0.400\n"
+        )
+        options = atac.Options(cache=Path(tmp))
+        old = atac.Candidate(run(run_accession="SRR1"), "ena")
+        found = atac.measure(SB, [old], options, quiet)
+        assert found["SRR1"].pairs == 200_000 and found["SRR1"].mapped_fraction == "0.400"
+        new = atac.Candidate(run(run_accession="SRR2"), "ena")
+        try:
+            atac.measure(SB, [old, new], options, quiet)
+        except ValueError as error:
+            assert "chromap" in str(error)
+        else:
+            raise AssertionError("an unmeasured run needs chromap")
+    print("PASS saved ATAC measurements are used without building an index")
+
+
+def check_copies() -> None:
+    """One of several copies stays: the most reads, then the lowest accession, GSA last."""
+    base = checks.Metrics(
+        "R",
+        mapped_fraction="0.4",
+        organelle_fraction="0.06",
+        tss_enrichment="2.57",
+        tss_peak="2.65",
+        nfr_fraction="0.583",
+        median_fragment="120",
+        genic_fraction="0.096",
+        promoter_fraction="0.0782",
+    )
+
+    def kept(accession: str, reads: str, **values: str) -> atac.Candidate:
+        item = atac.Candidate(run(run_accession=accession, read_count=reads), "ena")
+        item.metrics = checks.replace(base, run=accession, **values)
+        return item
+
+    runs = [
+        kept("CRR1", ""),
+        kept("SRR9", "500"),
+        kept("SRR3", "500"),
+        kept("SRR1", "100"),
+        kept("SRR2", "500", tss_peak="2.66"),  # another library
+        kept("SRR4", "500", median_fragment="NA"),  # not measured in full: nothing to compare
+        kept("SRR5", "500", median_fragment="NA"),
+    ]
+    expected = {"CRR1": "SRR3", "SRR9": "SRR3", "SRR1": "SRR3"}
+    assert atac.same_reads(runs) == expected
+    assert atac.same_reads(runs[::-1]) == expected
+    print("PASS copies: the same reads under several accessions stay once")
+
+
 def main() -> None:
     check_processed()
+    check_saved_metrics()
+    check_copies()
     check_assays()
     check_files()
     check_metrics()

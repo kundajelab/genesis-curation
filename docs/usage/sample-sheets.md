@@ -28,7 +28,7 @@ Prefix the commands below with `uv run`, or activate `.venv` first.
 | `--workflow` | Source of candidates | Read checks | Extra tools needed for read checks |
 | --- | --- | --- | --- |
 | `rna-seq` | ENA | Strandedness (sampled reads mapped with STAR, counted with featureCounts); duplicate submissions | STAR, featureCounts, gffread, species references |
-| `atac-seq` | ENA (strategy ATAC-seq, or another strategy with ATAC in the experiment title), plus GSA runs from `--extra-runs` | Mapped fraction, organelle fraction and TSS enrichment of 200,000 read pairs (chromap) | chromap, species references |
+| `atac-seq` | ENA (strategy ATAC-seq, or another strategy with ATAC in the experiment title), plus GSA runs from `--extra-runs` | Mapped fraction, organelle fraction and TSS enrichment of 200,000 read pairs (chromap); copies of the same reads | chromap, species references |
 | `tss-seq` | ENA, plus runs from `--extra-runs` | 5' trim, 3' adapter and TSS signal of 20,000 reads (STAR) | STAR, species references |
 | `dap-seq` | ENA | Untrimmed reads (first 100 read lengths) | none |
 | `scatac-reads` | NCBI SRA, plus experiments from `--extra-runs` | Read structure, chemistry, whitelist, instruments | `vdb-dump` (SRA Toolkit) |

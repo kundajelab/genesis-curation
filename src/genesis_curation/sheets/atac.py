@@ -16,7 +16,9 @@ Reasons are checked in this order; the first that applies is recorded:
  5. a curated exception (data/exceptions.yaml) other than a genotype;
  6. reads (measure/atac.py, first 200,000 pairs mapped with chromap): not measured, mapped
     fraction under 0.05, organelle fraction over 0.95, or TSS enrichment under 1.5 (genomic
-    DNA and input controls score 0.97-1.16).
+    DNA and input controls score 0.97-1.16);
+ 7. another copy of a kept run: every measurement of the first 200,000 pairs is the same
+    (same_reads). The run with the most reads stays, then the lowest accession.
 Genotype labels runs and does not leave them out (classify.genotype_label): mutants, other
 accessions and genotypes nobody states are kept, and so are treated samples (issue #13). A
 reference sample whose within-study title rules (classify.StudyTitles), titles or alias
@@ -341,6 +343,26 @@ def read_reason(metrics: checks.Metrics | None) -> str:
     return ""
 
 
+def same_reads(kept: list[Candidate]) -> dict[str, str]:
+    """run -> the kept run it is a copy of. The sample is always a file's first pairs, so the
+    same library submitted again, to another archive or topped up with more reads, measures
+    the same in every column; different libraries never do. GSA states no read counts, so a
+    copy in ENA stays ahead of it."""
+    groups: dict[tuple[str, ...], list[Candidate]] = defaultdict(list)
+    for item in kept:
+        values = tuple(getattr(item.metrics, name, "") for name in METRIC_COLUMNS)
+        if all(checks.number(value or "NA") is not None for value in values):
+            groups[values].append(item)
+    copies = {}
+    for group in groups.values():
+        first, *others = sorted(
+            group,
+            key=lambda c: (-int(c.run.get("read_count") or 0), c.run["run_accession"]),
+        )
+        copies |= {c.run["run_accession"]: first.run["run_accession"] for c in others}
+    return copies
+
+
 def measure(
     species: Species,
     kept: list[Candidate],
@@ -355,6 +377,9 @@ def measure(
     }
     if not (todo and options.measure):
         return found
+    work = options.cache / "atac" / species.folder
+    if todo.keys() <= (saved := checks.load_metrics(work / "metrics.tsv")).keys():
+        return found | {run: saved[run] for run in todo}  # nothing to map: no index needed
     if not (options.references and options.tools):
         raise ValueError("Measuring ATAC runs needs --references and chromap")
     refs = species.references
@@ -366,7 +391,7 @@ def measure(
     log(f"{species.folder}: measuring {len(todo)} runs")
     return found | checks.measure(
         todo,
-        options.cache / "atac" / species.folder,
+        work,
         fasta,
         index,
         options.references / refs.genes,
@@ -433,6 +458,11 @@ def build(
         item.metrics = found.get(item.run["run_accession"])
     for item in kept:
         item.reason = read_reason(item.metrics)
+    kept = [c for c in kept if not c.reason]
+    copies = same_reads(kept)
+    for item in kept:
+        if original := copies.get(item.run["run_accession"]):
+            item.reason = f"duplicate submission of {original} (same reads)"
 
     rows, qc = sheet_rows(species, candidates)
     # Runs-qc first: when no run is kept, the sheet is refused but the reasons are written.

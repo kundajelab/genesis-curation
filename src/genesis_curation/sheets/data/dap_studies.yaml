@@ -184,6 +184,9 @@ studies:
     name: GSE275897, 200 maize TFs and heterodimers on B73 and Mo17 gDNA
     genotypes: {'_B73\b': B73, '_Mo17\b': Mo17}
     sample_id: '{study}_{label}_{run}'
+    skip:
+      # First reads and read counts equal SRR21708808 and SRR21708807 of PRJNA884295.
+      - {match: '^NKD[12]_B73$', reason: duplicate submission of a PRJNA884295 run (same reads)}
     controls: '^HALO-GST'
     external_controls: {GST-B73: SRR12551226, GST-Mo17: SRR12551224}
     pairs:

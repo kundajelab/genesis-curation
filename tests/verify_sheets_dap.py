@@ -380,6 +380,11 @@ def check_borrowed_maize_controls() -> None:
     rules = pairing.catalog().of("Zea_mays")
     lender = {"GST-B73": "SRR12551226", "GST-Mo17": "SRR12551224"}
     rule = rules.rule("PRJNA1153532")
+    # NKD1 and NKD2 on B73 are PRJNA884295's reads again; the Mo17 libraries are not.
+    twice = [run(f"SRR{i}", f"NKD{i}_{dna}") for i in (1, 2) for dna in ("B73", "Mo17")]
+    reasons = {u.label: u.reason for u in pairing.assign(twice, rule)}
+    assert all(("same reads" in why) == label.endswith("B73") for label, why in reasons.items())
+    assert len(reasons) == 4, reasons
     labels = ("HALO-GST_Mo17", "DOF24_Mo17", "BZIP23_B73")
     runs = [run(f"SRR{i}", label, sample_title=label) for i, label in enumerate(labels)]
     units = {unit.label: unit for unit in pairing.assign(runs, rule)}
