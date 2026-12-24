@@ -117,6 +117,9 @@ def check_species() -> None:
         ("Hordeum_bulbosum", "FB19_011_3", "reference (FB19-011-3)"),
         ("Hordeum_bulbosum", "GRA2256", "other accession / cultivar"),
         ("Hordeum_marinum", "H559", "reference (H559)"),
+        ("Physalis_grisea", "G20", "reference (G20)"),
+        ("Actinidia_valvata", "DE", "reference (DE)"),
+        ("Actinidia_valvata", "KR5", "other accession / cultivar"),
     )
     # Once by the patterns alone, once with the saved labels, which know that a region is no line.
     saved = {("Suaeda_aralocaspica", "Xinjiang"): "not stated"}

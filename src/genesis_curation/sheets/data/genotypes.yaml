@@ -427,6 +427,38 @@ accessions:
     'BCC 2004': []
   Hordeum_stenostachys:
     'NGB90152': []
+  Scolopia_chinensis:
+    'the assembled plant': []
+  Xylosma_longifolia:
+    'the assembled plant': []
+  Casearia_decandra:
+    'the assembled plant': []
+  Salix_rehderiana:
+    'the assembled plant': []
+  Flacourtia_jangomas:
+    'the assembled plant': []
+  Itoa_orientalis:
+    'the assembled plant': []
+  Glycine_stenophita:
+    'the assembled plant': []
+  Idesia_polycarpa:
+    'the assembled plant': []
+  Eleocharis_baldwinii:
+    'the assembled plant': []
+  Glycine_falcata:
+    'the assembled plant': []
+  Physalis_grisea:
+    'G20': []
+  Selenicereus_megalanthus:
+    'the assembled plant': []
+  Actinidia_valvata:
+    'DE': []
+  Capsicum_frutescens:
+    'CA254': []
+  Lens_culinaris:
+    'the assembled plant': []
+  Chamaecyparis_hodginsii:
+    'the assembled plant': []
 not_accessions: [SAGC]
 # not_genes: words that are also a gene symbol of some species but name no gene when they stand
 #   in a genotype field.

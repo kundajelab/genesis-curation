@@ -2251,3 +2251,214 @@ Hordeum_stenostachys:
     annotation: Hordeum_stenostachys.lpHorSten1.NGB90152.IPK.v1.community.gff3.gz
     genes: Hordeum_stenostachys.lpHorSten1.NGB90152.IPK.v1.community.genes.bed
     organelle_contigs: '-'
+Scolopia_chinensis:
+  scientific_name: Scolopia chinensis
+  taxon: 1603833
+  genome_size: 273505887
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Scolopia_chinensis.Sch.fa.gz
+    annotation: Scolopia_chinensis.Sch.community.gff3.gz
+    genes: Scolopia_chinensis.Sch.community.genes.bed
+    organelle_contigs: '-'
+Xylosma_longifolia:
+  scientific_name: Xylosma longifolia
+  taxon: 1603848
+  genome_size: 330783903
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Xylosma_longifolia.Xlo_Pt.fa.gz
+    annotation: Xylosma_longifolia.Xlo.community_Pt.gff3.gz
+    genes: Xylosma_longifolia.Xlo.community_Pt.genes.bed
+    organelle_contigs: Pt
+Casearia_decandra:
+  scientific_name: Casearia decandra
+  taxon: 1186093
+  genome_size: 339835963
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Casearia_decandra.Cde_Pt.fa.gz
+    annotation: Casearia_decandra.Cde.community_Pt.gff3.gz
+    genes: Casearia_decandra.Cde.community_Pt.genes.bed
+    organelle_contigs: Pt
+Salix_rehderiana:
+  scientific_name: Salix rehderiana
+  taxon: 1244996
+  genome_size: 360736338
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Salix_rehderiana.Sre_Pt.fa.gz
+    annotation: Salix_rehderiana.Sre.community_Pt.gff3.gz
+    genes: Salix_rehderiana.Sre.community_Pt.genes.bed
+    organelle_contigs: Pt
+Flacourtia_jangomas:
+  scientific_name: Flacourtia jangomas
+  taxon: 112819
+  genome_size: 377420804
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Flacourtia_jangomas.Fja_Pt.fa.gz
+    annotation: Flacourtia_jangomas.Fja.community_Pt.gff3.gz
+    genes: Flacourtia_jangomas.Fja.community_Pt.genes.bed
+    organelle_contigs: Pt
+Itoa_orientalis:
+  scientific_name: Itoa orientalis
+  taxon: 179731
+  genome_size: 588125540
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Itoa_orientalis.Ior_Pt.fa.gz
+    annotation: Itoa_orientalis.Ior.community_Pt.gff3.gz
+    genes: Itoa_orientalis.Ior.community_Pt.genes.bed
+    organelle_contigs: Pt
+Glycine_stenophita:
+  scientific_name: Glycine stenophita
+  taxon: 96944
+  genome_size: 937147200
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Glycine_stenophita.Glycine_stenophita_genome_Pt.fa.gz
+    annotation: Glycine_stenophita.Glycine_stenophita_genome.community_Pt.gff3.gz
+    genes: Glycine_stenophita.Glycine_stenophita_genome.community_Pt.genes.bed
+    organelle_contigs: Pt
+Idesia_polycarpa:
+  scientific_name: Idesia polycarpa
+  taxon: 77057
+  more_taxa: [2100581]
+  genome_size: 1214341646
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Idesia_polycarpa.Ipo_Pt.fa.gz
+    annotation: Idesia_polycarpa.Ipo.community_Pt.gff3.gz
+    genes: Idesia_polycarpa.Ipo.community_Pt.genes.bed
+    organelle_contigs: Pt
+Eleocharis_baldwinii:
+  scientific_name: Eleocharis baldwinii
+  taxon: 110282
+  genome_size: 1062127314
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Eleocharis_baldwinii.Eleocharis_baldwinii.fa.gz
+    annotation: Eleocharis_baldwinii.Eleocharis_baldwinii.community.gff3.gz
+    genes: Eleocharis_baldwinii.Eleocharis_baldwinii.community.genes.bed
+    organelle_contigs: '-'
+Glycine_falcata:
+  scientific_name: Glycine falcata
+  taxon: 45690
+  genome_size: 1407077419
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Glycine_falcata.Glycine_falcata_genome_Pt.fa.gz
+    annotation: Glycine_falcata.Glycine_falcata_genome.community_Pt.gff3.gz
+    genes: Glycine_falcata.Glycine_falcata_genome.community_Pt.genes.bed
+    organelle_contigs: Pt
+Physalis_grisea:
+  scientific_name: Physalis grisea
+  taxon: 2815732
+  genome_size: 1373559025
+  reference_genotype: 'G20'
+  reference_pattern: '(?<![a-z0-9])g[-_ ]?20(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Physalis_grisea.Phygri_1.0.fa.gz
+    annotation: Physalis_grisea.Phygri_1.0.community.gff3.gz
+    genes: Physalis_grisea.Phygri_1.0.community.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2,Mt3,Mt4,Mt5,Mt6,Mt7
+Selenicereus_megalanthus:
+  scientific_name: Selenicereus megalanthus
+  taxon: 1195127
+  genome_size: 1791593041
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Selenicereus_megalanthus.Selenicereus_megalanthus_Pt.fa.gz
+    annotation: Selenicereus_megalanthus.Selenicereus_megalanthus.community_Pt.gff3.gz
+    genes: Selenicereus_megalanthus.Selenicereus_megalanthus.community_Pt.genes.bed
+    organelle_contigs: Pt
+Actinidia_valvata:
+  scientific_name: Actinidia valvata
+  taxon: 165719
+  genome_size: 1021967831
+  reference_genotype: 'DE'
+  reference_pattern: '^\s*(?:cv\.?\s*)?de\s*$'
+  title_marker: '(?!x)x'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])av[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Actinidia_valvata.DE_PtMt.fa.gz
+    annotation: Actinidia_valvata.DE.community_PtMt.gff3.gz
+    genes: Actinidia_valvata.DE.community_PtMt.genes.bed
+    organelle_contigs: Pt,Mt1,Mt2
+Capsicum_frutescens:
+  scientific_name: Capsicum frutescens
+  taxon: 4073
+  genome_size: 3027974642
+  reference_genotype: 'CA254'
+  reference_pattern: '(?<![a-z0-9])ca[-_ ]?254(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Capsicum_frutescens.Cfru_Pt.fa.gz
+    annotation: Capsicum_frutescens.Cfru.community_Pt.gff3.gz
+    genes: Capsicum_frutescens.Cfru.community_Pt.genes.bed
+    organelle_contigs: Pt
+Lens_culinaris:
+  scientific_name: Lens culinaris
+  taxon: 3864
+  more_taxa: [362247, 129390]
+  genome_size: 3861718268
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Lens_culinaris.Lentil_genome_Pt.fa.gz
+    annotation: Lens_culinaris.Lentil_genome.community_Pt.gff3.gz
+    genes: Lens_culinaris.Lentil_genome.community_Pt.genes.bed
+    organelle_contigs: Pt
+Chamaecyparis_hodginsii:
+  scientific_name: Chamaecyparis hodginsii
+  taxon: 89191
+  genome_size: 9982736044
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Chamaecyparis_hodginsii.Hic_asm_Pt.fa.gz
+    annotation: Chamaecyparis_hodginsii.Hic_asm.community_Pt.gff3.gz
+    genes: Chamaecyparis_hodginsii.Hic_asm.community_Pt.genes.bed
+    organelle_contigs: Pt
