@@ -796,13 +796,21 @@ def _sample_codes() -> dict[str, dict[str, list[tuple[re.Pattern[str], dict[str,
 
 
 def sample_codes(folder: str, sample: Sample, run: Run) -> dict[str, str]:
-    """Attributes the codes in the sample's title state (data/sample_codes.yaml)."""
+    """Attributes the codes in the sample's title, alias or description state
+    (data/sample_codes.yaml); each pattern is read on the first of these it matches."""
     entries = _sample_codes().get(folder, {}).get(run.get("study_accession", ""), [])
-    title = sample.title or run.get("sample_title") or run.get("sample_alias") or ""
+    if not entries:
+        return {}
+    texts = (
+        sample.title or run.get("sample_title") or "",
+        run.get("sample_alias") or "",
+        sample.description or "",
+    )
     found: dict[str, str] = {}
     for pattern, values in entries:
-        if pattern.search(title):
-            found.update(values)
+        match = next((m for m in map(pattern.search, texts) if m), None)
+        if match:
+            found.update({name: match.expand(value) for name, value in values.items()})
     return found
 
 

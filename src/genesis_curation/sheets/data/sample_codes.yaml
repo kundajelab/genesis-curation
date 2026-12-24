@@ -1,7 +1,8 @@
 # What the codes in a study's sample titles mean, where the archive records state it elsewhere
 # (the study text, or a field the archive search does not return). species -> study -> list of
-# {match: pattern on the sample title or alias, attribute: value}. A value fills a BioSample
-# attribute only when the record leaves it empty; every matching entry applies.
+# {match: pattern on the sample title, alias or description, attribute: value}; "\1" in a value is
+# the pattern's first group. A value fills a BioSample attribute only when the record leaves it
+# empty; every matching entry applies.
 Arabidopsis_arenosa:
   # "ATAC-seq [...] from rosette leaf and petal tissues of various Arabidopsis arenosa cytotypes
   # (diploids, neo-tetraploids and established tetraploids)"; the samples' "plant structure" is
@@ -14,3 +15,129 @@ Arabidopsis_arenosa:
     - {match: '^TBG_', ecotype: TBG}
     - {match: '^neoL2', ecotype: SNO neotetraploid L2}
     - {match: '^neoL3', ecotype: SNO neotetraploid L3}
+Hordeum_vulgare:
+  # Barley pan-transcriptome: aliases "HOR 13942 embryo replicate 3"; the titles name no accession.
+  PRJEB64639:
+    - {match: '^(.+?) (?:caryopsis|embryo|inflorescence|root|seedling epicotyl) replicate', cultivar: '\1'}
+  # "RNA-Seq of Japanese barley cultivars": the title is the cultivar.
+  PRJDB7665:
+    - {match: '^(.+?)(?:_spike)?$', cultivar: '\1'}
+    - {match: '_spike$', tissue: spike}
+  # "barley accession FT279 hybrid with cv. Morex", "... parent generation".
+  PRJEB29972:
+    - {match: '^(?:Cold_)?([A-Za-z0-9]+)_P_', cultivar: '\1'}
+    - {match: '^(?:Cold_)?([A-Za-z0-9]+)_H_', cultivar: '\1 x Morex'}
+  # "Barley CI 16151 and fast-neutron-derived, immune-compromised mutants".
+  PRJNA393977:
+    - {match: '^WT_', cultivar: CI 16151}
+    - {match: '^(mla6|rar3|bln1)_t', genotype: '\1 mutant', cultivar: CI 16151}
+    - {match: '^mla6_bln1_t', genotype: mla6 bln1 double mutant, cultivar: CI 16151}
+  # "ILs of vrs1, vrs3, vrs4 and int-c.5 in cv. Bowman".
+  PRJNA396950:
+    - {match: '^Bowman ', cultivar: Bowman}
+    - {match: '^(int-a\.1|int-c\.5|vrs4\.k|vrs1) ', genotype: '\1 mutant in Bowman', cultivar: Bowman}
+  # Spikes "divided into three sections: apical, central, basal"; anthers at W8 and W9.
+  PRJEB51366:
+    - {match: '_(?:Apical|Central|Basal)_', tissue: spike}
+    - {match: '_Anther_', tissue: anther}
+  PRJEB51523:
+    - {match: '_(?:Apical|Central|Basal)_', tissue: spike}
+  # Endosperm of reciprocal crosses, mother first.
+  PRJNA1540755:
+    - {match: '^Cross (\S+) x (\S+),', cultivar: '\1 x \2'}
+  PRJNA1541724:
+    - {match: '^Cross Bomi x Bomi,', cultivar: Bomi}
+    - {match: '^Cross lys3\.c x lys3\.c,', genotype: lys3.c mutant}
+    - {match: '^Cross (Bomi x lys3\.c|lys3\.c x Bomi),', genotype: 'cross \1'}
+  PRJEB104866:
+    - {match: '^Morex_', cultivar: Morex}
+  PRJEB12540:
+    - {match: '^(Scarlett|SBCC073) ', cultivar: '\1'}
+  PRJNA681455:
+    - {match: '^(XL19|ZYM1288)[A-E]-', cultivar: '\1'}
+  # "RNA-Seq raw data 1 of CAR5": caryopses, beside embryo, inflorescence, root, leaf and internode.
+  PRJEB36578:
+    - {match: ' of CAR\d', tissue: caryopsis}
+  # "RNA-Seq of 16 developmental stages of barley (Morex cultivar)".
+  PRJEB14349:
+    - {match: '.', cultivar: Morex}
+  # "The basal section of the last fully expanded leaf was sampled".
+  PRJEB85891:
+    - {match: '.', tissue: leaf}
+  # Near-isogenic lines of the cross Eth069 x Baudin.
+  PRJEB46882:
+    - {match: '^(Ba69_\d+)_', cultivar: '\1'}
+  # Developing spikes at awn primordium (AP) and white anther (WA) stage; BW902 is vrs3 in Bowman.
+  PRJEB19243:
+    - {match: '^Bw_', cultivar: Bowman}
+    - {match: '^Bw902_', genotype: vrs3 mutant in Bowman, cultivar: Bowman}
+    - {match: '_(?:AP|WA)$', tissue: spike}
+Triticum_aestivum:
+  # "characterisation of contrasting vegetative heat tolerance in two UK bread wheat varieties".
+  PRJEB36237:
+    - {match: '^cadenza_', cultivar: Cadenza}
+    - {match: '^paragon_', cultivar: Paragon}
+    - {match: '_crown_', tissue: crown}
+    - {match: '_leaf_', tissue: leaf}
+  # Codes of the 14 cultivars, as the samples with a cultivar field spell them.
+  PRJEB51827:
+    - {match: '^ARI_', cultivar: Arina (BC2F10-85)}
+    - {match: '^CAD_', cultivar: Cadenza}
+    - {match: '^CLA_', cultivar: Clare}
+    - {match: '^JAG_', cultivar: Jagger}
+    - {match: '^JUL_', cultivar: Julius}
+    - {match: '^LAN_', cultivar: CDC Landmark}
+    - {match: '^LER_', cultivar: LongReach Lancer}
+    - {match: '^MAC_', cultivar: Mace}
+    - {match: '^MAT_', cultivar: SY Mattis}
+    - {match: '^NOR_', cultivar: Norin-61}
+    - {match: '^PAR_', cultivar: Paragon}
+    - {match: '^ROB_', cultivar: ROB}
+    - {match: '^STA_', cultivar: CDC Stanley}
+    - {match: '^WEE_', cultivar: CIMMYT-Weebil}
+  # "four SHW lines and their corresponding two tetraploid and diploid parents".
+  PRJNA905376:
+    - {match: '^(C\d\d) - ', cultivar: '\1 synthetic hexaploid wheat'}
+  PRJNA972519:
+    - {match: '^WT-', genotype: wild type}
+    - {match: '^TaSR45a-(?:FUS-)?OE-', genotype: TaSR45a overexpression}
+    - {match: '^Tasr45a-aabbdd-', genotype: TaSR45a knockout mutant}
+    - {match: '^NIL-Fhb1-([RS])-', genotype: 'near-isogenic line Fhb1-\1'}
+  PRJEB59238:
+    - {match: 'Triticum aestivum \((.+)\)', cultivar: '\1'}
+  # "Triticum aestivum cv Renan, genomic and transcriptomic data".
+  PRJEB46515:
+    - {match: '.', cultivar: Renan}
+  # rht-D1b and idd5 mutants in Cadenza.
+  PRJNA1190486:
+    - {match: '^Cadenza_', cultivar: Cadenza}
+    - {match: '^Rht_D1b_', genotype: Rht-D1b near-isogenic line, cultivar: Cadenza}
+    - {match: '^idd5_', genotype: idd5 mutant, cultivar: Cadenza}
+  PRJEB130668:
+    - {match: 'Chinese Spring', cultivar: Chinese Spring}
+    - {match: 'T5AS\.5JL', genotype: T5AS.5JL wheat-Thinopyrum bessarabicum introgression line}
+  # "For the wheat variety Cadenza ... whole aerial tissue samples".
+  PRJEB40948:
+    - {match: '.', cultivar: Cadenza, tissue: shoot}
+  # "two related genotypes of bread wheat, Spark and SR3".
+  PRJEB31122:
+    - {match: '^SP_', cultivar: Spark}
+    - {match: '^SR3_', cultivar: SR3}
+Triticum_dicoccoides:
+  # The WEWSeq genome project: library name "Zavitan"; DS is developing spike, by length.
+  PRJEB19929:
+    - {match: '.', cultivar: Zavitan}
+    - {match: '_DS_', tissue: spike}
+    - {match: '_Flag_leaf_|_Leaf_', tissue: leaf}
+    - {match: '_Root_', tissue: root}
+    - {match: '_Grain_', tissue: grain}
+    - {match: '_Flower_', tissue: flower}
+    - {match: '_(Glume|Lemma)_', tissue: '\1'}
+  PRJEB20904:
+    - {match: 'genotype (TR39477|TTD-?22)', cultivar: '\1'}
+    - {match: '^TTD-?22', cultivar: TTD-22}
+Vicia_faba:
+  # Frost-tolerant Wonjam1-ho (line 230-5, so its sample description) and frost-susceptible PI 271634.
+  PRJEB81208:
+    - {match: '^230-5-', cultivar: Wonjam1-ho}
+    - {match: '^43-2-', cultivar: PI 271634}

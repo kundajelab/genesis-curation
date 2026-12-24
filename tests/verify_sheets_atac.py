@@ -130,6 +130,21 @@ def check_assays() -> None:
     other = run(study_accession="PRJEB1", sample_title=title)
     sample = Sample("SAMEA3", title=title, attributes={})
     assert classify.classify_sample(arenosa, sample, other).tissue == "not stated"
+    # An alias or a description can hold the code, and a value can take a group of its pattern.
+    for folder, study, title, alias, words, genotype, tissue in (
+        ("Hordeum_vulgare", "PRJEB64639", "RNA-Seq, replicate 3 of tissue embryo from accession",
+         "HOR 13942 embryo replicate 3", "", "HOR 13942", "seed"),
+        ("Hordeum_vulgare", "PRJEB29972", "Cold_FT581_H_2", "Sample_B_046", "", "FT581 x Morex",
+         "not stated"),
+        ("Hordeum_vulgare", "PRJEB36578", "Barke", "1749387", "RNA-Seq raw data 1 of CAR2", "",
+         "seed"),
+        ("Triticum_dicoccoides", "PRJEB19929", "wild emmer wheat RNAseq", "L008_R1_2_DS_1.5_cm",
+         "RNAseq from 20 time/tissue sample", "Zavitan", "flower"),
+    ):  # fmt: skip
+        sample = Sample("SAMEA4", title=title, description=words, attributes={})
+        study_run = run(study_accession=study, sample_title=title, sample_alias=alias)
+        value = classify.classify_sample(species.load(folder), sample, study_run)
+        assert (value.genotype_text, value.tissue) == (genotype, tissue), (study, value)
     print("PASS ATAC assay flags, treatments (CIM/SIM, regeneration, hpi) and genotype fields")
 
 
