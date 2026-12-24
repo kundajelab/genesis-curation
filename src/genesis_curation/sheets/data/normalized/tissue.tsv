@@ -3320,7 +3320,7 @@ Arabidopsis_thaliana	edi-0 accession mock treated replicate 2 | leaves of 5-week
 Arabidopsis_thaliana	edm2_illumina_rnaseq_1 | illumina rna sequencing of epigenetics mutants of arabidopsis thaliana | edm2_illumina_rnaseq_1 | illumina hiseq 2500 sequencing: raw reads: edm2_s1	not stated		claude-sonnet-5-5	2026-12-21
 Arabidopsis_thaliana	edm2_illumina_rnaseq_2 | illumina rna sequencing of epigenetics mutants of arabidopsis thaliana | edm2_illumina_rnaseq_2 | illumina hiseq 2500 sequencing: raw reads: edm2_s2	not stated		claude-sonnet-5-5	2026-12-21
 Arabidopsis_thaliana	eedlings after nacl treatment | eedlings after nacl treatment	seedling	PO:0008037	claude-sonnet-5-5	2026-12-21
-Arabidopsis_thaliana	egg cell_fertilized | egg cell_fertilized	flower	PO:0009046	claude-sonnet-5-5	2026-12-24
+Arabidopsis_thaliana	egg cell_fertilized | egg cell_fertilized	seed	PO:0009010	claude-opus-5-6	2026-12-24
 Arabidopsis_thaliana	ei2_p1_1 | met1 mutant | ei2_p1_1 | illumina hiseq 3000 sequencing	not stated		claude-sonnet-5-5	2026-12-21
 Arabidopsis_thaliana	ei2_p1_1_atac | ei2_p1_1_atac | 103 | illumina hiseq 3000 sequencing	not stated		claude-sonnet-5-5	2026-12-21
 Arabidopsis_thaliana	ei2_p1_1_atac | ei2_p1_1_atac | 104 | illumina hiseq 3000 sequencing	not stated		claude-sonnet-5-5	2026-12-21
