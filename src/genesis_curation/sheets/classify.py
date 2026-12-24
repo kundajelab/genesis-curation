@@ -287,12 +287,15 @@ PROTOCOL_TREATED = re.compile(
     r"heat stress|cold stress|chilling|freezing|flood|submergence|hypoxia|infect|inocul",
     re.I,
 )
+# The look-behinds keep words that only contain a treatment out: wheat, sheath, Vicia faba, GABA,
+# Sauvignon, juvenile, blight, basalt, BnaA02, polyethylene, cyclodextrin, the AACC genome.
 TREATED = re.compile(
-    r"stress|drought|salt|nacl|cold|heat|hypoxia|flood|osmotic|mannitol|pathogen|infect|infest|"
-    r"pseudomonas|botrytis|fungal|virus|aphid|insect|elicitor|flg22|chitin|aba\b|abscisic|"
-    r"auxin|iaa|naa|cytokinin|gibberell|ga3|ethylene|acc\b(?!\.)|jasmon|meja|salicyl|brassino|"
-    r"treat|inhibitor|(?<!in)dex|estradiol|herbicide|cadmium|metal|nitrogen|phosphate|deficien|deficit|"
-    r"light|dark|uv|ozone|wound|deprivation|limitation|starvation|hours? after|h after",
+    r"stress|drought|(?<!ba)salt|nacl|cold|(?<![sw])heat|hypoxia|flood|osmotic|mannitol|pathogen|infect|infest|"
+    r"pseudomonas|botrytis|fungal|virus|aphid|insect|elicitor|flg22|chitin|(?<![fg])aba\b|abscisic|"
+    r"auxin|iaa|(?<!b)naa|cytokinin|gibberell|ga3|(?<!poly)ethylene|(?<!a)acc\b(?!\.)|jasmon|meja|salicyl|brassino|"
+    r"treat|inhibitor|(?<!in)(?<!cyclo)dex|estradiol|herbicide|cadmium|metal|nitrogen|phosphate|deficien|deficit|"
+    r"(?<!b)(?<!de)light|dark|(?<!sa)(?<!j)(?<!sh)uv|ozone|wound|deprivation|limitation|"
+    r"starvation|hours? after|h after",
     re.I,
 )
 # "F1 of [...] colchicine-treated SNO diploids": how a parent was made tetraploid, no treatment of
@@ -302,11 +305,11 @@ DOUBLED_PARENT = re.compile(r"colchicine[- ](?:treated|doubled|induced)", re.I)
 # light") and `dex` only as a word (not "Index" in kit names); adds regeneration designs
 # (callus- and shoot-inducing media, explants), 2,4-D and infection time courses.
 ATAC_TREATED = re.compile(
-    r"stress|drought|salt|nacl|cold|heat|hypoxia|flood|osmotic|mannitol|pathogen|infect|infest|"
-    r"pseudomonas|botrytis|fungal|virus|aphid|insect|elicitor|flg22|chitin|aba\b|abscisic|"
-    r"auxin|iaa|naa|\b2,?4-?d\b|cytokinin|gibberell|ga3|ethylene|acc\b(?!\.)|jasmon|meja|salicyl|"
+    r"stress|drought|(?<!ba)salt|nacl|cold|(?<![sw])heat|hypoxia|flood|osmotic|mannitol|pathogen|infect|infest|"
+    r"pseudomonas|botrytis|fungal|virus|aphid|insect|elicitor|flg22|chitin|(?<![fg])aba\b|abscisic|"
+    r"auxin|iaa|(?<!b)naa|\b2,?4-?d\b|cytokinin|gibberell|ga3|(?<!poly)ethylene|(?<!a)acc\b(?!\.)|jasmon|meja|salicyl|"
     r"brassino|treat|inhibitor|\bdex\b|dexamethasone|estradiol|herbicide|cadmium|metal|nitrogen|"
-    r"phosphate|deficien|deficit|submerg|waterlog|uv|ozone|wound|deprivation|limitation|"
+    r"phosphate|deficien|deficit|submerg|waterlog|(?<!sa)(?<!j)(?<!sh)uv|ozone|wound|deprivation|limitation|"
     r"starvation|hours? after|h after|"
     r"\bcim\b|\bsim\b|regenerat|callus induc|hypocotyl explant|infiltrat|inoculat|\bhpi\b|\bdpi\b",
     re.I,

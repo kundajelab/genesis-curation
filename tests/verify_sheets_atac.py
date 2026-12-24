@@ -130,6 +130,20 @@ def check_assays() -> None:
     other = run(study_accession="PRJEB1", sample_title=title)
     sample = Sample("SAMEA3", title=title, attributes={})
     assert classify.classify_sample(arenosa, sample, other).tissue == "not stated"
+    # Words that only contain a treatment ("wheat", "faba", "Sauvignon") are none.
+    for folder, title, stated in (
+        ("Triticum_aestivum", "Wheat leaf transcriptome", "not stated"),
+        ("Triticum_aestivum", "wheat leaf, heat 38C", "treated"),
+        ("Vicia_faba", "Vicia faba flower transcriptome data", "not stated"),
+        ("Vicia_faba", "Vicia faba leaf ABA 2h", "treated"),
+        ("Vitis_vinifera", "Cabernet Sauvignon berry", "not stated"),
+        ("Vitis_vinifera", "Sauvignon berry UV-C", "treated"),
+        ("Brachypodium_distachyon", "leaf sheath", "not stated"),
+    ):
+        plain = Sample("SAMN1", title=title, attributes={})
+        for pattern in (classify.TREATED, classify.ATAC_TREATED):
+            value = classify.classify_sample(species.load(folder), plain, run(), treated=pattern)
+            assert value.treatment == stated, (title, value)
     # An alias or a description can hold the code, and a value can take a group of its pattern.
     for folder, study, title, alias, words, genotype, tissue in (
         ("Hordeum_vulgare", "PRJEB64639", "RNA-Seq, replicate 3 of tissue embryo from accession",
