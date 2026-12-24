@@ -399,6 +399,34 @@ accessions:
     'Compadre': []
 # not_accessions: names a model may take for an accession that are none. SAGC is the Shanghai
 #   gene bank: PRJNA609211 gives it as the isolate of Nipponbare and of every other line.
+  Triticum_turgidum:
+    'Svevo': []
+  Pennisetum_glaucum:
+    'Tift 23D2B1-P1-P5': []
+  Betula_platyphylla:
+    'the assembled plant': []
+  Platycladus_orientalis:
+    'the assembled plant': []
+  Kalanchoe_daigremontiana:
+    'Kal11': []
+  Urochloa_fusca:
+    'the assembled plant': []
+  Avena_fatua:
+    'CN25955': []
+  Hordeum_brachyantherum:
+    'BCC 2058': []
+  Hordeum_bulbosum:
+    'FB19-011-3': []
+  Picea_abies:
+    'Z4006': []
+  Hordeum_marinum:
+    'H559': []
+  Hordeum_roshevitzii:
+    'BCC 2069': []
+  Hordeum_secalinum:
+    'BCC 2004': []
+  Hordeum_stenostachys:
+    'NGB90152': []
 not_accessions: [SAGC]
 # not_genes: words that are also a gene symbol of some species but name no gene when they stand
 #   in a genotype field.

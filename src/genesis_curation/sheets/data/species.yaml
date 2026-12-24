@@ -2064,3 +2064,190 @@ Triticum_urartu:
     annotation: Triticum_urartu.Tu2.0.63_Pt.gff3.gz
     genes: Triticum_urartu.Tu2.0.63_Pt.genes.bed
     organelle_contigs: Pt
+Triticum_turgidum:
+  scientific_name: Triticum turgidum
+  taxon: 4571
+  more_taxa: [4567, 49225]
+  genome_size: 10463058104
+  reference_genotype: 'Svevo'
+  reference_pattern: '(?<![a-z0-9])svevo(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])tt[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Triticum_turgidum.Svevo.v1_Pt.fa.gz
+    annotation: Triticum_turgidum.Svevo.v1.63_Pt.gff3.gz
+    genes: Triticum_turgidum.Svevo.v1.63_Pt.genes.bed
+    organelle_contigs: Pt
+Pennisetum_glaucum:
+  scientific_name: Pennisetum glaucum
+  taxon: 4543
+  more_taxa: [1922344]
+  genome_size: 1861961117
+  reference_genotype: 'Tift 23D2B1-P1-P5'
+  reference_pattern: '(?<![a-z0-9])tift[-_ ]?23d2b1[-_ ]?p1[-_ ]?p5(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Pennisetum_glaucum.Tift23D2B1-P1-P5_Pt.fa.gz
+    annotation: Pennisetum_glaucum.Tift23D2B1-P1-P5.community_Pt.gff3.gz
+    genes: Pennisetum_glaucum.Tift23D2B1-P1-P5.community_Pt.genes.bed
+    organelle_contigs: Pt
+Betula_platyphylla:
+  scientific_name: Betula platyphylla
+  taxon: 78630
+  genome_size: 457217419
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Betula_platyphylla.Bplatyphylla_Pt.fa.gz
+    annotation: Betula_platyphylla.Bplatyphylla.community_Pt.gff3.gz
+    genes: Betula_platyphylla.Bplatyphylla.community_Pt.genes.bed
+    organelle_contigs: Pt
+Platycladus_orientalis:
+  scientific_name: Platycladus orientalis
+  taxon: 58046
+  genome_size: 8391767549
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Platycladus_orientalis.P_orientalis.fa.gz
+    annotation: Platycladus_orientalis.P_orientalis.community.gff3.gz
+    genes: Platycladus_orientalis.P_orientalis.community.genes.bed
+    organelle_contigs: '-'
+Kalanchoe_daigremontiana:
+  scientific_name: Kalanchoe daigremontiana
+  taxon: 23013
+  genome_size: 234921824
+  reference_genotype: 'Kal11'
+  reference_pattern: '(?<![a-z0-9])kal[-_ ]?11(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Kalanchoe_daigremontiana.Kd_V1_Pt.fa.gz
+    annotation: Kalanchoe_daigremontiana.Kd_V1.community_Pt.gff3.gz
+    genes: Kalanchoe_daigremontiana.Kd_V1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Urochloa_fusca:
+  scientific_name: Urochloa fusca
+  taxon: 744485
+  genome_size: 312376525
+  reference_genotype: 'the assembled plant'
+  reference_pattern: '(?<![a-z])the assembled plant(?![a-z])'
+  gene_names_mean_mutant: false
+  mutant_terms: []
+  references:
+    fasta: Urochloa_fusca.Ufusca.fa.gz
+    annotation: Urochloa_fusca.Ufusca.community.gff3.gz
+    genes: Urochloa_fusca.Ufusca.community.genes.bed
+    organelle_contigs: '-'
+Avena_fatua:
+  scientific_name: Avena fatua
+  taxon: 4499
+  genome_size: 10860436608
+  reference_genotype: 'CN25955'
+  reference_pattern: '(?<![a-z0-9])cn[-_ ]?25955(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])af[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Avena_fatua.Afatua_CN25955_v1.0_Pt.fa.gz
+    annotation: Avena_fatua.Afatua_CN25955_v1.0.63_Pt.gff3.gz
+    genes: Avena_fatua.Afatua_CN25955_v1.0.63_Pt.genes.bed
+    organelle_contigs: Pt
+Hordeum_brachyantherum:
+  scientific_name: Hordeum brachyantherum
+  taxon: 52712
+  more_taxa: [37672]
+  genome_size: 3766408779
+  reference_genotype: 'BCC 2058'
+  reference_pattern: '(?<![a-z0-9])bcc[-_ ]?2058(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])hb[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Hordeum_brachyantherum.lpHorBrac1.BCC2058.IPK.v1.fa.gz
+    annotation: Hordeum_brachyantherum.lpHorBrac1.BCC2058.IPK.v1.community.gff3.gz
+    genes: Hordeum_brachyantherum.lpHorBrac1.BCC2058.IPK.v1.community.genes.bed
+    organelle_contigs: '-'
+Hordeum_bulbosum:
+  scientific_name: Hordeum bulbosum
+  taxon: 4516
+  more_taxa: [1608635]
+  genome_size: 3587046874
+  reference_genotype: 'FB19-011-3'
+  reference_pattern: '(?<![a-z0-9])fb[-_ ]?(?:20)?19[-_ ]?011[-_ ]?3(?![a-z0-9])(?!\s*,\s*gra[-_ ]?2256)'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])hb[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Hordeum_bulbosum.Hbulbosum_FB19_011_3_Pt.fa.gz
+    annotation: Hordeum_bulbosum.Hbulbosum_FB19_011_3.community_Pt.gff3.gz
+    genes: Hordeum_bulbosum.Hbulbosum_FB19_011_3.community_Pt.genes.bed
+    organelle_contigs: Pt
+Picea_abies:
+  scientific_name: Picea abies
+  taxon: 3329
+  genome_size: 17700000000
+  reference_genotype: 'Z4006'
+  reference_pattern: '(?<![a-z0-9])z[-_ ]?4006(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])pa(?!b|(?:ps)?(?:hp)?\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Picea_abies.Pabies02_Pt.fa.gz
+    annotation: Picea_abies.Pabies02.GenBank_Pt.gff3.gz
+    genes: Picea_abies.Pabies02.GenBank_Pt.genes.bed
+    organelle_contigs: Pt
+Hordeum_marinum:
+  scientific_name: Hordeum marinum
+  taxon: 4519
+  more_taxa: [112516, 98114]
+  genome_size: 3815965547
+  reference_genotype: 'H559'
+  reference_pattern: '(?<![a-z0-9])h[-_ ]?559(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])hm(?!(?:ck|cr|nr)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Hordeum_marinum.H559_Pt.fa.gz
+    annotation: Hordeum_marinum.H559.community_Pt.gff3.gz
+    genes: Hordeum_marinum.H559.community_Pt.genes.bed
+    organelle_contigs: Pt
+Hordeum_roshevitzii:
+  scientific_name: Hordeum roshevitzii
+  taxon: 58930
+  genome_size: 4031977281
+  reference_genotype: 'BCC 2069'
+  reference_pattern: '(?<![a-z0-9])bcc[-_ ]?2069(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])hr[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Hordeum_roshevitzii.lpHorRosh1.BCC2069.IPK.v1_Pt.fa.gz
+    annotation: Hordeum_roshevitzii.lpHorRosh1.BCC2069.IPK.v1.community_Pt.gff3.gz
+    genes: Hordeum_roshevitzii.lpHorRosh1.BCC2069.IPK.v1.community_Pt.genes.bed
+    organelle_contigs: Pt
+Hordeum_secalinum:
+  scientific_name: Hordeum secalinum
+  taxon: 118676
+  genome_size: 8559794392
+  reference_genotype: 'BCC 2004'
+  reference_pattern: '(?<![a-z0-9])bcc[-_ ]?2004(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])hs(?!(?:ck|cr|nr)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Hordeum_secalinum.lpHorSeca1.BCC2004.IPK.v1.fa.gz
+    annotation: Hordeum_secalinum.lpHorSeca1.BCC2004.IPK.v1.community.gff3.gz
+    genes: Hordeum_secalinum.lpHorSeca1.BCC2004.IPK.v1.community.genes.bed
+    organelle_contigs: '-'
+Hordeum_stenostachys:
+  scientific_name: Hordeum stenostachys
+  taxon: 38858
+  genome_size: 3965114313
+  reference_genotype: 'NGB90152'
+  reference_pattern: '(?<![a-z0-9])(?:ngb[-_ ]?90152|bcc[-_ ]?2041)(?![a-z0-9])'
+  gene_names_mean_mutant: false
+  mutant_terms: ['(?<![a-z])hs(?!(?:ck|cr|nr)\d)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
+  references:
+    fasta: Hordeum_stenostachys.lpHorSten1.NGB90152.IPK.v1.fa.gz
+    annotation: Hordeum_stenostachys.lpHorSten1.NGB90152.IPK.v1.community.gff3.gz
+    genes: Hordeum_stenostachys.lpHorSten1.NGB90152.IPK.v1.community.genes.bed
+    organelle_contigs: '-'

@@ -1271,6 +1271,16 @@ rna-seq:
       why: >-
         Filed under Triticum urartu, but these are the AT3 lines, which the sample records
         name AADD; the study's T. urartu samples are TMU38 (2026-12-23).
+  Hordeum_marinum:
+    - study: PRJNA1312457
+      runs: [SRR35184149, SRR35184150, SRR35184151, SRR35184152, SRR35184153, SRR35184154,
+        SRR35184155, SRR35184156, SRR35184157, SRR35184158, SRR35184159, SRR35184160,
+        SRR35184161, SRR35184162, SRR35184163, SRR35184164, SRR35184165, SRR35184166]
+      reason: "genotype: other accession / cultivar (titles name H155, H620 or H759)"
+      why: >-
+        The cultivar field says H559 for all 18 runs, but the study title is 'RNA-Seq data of roots
+        in three sea barley accessions' and the experiment titles and sample aliases name H155, H620
+        and H759, six runs each (2026-12-24).
 atac-seq:
   Oryza_sativa:
     - study: PRJNA988012
