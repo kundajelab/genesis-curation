@@ -18191,6 +18191,7 @@ title: stress | ambient control sample 3	control		claude-sonnet-5-5	2026-12-21
 title: stress | ambient control sample 4	control		claude-sonnet-5-5	2026-12-21
 title: stress | ambient control sample 5	control		claude-sonnet-5-5	2026-12-21
 title: stress | ambient control sample 6	control		claude-sonnet-5-5	2026-12-21
+title: stress | before cold acclimation	control		claude-sonnet-5-5	2026-12-23
 title: stress | bg_lp_rs_r1	treatment	phosphate_deficiency	claude-sonnet-5-6	2026-12-22
 title: stress | bg_lp_rs_r2	treatment	phosphate_deficiency	claude-sonnet-5-6	2026-12-22
 title: stress | bg_lp_rs_r3	treatment	phosphate_deficiency	claude-sonnet-5-6	2026-12-22
@@ -18400,6 +18401,7 @@ title: treated | 7	treatment		claude-sonnet-5-5	2026-12-23
 title: treated | 8	treatment		claude-sonnet-5-5	2026-12-23
 title: treated | 8 h dyhydration	treatment	drought	claude-sonnet-5-5	2026-12-21
 title: treated | 9	treatment		claude-sonnet-5-5	2026-12-23
+title: treated | a common wheat cultivar (chinese spring) was planted in a growth chamber under a photoperiod of 16 h/8 h (light/dark). the seedlings were subjected to salt treatment at concentrations	treatment	salt	claude-sonnet-5-5	2026-12-23
 title: treated | acibenzolar-s-methyl (250 microm)	treatment	pamp_elicitor	claude-sonnet-5-5	2026-12-21
 title: treated | adapted spider mite herbivory	treatment	insect_herbivory	claude-sonnet-5-5	2026-12-23
 title: treated | adenine	treatment		claude-sonnet-5-5	2026-12-23
@@ -18633,6 +18635,7 @@ title: treated | treated with dmso for 6 h	control		claude-sonnet-5-5	2026-12-21
 title: treated | treated with pbs repetition 1	control		claude-sonnet-5-6	2026-12-22
 title: treated | treated with pbs repetition 2	control		claude-sonnet-5-6	2026-12-22
 title: treated | treated with pbs repetition 3	control		claude-sonnet-5-6	2026-12-22
+title: treated | treated with supercharge elite at 0.5% (v/v)	treatment		claude-sonnet-5-5	2026-12-23
 title: treated | treated with water at anthesis; spikelets were collected 48 h after treatment	control		claude-sonnet-5-5	2026-12-23
 title: treated | trianum	treatment	beneficial_microbe	claude-sonnet-5-6	2026-12-22
 title: treated | tween20	control		claude-sonnet-5-5	2026-12-23
@@ -19768,6 +19771,10 @@ vi037601_24h_3	none		claude-sonnet-5-5	2026-12-23
 vi037601_6h_1	none		claude-sonnet-5-5	2026-12-23
 vi037601_6h_2	none		claude-sonnet-5-5	2026-12-23
 vi037601_6h_3	none		claude-sonnet-5-5	2026-12-23
+vifab_hedin2_leaf_rep1	none		claude-sonnet-5-5	2026-12-23
+vifab_hedin2_leaf_rep2	none		claude-sonnet-5-5	2026-12-23
+vifab_hedin2_seedling_rep1	none		claude-sonnet-5-5	2026-12-23
+vifab_hedin2_seedling_rep2	none		claude-sonnet-5-5	2026-12-23
 vigna unguiculata and botrytis cinerea	treatment	fungal_pathogen	claude-sonnet-5-5	2026-12-23
 vigs 1	none		claude-sonnet-5-5	2026-12-23
 vigs 10	none		claude-sonnet-5-5	2026-12-23

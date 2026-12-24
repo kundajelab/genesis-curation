@@ -21,7 +21,7 @@ Hordeum_vulgare:
     - {match: '^(.+?) (?:caryopsis|embryo|inflorescence|root|seedling epicotyl) replicate', cultivar: '\1'}
   # "RNA-Seq of Japanese barley cultivars": the title is the cultivar.
   PRJDB7665:
-    - {match: '^(.+?)(?:_spike)?$', cultivar: '\1'}
+    - {match: '^(.+?)(?:_spike)*$', cultivar: '\1'}
     - {match: '_spike$', tissue: spike}
   # "barley accession FT279 hybrid with cv. Morex", "... parent generation".
   PRJEB29972:
@@ -136,6 +136,9 @@ Triticum_dicoccoides:
   PRJEB20904:
     - {match: 'genotype (TR39477|TTD-?22)', cultivar: '\1'}
     - {match: '^TTD-?22', cultivar: TTD-22}
+  # "RNA and DNA Sequencing of DIC479": isolates 479-0h-1 to 479-96h-3.
+  PRJNA1394530:
+    - {match: '.', cultivar: DIC479}
 Vicia_faba:
   # Frost-tolerant Wonjam1-ho (line 230-5, so its sample description) and frost-susceptible PI 271634.
   PRJEB81208:

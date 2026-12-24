@@ -32425,6 +32425,7 @@ Triticum_aestivum	cadenza_leaf_t27_am_ds3 | cadenza_leaf_t27_am_ds3 | cadenza_le
 Triticum_aestivum	cadenza_leaf_t27_pm_ds1 | cadenza_leaf_t27_pm_ds1 | cadenza_leaf_t27_pm_ds1 | illumina hiseq 2500 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	cadenza_leaf_t27_pm_ds2 | cadenza_leaf_t27_pm_ds2 | cadenza_leaf_t27_pm_ds2 | illumina hiseq 2500 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	cadenza_leaf_t27_pm_ds3 | cadenza_leaf_t27_pm_ds3 | cadenza_leaf_t27_pm_ds3 | illumina hiseq 2500 paired end sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
+Triticum_aestivum	callus	cell culture	PO:0005052	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	canthatch | bread wheat, accession canthatch | canthatch | illumina hiseq 2000 paired end sequencing	not stated		claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	cla_d | claire leaf dawn | cla_d | illumina novaseq 6000 sequencing	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	cla_f | claire flagleaf | cla_f | illumina novaseq 6000 sequencing	leaf	PO:0020103	claude-sonnet-5-5	2026-12-23
@@ -32509,6 +32510,7 @@ Triticum_aestivum	drought roots (dr replicate2) | drought roots (dr replicate2)	
 Triticum_aestivum	drought roots (dr replicate3) | drought roots (dr replicate3)	root	PO:0009005	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	ear head | ear head	flower	PO:0009049	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	early flowering	not stated		claude-sonnet-5-5	2026-12-23
+Triticum_aestivum	embryo	seed	PO:0009009	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	embryo 20 dap rep1 | embryo 20 dap rep1	seed	PO:0009009	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	embryo 20 dap rep2 | embryo 20 dap rep2	seed	PO:0009009	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	embryo 20 dap rep3 | embryo 20 dap rep3	seed	PO:0009009	claude-sonnet-5-5	2026-12-23
@@ -33320,7 +33322,9 @@ Triticum_aestivum	seedling development stage	seedling	PO:0008037	claude-sonnet-5
 Triticum_aestivum	seedling leaf | seedling leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	seedling leaves | seedling leaves	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	seedling_3_weeks | seedling_3_weeks	seedling	PO:0008037	claude-sonnet-5-5	2026-12-23
+Triticum_aestivum	shoot	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	shoot apcies | shoot apcies	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
+Triticum_aestivum	shoot apex	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	shoot apex | shoot apex	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	shoot basal region | shoot basal region	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Triticum_aestivum	shoot base (0-4 cm) | shoot base (0-4 cm)	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
@@ -33759,6 +33763,7 @@ Triticum_urartu	seedling root | seedling root	root	PO:0009005	claude-sonnet-5-5	
 Vicia_faba	adaxial epidermal peel of cotyledons cultured for nine hour | adaxial epidermal peel of cotyledons cultured for nine hour	leaf	PO:0020030	claude-sonnet-5-5	2026-12-23
 Vicia_faba	adaxial epidermal peel of cotyledons cultured for twenty four hour | adaxial epidermal peel of cotyledons cultured for twenty four hour	leaf	PO:0020030	claude-sonnet-5-5	2026-12-23
 Vicia_faba	adaxial epidermal peel of cotyledons | adaxial epidermal peel of cotyledons	leaf	PO:0020030	claude-sonnet-5-5	2026-12-23
+Vicia_faba	aerial seedling tissue | aerial seedling tissue	shoot	PO:0009006	claude-sonnet-5-5	2026-12-23
 Vicia_faba	all tissue | all tissue	not stated		claude-sonnet-5-5	2026-12-23
 Vicia_faba	bean | bean	not stated		claude-sonnet-5-5	2026-12-23
 Vicia_faba	buds and leaves | buds and leaves	not stated		claude-sonnet-5-5	2026-12-23
@@ -33806,6 +33811,7 @@ Vicia_faba	storage parenchyma of cotyledons | storage parenchyma of cotyledons	l
 Vicia_faba	tc reference library | pooled rna isolated from cotyledons | tc reference library | illumina hiseq 2000 sequencing	leaf	PO:0020030	claude-sonnet-5-5	2026-12-23
 Vicia_faba	the sam and its surrounding tissues | the sam and its surrounding tissues	shoot	PO:0020148	claude-sonnet-5-5	2026-12-23
 Vicia_faba	to investigate the transcriptome response for frost tolerance pi 271634 from india (susceptible), plants were placed in 15 cm plastic pots with commercial soil (hungnong, pyeongtaek, republic of korea	not stated		claude-sonnet-5-5	2026-12-23
+Vicia_faba	true leaf	leaf	PO:0025034	claude-sonnet-5-5	2026-12-23
 Vicia_faba	vicia faba hedin/2 seed tissues | dissected seed tissues of inbred line hedin/2 | vicia faba hedin/2 seed tissues | illumina novaseq 6000 sequencing: raw reads: hedin_cotyledon_late_r1	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
 Vicia_faba	vicia faba hedin/2 seed tissues | dissected seed tissues of inbred line hedin/2 | vicia faba hedin/2 seed tissues | illumina novaseq 6000 sequencing: raw reads: hedin_cotyledon_late_r2	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
 Vicia_faba	vicia faba hedin/2 seed tissues | dissected seed tissues of inbred line hedin/2 | vicia faba hedin/2 seed tissues | illumina novaseq 6000 sequencing: raw reads: hedin_cotyledon_late_r3	seed	PO:0009010	claude-sonnet-5-5	2026-12-23
