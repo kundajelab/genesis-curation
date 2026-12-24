@@ -2,7 +2,9 @@
 # (the study text, or a field the archive search does not return). species -> study -> list of
 # {match: pattern on the sample title, alias or description, attribute: value}; "\1" in a value is
 # the pattern's first group. A value fills a BioSample attribute only when the record leaves it
-# empty; every matching entry applies.
+# empty; every matching entry applies. With `instead: true` it stands in place of what the record
+# says (an empty value clears a field that holds something else). `runs` limits an entry to those
+# runs, for libraries that share one BioSample and are told apart by the library name only.
 Arabidopsis_arenosa:
   # "ATAC-seq [...] from rosette leaf and petal tissues of various Arabidopsis arenosa cytotypes
   # (diploids, neo-tetraploids and established tetraploids)"; the samples' "plant structure" is
@@ -73,6 +75,24 @@ Hordeum_vulgare:
     - {match: '^Bw902_', genotype: vrs3 mutant in Bowman, cultivar: Bowman}
     - {match: '_(?:AP|WA)$', tissue: spike}
 Triticum_aestivum:
+  # Library names; the cultivar field numbers the samples.
+  PRJNA939846:
+    - {runs: [SRR23703258, SRR23703269], cultivar: DD12, ecotype: '', strain: '', instead: true}
+    - {runs: [SRR23703280, SRR23703291], cultivar: DD11, ecotype: '', strain: '', instead: true}
+    - {runs: [SRR23703302, SRR23703313], cultivar: DD10, ecotype: '', strain: '', instead: true}
+    - {runs: [SRR23703320, SRR23703322], cultivar: SHW5, ecotype: '', strain: '', instead: true}
+    - {runs: [SRR23703323, SRR23703334], cultivar: SHW3, ecotype: '', strain: '', instead: true}
+    - {runs: [SRR23703343, SRR23703344], cultivar: SHW4, ecotype: '', strain: '', instead: true}
+    - {runs: [SRR23703345, SRR23703346], cultivar: AABB7, ecotype: '', strain: '', instead: true}
+  # Titles "ATAC-Zhongmei113-spike_rep1".
+  PRJNA1214261:
+    - {match: '^ATAC-(.+)-spike', cultivar: '\1'}
+  # Study text: "the Chinese main cultivar Aikang58".
+  PRJNA971968:
+    - {match: '^', cultivar: Aikang58}
+  # Titles "cs_cage_root_rep2"; the tissue field says seedlings for every sample.
+  PRJNA814385:
+    - {match: '_(root|embryo|spikelet)_', tissue: '\1', instead: true}
   # "characterisation of contrasting vegetative heat tolerance in two UK bread wheat varieties".
   PRJEB36237:
     - {match: '^cadenza_', cultivar: Cadenza}
@@ -144,3 +164,123 @@ Vicia_faba:
   PRJEB81208:
     - {match: '^230-5-', cultivar: Wonjam1-ho}
     - {match: '^43-2-', cultivar: PI 271634}
+Arabidopsis_thaliana:
+  # The genotype field names the line only; "drdd" and "rdd-2" lack DNA demethylases.
+  PRJNA1186950:
+    - {match: '^.*', runs: [SRR36636942, SRR36636943], genotype: drdd mutant, instead: true}
+  # Titles "arp6-1 long-term rep 1"; the ecotype field gives the background.
+  PRJNA859196:
+    - {match: '^arp6-1', genotype: arp6-1 mutant}
+  # Tissue "aerial part of seedlings" in the study text.
+  PRJNA947558:
+    - {match: '^', tissue: aerial part, instead: true}
+  # Titles "pER8-LEC2-A-R1-ATAC": the estradiol-inducible LEC2 line.
+  PRJDB30609:
+    - {match: '^pER8-LEC2-[AB]-', genotype: pER8-LEC2 transgenic line, instead: true}
+  # Titles "ATAC seq data of morc6 replicate3"; morchex is the sextuple mutant.
+  PRJNA877346:
+    - {match: 'of (morc\w+) replicate', genotype: '\1 mutant'}
+  # Titles "At_ATAC_Shoot_R1"; the tissue field says leaf for every sample.
+  PRJDB41695:
+    - {match: '_Shoot_', tissue: shoot, instead: true}
+  # Double mutants; sample and experiment titles disagree on which (bcl7a bcl7b or brip1 brip2).
+  PRJNA889573:
+    - {match: '^bcl7a_bcl7b', genotype: bcl7a bcl7b double mutant, instead: true}
+    - {match: '^brip1_brip2', genotype: brip1 brip2 double mutant, instead: true}
+  # Genotype fields "smxl4smxl5" and "smxl5obe3".
+  PRJNA764192:
+    - {runs: [SRR15931082, SRR15931083], genotype: smxl4 smxl5 double mutant, instead: true}
+    - {runs: [SRR15931084, SRR15931085], genotype: smxl5 obe3 double mutant, instead: true}
+  # Genotype fields "atbmi1abc" and "clfswn" (clf-28 swn-7).
+  PRJNA647212:
+    - {runs: [SRR12344670, SRR12344671], genotype: atbmi1abc triple mutant, instead: true}
+    - {runs: [SRR12344672, SRR12344673], genotype: clf-28 swn-7 double mutant, instead: true}
+  # The study text names Columbia (Col-0) as the wild type.
+  PRJNA612487:
+    - {match: '^', ecotype: Col-0}
+  # "FLAG tag wild type RGA in ga1 dP": the RGA transgene is wild type, the plant is not.
+  PRJNA975081:
+    - {match: 'RGA in (ga1|sly1) dP', genotype: '\1 della pentuple mutant with FLAG-RGA', instead: true}
+  # dev_stage "Protoplast nucleus-ATAC", tissue leaf.
+  PRJNA648028:
+    - {runs: [SRR12588186, SRR12588187, SRR12588212], tissue: protoplast, instead: true}
+  # GSA titles "Arabidopsis_protoplast_ATAC-seq_rep1".
+  CRA004101:
+    - {runs: [CRR280684, CRR280685, CRR280686], tissue: protoplast, instead: true}
+  # Titles "setiwt_e2_1": SETI, the estradiol-inducible AvrRps4 line.
+  PRJEB34959:
+    - {match: '^setiwt_', genotype: SETI transgenic line (inducible AvrRps4)}
+Oryza_sativa:
+  # Study text: ZH11 background.
+  PRJNA562309:
+    - {match: '^', cultivar: Zhonghua 11}
+  # Study text: ZH11 background.
+  PRJNA1067116:
+    - {match: '^', cultivar: Zhonghua 11}
+  # Library names "WT1", "KO2"; the ecotype field is the place of growth.
+  PRJNA1393632:
+    - {runs: [SRR36606112, SRR36606113, SRR36606115], genotype: wild type, ecotype: '', instead: true}
+    - {runs: [SRR36606110, SRR36606111, SRR36606114], genotype: knockout mutant, ecotype: '', instead: true}
+  # Library names "Gla4_AxillaryBud_1", "G43_seedling_2" (G43 buds are filed under sample Gla4).
+  PRJEB107304:
+    - {runs: [ERR16256441, ERR16256442], cultivar: Gla4, tissue: axillary bud}
+    - {runs: [ERR16256443, ERR16256444], cultivar: G43, tissue: axillary bud}
+    - {runs: [ERR16256451, ERR16256452], cultivar: Gla4, tissue: seedling}
+    - {runs: [ERR16256453, ERR16256454], cultivar: G43, tissue: seedling}
+  # "DA GANG ZHAN::IRGC 67103-1" is an accession of the IRRI collection.
+  CRA003251:
+    - {runs: [CRR190728, CRR608922], cultivar: Da Gang Zhan, genotype: '', instead: true}
+Zea_mays:
+  # Study text: "Z. mays L. cultivar B73".
+  PRJNA978596:
+    - {match: '^', cultivar: B73}
+  # The treatment field holds the library name ("ATAC_rep1").
+  PRJNA1102971:
+    - {match: '^', treatment: '', instead: true}
+  # The treatment field says "nuclear extraction and sorting".
+  PRJNA885167:
+    - {match: '^', treatment: '', instead: true}
+  # The treatment field holds the library name ("Maize_ATAC_Silk_rep2").
+  PRJNA1048297:
+    - {match: '^', treatment: '', instead: true}
+Brassica_oleracea:
+  # The treatment field holds the library name ("ATAC_2069").
+  PRJNA1117080:
+    - {match: '^', treatment: '', instead: true}
+Triticum_turgidum:
+  # "Flag leaves were sampled under control and drought conditions at the reproductive stage".
+  PRJEB111169:
+    - {match: '^', tissue: flag leaf}
+Gossypium_hirsutum:
+  # One BioSample lists every tissue; library names "... ATAC data from radicle".
+  PRJNA1041939:
+    - {runs: [SRR26894168, SRR26894182], tissue: anther, instead: true}
+    - {runs: [SRR26894169, SRR26894175], tissue: stigma, instead: true}
+    - {runs: [SRR26894170, SRR26894176], tissue: radicle, instead: true}
+    - {runs: [SRR26894171, SRR26894177], tissue: petal, instead: true}
+    - {runs: [SRR26894172, SRR26894178], tissue: ovule, instead: true}
+    - {runs: [SRR26894167, SRR26894173, SRR26894179, SRR26894181], tissue: cotton fiber, instead: true}
+    - {runs: [SRR26894174, SRR26894180], tissue: hypocotyl, instead: true}
+Gossypium_arboreum:
+  # Library names "Seedling root_CAGE", "Seedling stem_CAGE".
+  PRJNA507565:
+    - {runs: [SRR8268708], tissue: root, instead: true}
+    - {runs: [SRR8268736], tissue: stem, instead: true}
+Solanum_lycopersicum:
+  # Titles "YS7-1", "JF21-3": lines YS006 and JF308 at 7 and 21 days; the cultivar field adds the sample.
+  PRJNA937410:
+    - {match: '^YS', cultivar: YS006, instead: true}
+    - {match: '^JF', cultivar: JF308, instead: true}
+Glycine_max:
+  # Library names "scATAC-seq_Pod.rep4".
+  SRP514240:
+    - {runs: [SRR29429334, SRR29429335, SRR29429336, SRR29429337], tissue: pod}
+Rhynchospora_tenuis:
+  # Titles name the plant: "R. tenuis REC", "R. tenuis PECP-48".
+  ERP180454:
+    - {match: 'REC', ecotype: REC}
+    - {match: 'PECP-48', ecotype: PECP-48}
+Aegilops_tauschii:
+  # "acc AL8/78" is the accession, not the ethylene precursor.
+  PRJEB29869:
+    - {match: '^', treatment: '', instead: true}

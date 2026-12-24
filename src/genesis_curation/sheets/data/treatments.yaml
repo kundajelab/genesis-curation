@@ -14,7 +14,47 @@ Sorghum_bicolor:
       study's other run is its control. Found by the model review of 2026-11-19.
 Oryza_sativa:
   - study: PRJDB36269
-    runs: [DRR737566, DRR737567, DRR737568, DRR737569, DRR737570, DRR737571, DRR737572, DRR737573, DRR737574, DRR737575, DRR737576, DRR737577, DRR737578, DRR737579, DRR737580, DRR737581, DRR737582, DRR737583, DRR737584, DRR737585, DRR737586, DRR737587, DRR737588, DRR737589, DRR737590, DRR737591]
+    runs: [DRR737566, DRR737579]
+    treatment: nitrogen deprivation, before the resupply (0 min)
+    stimulus: nitrogen_deficiency
+    why: >-
+      Titles ATAC_NK0000A and ATAC_NK0000B: the time zero of the resupply series, after the
+      N-deprived pretreatment.
+  - study: PRJNA940508
+    runs: [SRR23699797, SRR23699901]
+    treatment: none (leaf sheath at the 4-5 leaf stage)
+    stimulus: control
+    why: >-
+      Library names Leaf_sheath_4_5_rep1 and rep2; the other replicates of the same samples
+      are untreated.
+  - study: PRJNA1142705
+    runs: [SRR30110491, SRR30110502, SRR30110503]
+    treatment: none (0 h)
+    stimulus: control
+    why: >-
+      Titles ATAC-T0-1, ATAC-T0-2 and ATAC-N0-1: time zero of a 24 h cold series.
+  - study: PRJNA1149473
+    runs: [SRR30291221, SRR30291232, SRR30291233]
+    treatment: none (day 0)
+    stimulus: control
+    why: >-
+      Library names ATAC-H11-0d-1 to -3: day 0 of the cold series, though the treatment
+      field says cold for every sample.
+  - study: PRJNA935766
+    runs: [SRR23499593]
+    treatment: Non-Pi treatment
+    stimulus: phosphate_deficiency
+    why: >-
+      "Non-Pi" is no phosphate, beside the study's "Control" and "Low-Pi" samples.
+  - study: PRJNA1046450
+    runs: [SRR26989944, SRR26989945, SRR26989986, SRR26989987, SRR26989994, SRR26989995, SRR26989996, SRR26989997, SRR26990046, SRR26990047, SRR26990048, SRR26990049]
+    treatment: light for 12 h after growth in darkness
+    stimulus: other
+    why: >-
+      "7-day-old rice seedlings undergoing deetiolation - timepoint 12h": they are in the
+      light, and the 0 h samples are the dark-grown controls.
+  - study: PRJDB36269
+    runs: [DRR737567, DRR737568, DRR737569, DRR737570, DRR737571, DRR737572, DRR737573, DRR737574, DRR737575, DRR737576, DRR737577, DRR737578, DRR737580, DRR737581, DRR737582, DRR737583, DRR737584, DRR737585, DRR737586, DRR737587, DRR737588, DRR737589, DRR737590, DRR737591]
     treatment: nitrogen deprivation, then ammonium nitrate resupply (0-120 min)
     why: >-
       The study description says every root sample was grown under N-deprived pretreatment
@@ -134,3 +174,92 @@ Physcomitrium_patens:
     why: >-
       Gametophores in medium with zeocin beside medium without it: a DNA-damage treatment, which
       the saved answers read as selection of transformants.
+Arabidopsis_thaliana:
+  - study: PRJEB34959
+    runs: [ERR3604746, ERR3604747, ERR3604748, ERR3604749, ERR3604752, ERR3604753, ERR3604754, ERR3604755, ERR3604758, ERR3604759, ERR3604760, ERR3604761, ERR3604765, ERR3604766, ERR3604767, ERR3604768, ERR3604769, ERR3604770, ERR3604775, ERR3604776, ERR3604777, ERR3604778]
+    treatment: none (mock or untreated)
+    stimulus: control
+    why: >-
+      Titles with _mk_ (mock) or _un_ (untreated), such as wt_mk_4h_1.
+  - study: PRJEB34959
+    runs: [ERR3604750, ERR3604751, ERR3604756, ERR3604757, ERR3604762, ERR3604763, ERR3604764]
+    treatment: beta-estradiol
+    stimulus: inducible_chemical
+    why: >-
+      Titles with _e2_: estradiol induces AvrRps4 in the SETI lines.
+  - study: PRJNA1018553
+    runs: [SRR26098074, SRR26098075, SRR26098076, SRR26098077, SRR26098078, SRR26098079]
+    treatment: low CO2 (100 ppm)
+    stimulus: other
+    why: >-
+      100 ppm is below ambient CO2; the patterns read any CO2 dose as elevated.
+  - study: CRA004570
+    runs: [CRR303785, CRR303786]
+    treatment: none (hypocotyls before callus induction)
+    stimulus: control
+    why: >-
+      GSA titles ATAC_CIM0d_Rep1 and Rep2.
+  - study: PRJNA664913
+    runs: [SRR12693521, SRR12693522, SRR12693523, SRR12693524]
+    treatment: darkness
+    stimulus: darkness
+    why: >-
+      Library names Dark_2C_rep1 to Dark_16C_rep2 (2C and 16C nuclei).
+  - study: PRJNA664913
+    runs: [SRR12693517, SRR12693519, SRR12693520]
+    treatment: light after growth in darkness
+    stimulus: other
+    why: >-
+      Library names Light_2C_rep2 to Light_16C_rep2.
+  - study: PRJEB104094
+    runs: [ERR15909932, ERR15909933, ERR15909934, ERR15909935, ERR15909941]
+    treatment: no foil, chitin
+    stimulus: pamp_elicitor
+    why: >-
+      Chitin without the foil; the "no foil, mock" samples are the controls.
+  - study: PRJNA542115
+    runs: [SRR9034700, SRR9034701, SRR9034702, SRR9034706, SRR9034707, SRR9034708]
+    treatment: high temperature 27 C with DMSO
+    stimulus: heat
+    why: >-
+      DMSO is the mock of the compound Heatin; the plants are at 27 C, the controls at 22 C.
+  - study: PRJNA1453995
+    runs: [SRR38114573, SRR38114574, SRR38114575, SRR38114579, SRR38114580, SRR38114581]
+    treatment: PEG (osmotic stress)
+    stimulus: osmotic
+    why: >-
+      Titles dellaKO-PEG-R3 and Ler-PEG; the protocol text is the same up to its end.
+  - study: PRJEB60014
+    runs: [ERR10903453, ERR10903454, ERR10903455, ERR10903456, ERR10903457]
+    treatment: insect eggs only
+    stimulus: insect_herbivory
+    why: >-
+      Butterfly eggs on the leaf; the study's untreated plants say "none".
+Arabidopsis_lyrata:
+  - study: PRJEB60014
+    runs: [ERR10903433, ERR10903434, ERR10903435, ERR10903436, ERR10903437]
+    treatment: insect eggs only
+    stimulus: insect_herbivory
+    why: >-
+      Butterfly eggs on the leaf; the study's untreated plants say "none".
+Glycine_max:
+  - study: PRJNA1457011
+    runs: [SRR38243020, SRR38243021, SRR38243023]
+    treatment: none (day 0)
+    stimulus: control
+    why: >-
+      Samples Ocr00, day 0 of callus induction; the treatment field says wounding for every
+      sample.
+Cucumis_sativus:
+  - study: PRJNA1414160
+    runs: [SRR37043793, SRR37043794, SRR37043796, SRR37043797]
+    treatment: normal nitrogen
+    stimulus: control
+    why: >-
+      growth_protocol "Hydroponic culture with normal nitrogen (NN)".
+  - study: PRJNA1414160
+    runs: [SRR37043798, SRR37043799, SRR37043800, SRR37043801]
+    treatment: low nitrogen
+    stimulus: nitrogen_deficiency
+    why: >-
+      growth_protocol "Hydroponic culture with low nitrogen (LN)".

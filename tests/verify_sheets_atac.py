@@ -9,15 +9,26 @@ import json
 import stat
 import sys
 import tempfile
+from collections import Counter
 from collections.abc import Iterator
 from email.message import Message
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 from urllib.error import HTTPError
 
 from helpers import rejects
 
-from genesis_curation.sheets import atac, classify, files, processed, species, tss, writers
+from genesis_curation.sheets import (
+    adjudicate,
+    atac,
+    classify,
+    files,
+    processed,
+    species,
+    tss,
+    writers,
+)
 from genesis_curation.sheets.archives import Archive, Sample, organism
 from genesis_curation.sheets.measure import atac as checks
 from genesis_curation.sheets.tables import load_runs_qc, load_sheet
@@ -130,6 +141,42 @@ def check_assays() -> None:
     other = run(study_accession="PRJEB1", sample_title=title)
     sample = Sample("SAMEA3", title=title, attributes={})
     assert classify.classify_sample(arenosa, sample, other).tissue == "not stated"
+    # An entry with `instead` replaces what the record says, on the run too; `runs` tells apart
+    # libraries of one BioSample.
+    wheat, cotton = species.load("Triticum_aestivum"), species.load("Gossypium_hirsutum")
+    named = run(run_accession="SRR23703258", study_accession="PRJNA939846", cultivar="8")
+    sample = Sample("SAMN4", title="8", attributes={"cultivar": "8", "ecotype": "8"})
+    assert classify.classify_sample(wheat, sample, named).genotype_text == "DD12"
+    sample = Sample("SAMN5", attributes={"tissue": "anther, hypocotyl, ovule, petal, radicle"})
+    tissues = [
+        classify.classify_sample(
+            cotton, sample, run(run_accession=name, study_accession="PRJNA1041939")
+        ).tissue
+        for name in ("SRR26894170", "SRR26894174", "SRR26894182")
+    ]
+    assert tissues == ["root", "stem", "flower"], tissues
+    text = {"treatment": "ATAC_rep1", "tissue": "endosperm"}
+    maize = species.load("Zea_mays")
+    value = classify.classify_sample(
+        maize, Sample("SAMN6", attributes=text), run(study_accession="PRJNA1102971")
+    )
+    assert (value.treatment, value.treatment_text) == ("not stated", ""), value
+    # Neither the study's titles nor an earlier review answer reads a treatment into it again.
+    runs = [run(sample_title="ATAC_rep1"), run(sample_title="ATAC control")]
+    assert classify.StudyTitles(maize, runs).record(value, runs[0]) == value
+    item = SimpleNamespace(adjudication=("", ""), reason="", sample=value)
+    adjudicate.decide(
+        item, "keep", "", "", Counter(), treatment="other condition", treatment_canonical="other"
+    )
+    assert item.sample == value, item.sample
+    # A tissue replaced by an entry is not read from the record's other tissue fields.
+    arabidopsis = run(
+        study_accession="PRJDB41695", sample_title="At_ATAC_Shoot_R1", tissue_type="Leaf"
+    )
+    value = classify.classify_sample(
+        AT, Sample("SAMC1", attributes={"tissue": "Leaf"}), arabidopsis
+    )
+    assert (value.tissue, value.tissue_text) == ("shoot", "shoot"), value
     # Words that only contain a treatment ("wheat", "faba", "SUVR2") are none.
     for folder, title, stated in (
         ("Triticum_aestivum", "Wheat leaf transcriptome", "not stated"),

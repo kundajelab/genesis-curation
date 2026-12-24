@@ -873,6 +873,10 @@ def decide(
                 new_tok = f"_{classify.tissue_label(tissue)}_"
                 if sample_id and old_tok in sample_id:
                     item.sample_id = sample_id.replace(old_tok, new_tok, 1)
+        settled = sample.treatment_basis == treatment_ontology.BASIS_CURATED
+        if settled and sample.treatment == "not stated":
+            # The record's "treatment" is none (data/sample_codes.yaml).
+            treatment = treatment_canonical = treatment_dose = treatment_timepoint = ""
         was_unstated_treatment = sample.treatment in UNRESOLVED_METADATA
         if treatment and treatment not in UNRESOLVED_METADATA:
             if was_unstated_treatment:

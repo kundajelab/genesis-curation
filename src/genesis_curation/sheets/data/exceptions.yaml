@@ -1282,6 +1282,14 @@ rna-seq:
         in three sea barley accessions' and the experiment titles and sample aliases name H155, H620
         and H759, six runs each (2026-12-24).
 atac-seq:
+  Triticum_aestivum:
+    - study: CRA003731
+      runs: [CRR343634, CRR343635]
+      reason: genomic DNA input, not ATAC
+      why: >-
+        GSA titles "T. aestivum ATAC-seq Control Rep1" and Rep2; the paper (Genome Biol 2022,
+        doi 10.1186/s13059-022-02611-3): "genomic DNA was used for library construction as input
+        control".
   Oryza_sativa:
     - study: PRJNA988012
       runs: [SRR32604971, SRR32604972]

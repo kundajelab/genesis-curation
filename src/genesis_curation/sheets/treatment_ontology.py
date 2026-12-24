@@ -18,6 +18,7 @@ Design rules:
 
 from __future__ import annotations
 
+import csv
 import math
 import re
 from collections.abc import Iterable
@@ -151,6 +152,12 @@ _NON_CONTROL_CONTEXT = re.compile(
 # Internal classifier marker stating a sample is treated (NOT a control — strip before matching).
 TITLE_LACKS_CONTROL = re.compile(
     r"\btitle lacks the control marker of the study's other titles\b\s*\|?\s*",
+    re.I,
+)
+# The same marker, or a bare time from the title, written before a sample's own text.
+TITLE_NOTE = re.compile(
+    r"^(?:title lacks the control marker of the study's other titles|"
+    r"title: \d+ ?(?:h|hr|min)) \| ",
     re.I,
 )
 # Zero-concentration non-nutrient chemical clauses (e.g. "0 uM AlCl3" in a pH 4.5 control buffer).
@@ -658,10 +665,21 @@ def normalized() -> dict[str, tuple[str, tuple[str, ...]]]:
         return {}
     known = term_ids()
     rows: dict[str, tuple[str, tuple[str, ...]]] = {}
-    for line in NORMALIZED_PATH.read_text().splitlines()[1:]:
-        text, kind, stimuli = line.split("\t")[:3]
-        slugs = tuple(slug for slug in stimuli.split("+") if slug in known)
-        rows[text] = (kind, slugs)
+    with NORMALIZED_PATH.open(newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            slugs = tuple(slug for slug in row["stimuli"].split("+") if slug in known)
+            rows[row["text"]] = (row["kind"], slugs)
+    # "title lacks the control marker ... | <text>" and "title: 24h | <text>" were read for what
+    # <text> says: their answer is also <text>'s ("HNT" alone tells a reader nothing), unless it
+    # has a telling one of its own or they disagree.
+    behind: dict[str, set[tuple[str, tuple[str, ...]]]] = {}
+    for text, answer in rows.items():
+        own = TITLE_NOTE.sub("", text, count=1)
+        if own and own != text:
+            behind.setdefault(own, set()).add(answer)
+    for own, answers in behind.items():
+        if len(answers) == 1 and rows.get(own, (KIND_NONE, ()))[0] == KIND_NONE:
+            rows[own] = next(iter(answers))
     return rows
 
 

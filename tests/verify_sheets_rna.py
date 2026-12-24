@@ -4,6 +4,7 @@ writers and an end-to-end build from recorded ENA responses (tests/fixtures/shee
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import hashlib
 import json
@@ -764,7 +765,7 @@ def check_assays() -> None:
     assert rule.flag(own[0]) != "" and rule.flag(own[1]) == ""
     # issue #13: a treatment stated only in the study text comes from data/treatments.yaml
     known = treatment_ontology.term_ids() | {"other", classify.CURATED_CONTROL}
-    treated = run(run_accession="DRR737566", study_accession="PRJDB36269")
+    treated = run(run_accession="DRR737567", study_accession="PRJDB36269")
     assert "nitrogen deprivation" in classify.curated_treatment("Oryza_sativa", treated)
     assert classify.curated_treatment("Oryza_sativa", run(run_accession="DRR1")) == ""
     for folder, entries in yaml.safe_load((DATA / "treatments.yaml").read_text()).items():
@@ -782,6 +783,9 @@ def check_assays() -> None:
     ), named
     assert "Non-Pi stress of day 3" in named.treatment_text, named
     assert classify.curated_stimulus("Oryza_sativa", treated) == ""
+    # Time zero of that series is starved but not resupplied yet.
+    zero = run(run_accession="DRR737566", study_accession="PRJDB36269")
+    assert classify.curated_stimulus("Oryza_sativa", zero) == "nitrogen_deficiency"
     # Pearl millet PRJNA926343 writes "heat" for its 25 C controls too; its 42 C runs stay treated.
     heat = Sample("SAMN3", attributes={"treatment": "heat"})
     millet = species.load("Pennisetum_glaucum")
@@ -1210,13 +1214,58 @@ def check_control_words() -> None:
     # A panel of lines with one CK sample (cotton PRJNA730082, tea PRJDB41112).
     assert labels("ck_line1", "ji91-18", "BPA68") == ["not stated", unsure, unsure]
     assert labels("CK_1", "NaCl_1", "heat_1") == ["not stated", "treated", "treated"]
-    other = classify.SampleClass("not stated", "other condition", "leaf")
+    other = classify.SampleClass("not stated", "other condition", "leaf", treatment_text="HAC")
     assert labels("ck_1", "line 2", value=other)[1] == "other condition"
+    # A bare time is no proof either, and never hides what the sample's record says.
+    assert labels("10 DAP_24h", "mk_4h") == [unsure, unsure]
+    assert labels("leaf 24 hpi", "treated 4h") == ["treated", "treated"]
+    dmso = classify.SampleClass(
+        "not stated", "control / untreated", "leaf", treatment_text="1% DMSO", tissue_text="x"
+    )
+    assert labels("30min_1", "30min_2", value=dmso) == ["control / untreated"] * 2
+    assert labels("treated_1", "NaCl_2", value=dmso) == ["control / untreated", "treated"]
+    named = classify.SampleClass(
+        "", "other condition", "leaf", treatment_text="50 uM Ed", treatment_canonical="other"
+    )
+    assert labels("30min_1", "30min_2", value=named) == ["treated"] * 2
+    # Cached answers: a text with quotes is read as written, and a stimulus read behind the
+    # marker belongs to the text itself.
+    rows = [["text", "kind", "stimuli", "model", "date"]]
+    rows += [['"weedy" plot', "treatment", "drought", "m", "d"]]
+    rows += [
+        [f"{classify.LACKS_CONTROL} | {x}", *y, "m", "d"]
+        for x, y in (
+            ("5 day after mealybug", ("treatment", "insect_herbivory")),
+            ("plain", ("control", "")),
+            ("mixed", ("control", "")),
+            ("own", ("treatment", "drought")),
+        )
+    ]
+    rows += [["title: 24h | mixed", "treatment", "drought", "m", "d"]]
+    rows += [["own", "control", "", "m", "d"], ["hnt", "none", "", "m", "d"]]
+    rows += [["title: 6hr | hnt", "treatment", "heat", "m", "d"]]
+    released = treatment_ontology.NORMALIZED_PATH
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "treatment.tsv"
+        with path.open("w", newline="") as handle:
+            csv.writer(handle, delimiter="\t", lineterminator="\n").writerows(rows)
+        try:
+            treatment_ontology.NORMALIZED_PATH = path
+            treatment_ontology.normalized.cache_clear()
+            known = treatment_ontology.normalized()
+        finally:
+            treatment_ontology.NORMALIZED_PATH = released
+            treatment_ontology.normalized.cache_clear()
+    assert known['"weedy" plot'] == ("treatment", ("drought",)), known
+    assert known["5 day after mealybug"] == ("treatment", ("insect_herbivory",)), known
+    assert known["plain"] == ("control", ()), known
+    assert "mixed" not in known and known["own"] == ("control", ()), known
+    assert known["hnt"] == ("treatment", ("heat",)), known
     # Time zero is a control; the end of "10d", "20h" or "2.0h" is not.
     word = classify.TITLE_CONTROL
-    for title in ("ATAC_0d_1", "0h", "0 h rep1", "T0", "Day 0", "x-0min"):
+    for title in ("ATAC_0d_1", "00h_1", "T00", "0h", "0 h rep1", "T0", "Day 0", "x-0min"):
         assert word.search(title), title
-    for title in ("en10d_1", "20h", "30min", "2.0h", "T01", "day 05x"):
+    for title in ("en10d_1", "100h", "20h", "30min", "2.0h", "T01", "day 05x"):
         assert not word.search(title), title
     assert labels("nematode at 10d", "nematode at 5 dpi")[0] == "not stated"
     print("PASS a title that lacks the control word is uncertain, and 10d is not time zero")

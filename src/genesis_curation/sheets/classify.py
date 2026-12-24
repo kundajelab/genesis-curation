@@ -14,7 +14,7 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from functools import cache
-from typing import Any
+from typing import Any, NamedTuple
 
 import yaml
 
@@ -542,8 +542,13 @@ def classify_sample(
     `treated` names treatments; `more_genotype` adds attribute names read as genotype and
     `more_descriptive` run fields read as description (titles)."""
     a = sample.attributes
-    for name, value in sample_codes(species.folder, sample, run).items():
-        if not a.get(name):
+    codes = sample_codes(species.folder, sample, run)
+    for name, (value, instead) in codes.items():
+        if instead:
+            # ENA repeats some sample fields on the run, and a tissue has several.
+            same = dict.fromkeys((name, *SAME_FIELD.get(name, ())), "")
+            a, run = {**a, **same}, {**run, **same}
+        if instead or not a.get(name):
             a = {**a, name: value}
     mutant_source = joined(
         a.get("genotype"),
@@ -766,7 +771,11 @@ def classify_sample(
             is_control=False,
             basis=treatment_ontology.BASIS_CURATED,
         )
-    if canon.is_control and not curated:
+    if codes.get("treatment") == ("", True):
+        # What the record calls a treatment is none; nothing else may read one into it.
+        treatment = "not stated"
+        canon = treatment_ontology.CanonicalTreatment("", basis=treatment_ontology.BASIS_CURATED)
+    elif canon.is_control and not curated:
         treatment = "control / untreated"
     elif canon.basis == treatment_ontology.BASIS_MODEL and treatment == "control / untreated":
         # The model read a stimulus in a text a control word matched ("mock vs. NaCl").
@@ -789,13 +798,31 @@ def classify_sample(
     )
 
 
+class SampleCode(NamedTuple):
+    """One entry of data/sample_codes.yaml."""
+
+    match: re.Pattern[str]
+    runs: frozenset[str]
+    instead: bool
+    values: dict[str, str]
+
+
+# Fields that say the same as another, cleared with it.
+SAME_FIELD = {"tissue": ("tissue_type", "cell type", "cell_type", "source_name")}
+
+
 @cache
-def _sample_codes() -> dict[str, dict[str, list[tuple[re.Pattern[str], dict[str, str]]]]]:
+def _sample_codes() -> dict[str, dict[str, list[SampleCode]]]:
     data = yaml.safe_load((DATA / "sample_codes.yaml").read_text()) or {}
     return {
         folder: {
             study: [
-                (re.compile(entry["match"]), {k: v for k, v in entry.items() if k != "match"})
+                SampleCode(
+                    re.compile(entry.pop("match", "")),
+                    frozenset(entry.pop("runs", ())),
+                    entry.pop("instead", False),
+                    entry,
+                )
                 for entry in entries
             ]
             for study, entries in studies.items()
@@ -804,9 +831,10 @@ def _sample_codes() -> dict[str, dict[str, list[tuple[re.Pattern[str], dict[str,
     }
 
 
-def sample_codes(folder: str, sample: Sample, run: Run) -> dict[str, str]:
+def sample_codes(folder: str, sample: Sample, run: Run) -> dict[str, tuple[str, bool]]:
     """Attributes the codes in the sample's title, alias or description state
-    (data/sample_codes.yaml); each pattern is read on the first of these it matches."""
+    (data/sample_codes.yaml), each with whether it stands instead of the record's own; each
+    pattern is read on the first of these it matches."""
     entries = _sample_codes().get(folder, {}).get(run.get("study_accession", ""), [])
     if not entries:
         return {}
@@ -815,11 +843,14 @@ def sample_codes(folder: str, sample: Sample, run: Run) -> dict[str, str]:
         run.get("sample_alias") or "",
         sample.description or "",
     )
-    found: dict[str, str] = {}
-    for pattern, values in entries:
-        match = next((m for m in map(pattern.search, texts) if m), None)
+    found: dict[str, tuple[str, bool]] = {}
+    for code in entries:
+        if code.runs and run.get("run_accession") not in code.runs:
+            continue
+        match = next((m for m in map(code.match.search, texts) if m), None)
         if match:
-            found.update({name: match.expand(value) for name, value in values.items()})
+            for name, value in code.values.items():
+                found[name] = (match.expand(value), code.instead)
     return found
 
 
@@ -905,7 +936,10 @@ UNCERTAIN = "uncertain (title suggests mutant)"
 # The run's only sign of a treatment is that its title lacks the control word of the study's other
 # titles. In a study of lines, organs or stages with a few "CK" or "0h" samples that says nothing:
 # in 60 studies drawn from the sheets of Dec 2026 about a third were not treatments at all.
+# Neither does a bare time ("24h"): it may be a stage, a time of day or a mock sample's.
 UNCERTAIN_TREATMENT = "uncertain (title suggests treatment)"
+TITLE_TREATED = re.compile(r"title: treat\w*", re.I)  # "treated with 10 mM MgCl2" names a mock
+TITLE_TIME = re.compile(r"title: \d+ ?(?:h|hr|min)", re.I)
 LACKS_CONTROL = "title lacks the control marker of the study's other titles"
 UNRESOLVED_METADATA: frozenset[str] = frozenset(
     {"", "not stated", "uncertain", UNCERTAIN_TREATMENT}
@@ -1096,8 +1130,8 @@ def title_label(run: Run) -> str:
 
 
 TITLE_CONTROL = re.compile(
-    r"(?:(?<![a-z])(control|cont|ctrl|ck\d*|mock|untreated|normal|(?:day ?0|t0)(?!\d))|"
-    r"(?<![a-z0-9.])0 ?(h|d|w|min|hr|day))"  # time zero, not the end of "10d" or "0.0 h"
+    r"(?:(?<![a-z])(control|cont|ctrl|ck\d*|mock|untreated|normal|(?:day ?0+|t0+)(?!\d))|"
+    r"(?<![a-z0-9.])0+ ?(h|d|w|min|hr|day))"  # time zero, not the end of "10d" or "0.0 h"
     r"(?![a-z])",
     re.I,
 )
@@ -1202,6 +1236,12 @@ class StudyTitles:
         found = self.treatment(run, value.treatment_text) if value.treatment != "treated" else ""
         if not found:
             return value
+        weak = found == LACKS_CONTROL or bool(TITLE_TIME.fullmatch(found))
+        vague = weak or bool(TITLE_TREATED.fullmatch(found))
+        if vague and value.treatment_text and value.treatment != "not stated":
+            # The record's own words ("1% DMSO", "10 mM MgCl2", "50 uM Ed") say more.
+            named = value.treatment == "other condition" and value.treatment_canonical
+            return replace(value, treatment="treated") if named else value
         new_text = joined(found, value.treatment_text)
         fallback = joined(
             run.get("sample_title"),
@@ -1219,9 +1259,8 @@ class StudyTitles:
         )
         new_treatment = "control / untreated" if canon.is_control else "treated"
         unnamed = not canon.canonical and not canon.is_control
-        if found == LACKS_CONTROL and unnamed and not self.factorial:
-            stated = value.treatment == "other condition"
-            new_treatment = value.treatment if stated else UNCERTAIN_TREATMENT
+        if weak and unnamed and not self.factorial:
+            new_treatment = UNCERTAIN_TREATMENT
         return replace(
             value,
             treatment=new_treatment,
