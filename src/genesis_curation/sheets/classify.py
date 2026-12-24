@@ -1193,6 +1193,8 @@ class StudyTitles:
     def record(self, value: SampleClass, run: Run) -> SampleClass:
         """The sample class with a treatment from the titles added, when the sample record
         states none."""
+        if value.treatment_basis == treatment_ontology.BASIS_CURATED:
+            return value  # a control named in data/treatments.yaml, whatever its title says
         found = self.treatment(run, value.treatment_text) if value.treatment != "treated" else ""
         if not found:
             return value
