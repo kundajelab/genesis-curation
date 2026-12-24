@@ -1850,15 +1850,15 @@ Rhizophora_apiculata:
 Saccharum_officinarum:
   scientific_name: Saccharum officinarum
   taxon: 4547
-  genome_size: 7017615421
+  genome_size: 876187894
   reference_genotype: 'LA Purple'
   reference_pattern: '(?<![a-z0-9])(?<! x )(?<! and )la[-_ ]?purple(?![a-z0-9])(?!\s*x\s)'
   gene_names_mean_mutant: false
   mutant_terms: ['(?<![a-z])so(?!il|urce|uth|lution|rghum|dium|matic|rbitol)[a-z]{2,8}\d{1,3}[a-z]?(?![a-z])']
   references:
-    fasta: Saccharum_officinarum.LAP_T2T_PtMt.fa.gz
-    annotation: Saccharum_officinarum.LAP_T2T.community_PtMt.gff3.gz
-    genes: Saccharum_officinarum.LAP_T2T.community_PtMt.genes.bed
+    fasta: Saccharum_officinarum.LAP_T2T_setA_PtMt.fa.gz
+    annotation: Saccharum_officinarum.LAP_T2T_setA.community_PtMt.gff3.gz
+    genes: Saccharum_officinarum.LAP_T2T_setA.community_PtMt.genes.bed
     organelle_contigs: Pt,Mt1,Mt2
 Salvia_sclarea:
   scientific_name: Salvia sclarea
