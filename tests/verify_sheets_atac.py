@@ -292,7 +292,7 @@ def fake_chromap(folder: Path) -> str:
         "args = sys.argv[1:]\n"
         "out = args[args.index('-o') + 1]\n"
         "if '-i' in args:\n"
-        "    open(out, 'w').write('index')\n"
+        "    open(out, 'w').write('index -w ' + args[args.index('-w') + 1])\n"
         "else:\n"
         "    near, far = 'Chr1\\t9996\\t10005\\tx\\t1\\n', 'Chr1\\t11946\\t11955\\tx\\t1\\n'\n"
         "    open(out, 'w').writelines([near] * 300 + [far] * 200)\n"
@@ -308,7 +308,18 @@ def check_measure() -> None:
         fasta = root / "genome.fa.gz"
         fasta.write_bytes(gzip.compress(b">Chr1\nACGT\n"))
         index = checks.chromap_index(fasta, root / "cache" / "genome.index", tools)
-        assert index.read_text() == "index"
+        assert index.read_text() == "index -w 7"  # chromap's own default
+        # chromap aborts above 2^31 minimizers: genomes over about 8.5 Gb get a wider window.
+        sizes = {"maize": 2_182_000_000, "sugarcane": 7_100_000_000, "wheat": 14_547_261_565}
+        windows = {name: checks.index_window(bases) for name, bases in sizes.items()}
+        assert windows == {"maize": 7, "sugarcane": 7, "wheat": 16}, windows
+        assert all(2 * bases / (windows[name] + 1) < 1 << 31 for name, bases in sizes.items())
+        assert checks.genome_bases(fasta) == 0  # too small to matter: not read
+        with mock.patch.object(checks, "SMALL_FASTA", 1):
+            assert checks.genome_bases(fasta) == 4
+            with mock.patch.object(checks, "genome_bases", return_value=sizes["wheat"]):
+                large = checks.chromap_index(fasta, root / "cache" / "large.index", tools)
+        assert large.read_text() == "index -w 16"
         calls: list[str] = []
 
         def sampler(name: str, url: str, target: Path, pairs: int) -> int:

@@ -26,6 +26,7 @@ from __future__ import annotations
 import bisect
 import csv
 import gzip
+import math
 import os
 import shutil
 import statistics
@@ -189,13 +190,32 @@ def pair_files(read1: Path, read2: Path) -> int:
     return pairs
 
 
+SMALL_FASTA = 1 << 30  # bytes
+
+
+def genome_bases(fasta: Path) -> int:
+    """Bases of a FASTA file (gzipped or not); 0, unread, when far too small to matter."""
+    if fasta.stat().st_size < SMALL_FASTA:
+        return 0
+    with (gzip.open if fasta.suffix == ".gz" else open)(fasta, "rb") as handle:
+        return sum(len(line.rstrip()) for line in handle if not line.startswith(b">"))
+
+
+def index_window(bases: int) -> int:
+    """The minimizer window for a genome: chromap's default, 7, or wider for the largest genomes.
+    chromap aborts above 2^31 minimizers, and a window of w keeps about 2 / (w + 1) of the bases,
+    so the default fails over about 8.5 Gb (wild emmer, faba bean, wheat)."""
+    return max(7, math.ceil(2 * bases / 1.8e9) - 1)
+
+
 def chromap_index(fasta: Path, target: Path, tools: Tools) -> Path:
     """Build the chromap index of `fasta` at `target` unless it exists."""
     if not target.exists():
         target.parent.mkdir(parents=True, exist_ok=True)
         part = target.with_suffix(".part")
+        window = str(index_window(genome_bases(fasta)))
         subprocess.run(
-            [tools.chromap, "-i", "-r", str(fasta), "-o", str(part)],
+            [tools.chromap, "-i", "-w", window, "-r", str(fasta), "-o", str(part)],
             check=True,
             capture_output=True,
         )
