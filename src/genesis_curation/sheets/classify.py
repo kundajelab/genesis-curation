@@ -294,7 +294,7 @@ TREATED = re.compile(
     r"pseudomonas|botrytis|fungal|virus|aphid|insect|elicitor|flg22|chitin|(?<![fg])aba\b|abscisic|"
     r"auxin|iaa|(?<!b)naa|cytokinin|gibberell|ga3|(?<!poly)ethylene|(?<!a)acc\b(?!\.)|jasmon|meja|salicyl|brassino|"
     r"treat|inhibitor|(?<!in)(?<!cyclo)dex|estradiol|herbicide|cadmium|metal|nitrogen|phosphate|deficien|deficit|"
-    r"(?<!b)(?<!de)light|dark|(?<!sa)(?<!j)(?<!sh)uv|ozone|wound|deprivation|limitation|"
+    r"(?<!b)(?<!de)light|dark|(?<!sa)(?<!j)(?<!s)(?<!sh)uv(?!r\d)|ozone|wound|deprivation|limitation|"
     r"starvation|hours? after|h after",
     re.I,
 )
@@ -309,8 +309,8 @@ ATAC_TREATED = re.compile(
     r"pseudomonas|botrytis|fungal|virus|aphid|insect|elicitor|flg22|chitin|(?<![fg])aba\b|abscisic|"
     r"auxin|iaa|(?<!b)naa|\b2,?4-?d\b|cytokinin|gibberell|ga3|(?<!poly)ethylene|(?<!a)acc\b(?!\.)|jasmon|meja|salicyl|"
     r"brassino|treat|inhibitor|\bdex\b|dexamethasone|estradiol|herbicide|cadmium|metal|nitrogen|"
-    r"phosphate|deficien|deficit|submerg|waterlog|(?<!sa)(?<!j)(?<!sh)uv|ozone|wound|deprivation|limitation|"
-    r"starvation|hours? after|h after|"
+    r"phosphate|deficien|deficit|submerg|waterlog|(?<!sa)(?<!j)(?<!s)(?<!sh)uv(?!r\d)|ozone|wound|"
+    r"deprivation|limitation|starvation|hours? after|h after|"
     r"\bcim\b|\bsim\b|regenerat|callus induc|hypocotyl explant|infiltrat|inoculat|\bhpi\b|\bdpi\b",
     re.I,
 )

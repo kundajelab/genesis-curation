@@ -1832,6 +1832,15 @@ def check_treatment_normalizer() -> None:
     kind and stimuli before the treatment patterns, and parse dose and timepoint as before."""
     from genesis_curation.sheets import cli, normalize, treatment_ontology
 
+    # "Ga" is Gossypium arboreum or the accession Ga-0; GA, ga3 and Ga3 are the hormone.
+    for text, slug in (
+        ("Ga:cold:CAGE-seq", "cold"),
+        ("GA 10 uM", "gibberellin"),
+        ("ga3", "gibberellin"),
+        ("Ga3 spray", "gibberellin"),
+        ("Ga-0 drought", "drought"),
+    ):
+        assert treatment_ontology.by_patterns("treated", text).canonical == slug, text
     rows = [
         {"in_sheet": "yes", "treatment_text": "100 mM NaCl, 6 h", "treatment_basis": "pattern"},
         {"in_sheet": "yes", "treatment_text": "100 mM  NaCl, 6 h", "treatment_basis": "pattern"},

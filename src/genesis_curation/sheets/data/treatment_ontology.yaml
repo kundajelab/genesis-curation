@@ -436,7 +436,8 @@ terms:
     peak_hours: [1, 6]
     patterns:
       - '\bgibberell\w*\b'
-      - '\bga[1347]?\b'
+      # "Ga" is Gossypium arboreum or the accession Ga-0, not the hormone.
+      - '\b(?!(?-i:Ga)\b)ga[1347]?\b'
       - '\bpaclobutrazol\b'
       - '\bpac\b'
 

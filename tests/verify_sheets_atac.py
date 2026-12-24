@@ -130,7 +130,7 @@ def check_assays() -> None:
     other = run(study_accession="PRJEB1", sample_title=title)
     sample = Sample("SAMEA3", title=title, attributes={})
     assert classify.classify_sample(arenosa, sample, other).tissue == "not stated"
-    # Words that only contain a treatment ("wheat", "faba", "Sauvignon") are none.
+    # Words that only contain a treatment ("wheat", "faba", "SUVR2") are none.
     for folder, title, stated in (
         ("Triticum_aestivum", "Wheat leaf transcriptome", "not stated"),
         ("Triticum_aestivum", "wheat leaf, heat 38C", "treated"),
@@ -139,6 +139,10 @@ def check_assays() -> None:
         ("Vitis_vinifera", "Cabernet Sauvignon berry", "not stated"),
         ("Vitis_vinifera", "Sauvignon berry UV-C", "treated"),
         ("Brachypodium_distachyon", "leaf sheath", "not stated"),
+        ("Arabidopsis_thaliana", "suvr2_r1", "not stated"),
+        ("Arabidopsis_thaliana", "pER8-LEC2-suvh1/3-A-R1", "not stated"),
+        ("Arabidopsis_thaliana", "uvr8-6 rosette", "not stated"),
+        ("Arabidopsis_thaliana", "uvr8-6 rosette UV-B", "treated"),
     ):
         plain = Sample("SAMN1", title=title, attributes={})
         for pattern in (classify.TREATED, classify.ATAC_TREATED):
