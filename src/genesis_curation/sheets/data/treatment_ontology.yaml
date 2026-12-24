@@ -413,7 +413,7 @@ terms:
     peak_hours: [1, 6]
     patterns:
       - '\bethylene\b'
-      - '\bacc\b(?!\.)'
+      - '\bacc\b(?!\.|\s+[a-z]+\d)'  # not "acc AL8/78", an accession
       - '\bethephon\b'
       - '\b1-?aminocyclopropane\b'
 

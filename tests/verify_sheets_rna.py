@@ -1150,6 +1150,37 @@ def check_archive_retries() -> None:
             assert arch.samples(["SAMN1", "SAMN2", "SAMN3"]) == found
     print("PASS a sample ENA does not know is recorded missing without failing its batch")
 
+    package = (
+        "<EXPERIMENT_PACKAGE><EXPERIMENT accession='{x}'/><SAMPLE accession='{x}'><IDENTIFIERS>"
+        "<EXTERNAL_ID namespace='BioSample'>{name}</EXTERNAL_ID></IDENTIFIERS>"
+        "<TITLE>{title}</TITLE>"
+        "<SAMPLE_ATTRIBUTES><SAMPLE_ATTRIBUTE><TAG>Tissue</TAG><VALUE>leaf</VALUE></SAMPLE_ATTRIBUTE>"
+        "</SAMPLE_ATTRIBUTES></SAMPLE></EXPERIMENT_PACKAGE>"
+    )
+
+    def only_ncbi(url: str, data: bytes | None) -> str:
+        if "esearch" in url:
+            assert data and b"SAMC" not in data and b"SAMN1" not in data, data
+            ids = "<IdList><Id>1</Id><Id>2</Id></IdList>"
+            return f"<eSearchResult><Count>2</Count>{ids}</eSearchResult>"
+        if "efetch" in url:
+            found = package.format(x="X1", name="SAMN2", title="Rep 2")
+            other = package.format(x="X2", name="SAMN07", title="a human sample")
+            return f"<EXPERIMENT_PACKAGE_SET>{found}{other}</EXPERIMENT_PACKAGE_SET>"
+        return unknown_sample(url, data) if "SAMC" not in url and "SAMEA7" not in url else gone(url)
+
+    def gone(url: str) -> str:
+        raise HTTPError(url, 404, "not found", Message(), None)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        arch = Archive(Path(tmp), fetcher=only_ncbi, sleep=lambda _: None)
+        found = arch.samples(["SAMN1", "SAMN2", "SAMEA7", "SAMC3"])
+        assert found["SAMN2"].title == "Rep 2" and not found["SAMN2"].missing, found
+        assert found["SAMN2"].attributes == {"tissue": "leaf"}, found
+        # The search also hit SAMN07 by its number: another sample's record is never taken.
+        assert found["SAMEA7"].missing and found["SAMC3"].missing and "SAMN07" not in found, found
+    print("PASS samples ENA lacks come from NCBI, by their exact accession")
+
     def flaky_batches(url: str, data: bytes | None) -> str:
         names = url.rsplit("/", 1)[-1].split(",")
         if len(names) > 2 or "SAMN9" in names:
@@ -1164,6 +1195,31 @@ def check_archive_retries() -> None:
         # One sample that still fails is an error, not a missing sample.
         rejects(lambda: arch.samples(["SAMN9"]), "after retries")
     print("PASS a batch ENA keeps failing with a server error is split; one sample is an error")
+
+
+def check_control_words() -> None:
+    """A title without the study's control word is no proof of a treatment."""
+    none = classify.SampleClass("not stated", "not stated", "leaf")
+
+    def labels(*titles: str, value: classify.SampleClass = none) -> list[str]:
+        runs = [{"run_accession": f"R{i}", "sample_title": t} for i, t in enumerate(titles)]
+        study = classify.StudyTitles(AT, runs)
+        return [study.record(value, run).treatment for run in runs]
+
+    unsure = classify.UNCERTAIN_TREATMENT
+    # A panel of lines with one CK sample (cotton PRJNA730082, tea PRJDB41112).
+    assert labels("ck_line1", "ji91-18", "BPA68") == ["not stated", unsure, unsure]
+    assert labels("CK_1", "NaCl_1", "heat_1") == ["not stated", "treated", "treated"]
+    other = classify.SampleClass("not stated", "other condition", "leaf")
+    assert labels("ck_1", "line 2", value=other)[1] == "other condition"
+    # Time zero is a control; the end of "10d", "20h" or "2.0h" is not.
+    word = classify.TITLE_CONTROL
+    for title in ("ATAC_0d_1", "0h", "0 h rep1", "T0", "Day 0", "x-0min"):
+        assert word.search(title), title
+    for title in ("en10d_1", "20h", "30min", "2.0h", "T01", "day 05x"):
+        assert not word.search(title), title
+    assert labels("nematode at 10d", "nematode at 5 dpi")[0] == "not stated"
+    print("PASS a title that lacks the control word is uncertain, and 10d is not time zero")
 
 
 def check_build() -> None:
@@ -2198,6 +2254,7 @@ def main() -> None:
     check_archive_retries()
     check_stopped_measuring()
     check_refused_connections()
+    check_control_words()
     check_build()
     check_alias_candidates()
     check_tissue_terms()

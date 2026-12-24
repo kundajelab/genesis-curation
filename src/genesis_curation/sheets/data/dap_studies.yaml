@@ -174,6 +174,7 @@ studies:
     controls: '_Halo_|_gDNA_library_'
   PRJNA660361:
     name: one TF on B73 and Mo17 gDNA, each with its own GST control
+    genotypes: {'-B73\b': B73, '-Mo17\b': Mo17}
     pairs:
       - {match: '-(B73|Mo17)$', control: 'GST-\1'}
   # Studies with no usable control of their own borrow PRJNA660361's GST control made from the
@@ -328,3 +329,56 @@ studies:
     controls: '^Control_TF_DNA'
     pairs:
       - {match: '.', control: Control_TF_DNA_F_vesca_Hawaii-4-F7_DAPi712A12-ORGi5034-96P247}
+  # The DNA's line, where the run fields do not name it or name something else (read Dec 2026).
+  PRJNA1169412:
+    species: Brassica_napus
+    name: DNA line from the cultivar field; its ecotype field says Spring
+    genotype: 'Westar'
+  PRJNA1443263:
+    species: Actinidia_chinensis
+    name: DNA line from the cultivar field; its ecotype field says Wild local population
+    genotype: 'Donghong'
+  PRJNA1136525:
+    species: Hordeum_vulgare
+    name: DNA line from the genotype attribute
+    genotype: 'Morex'
+  PRJNA810032:
+    species: Lotus_japonicus
+    name: DNA line from the genotype attribute
+    genotype: 'MG-20'
+  PRJNA1147443:
+    species: Cucumis_sativus
+    name: DNA line from the run titles; the cultivar field says North-China type
+    genotype: '10Y'
+  PRJNA703960:
+    species: Triticum_urartu
+    name: DNA line from the accession attribute, G1812 (PI428198)
+    genotype: 'G1812'
+  PRJNA1066020:
+    species: Triticum_aestivum
+    name: DNA line from the cultivar field; its ecotype field says China
+    genotype: 'Suw11'
+  PRJNA1248879:
+    species: Zea_mays
+    name: DNA line from the genotype attribute and titles
+    genotype: 'B73'
+  PRJNA792070:
+    species: Zea_mays
+    name: DNA line from the cultivar field, male parent of Jingzinuo219; its ecotype field says modern maize
+    genotype: 'CQ01'
+  PRJNA956867:
+    species: Zea_mays
+    name: DNA line from the background attribute
+    genotype: 'B73'
+  PRJNA1366433:
+    species: Oryza_sativa
+    name: DNA line from the study description, DNA library derived from Nipponbare
+    genotype: 'Nipponbare'
+  PRJNA1236412:
+    species: Solanum_lycopersicum
+    name: DNA line from the cultivar attribute
+    genotype: 'Moneymaker'
+  PRJNA739488:
+    species: Zea_mays
+    name: DNA of wild-type and zmros1ab endosperm
+    genotypes: {'zmros1ab mutant': zmros1ab mutant}

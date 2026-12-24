@@ -133,6 +133,10 @@ def check_wording() -> None:
     assert dap.genotype(OS, rule, {"cultivar": "Zhonghua 11"}) == "Zhonghua 11"
     assert dap.genotype(OS, rule, {"cultivar": "Nipponbare"}) == "Nipponbare"
     assert dap.genotype(OS, rule, {"cultivar": "missing"}) == "unknown"
+    for filler in ("mising", "Oryza sativa", "japonica", "not applicable", "N/A"):
+        assert dap.genotype(OS, rule, {"cultivar": filler}) == "unknown", filler
+    assert dap.genotype(OS, rule, {"ecotype": "missing", "cultivar": "China 45"}) == "China 45"
+    assert dap.genotype_class("zmros1ab mutant", "B73") == "mutant / transgenic"
     print("PASS DAP wording and other assays")
 
 

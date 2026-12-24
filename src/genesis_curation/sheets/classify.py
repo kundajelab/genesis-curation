@@ -902,7 +902,14 @@ def is_reference(value: SampleClass) -> bool:
 
 
 UNCERTAIN = "uncertain (title suggests mutant)"
-UNRESOLVED_METADATA: frozenset[str] = frozenset({"", "not stated", "uncertain"})
+# The run's only sign of a treatment is that its title lacks the control word of the study's other
+# titles. In a study of lines, organs or stages with a few "CK" or "0h" samples that says nothing:
+# in 60 studies drawn from the sheets of Dec 2026 about a third were not treatments at all.
+UNCERTAIN_TREATMENT = "uncertain (title suggests treatment)"
+LACKS_CONTROL = "title lacks the control marker of the study's other titles"
+UNRESOLVED_METADATA: frozenset[str] = frozenset(
+    {"", "not stated", "uncertain", UNCERTAIN_TREATMENT}
+)
 UNRESOLVED_GENOTYPES: frozenset[str] = frozenset(
     {
         "",
@@ -1089,7 +1096,8 @@ def title_label(run: Run) -> str:
 
 
 TITLE_CONTROL = re.compile(
-    r"(?<![a-z])(control|cont|ctrl|ck\d*|mock|untreated|normal|0 ?(h|d|w|min|hr|day)|day ?0|t0)"
+    r"(?:(?<![a-z])(control|cont|ctrl|ck\d*|mock|untreated|normal|(?:day ?0|t0)(?!\d))|"
+    r"(?<![a-z0-9.])0 ?(h|d|w|min|hr|day))"  # time zero, not the end of "10d" or "0.0 h"
     r"(?![a-z])",
     re.I,
 )
@@ -1184,11 +1192,7 @@ class StudyTitles:
         named = TITLE_TREATMENT.search(TITLE_UNINFECTED.sub(" ", label))
         if named:
             return f"title: {named.group(1)}"
-        return (
-            "title lacks the control marker of the study's other titles"
-            if (self.study_control)
-            else ""
-        )
+        return LACKS_CONTROL if (self.study_control) else ""
 
     def record(self, value: SampleClass, run: Run) -> SampleClass:
         """The sample class with a treatment from the titles added, when the sample record
@@ -1214,6 +1218,10 @@ class StudyTitles:
             study_text=run.get("study_title", ""),
         )
         new_treatment = "control / untreated" if canon.is_control else "treated"
+        unnamed = not canon.canonical and not canon.is_control
+        if found == LACKS_CONTROL and unnamed and not self.factorial:
+            stated = value.treatment == "other condition"
+            new_treatment = value.treatment if stated else UNCERTAIN_TREATMENT
         return replace(
             value,
             treatment=new_treatment,
@@ -1673,7 +1681,7 @@ def _biosample_signature(
 
 
 _UNKNOWN_GENOTYPES = {"", "not stated", "uncertain (title suggests mutant)"}
-_UNKNOWN_VALUES = {"", "not stated"}
+_UNKNOWN_VALUES = {"", "not stated", UNCERTAIN_TREATMENT}
 _TREATED = {"treated", "other condition"}
 
 

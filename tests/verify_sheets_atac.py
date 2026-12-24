@@ -383,6 +383,8 @@ def fixture_fetch(url: str, data: bytes | None) -> str:
         return (FIXTURES / name).read_text()
     if "/browser/api/xml/" in url:
         return (FIXTURES / "ena-samples.xml").read_text()
+    if "esearch.fcgi" in url:  # NCBI does not know the samples ENA lacks either
+        return "<eSearchResult><Count>0</Count><IdList/></eSearchResult>"
     if "download.cncb.ac.cn/gsa3/" in url:
         run_id = url.rstrip("/").rsplit("/", 1)[-1]
         return (FIXTURES / "gsa-listing.html").read_text().replace("CRR145290", run_id)

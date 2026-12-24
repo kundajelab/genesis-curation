@@ -532,6 +532,9 @@ def check_canonical_treatments() -> None:
         ).canonical
         == "ph_stress"
     )
+    # "acc AL8/78" is an accession, ACC the ethylene precursor.
+    assert treatment_ontology.canonicalize("treated", "Aegilops acc AL8/78").canonical != "ethylene"
+    assert treatment_ontology.canonicalize("treated", "10 uM ACC").canonical == "ethylene"
     # Underscore-separated terms, ATAC-seq / scATAC / rice / sorghum cases.
     for ctrl in (
         "control_10d",

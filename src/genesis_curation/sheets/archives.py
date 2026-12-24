@@ -314,7 +314,8 @@ class Archive:
 
     def samples(self, accessions: Iterable[str]) -> dict[str, Sample]:
         """Sample titles and attributes, from `samples.jsonl` or ENA in batches of 80.
-        Accessions ENA does not return are recorded as missing and not asked again."""
+        NCBI is asked for those ENA does not return (it can lack a sample for months); what
+        neither holds is recorded as missing and not asked again."""
         store = self.cache / "samples.jsonl"
         stat = store.stat() if store.exists() else None
         disk_sig = (stat.st_size, stat.st_mtime_ns) if stat is not None else None
@@ -337,6 +338,7 @@ class Archive:
             store.parent.mkdir(parents=True, exist_ok=True)
             with store.open("a") as handle, ThreadPoolExecutor(self.workers) as pool:
                 for batch, found in zip(batches, pool.map(self.sample_batch, batches), strict=True):
+                    found |= ncbi_samples(self, [a for a in batch if a not in found])
                     for accession in batch:
                         sample = found.get(accession, Sample(accession, missing=True))
                         known[accession] = sample
@@ -375,6 +377,7 @@ class Archive:
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 SRA_BATCH = 200
 SRA_PAGE = 10_000
+INSDC_SAMPLE = re.compile(r"SAM(?:N|D|EA?)\d+")
 NCBI_INTERVAL = 0.4  # E-utilities allow 3 requests a second without an API key
 
 
@@ -516,6 +519,16 @@ def parse_sra(xml: str) -> list[SraExperiment]:
             )
         )
     return experiments
+
+
+def ncbi_samples(archive: Archive, accessions: Iterable[str]) -> dict[str, Sample]:
+    """INSDC samples from their SRA records. An Entrez search can match other records (it finds a
+    human SAMN sample by the digits of a SAMEA one), so only the exact accessions are taken."""
+    wanted = {a for a in accessions if INSDC_SAMPLE.fullmatch(a)}
+    if not wanted:
+        return {}
+    experiments = sra_experiments(archive, sra_search(archive, " OR ".join(sorted(wanted))))
+    return {e.sample.accession: e.sample for e in experiments if e.sample.accession in wanted}
 
 
 def ncbi(archive: Archive, name: str, form: dict[str, str]) -> str:

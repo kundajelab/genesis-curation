@@ -172,6 +172,26 @@ def assay_reason(run: Run, strategies: set[str]) -> str:
     return ""
 
 
+# A cultivar or ecotype field that names no plant line.
+NO_LINE = re.compile(r"(?i)miss?ing|not (applica\w+|collected|provided)|n/?a$|china$")
+
+
+def common_names(species: Species) -> set[str]:
+    """The species' own names, which submitters put in the cultivar field ("Zea mays", "Apple")."""
+    name = species.folder.replace("_", " ").lower()
+    return {name, *(word.lower() for word in COMMON_NAMES.get(species.folder, ()))}
+
+
+COMMON_NAMES = {
+    "Malus_domestica": ("apple",),
+    "Solanum_tuberosum": ("potato",),
+    "Zea_mays": ("maize", "corn", "modern maize"),
+    "Oryza_sativa": ("rice", "japonica", "indica"),
+    "Triticum_aestivum": ("wheat", "bread wheat"),
+    "Solanum_lycopersicum": ("tomato",),
+}
+
+
 def genotype(species: Species, rule: StudyRule, run: Run) -> str:
     titles = own_text(run)
     for pattern, value in rule.genotypes.items():
@@ -181,7 +201,7 @@ def genotype(species: Species, rule: StudyRule, run: Run) -> str:
         return rule.genotype
     for key in ("ecotype", "cultivar", "strain", "variety"):
         value = run.get(key, "").strip()
-        if not value or re.match(r"(?i)missing|not (applicable|collected|provided)|n/?a$", value):
+        if not value or NO_LINE.match(value) or value.lower() in common_names(species):
             continue
         return species.reference_genotype if species.reference.search(value) else value
     return "unknown"
@@ -197,6 +217,8 @@ def genotype_class(genotype: str, reference: str) -> str:
         return ""
     if short(genotype) == reference:
         return "reference"
+    if "mutant" in genotype:
+        return "mutant / transgenic"
     return "not stated" if genotype == "unknown" else "other accession / cultivar"
 
 
