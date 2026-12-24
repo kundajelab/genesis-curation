@@ -1405,6 +1405,13 @@ def check_excluded_runs() -> None:
     ):
         run = studies[study]["runs"][0]
         assert words in (tomato | maize)[run], (study, (tomato | maize)[run])
+    # Aegilops tauschii and synthetic AADD samples filed under T. urartu; its own samples stay.
+    urartu = rna.exceptions(species.load("Triticum_urartu"))
+    assert "Aegilops tauschii" in urartu["SRR18085278"] and "AADD" in urartu["SRR18085308"]
+    assert "AADD" in urartu["SRR19659689"] and not {"SRR18085277", "SRR19659706"} & set(urartu)
+    wheat = rna.exceptions(species.load("Triticum_aestivum"))
+    assert all("AADD" in wheat[run] for run in ("SRR5096868", "SRR11210500")), wheat
+    assert "emmer" in wheat["SRR35742451"] and "urartu" in wheat["SRR11210508"]
     print("PASS runs left out by hand are listed once, with evidence")
 
 

@@ -1201,6 +1201,76 @@ rna-seq:
       reason: not standard RNA-seq (subcellular fraction)
       why: >-
         "Micro-Tom mitochondrial RNA-seq": RNA of isolated mitochondria (2026-12-22).
+  Triticum_aestivum:
+    - study: PRJNA608801
+      runs: [SRR11210485, SRR11210486, SRR11210487, SRR11210488, SRR11210489, SRR11210490,
+        SRR11210491, SRR11210493, SRR11210494, SRR11210495, SRR11210496, SRR11210497,
+        SRR11210498, SRR11210499, SRR11210500, SRR11210501, SRR11210502, SRR11210504]
+      reason: another species (synthetic AADD tetraploid)
+      why: >-
+        Filed under Triticum aestivum; study "homoeologous exchange in wheat AADD tetraploid",
+        experiment titles "RNA-Seq of AADD sample ..." (2026-12-23).
+    - study: PRJNA608801
+      runs: [SRR11210505, SRR11210506, SRR11210507]
+      reason: another species (Aegilops tauschii)
+      why: >-
+        Filed under Triticum aestivum; experiment title "RNA-Seq of Ae.tauschii leaf"
+        (2026-12-23).
+    - study: PRJNA608801
+      runs: [SRR11210508, SRR11210509, SRR11210510]
+      reason: another species (Triticum urartu)
+      why: >-
+        Filed under Triticum aestivum; experiment title "RNA-Seq of T.urartu leaf"
+        (2026-12-23).
+    - study: PRJNA353049
+      runs: [SRR5096868, SRR5096878, SRR5096883, SRR5096886]
+      reason: another species (synthetic AADD tetraploid)
+      why: >-
+        Filed under Triticum aestivum, but crosses of T. urartu TMU38 and Aegilops tauschii
+        TQ27 (titles "RNA-Seq of AADD: TMU38xTQ27 ..." and the reverse cross) (2026-12-23).
+    - study: PRJNA1240794
+      runs: [SRR32828042, SRR32828043]
+      reason: another species (cultivated emmer)
+      why: >-
+        Filed under Triticum aestivum; study and experiment title "cultivated emmer wheat
+        Lxd-682 transcriptome sequencing" (2026-12-23).
+    - study: PRJNA1338079
+      runs: [SRR35742451, SRR35742452]
+      reason: another species (cultivated emmer)
+      why: >-
+        Filed under Triticum aestivum; the study sequenced "the cultivated emmer accession
+        CWI16926-4Y" (2026-12-23).
+  Triticum_urartu:
+    - study: PRJNA807881
+      runs: [SRR18085278, SRR18085280, SRR18085281, SRR18085282, SRR18085283, SRR18085284,
+        SRR18085285, SRR18085286, SRR18085287, SRR18085288, SRR18085289, SRR18085291,
+        SRR18085292, SRR18085293, SRR18085294, SRR18085295, SRR18085296, SRR18085297,
+        SRR18085298, SRR18085299, SRR18085300, SRR18085302, SRR18085303, SRR18085304,
+        SRR18085305, SRR18085306, SRR18085307]
+      reason: another species (Aegilops tauschii)
+      why: >-
+        Filed under Triticum urartu, but the experiment titles read "RNA-seq of Aegilops
+        tauschii: ..."; the study compares the two diploid parents with their synthetic
+        tetraploid (2026-12-23).
+    - study: PRJNA807881
+      runs: [SRR18085308, SRR18085309, SRR18085310, SRR18085311, SRR18085313, SRR18085314,
+        SRR18085315, SRR18085316, SRR18085317, SRR18085318, SRR18085319, SRR18085320,
+        SRR18085321, SRR18085322, SRR18085324, SRR18085325, SRR18085326, SRR18085327,
+        SRR18085328, SRR18085329, SRR18085330, SRR18085331, SRR18085332, SRR18085333,
+        SRR18085335, SRR18085336, SRR18085337]
+      reason: another species (synthetic AADD tetraploid)
+      why: >-
+        Filed under Triticum urartu, but the experiment titles read "RNA-seq of AADD: ...",
+        the synthetic tetraploid of T. urartu and Aegilops tauschii (2026-12-23).
+    - study: PRJNA815810
+      runs: [SRR19659689, SRR19659690, SRR19659691, SRR19659692, SRR19659693, SRR19659701,
+        SRR19659711, SRR19659712, SRR19659713, SRR19659714, SRR19659715, SRR19659716,
+        SRR19659717, SRR19659718, SRR19659719, SRR19659720, SRR19659721, SRR19659723,
+        SRR19659724, SRR19659725, SRR19659726, SRR19659727, SRR19659728, SRR19659735]
+      reason: another species (synthetic AADD tetraploid)
+      why: >-
+        Filed under Triticum urartu, but these are the AT3 lines, which the sample records
+        name AADD; the study's T. urartu samples are TMU38 (2026-12-23).
 atac-seq:
   Oryza_sativa:
     - study: PRJNA988012
