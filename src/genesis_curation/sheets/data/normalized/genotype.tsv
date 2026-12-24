@@ -43953,15 +43953,18 @@ Rosa_chinensis	wild type | garden	wild type			claude-sonnet-5-5	2026-12-23
 Rosa_chinensis	yueyuehong	accession	yueyuehong		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	'Fiji 1'	accession	Fiji 1		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	'LA purple F'	accession	LA purple F		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	82-72 clone	accession	82-72		claude-sonnet-5-5	2026-12-24
 Saccharum_officinarum	Badila	accession	Badila		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	Badila | isolate: Elongation stage immature stem	accession	Badila		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	Badila | isolate: Mature stage immature stem	accession	Badila		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	Badila | isolate: Mature stage mature stem	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	COIMBATORE | IJ | isolate: IJ22	accession	IJ22		claude-opus-5-6	2026-12-24
 Saccharum_officinarum	CP79-318	accession	CP79-318		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	China	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	China | Badila | isolate: sugarcane leaf	accession	Badila		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	China | Badila | isolate: sugarcane root	accession	Badila		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	CoC 671	accession	CoC 671		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	Criolla Rayada	accession	Criolla Rayada		claude-sonnet-5-5	2026-12-24
 Saccharum_officinarum	GT42	accession	GT42		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	GT49	accession	GT49		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	GT55	accession	GT55		claude-sonnet-5-5	2026-12-23
@@ -43974,12 +43977,18 @@ Saccharum_officinarum	GT62	accession	GT62		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	GT63	accession	GT63		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	GT64	accession	GT64		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	Guire 2	accession	Guire 2		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	IJ76-317	accession	IJ76-317		claude-sonnet-5-5	2026-12-24
 Saccharum_officinarum	LA purple P	accession	LA purple P		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	MEX 69-290	accession	MEX 69-290		claude-sonnet-5-5	2026-12-24
 Saccharum_officinarum	Mentor4745	accession	Mentor4745		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	Muntok Java	accession	Muntok Java		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	Oi Deng	accession	Oi Deng		claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	ROC26	accession	ROC26		claude-sonnet-5-5	2026-12-24
 Saccharum_officinarum	SES208	accession	SES208		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	Saccharum officinarum L. | isolate: young leaves	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	South america	not stated			claude-sonnet-5-5	2026-12-24
+Saccharum_officinarum	White Mauritius	accession	White Mauritius		claude-sonnet-5-5	2026-12-24
+Saccharum_officinarum	White Transparent	accession	White Transparent		claude-sonnet-5-5	2026-12-24
 Saccharum_officinarum	YZ05-51	accession	YZ05-51		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	YZ08-1609	accession	YZ08-1609		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	Yellow Caledonia	accession	Yellow Caledonia		claude-sonnet-5-5	2026-12-23
@@ -43996,6 +44005,7 @@ Saccharum_officinarum	int_s_Stem_1 | isolate: int_s_Stem_1	not stated			claude-s
 Saccharum_officinarum	int_s_Stem_2 | isolate: int_s_Stem_2	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	int_s_Stem_3 | isolate: int_s_Stem_3	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	int_s_Stem_4 | isolate: int_s_Stem_4	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: Co 7805	accession	Co 7805		claude-sonnet-5-5	2026-12-24
 Saccharum_officinarum	isolate: IBA_0d_1	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	isolate: IBA_0d_2	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	isolate: IBA_0d_3	not stated			claude-sonnet-5-5	2026-12-23
@@ -44014,6 +44024,9 @@ Saccharum_officinarum	isolate: IBA_7d_3	not stated			claude-sonnet-5-5	2026-12-2
 Saccharum_officinarum	isolate: IBA_9d_1	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	isolate: IBA_9d_2	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	isolate: IBA_9d_3	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: KA	not stated			claude-sonnet-5-5	2026-12-24
+Saccharum_officinarum	isolate: MH1	not stated			claude-sonnet-5-5	2026-12-24
+Saccharum_officinarum	isolate: MH2	not stated			claude-sonnet-5-5	2026-12-24
 Saccharum_officinarum	isolate: RNAseq165204Lreplicate1	accession	165204		claude-opus-5-6	2026-12-23
 Saccharum_officinarum	isolate: RNAseq165204Lreplicate2	accession	165204		claude-opus-5-6	2026-12-23
 Saccharum_officinarum	isolate: RNAseq165204Lreplicate3	accession	165204		claude-opus-5-6	2026-12-23
@@ -44039,6 +44052,9 @@ Saccharum_officinarum	isolate: RNAseqFN41Sreplicate1	accession	FN41		claude-opus
 Saccharum_officinarum	isolate: RNAseqFN41Sreplicate2	accession	FN41		claude-opus-5-6	2026-12-23
 Saccharum_officinarum	isolate: RNAseqFN41Sreplicate3	accession	FN41		claude-opus-5-6	2026-12-23
 Saccharum_officinarum	isolate: Southwest University	not stated			claude-sonnet-5-5	2026-12-23
+Saccharum_officinarum	isolate: UP1	not stated			claude-sonnet-5-5	2026-12-24
+Saccharum_officinarum	isolate: UP2	not stated			claude-sonnet-5-5	2026-12-24
+Saccharum_officinarum	isolate: healthy resistant plants: biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
 Saccharum_officinarum	isolate: healthy susceptible plants: biological replicate 2	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	isolate: mechanical damaged resistant plants: biological replicate 1	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	isolate: oral secretion at 1 hour in resistant plants: biological replicate 1	not stated			claude-sonnet-5-5	2026-12-23
@@ -44093,13 +44109,93 @@ Saccharum_officinarum	susceptible to SCMV | Badila | isolate: 192h after SCMV in
 Saccharum_officinarum	susceptible to SCMV | Badila | isolate: 48h after SCMV infection	accession	Badila		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	susceptible to SCMV | Badila | isolate: 6h after SCMV infection	accession	Badila		claude-sonnet-5-5	2026-12-23
 Saccharum_officinarum	susceptible to SCMV | Badila | isolate: without infection	accession	Badila		claude-sonnet-5-5	2026-12-23
+Saccharum_spontaneum	87-16	accession	87-16		claude-sonnet-5-5	2026-12-24
 Saccharum_spontaneum	China	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	F134 | isolate: F134	accession	F134		claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	F172 | isolate: F172	accession	F172		claude-sonnet-5-5	2026-12-23
+Saccharum_spontaneum	F172-1	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-10	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-11	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-12	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-13	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-14	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-15	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-16	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-17	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-18	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-19	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-2	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-20	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-21	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-22	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-23	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-24	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-25	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-26	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-27	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-3	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-4	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-5	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-6	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-7	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-8	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	F172-9	accession	F172		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-1	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-10	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-11	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-12	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-13	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-14	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-15	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-16	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-17	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-18	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-19	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-2	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-20	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-21	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-22	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-23	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-24	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-25	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-26	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-27	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-3	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-4	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-5	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-6	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-7	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-8	accession	GT31		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GT31-9	accession	GT31		claude-opus-5-6	2026-12-24
 Saccharum_spontaneum	GX83-10 | isolate: control group	accession	GX83-10		claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	GX83-10 | isolate: treatment group	accession	GX83-10		claude-sonnet-5-5	2026-12-23
-Saccharum_spontaneum	GZ18-26	accession	GZ18-26		claude-sonnet-5-5	2026-12-23
-Saccharum_spontaneum	GZ18-27	accession	GZ18-27		claude-sonnet-5-5	2026-12-23
+Saccharum_spontaneum	GZ18-1	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-10	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-11	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-12	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-13	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-14	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-15	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-16	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-17	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-18	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-19	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-2	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-20	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-21	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-22	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-23	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-24	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-25	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-26	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-27	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-3	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-4	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-5	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-6	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-7	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-8	accession	GZ18		claude-opus-5-6	2026-12-24
+Saccharum_spontaneum	GZ18-9	accession	GZ18		claude-opus-5-6	2026-12-24
 Saccharum_spontaneum	High sugar content | isolate: High-magnitude control	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	High sugar content | isolate: High-magnitude low temperature stress	not stated			claude-sonnet-5-5	2026-12-23
 Saccharum_spontaneum	IJ76-318	accession	IJ76-318		claude-sonnet-5-5	2026-12-23

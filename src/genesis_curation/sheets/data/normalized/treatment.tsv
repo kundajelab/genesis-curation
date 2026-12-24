@@ -2836,6 +2836,7 @@ aba | 4 h	treatment	aba	claude-sonnet-5-5	2026-12-21
 aba | 48 h	treatment	aba	claude-sonnet-5-6	2026-12-22
 aba | 6 h	treatment	aba	claude-sonnet-5-5	2026-12-23
 aba | 72 h	treatment	aba	claude-sonnet-5-5	2026-12-23
+aba | 96 h	treatment	aba	claude-sonnet-5-5	2026-12-24
 aba+carbon_sugar | 10% | 24 h	treatment	aba+carbon_sugar	claude-sonnet-5-5	2026-12-23
 aba+cold	treatment	aba+cold	claude-sonnet-5-5	2026-12-21
 aba+drought	treatment	aba+drought	claude-sonnet-5-5	2026-12-23
@@ -3420,6 +3421,7 @@ auxin | 500 mm | 3 h	treatment	auxin	claude-sonnet-5-5	2026-12-21
 auxin | 6 h	treatment	auxin	claude-sonnet-5-5	2026-12-23
 auxin | 72 h	treatment	auxin	claude-sonnet-5-5	2026-12-23
 auxin | 8 h	treatment	auxin	claude-sonnet-5-5	2026-12-23
+auxin | 96 h	treatment	auxin	claude-sonnet-5-5	2026-12-24
 auxin+chemical_inhibitor	treatment	auxin+chemical_inhibitor	claude-sonnet-5-5	2026-12-23
 auxin+chemical_inhibitor+ethylene	treatment	auxin+chemical_inhibitor+ethylene	claude-sonnet-5-5	2026-12-23
 auxin+circadian_photoperiod | 1344 h; 1680 h	treatment	auxin+circadian_photoperiod	claude-sonnet-5-5	2026-12-23
@@ -8896,12 +8898,16 @@ leaf cold treatment 4h	treatment	cold	claude-sonnet-5-5	2026-12-23
 leaf cold treatment 8h	treatment	cold	claude-sonnet-5-5	2026-12-23
 leaf control	control		claude-sonnet-5-5	2026-12-23
 leaf infected with potato virus y	treatment	viral_pathogen	claude-sonnet-5-5	2026-12-23
+leaf non treated	control		claude-sonnet-5-5	2026-12-24
 leaf of tomato seedlings in the control group at 24 hours	control		claude-sonnet-5-6	2026-12-22
 leaf of tomato seedlings in the control group at 72 hours	control		claude-sonnet-5-6	2026-12-22
 leaf of tomato seedlings treated with 250 mg l-1 acetoin for 24 hours	treatment		claude-sonnet-5-6	2026-12-22
 leaf of tomato seedlings treated with 250 mg l-1 acetoin for 72 hours	treatment		claude-sonnet-5-6	2026-12-22
 leaf of tomato seedlings treated with 500 mg l-1 acetoin for 24 hours	treatment		claude-sonnet-5-6	2026-12-22
 leaf of tomato seedlings treated with 500 mg l-1 acetoin for 72 hours	treatment		claude-sonnet-5-6	2026-12-22
+leaf osmotic stress 24 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
+leaf osmotic stress 48 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
+leaf osmotic stress 72 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
 leaf replicate 1	none		claude-sonnet-5-5	2026-12-21
 leaf replicate 2	none		claude-sonnet-5-5	2026-12-21
 leaf replicate 3	none		claude-sonnet-5-5	2026-12-21
@@ -11094,6 +11100,7 @@ ox expt	none		claude-sonnet-5-5	2026-12-21
 ox-achsfa2-1 line2	none		claude-sonnet-5-5	2026-12-23
 ox-achsfa2-1 line7	none		claude-sonnet-5-5	2026-12-23
 oxidative	treatment	oxidative	claude-sonnet-5-5	2026-12-21
+oxidative stress	treatment	oxidative	claude-sonnet-5-5	2026-12-24
 oxidative stress (0.01 um paraquat)	treatment	oxidative	claude-sonnet-5-5	2026-12-21
 oxidative | 24 h	treatment	oxidative	claude-sonnet-5-5	2026-12-21
 oxidative+salicylic_acid	treatment	oxidative+salicylic_acid	claude-sonnet-5-5	2026-12-21
@@ -12003,6 +12010,13 @@ rep 3 48hpi	none		claude-sonnet-5-5	2026-12-23
 rep 3 72hpi	none		claude-sonnet-5-5	2026-12-23
 rep 3 72hpi mock	control		claude-sonnet-5-5	2026-12-23
 rep 3 96hpi	none		claude-sonnet-5-5	2026-12-23
+rep leaf non treated	control		claude-sonnet-5-5	2026-12-24
+rep leaf osmotic stress 24 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
+rep leaf osmotic stress 72 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
+rep root non treated	control		claude-sonnet-5-5	2026-12-24
+rep root osmotic stress 24 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
+rep root osmotic stress 48 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
+rep root osmotic stress 72 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
 rep1	none		claude-sonnet-5-5	2026-12-21
 rep2	none		claude-sonnet-5-5	2026-12-21
 rep3	none		claude-sonnet-5-5	2026-12-21
@@ -12418,6 +12432,10 @@ room temperature(28℃): low temperature treatment for 0 weeks	control		claude-s
 room temperature/or before stress	control		claude-sonnet-5-5	2026-12-21
 root inoculation	treatment		claude-sonnet-5-5	2026-12-23
 root nodules at 4 weeks post-inoculation (control with no treatment)	control		claude-sonnet-5-5	2026-12-23
+root non treated	control		claude-sonnet-5-5	2026-12-24
+root osmotic stress 24 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
+root osmotic stress 48 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
+root osmotic stress 72 h	treatment	osmotic	claude-sonnet-5-5	2026-12-24
 root replicate 1	none		claude-sonnet-5-5	2026-12-21
 root replicate 2	none		claude-sonnet-5-5	2026-12-21
 root replicate 3	none		claude-sonnet-5-5	2026-12-21
