@@ -3,7 +3,8 @@
 # treated sample (issue #13); the treatment is recorded in the runs-qc table's treatment columns
 # and in the curated metadata. Without `runs`, an entry applies to every run of the study. An
 # entry may name its `stimulus` (an id of treatment_ontology.yaml, or "other"), which is then the
-# run's `treatment_canonical` with `treatment_basis` "curated".
+# run's `treatment_canonical` with `treatment_basis` "curated"; `stimulus: control` marks untreated
+# controls whose record states the study's treatment.
 Sorghum_bicolor:
   - study: PRJNA1173527
     runs: [SRR31020447]
@@ -102,3 +103,15 @@ Fagopyrum_esculentum:
     why: >-
       Titles 'Buckwheat root (+Al)' and 'Buckwheat leaf (+Al)' beside '(-Al)'; the
       descriptions give the AlCl3 concentration.
+Pennisetum_glaucum:
+  - study: PRJNA926343
+    runs: [SRR23185784, SRR23185785, SRR23185786, SRR23185789, SRR23185792, SRR23185793,
+      SRR23185794, SRR23185795, SRR23185798, SRR23185799, SRR23185800, SRR23185804,
+      SRR23185805, SRR23185806, SRR23185807, SRR23185811, SRR23185812, SRR23185813,
+      SRR23185818, SRR23185819, SRR23185820, SRR23185824, SRR23185825, SRR23185826,
+      SRR23185830, SRR23185831, SRR23185834, SRR23185835, SRR23185838, SRR23185839]
+    treatment: none (kept at 25 C)
+    stimulus: control
+    why: >-
+      Sample aliases 'ICMB00555_leaf_boot_stage_25_degreesC_water_bath_rep2' and the like, beside
+      '42_degreesC'; the treatment field says 'heat' for both.

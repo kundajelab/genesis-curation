@@ -269,6 +269,10 @@ Actinidia_chinensis	wuhan | Donghong | isolate: The first biological replicate o
 Actinidia_chinensis	wuhan | Donghong | isolate: The second biological replicate of the control group	accession	Donghong		claude-sonnet-5-5	2026-12-23
 Actinidia_chinensis	wuhan | Donghong | isolate: The second biological replicate of the treatment group	accession	Donghong		claude-sonnet-5-5	2026-12-23
 Actinidia_chinensis	wuhan | Donghong | isolate: Treatment groups	accession	Donghong		claude-sonnet-5-5	2026-12-23
+Actinidia_valvata	Actinidia valvata	not stated			claude-sonnet-5-5	2026-12-24
+Actinidia_valvata	Actinidia_valvata	not stated			claude-sonnet-5-5	2026-12-24
+Actinidia_valvata	KR5	accession	KR5		claude-sonnet-5-5	2026-12-24
+Actinidia_valvata	ZH-H	accession	ZH-H		claude-sonnet-5-5	2026-12-24
 Aegilops_tauschii	AS2386	accession	AS2386		claude-sonnet-5-5	2026-12-23
 Aegilops_tauschii	AS2399	accession	AS2399		claude-sonnet-5-5	2026-12-23
 Aegilops_tauschii	AT1042 | RM	accession	AT1042		claude-sonnet-5-5	2026-12-23
@@ -5752,6 +5756,99 @@ Asparagus_officinalis	trilone | isolate: trilone_d_biological replicate 1	access
 Asparagus_officinalis	trilone | isolate: trilone_d_biological replicate 2	accession	trilone		claude-sonnet-5-5	2026-12-23
 Asparagus_officinalis	trilone | isolate: trilone_d_biological replicate 3	accession	trilone		claude-sonnet-5-5	2026-12-23
 Asparagus_officinalis	white shoot | Atlas | isolate: Isolate total RNA from tissue individual samples	accession	Atlas		claude-sonnet-5-5	2026-12-23
+Avena_fatua	Xinxiang | 3 -leaf-stage | isolate: mesosulfuron treatment1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Flower-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Leaf-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Leaf-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Leaf-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaCHO3-leaf-12h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaCHO3-leaf-12h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaCHO3-leaf-12h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaHCO3-leaf-6h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaHCO3-leaf-6h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaHCO3-leaf-6h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaHCO3-root-12h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaHCO3-root-12h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaHCO3-root-12h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaHCO3-root-6h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaHCO3-root-6h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-NaHCO3-root-6h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-leaf-12h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-leaf-12h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-leaf-12h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-leaf-6h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-leaf-6h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-leaf-6h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-root-12h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-root-12h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-root-12h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-root-6h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-root-6h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Nacl-root-6h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Root-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-Seed-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-drought-leaf-3h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-drought-leaf-3h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-drought-leaf-3h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-drought-leaf-6h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-drought-leaf-6h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-drought-leaf-6h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-droughtCK-leaf-3h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-droughtCK-leaf-3h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-droughtCK-leaf-3h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-droughtCK-leaf-6h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-droughtCK-leaf-6h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-droughtCK-leaf-6h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-leaf-12h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-leaf-12h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-leaf-12h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-leaf-6h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-leaf-6h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-leaf-6h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-root-12h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-root-12h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-root-12h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-root-6h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-root-6h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-heat-root-6h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-leaf-0h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-leaf-0h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-leaf-0h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-root-0h-1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-root-0h-2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Afat-root-0h-3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-0-16day-1_34	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-0-16day-2_35	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-0-16day-3_36	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-0-24h-1_28	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-0-24h-3_30	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-0-6h-3_27	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-0-7day-2_32	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-0-7day-3_33	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-85-16day-1_46	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-85-24h-1_40	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-85-24h-3_42	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-85-6h-1_37	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-85-6h-2_38	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-85-6h-3_39	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-85-7day-1_43	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Leaf-85-7day-2_44	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: No applicate	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: RNA_seq_AF_Seeding_1	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: RNA_seq_AF_Seeding_2	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: RNA_seq_AF_Seeding_3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-0-16day-1_10	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-0-24h-2_5	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-0-6h-3_3	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-0-7day-2_8	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-0-7day-3_9	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-85-16day-2_23	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-85-16day-3_24	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-85-24h-2_17	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-85-6h-2_14	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-85-6h-3_15	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-85-7day-1_19	not stated			claude-sonnet-5-5	2026-12-24
+Avena_fatua	isolate: Root-85-7day-2_20	not stated			claude-sonnet-5-5	2026-12-24
 Benincasa_hispida	B	accession	B		claude-sonnet-5-5	2026-12-23
 Benincasa_hispida	B214	accession	B214		claude-sonnet-5-5	2026-12-23
 Benincasa_hispida	B227	accession	B227		claude-sonnet-5-5	2026-12-23
@@ -5779,6 +5876,120 @@ Benincasa_hispida	wax gourd | isolate: leaf of wax gourd F. oxysporum-susceptibl
 Benincasa_hispida	wax gourd | isolate: leaf of wax gourd control1	not stated			claude-sonnet-5-5	2026-12-23
 Benincasa_hispida	wax gourd | isolate: leaf of wax gourd control2	not stated			claude-sonnet-5-5	2026-12-23
 Benincasa_hispida	wax gourd | isolate: leaf of wax gourd control3	not stated			claude-sonnet-5-5	2026-12-23
+Betula_platyphylla	Asian birch | isolate: BPCK1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Asian birch | isolate: BPCK2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Asian birch | isolate: BPCK3	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Asian birch | isolate: BPN1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Asian birch | isolate: BPN2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Asian birch | isolate: BPN3	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Betula platyphylla	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Betula platyphylla | isolate: BpYAB-KO1	mutant or transgenic		BpYAB	claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Betula platyphylla | isolate: BpYAB-KO2	mutant or transgenic		BpYAB	claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Betula platyphylla | isolate: BpYAB-KO3	mutant or transgenic		BpYAB	claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Betula platyphylla | isolate: BpYAB-OE1	mutant or transgenic		BpYAB	claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Betula platyphylla | isolate: BpYAB-OE2	mutant or transgenic		BpYAB	claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Betula platyphylla | isolate: BpYAB-OE3	mutant or transgenic		BpYAB	claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Betula platyphylla | isolate: WT1	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Betula platyphylla | isolate: WT2	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Betula platyphylla | isolate: WT3	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	DL-1	accession	DL-1		claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	L39	accession	L39		claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	L4	accession	L4		claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	L6	accession	L6		claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Natural birch	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Overexpression of BpERF61 in birch	mutant or transgenic		BpERF61	claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	WT	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	Wild-type birch	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 25 degrees celsius * 0 hours, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 25 degrees celsius * 0 hours, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 14 days, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 14 days, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 2 days, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 2 days, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 24 hours, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 24 hours, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 4 days, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 4 days, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 6 hours, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 6 hours, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 7 days, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 35 degrees celsius * 7 days, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 14 days, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 14 days, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 2 days, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 2 days, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 24 hours, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 24 hours, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 4 days, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 4 days, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 6 hours, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 6 hours, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 7 days, replicate = biological replicate 1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: 6 degrees celsius * 7 days, replicate = biological replicate 2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: Flower	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: WT-1	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: WT-2	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: WT-3	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: knockout lines biological replicate 1	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: knockout lines lines biological replicate 2	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: knockout lines lines biological replicate 3	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: over-expression lines biological replicate 1	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: over-expression lines biological replicate 2	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: over-expression lines biological replicate 3	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: plus tree	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: repeat1 mutant male inflorescences	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: repeat1 normal like male inflorescences	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: repeat1 wild type male inflorescences	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: repeat2 mutant male inflorescences	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: repeat2 normal like male inflorescences	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: repeat2 wild type male inflorescences	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: repeat3 mutant male inflorescences	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: repeat3 normal like male inflorescences	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: repeat3 wild type male inflorescences	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 12h-1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 12h-2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 12h-3	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 1h-1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 1h-2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 1h-3	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 24h-1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 24h-2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 24h-3	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 3h-1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 3h-2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 3h-3	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 5h-1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 5h-2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 5h-3	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 9h-1	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 9h-2	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: under salt stress 9h-3	not stated			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: wild type biological replicate 1	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: wild type biological replicate 2	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	isolate: wild type biological replicate 3	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: control lines under dark biological replicate 1	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: control lines under dark biological replicate 2	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: control lines under dark biological replicate 3	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: control lines under light biological replicate 1	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: control lines under light biological replicate 2	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: control lines under light biological replicate 3	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: mutant lines under dark biological replicate 1	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: mutant lines under dark biological replicate 2	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: mutant lines under dark biological replicate 3	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: mutant lines under light biological replicate 1	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: mutant lines under light biological replicate 2	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: mutant lines under light biological replicate 3	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: wild type under dark biological replicate 1	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: wild type under dark biological replicate 2	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: wild type under dark biological replicate 3	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: wild type under light biological replicate 1	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: wild type under light biological replicate 2	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	not applicate | isolate: wild type under light biological replicate 3	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	transgenic plant	mutant or transgenic			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	white birch | isolate: Wild-type Betula platyphylla 1	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	wild type	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	wild-type	wild type			claude-sonnet-5-5	2026-12-24
+Betula_platyphylla	wile type	wild type			claude-sonnet-5-5	2026-12-24
 Brachypodium_distachyon	21	accession	21		claude-sonnet-5-5	2026-12-23
 Brachypodium_distachyon	21-3	accession	21-3		claude-sonnet-5-5	2026-12-23
 Brachypodium_distachyon	ABR3	accession	ABR3		claude-sonnet-5-5	2026-12-23
@@ -14880,6 +15091,19 @@ Capsicum_chinense	isolate: male-3	not stated			claude-sonnet-5-5	2026-12-23
 Capsicum_chinense	isolate: offspring-1	not stated			claude-sonnet-5-5	2026-12-23
 Capsicum_chinense	isolate: offspring-2	not stated			claude-sonnet-5-5	2026-12-23
 Capsicum_chinense	isolate: offspring-3	not stated			claude-sonnet-5-5	2026-12-23
+Capsicum_frutescens	476	accession	476		claude-sonnet-5-5	2026-12-24
+Capsicum_frutescens	53	accession	53		claude-sonnet-5-5	2026-12-24
+Capsicum_frutescens	Kon jolokia	accession	Kon jolokia		claude-sonnet-5-5	2026-12-24
+Capsicum_frutescens	Northeast India	not stated			claude-sonnet-5-5	2026-12-24
+Capsicum_frutescens	Northeast, India	not stated			claude-sonnet-5-5	2026-12-24
+Capsicum_frutescens	Zunla-9	accession	Zunla-9		claude-sonnet-5-5	2026-12-24
+Capsicum_frutescens	isolate: Capsicum frutescens vs PBC688_ck_1	accession	PBC688		claude-opus-5-6	2026-12-24
+Capsicum_frutescens	isolate: Capsicum frutescens vs PBC688_ck_2	accession	PBC688		claude-opus-5-6	2026-12-24
+Capsicum_frutescens	isolate: Capsicum frutescens vs PBC688_ck_3	accession	PBC688		claude-opus-5-6	2026-12-24
+Capsicum_frutescens	isolate: Capsicum frutescens vs PBC688_treat_1	accession	PBC688		claude-opus-5-6	2026-12-24
+Capsicum_frutescens	isolate: Capsicum frutescens vs PBC688_treat_2	accession	PBC688		claude-opus-5-6	2026-12-24
+Capsicum_frutescens	isolate: Capsicum frutescens vs PBC688_treat_3	accession	PBC688		claude-opus-5-6	2026-12-24
+Capsicum_frutescens	isolate: Honglong 23	accession	Honglong 23		claude-sonnet-5-5	2026-12-24
 Capsicum_pubescens	CA255	accession	CA255		claude-sonnet-5-5	2026-12-23
 Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-10	accession			claude-sonnet-5-5	2026-12-23
 Capsicum_pubescens	inbred lines | pepper | isolate: inbred lines-11	accession			claude-sonnet-5-5	2026-12-23
@@ -14968,6 +15192,35 @@ Carica_papaya	isolate: cv. 'Daqing No.7'	accession	Daqing No.7		claude-sonnet-5-
 Carica_papaya	not aplicable | Meleira | isolate: not aplicable	not stated			claude-sonnet-5-5	2026-12-23
 Carica_papaya	sun up	accession	sun up		claude-sonnet-5-5	2026-12-23
 Carica_papaya	sunrise taichung	accession	sunrise taichung		claude-sonnet-5-5	2026-12-23
+Chamaecyparis_hodginsii	FJ415	accession	FJ415		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	FJ431	accession	FJ431		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L11_rep1	accession	L11		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L11_rep2	accession	L11		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L13_rep1	accession	L13		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L13_rep2	accession	L13		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L14_rep1	accession	L14		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L14_rep2	accession	L14		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L15_rep1	accession	L15		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L15_rep2	accession	L15		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L18_rep1	accession	L18		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L18_rep2	accession	L18		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L19_rep1	accession	L19		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L19_rep2	accession	L19		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L1_rep1	accession	L1		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L1_rep2	accession	L1		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L22_rep1	accession	L22		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L22_rep2	accession	L22		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L23_rep1	accession	L23		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L23_rep2	accession	L23		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L4_rep1	accession	L4		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L4_rep2	accession	L4		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L7_rep1	accession	L7		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L7_rep2	accession	L7		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L8_rep1	accession	L8		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L8_rep2	accession	L8		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L9_rep1	accession	L9		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: L9_rep2	accession	L9		claude-sonnet-5-5	2026-12-24
+Chamaecyparis_hodginsii	isolate: collected from natural environment	not stated			claude-sonnet-5-5	2026-12-24
 Cicer_arietinum	AnaC1F	accession	Ana		claude-sonnet-5-5	2026-12-23
 Cicer_arietinum	AnaT1F	accession	Ana		claude-sonnet-5-5	2026-12-23
 Cicer_arietinum	AnaT2F	accession	Ana		claude-sonnet-5-5	2026-12-23
@@ -17571,6 +17824,7 @@ Dimocarpus_longan	YY8	not stated			claude-sonnet-5-5	2026-12-23
 Dimocarpus_longan	isolate: laboratory sample	not stated			claude-sonnet-5-5	2026-12-23
 Dimocarpus_longan	mising | Honghezi | isolate: mising	accession	Honghezi		claude-sonnet-5-5	2026-12-23
 Dimocarpus_longan	sijihua	accession	sijihua		claude-sonnet-5-5	2026-12-23
+Eleocharis_baldwinii	Eleocharis baldwinii	not stated			claude-sonnet-5-5	2026-12-24
 Eragrostis_nindensis	isolate: collection of plants in pot 1	not stated			claude-sonnet-5-5	2026-12-23
 Eragrostis_nindensis	isolate: collection of plants in pot 2	not stated			claude-sonnet-5-5	2026-12-23
 Eragrostis_nindensis	isolate: collection of plants in pot 3	not stated			claude-sonnet-5-5	2026-12-23
@@ -17664,6 +17918,7 @@ Fagopyrum_esculentum	xi'nong9976 | isolate: isolate-21	accession	xi'nong9976		cl
 Fagopyrum_esculentum	xi'nong9976 | isolate: isolate-22	accession	xi'nong9976		claude-sonnet-5-5	2026-12-23
 Fagopyrum_esculentum	xi'nong9976 | isolate: isolate-23	accession	xi'nong9976		claude-sonnet-5-5	2026-12-23
 Fagopyrum_esculentum	xi'nong9976 | isolate: isolate-24	accession	xi'nong9976		claude-sonnet-5-5	2026-12-23
+Flacourtia_jangomas	isolate: wild	not stated			claude-sonnet-5-5	2026-12-24
 Fragaria_vesca	1008	accession	1008		claude-sonnet-5-5	2026-12-23
 Fragaria_vesca	5AF7	accession	5AF7		claude-sonnet-5-5	2026-12-23
 Fragaria_vesca	Alpine	not stated			claude-sonnet-5-5	2026-12-23
@@ -18258,6 +18513,7 @@ Gardenia_jasminoides	Wenzhi 1	accession	Wenzhi 1		claude-sonnet-5-5	2026-12-23
 Gardenia_jasminoides	isolate: Leaf, fruit	not stated			claude-sonnet-5-5	2026-12-23
 Glycine_canescens	PI440943	accession	PI440943		claude-sonnet-5-5	2026-12-23
 Glycine_canescens	isolate: CSIRO acc. G1232	accession	G1232		claude-sonnet-5-5	2026-12-23
+Glycine_falcata	isolate: G1718	accession	G1718		claude-sonnet-5-5	2026-12-24
 Glycine_max	(Shinsei)	accession	Shinsei		claude-sonnet-5-6	2026-12-21
 Glycine_max	0877	accession	0877		claude-sonnet-5-6	2026-12-21
 Glycine_max	1	not stated			claude-sonnet-5-6	2026-12-21
@@ -21422,6 +21678,8 @@ Glycine_soja	wild | ZYD03757	accession	ZYD03757		claude-sonnet-5-5	2026-12-23
 Glycine_soja	wild | ZYD03888	accession	ZYD03888		claude-sonnet-5-5	2026-12-23
 Glycine_soja	wild | ZYD04366	accession	ZYD04366		claude-sonnet-5-5	2026-12-23
 Glycine_soja	wild | ZYD05839	accession	ZYD05839		claude-sonnet-5-5	2026-12-23
+Glycine_stenophita	isolate: CSIRO acc. G1974	accession	G1974		claude-sonnet-5-5	2026-12-24
+Glycine_stenophita	isolate: G1974	accession	G1974		claude-sonnet-5-5	2026-12-24
 Gossypium_anomalum	X15	accession	X15		claude-sonnet-5-5	2026-12-23
 Gossypium_anomalum	isolate: a diploid wild cotton species	not stated			claude-sonnet-5-5	2026-12-23
 Gossypium_arboreum	A2	not stated			claude-sonnet-5-5	2026-12-23
@@ -24847,6 +25105,7 @@ Hevea_brasiliensis	reyan7-33-37	accession	reyan7-33-37		claude-sonnet-5-5	2026-1
 Hevea_brasiliensis	reyan7-33-97	accession	reyan7-33-97		claude-sonnet-5-5	2026-12-23
 Hevea_brasiliensis	rubber tree RY7-33-97	accession	RY7-33-97		claude-sonnet-5-5	2026-12-23
 Hevea_brasiliensis	wild type	wild type			claude-sonnet-5-5	2026-12-23
+Hordeum_bulbosum	germinated from seeds sampled at Alon HaGalil, Israel	not stated			claude-sonnet-5-5	2026-12-24
 Hordeum_vulgare	08-49	accession	08-49		claude-sonnet-5-5	2026-12-23
 Hordeum_vulgare	1	not stated			claude-sonnet-5-5	2026-12-23
 Hordeum_vulgare	1 | isolate: ZD9-CK-YL2-1	accession	ZD9		claude-sonnet-5-5	2026-12-23
@@ -27091,6 +27350,15 @@ Hordeum_vulgare	wildtype1 | Vlamingh | isolate: Australia	accession	Vlamingh		cl
 Hordeum_vulgare	wildtype2 | Vlamingh | isolate: Australia	accession	Vlamingh		claude-sonnet-5-5	2026-12-23
 Hordeum_vulgare	wt | Scarlett	accession	Scarlett		claude-sonnet-5-5	2026-12-23
 Hordeum_vulgare	yungongmai 005	accession	yungongmai 005		claude-sonnet-5-5	2026-12-23
+Idesia_polycarpa	China	not stated			claude-sonnet-5-5	2026-12-24
+Idesia_polycarpa	Idesia polycarpa Maxim. var. vestita Diels	not stated			claude-sonnet-5-5	2026-12-24
+Idesia_polycarpa	Ningqiang	not stated			claude-sonnet-5-5	2026-12-24
+Idesia_polycarpa	Shaanxi	not stated			claude-sonnet-5-5	2026-12-24
+Idesia_polycarpa	Shannxi	not stated			claude-sonnet-5-5	2026-12-24
+Idesia_polycarpa	cultivated	not stated			claude-sonnet-5-5	2026-12-24
+Idesia_polycarpa	isolate: 76A	accession	76A		claude-sonnet-5-5	2026-12-24
+Idesia_polycarpa	isolate: Three periods both male and female flowers	not stated			claude-sonnet-5-5	2026-12-24
+Idesia_polycarpa	oil crops	not stated			claude-sonnet-5-5	2026-12-24
 Juglans_mandshurica	Flowers of Juglans mandshurica	not stated			claude-sonnet-5-5	2026-12-23
 Juglans_mandshurica	Harbin	not stated			claude-sonnet-5-5	2026-12-23
 Juglans_mandshurica	Juglans	not stated			claude-sonnet-5-5	2026-12-23
@@ -27451,6 +27719,7 @@ Juglans_regia	zha343_6	accession	zha343		claude-sonnet-5-5	2026-12-23
 Juglans_regia	zha343_7	accession	zha343		claude-sonnet-5-5	2026-12-23
 Juglans_regia	zha343_8	accession	zha343		claude-sonnet-5-5	2026-12-23
 Juglans_regia	zha343_9	accession	zha343		claude-sonnet-5-5	2026-12-23
+Kalanchoe_daigremontiana	wild type genotype	wild type			claude-sonnet-5-5	2026-12-24
 Lablab_purpureus	Bianhong 01	accession	Bianhong 01		claude-sonnet-5-5	2026-12-23
 Lablab_purpureus	C204	accession	C204		claude-sonnet-5-5	2026-12-23
 Lablab_purpureus	D14411	accession	D14411		claude-sonnet-5-5	2026-12-23
@@ -27596,6 +27865,89 @@ Lagenaria_siceraria	isolate: xigua-6du-1	not stated			claude-sonnet-5-5	2026-12-
 Lagenaria_siceraria	isolate: xigua-6du-2	not stated			claude-sonnet-5-5	2026-12-23
 Lagenaria_siceraria	j73	accession	j73		claude-sonnet-5-5	2026-12-23
 Lagenaria_siceraria	j83	accession	j83		claude-sonnet-5-5	2026-12-23
+Lens_culinaris	06H138L-07HS2012-10SA002	accession	06H138L-07HS2012-10SA002		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	06H319L-10H4002	accession	06H319L-10H4002		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	07H081L-08HS2015	accession	07H081L-08HS2015		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	07H190L-07HG1006-08HS2015	accession	07H190L-07HG1006-08HS2015		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	07H205L-10H4018	accession	07H205L-10H4018		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	07H212L-07HG1005-08HS2023	accession	07H212L-07HG1005-08HS2023		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	09H043L-12H3005	accession	09H043L-12H3005		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	09H111L-11HS3006	accession	09H111L-11HS3006		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	09H111L-11HS3006-13BO001	accession	09H111L-11HS3006-13BO001		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	09H150L-12HSHI3007	accession	09H150L-12HSHI3007		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	09H155L-13H4012	accession	09H155L-13H4012		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H039L-12HS3001	accession	10H039L-12HS3001		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H061L-12HS3005	accession	10H061L-12HS3005		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H168L-11HS2008	accession	10H168L-11HS2008		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H171L-11HS2010	accession	10H171L-11HS2010		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H178L-11HS2005	accession	10H178L-11HS2005		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H196L-3-12AHM2009	accession	10H196L-3-12AHM2009		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H202L-10HG1006-11HSHI2001	accession	10H202L-10HG1006-11HSHI2001		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H367L-12HSHI2001	accession	10H367L-12HSHI2001		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H383L-12HS3009	accession	10H383L-12HS3009		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H397L-14HHI4001	accession	10H397L-14HHI4001		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H442L-11HS2001	accession	10H442L-11HS2001		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H444L-11-12HS3002	accession	10H444L-11-12HS3002		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	10H450L-7-12HS3003	accession	10H450L-7-12HS3003		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	11H022L-12HS2004	accession	11H022L-12HS2004		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	11H104L-12HS2004	accession	11H104L-12HS2004		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	11H153L-1-13BOHI3003	accession	11H153L-1-13BOHI3003		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	11H234L-12HS2006	accession	11H234L-12HS2006		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	11H399L-14HHI4005	accession	11H399L-14HHI4005		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	A0000008	accession	A0000008		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	A0000094	accession	A0000094		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	A0000170	accession	A0000170		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	A0000370	accession	A0000370		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	A0000669	accession	A0000669		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	A0000677	accession	A0000677		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	Alpo	accession	Alpo		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CDC Gold	accession	CDC Gold		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CDC Redberry	accession	CDC Redberry		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CDC Redmoon	accession	CDC Redmoon		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CIPAL1301	accession	CIPAL1301		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CIPAL1302	accession	CIPAL1302		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CIPAL1504	accession	CIPAL1504		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CIPAL1522	accession	CIPAL1522		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CIPAL1601	accession	CIPAL1601		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CIPAL1602	accession	CIPAL1602		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CIPAL1621	accession	CIPAL1621		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	CN 45073	accession	CN 45073		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	Cassab	accession	Cassab		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	F7 RIL	cross or population			claude-sonnet-5-5	2026-12-24
+Lens_culinaris	FLIP07-22L	accession	FLIP07-22L		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	FLIP09-32L-12SA001	accession	FLIP09-32L-12SA001		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	FLIP11-57L	accession	FLIP11-57L		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	FLIP11-62L	accession	FLIP11-62L		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	FLIP2010-9L	accession	FLIP2010-9L		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	FLIP2011-51L	accession	FLIP2011-51L		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	IG3973	accession	IG3973		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	IG4258	accession	IG4258		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	ILL 6002	accession	ILL 6002		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	ILL10659-12SA002	accession	ILL10659-12SA002		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	ILL10668-12SA001	accession	ILL10668-12SA001		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	ILL10758-12SA001	accession	ILL10758-12SA001		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	ILWL235	accession	ILWL235		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	L 4147 | Resistant Line	accession	L 4147		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	L-4076	accession	L-4076		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	L4602_R1	accession	L4602		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	L4602_R2	accession	L4602		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	L830	accession	L830		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	L830_R1	accession	L830		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	L830_R2	accession	L830		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	LLS 18-109 | Susceptible Line	accession	LLS 18-109		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	Lens culinaris subsp. culinaris	not stated			claude-sonnet-5-5	2026-12-24
+Lens_culinaris	Lupa	accession	Lupa		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	PBA Blitz	accession	PBA Blitz		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	PDL-1	accession	PDL-1		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	PDL-2, PDL-2, JL-3, JL-3	cross or population	PDL-2 x JL-3		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	Precoz	accession	Precoz		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	Redberry	accession	Redberry		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	Redmoon | isolate: RNA extraction	accession	Redmoon		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	WBL-77	accession	WBL-77		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	wild type genotype | CDC Redberry	accession	CDC Redberry		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	wild type genotype | Campisi	accession	Campisi		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	wild type genotype | Castellana	accession	Castellana		claude-sonnet-5-5	2026-12-24
+Lens_culinaris	wild type | Medik. cv. Sultan	accession	Sultan		claude-sonnet-5-5	2026-12-24
 Litchi_chinensis	1	accession	1		claude-sonnet-5-5	2026-12-23
 Litchi_chinensis	10	accession	10		claude-sonnet-5-5	2026-12-23
 Litchi_chinensis	11	accession	11		claude-sonnet-5-5	2026-12-23
@@ -40788,6 +41140,90 @@ Paulownia_fortunei	isolate: tissue culture	not stated			claude-sonnet-5-5	2026-1
 Paulownia_fortunei	paulownia fortunei	not stated			claude-sonnet-5-5	2026-12-23
 Paulownia_fortunei	tissue cultural seedling	not stated			claude-sonnet-5-5	2026-12-23
 Paulownia_fortunei	tissue culture seedling	not stated			claude-sonnet-5-5	2026-12-23
+Pennisetum_glaucum	1319 | Almazre, Alhamanah, Mahd adh Dhahab Governorate, Madinah province, Saudi Arabia | (Pennisetum glaucum (L.) R. Br. ssp. monodii (Maire) Brun- ken) | Almazre, Alhamanah, Mahd adh Dhahab Governora	accession	1319		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	220	accession	220		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	249	accession	249		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	337	accession	337		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	841-B and PPMI-69	cross or population	841-B x PPMI-69		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Bangde NO.1	accession	Bangde NO.1		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Chadi Bajri-biological replicate-1	accession	Chadi Bajri		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Chadi Bajri-biological replicate-2	accession	Chadi Bajri		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Ci134	accession	Ci134		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Damodhar Bajri-biological replicate-1	accession	Damodhar Bajri		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Damodhar Bajri-biological replicate-2	accession	Damodhar Bajri		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	H77/833-2 | isolate: Pearl millet	accession	H77/833-2		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	High Rancid | HHB67-IMP | isolate: R1	accession	HHB67-IMP		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	High Rancid | HHB67-IMP | isolate: R2	accession	HHB67-IMP		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	High Rancid | HHB67-IMP | isolate: R3	accession	HHB67-IMP		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	ICMB 843	accession	ICMB 843		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	ICMB 863	accession	ICMB 863		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	ICMB 93333	accession	ICMB 93333		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	ICMB00333	accession	ICMB00333		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	ICMB00555	accession	ICMB00555		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	ICMB01222C	accession	ICMB01222		claude-opus-5-6	2026-12-24
+Pennisetum_glaucum	ICMB01222S	accession	ICMB01222		claude-opus-5-6	2026-12-24
+Pennisetum_glaucum	ICMB081C	accession	ICMB081		claude-opus-5-6	2026-12-24
+Pennisetum_glaucum	ICMB081S	accession	ICMB081		claude-opus-5-6	2026-12-24
+Pennisetum_glaucum	ICMB843	accession	ICMB843		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	ICMP-451	accession	ICMP-451		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Low rancid | JAFARABADI | isolate: R1	accession	JAFARABADI		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Low rancid | JAFARABADI | isolate: R3	accession	JAFARABADI		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	PC701-biological replicate-1	accession	PC701		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	PC701-biological replicate-2	accession	PC701		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	PE08038	accession	PE08038		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	PE11359	accession	PE11359		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	PI 279664	accession	PI 279664		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	PI586660	accession	PI586660		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	PI591068	accession	PI591068		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	PRLT2/89-33	accession	PRLT2/89-33		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	PRLT2/89-33 | isolate: Pearl millet	accession	PRLT2/89-33		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pe01458	accession	Pe01458		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pe05720	accession	Pe05720		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pe08038	accession	Pe08038		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pe08055	accession	Pe08055		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pe08127	accession	Pe08127		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pe08165	accession	Pe08165		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pe08482	accession	Pe08482		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pe08721	accession	Pe08721		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pe08744	accession	Pe08744		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pearl millet genotype ICMR 356	accession	ICMR 356		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pearl millet genotypes BMR genotype	not stated			claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pearl millet genotypes BMR genotypes	not stated			claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pearl millet genotypes Baif Bajra 1	accession	Baif Bajra 1		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pearl millet genotypes ICMB 99666	accession	ICMB 99666		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pearl millet genotypes IP8955	accession	IP8955		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pearl millet genotypes IP8956	accession	IP8956		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pearl millet genotypes IP8957	accession	IP8957		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pearl millet genotypes Non BMR genotypes	not stated			claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pusa1201-biological replicate-1	accession	Pusa1201		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Pusa1201-biological replicate-2	accession	Pusa1201		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Resistant bulk	not stated			claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Suceptible bulk	not stated			claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	TifLeaf3	accession	TifLeaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	TifLeaf3 | isolate: Pmleaf_1	accession	TifLeaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	TifLeaf3 | isolate: Pmleaf_2	accession	TifLeaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tifleaf 3	accession	Tifleaf 3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tifleaf3	accession	Tifleaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tift23DB	accession	Tift23DB		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	TiftBC7	accession	TiftBC7		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HCK1	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HCK2	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HCK3	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HP1	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HP2	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HP3	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HPT1	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HPT2	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HPT3	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HT1	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HT2	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	Tileaf3 | isolate: HT3	accession	Tileaf3		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	USDA PI 583800	accession	PI 583800		claude-opus-5-6	2026-12-24
+Pennisetum_glaucum	Wild (Pennisetum glaucum monodii)	not stated			claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	isolate: 3_9	not stated			claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	isolate: 9_8	not stated			claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	isolate: PI343841	accession	PI343841		claude-sonnet-5-5	2026-12-24
+Pennisetum_glaucum	tiff leaf 3 | isolate: Leaf	accession	tiff leaf 3		claude-sonnet-5-5	2026-12-24
 Phaseolus_vulgaris	093C	accession	093		claude-opus-5-6	2026-12-23
 Phaseolus_vulgaris	093T	accession	093		claude-opus-5-6	2026-12-23
 Phaseolus_vulgaris	120C	accession	120		claude-opus-5-6	2026-12-23
@@ -41507,6 +41943,322 @@ Physcomitrium_patens	wild type (Gransden strain)	accession	Gransden		claude-sonn
 Physcomitrium_patens	"wild type | isolate: Physcomitrella patens ""Gransden 2004"""	accession	Gransden 2004		claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	wild-type	wild type			claude-sonnet-5-5	2026-12-23
 Physcomitrium_patens	wt | Grandsen	accession	Grandsen		claude-sonnet-5-5	2026-12-23
+Picea_abies	18	accession	18		claude-sonnet-5-5	2026-12-24
+Picea_abies	1977 | isolate: 87087_8	accession	1977		claude-sonnet-5-5	2026-12-24
+Picea_abies	1977 | isolate: L12-1	accession	1977		claude-sonnet-5-5	2026-12-24
+Picea_abies	1977 | isolate: S16-4	accession	1977		claude-sonnet-5-5	2026-12-24
+Picea_abies	1977 | isolate: Wounding	accession	1977		claude-sonnet-5-5	2026-12-24
+Picea_abies	28	accession	28		claude-sonnet-5-5	2026-12-24
+Picea_abies	427 | isolate: 87087_8	accession	427		claude-sonnet-5-5	2026-12-24
+Picea_abies	427 | isolate: L12-1	accession	427		claude-sonnet-5-5	2026-12-24
+Picea_abies	427 | isolate: S16-4	accession	427		claude-sonnet-5-5	2026-12-24
+Picea_abies	427 | isolate: Wounding	accession	427		claude-sonnet-5-5	2026-12-24
+Picea_abies	8590 | isolate: 87087_8	accession	8590		claude-sonnet-5-5	2026-12-24
+Picea_abies	8590 | isolate: L12-1	accession	8590		claude-sonnet-5-5	2026-12-24
+Picea_abies	8590 | isolate: S16-4	accession	8590		claude-sonnet-5-5	2026-12-24
+Picea_abies	8590 | isolate: Wounding	accession	8590		claude-sonnet-5-5	2026-12-24
+Picea_abies	ASS-7	accession	ASS-7		claude-sonnet-5-5	2026-12-24
+Picea_abies	Acrocona	accession	Acrocona		claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 1 | Progeny 20	accession	Progeny 20		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 1 | Progeny 57	accession	Progeny 57		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 1 | Progeny 71	accession	Progeny 71		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 1 | Progeny 72	accession	Progeny 72		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 10 | Progeny 34	accession	Progeny 34		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 10 | Progeny 9	accession	Progeny 9		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 11 | Progeny 57	accession	Progeny 57		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 13 | Progeny 14	accession	Progeny 14		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 13 | Progeny 64	accession	Progeny 64		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 14 | Progeny 20	accession	Progeny 20		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 14 | Progeny 42	accession	Progeny 42		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 14 | Progeny 51	accession	Progeny 51		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 15 | Progeny 7	accession	Progeny 7		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 16 | Progeny 2	accession	Progeny 2		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 16 | Progeny 65	accession	Progeny 65		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 16 | Progeny 7	accession	Progeny 7		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 17 | Progeny 14	accession	Progeny 14		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 18 | Progeny 82	accession	Progeny 82		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 19 | Progeny 65	accession	Progeny 65		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 19 | Progeny 89	accession	Progeny 89		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 2 | Progeny 7	accession	Progeny 7		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 21 | Progeny 82	accession	Progeny 82		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 21 | Progeny 89	accession	Progeny 89		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 22 | Progeny 2	accession	Progeny 2		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 22 | Progeny 7	accession	Progeny 7		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 23 | Progeny 72	accession	Progeny 72		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 24 | Progeny 82	accession	Progeny 82		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 25 | Progeny 20	accession	Progeny 20		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 25 | Progeny 40	accession	Progeny 40		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 25 | Progeny 42	accession	Progeny 42		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 25 | Progeny 57	accession	Progeny 57		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 26 | Progeny 2	accession	Progeny 2		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 26 | Progeny 34	accession	Progeny 34		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 26 | Progeny 42	accession	Progeny 42		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 26 | Progeny 72	accession	Progeny 72		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 26 | Progeny 9	accession	Progeny 9		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 27 | Progeny 71	accession	Progeny 71		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 28 | Progeny 57	accession	Progeny 57		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 29 | Progeny 71	accession	Progeny 71		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 29 | Progeny 72	accession	Progeny 72		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 29 | Progeny 82	accession	Progeny 82		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 29 | Progeny 89	accession	Progeny 89		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 3 | Progeny 72	accession	Progeny 72		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 3 | Progeny 82	accession	Progeny 82		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 3 | Progeny 9	accession	Progeny 9		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 30 | Progeny 14	accession	Progeny 14		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 30 | Progeny 2	accession	Progeny 2		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 30 | Progeny 42	accession	Progeny 42		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 30 | Progeny 51	accession	Progeny 51		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 30 | Progeny 65	accession	Progeny 65		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 31 | Progeny 7	accession	Progeny 7		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 31 | Progeny 71	accession	Progeny 71		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 33 | Progeny 14	accession	Progeny 14		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 33 | Progeny 34	accession	Progeny 34		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 33 | Progeny 51	accession	Progeny 51		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 33 | Progeny 89	accession	Progeny 89		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 35 | Progeny 20	accession	Progeny 20		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 35 | Progeny 82	accession	Progeny 82		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 36 | Progeny 89	accession	Progeny 89		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 37 | Progeny 34	accession	Progeny 34		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 37 | Progeny 71	accession	Progeny 71		claude-opus-5-6	2026-12-24
+Picea_abies	Individual 38 | Progeny 14	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 38 | Progeny 40	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 38 | Progeny 42	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 4 | Progeny 2	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 4 | Progeny 40	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 4 | Progeny 51	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 4 | Progeny 64	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 4 | Progeny 65	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 40 | Progeny 20	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 40 | Progeny 40	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 40 | Progeny 51	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 41 | Progeny 14	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 41 | Progeny 9	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 42 | Progeny 34	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 42 | Progeny 9	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 43 | Progeny 20	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 43 | Progeny 40	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 44 | Progeny 57	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 44 | Progeny 65	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 45 | Progeny 64	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 46 | Progeny 64	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 46 | Progeny 7	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 47 | Progeny 2	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 47 | Progeny 72	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 48 | Progeny 71	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 49 | Progeny 42	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 49 | Progeny 51	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 5 | Progeny 40	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 5 | Progeny 65	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 5 | Progeny 89	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 50 | Progeny 64	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 7 | Progeny 64	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 8 | Progeny 57	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 8 | Progeny 9	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Individual 9 | Progeny 34	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	K27-2125	accession	K27-2125		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP/2/31276/05 | isolate: P2C_R1	accession	MP/2/31276/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP/2/31276/05 | isolate: P2C_R2	accession	MP/2/31276/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP/2/31276/05 | isolate: P2C_R3	accession	MP/2/31276/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP/2/31276/05 | isolate: P2D_R1	accession	MP/2/31276/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP/2/31276/05 | isolate: P2D_R2	accession	MP/2/31276/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP/2/31276/05 | isolate: P2D_R3	accession	MP/2/31276/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP2/31040/05 | isolate: P1C_R1	accession	MP2/31040/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP2/31040/05 | isolate: P1C_R2	accession	MP2/31040/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP2/31040/05 | isolate: P1C_R3	accession	MP2/31040/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP2/31040/05 | isolate: P1D_R1	accession	MP2/31040/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP2/31040/05 | isolate: P1D_R2	accession	MP2/31040/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	MP2/31040/05 | isolate: P1D_R3	accession	MP2/31040/05		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW1 | Spruce	accession	NorW1		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW10 | Spruce	accession	NorW10		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW100 | Spruce	accession	NorW100		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW101 | Spruce	accession	NorW101		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW102 | Spruce	accession	NorW102		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW103 | Spruce	accession	NorW103		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW104 | Spruce	accession	NorW104		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW105 | Spruce	accession	NorW105		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW106 | Spruce	accession	NorW106		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW107 | Spruce	accession	NorW107		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW108 | Spruce	accession	NorW108		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW109 | Spruce	accession	NorW109		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW11 | Spruce	accession	NorW11		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW110 | Spruce	accession	NorW110		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW111 | Spruce	accession	NorW111		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW112 | Spruce	accession	NorW112		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW113 | Spruce	accession	NorW113		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW114 | Spruce	accession	NorW114		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW115 | Spruce	accession	NorW115		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW116 | Spruce	accession	NorW116		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW117 | Spruce	accession	NorW117		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW118 | Spruce	accession	NorW118		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW119 | Spruce	accession	NorW119		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW12 | Spruce	accession	NorW12		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW120 | Spruce	accession	NorW120		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW121 | Spruce	accession	NorW121		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW122 | Spruce	accession	NorW122		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW123 | Spruce	accession	NorW123		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW124 | Spruce	accession	NorW124		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW125 | Spruce	accession	NorW125		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW126 | Spruce	accession	NorW126		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW127 | Spruce	accession	NorW127		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW128 | Spruce	accession	NorW128		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW129 | Spruce	accession	NorW129		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW13 | Spruce	accession	NorW13		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW14 | Spruce	accession	NorW14		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW15 | Spruce	accession	NorW15		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW16 | Spruce	accession	NorW16		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW17 | Spruce	accession	NorW17		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW18 | Spruce	accession	NorW18		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW19 | Spruce	accession	NorW19		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW2 | Spruce	accession	NorW2		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW20 | Spruce	accession	NorW20		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW21 | Spruce	accession	NorW21		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW22 | Spruce	accession	NorW22		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW23 | Spruce	accession	NorW23		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW24 | Spruce	accession	NorW24		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW25 | Spruce	accession	NorW25		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW26 | Spruce	accession	NorW26		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW27 | Spruce	accession	NorW27		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW28 | Spruce	accession	NorW28		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW29 | Spruce	accession	NorW29		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW3 | Spruce	accession	NorW3		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW30 | Spruce	accession	NorW30		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW31 | Spruce	accession	NorW31		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW32 | Spruce	accession	NorW32		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW33 | Spruce	accession	NorW33		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW34 | Spruce	accession	NorW34		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW35 | Spruce	accession	NorW35		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW36 | Spruce	accession	NorW36		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW37 | Spruce	accession	NorW37		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW38 | Spruce	accession	NorW38		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW39 | Spruce	accession	NorW39		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW4 | Spruce	accession	NorW4		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW40 | Spruce	accession	NorW40		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW41 | Spruce	accession	NorW41		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW42 | Spruce	accession	NorW42		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW43 | Spruce	accession	NorW43		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW44 | Spruce	accession	NorW44		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW45 | Spruce	accession	NorW45		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW46 | Spruce	accession	NorW46		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW47 | Spruce	accession	NorW47		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW48 | Spruce	accession	NorW48		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW49 | Spruce	accession	NorW49		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW5 | Spruce	accession	NorW5		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW50 | Spruce	accession	NorW50		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW51 | Spruce	accession	NorW51		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW52 | Spruce	accession	NorW52		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW53 | Spruce	accession	NorW53		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW54 | Spruce	accession	NorW54		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW55 | Spruce	accession	NorW55		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW56 | Spruce	accession	NorW56		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW57 | Spruce	accession	NorW57		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW58 | Spruce	accession	NorW58		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW59 | Spruce	accession	NorW59		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW6 | Spruce	accession	NorW6		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW60 | Spruce	accession	NorW60		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW61 | Spruce	accession	NorW61		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW62 | Spruce	accession	NorW62		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW63 | Spruce	accession	NorW63		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW64 | Spruce	accession	NorW64		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW65 | Spruce	accession	NorW65		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW66 | Spruce	accession	NorW66		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW67 | Spruce	accession	NorW67		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW68 | Spruce	accession	NorW68		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW69 | Spruce	accession	NorW69		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW7 | Spruce	accession	NorW7		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW70 | Spruce	accession	NorW70		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW71 | Spruce	accession	NorW71		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW72 | Spruce	accession	NorW72		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW73 | Spruce	accession	NorW73		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW74 | Spruce	accession	NorW74		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW75 | Spruce	accession	NorW75		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW76 | Spruce	accession	NorW76		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW77 | Spruce	accession	NorW77		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW78 | Spruce	accession	NorW78		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW79 | Spruce	accession	NorW79		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW8 | Spruce	accession	NorW8		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW80 | Spruce	accession	NorW80		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW81 | Spruce	accession	NorW81		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW82 | Spruce	accession	NorW82		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW83 | Spruce	accession	NorW83		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW84 | Spruce	accession	NorW84		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW85 | Spruce	accession	NorW85		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW86 | Spruce	accession	NorW86		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW87 | Spruce	accession	NorW87		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW88 | Spruce	accession	NorW88		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW89 | Spruce	accession	NorW89		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW9 | Spruce	accession	NorW9		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW90 | Spruce	accession	NorW90		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW91 | Spruce	accession	NorW91		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW92 | Spruce	accession	NorW92		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW93 | Spruce	accession	NorW93		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW94 | Spruce	accession	NorW94		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW95 | Spruce	accession	NorW95		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW96 | Spruce	accession	NorW96		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW97 | Spruce	accession	NorW97		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW98 | Spruce	accession	NorW98		claude-sonnet-5-5	2026-12-24
+Picea_abies	NorW99 | Spruce	accession	NorW99		claude-sonnet-5-5	2026-12-24
+Picea_abies	PRA-A	accession	PRA-A		claude-sonnet-5-5	2026-12-24
+Picea_abies	PRA-B	accession	PRA-B		claude-sonnet-5-5	2026-12-24
+Picea_abies	PRA-D	accession	PRA-D		claude-sonnet-5-5	2026-12-24
+Picea_abies	PRA-R	accession	PRA-R		claude-sonnet-5-5	2026-12-24
+Picea_abies	PaVIII | isolate: OE_PaMYB11 embryogenic tissue1	mutant or transgenic	PaVIII	PaMYB11	claude-sonnet-5-5	2026-12-24
+Picea_abies	PaVIII | isolate: OE_PaMYB11 embryogenic tissue2	mutant or transgenic	PaVIII	PaMYB11	claude-sonnet-5-5	2026-12-24
+Picea_abies	PaVIII | isolate: OE_PaMYB11 embryogenic tissue3	mutant or transgenic	PaVIII	PaMYB11	claude-sonnet-5-5	2026-12-24
+Picea_abies	PaVIII | isolate: SRDX_PaMYB11 embryogenic tissue1	mutant or transgenic	PaVIII	PaMYB11	claude-sonnet-5-5	2026-12-24
+Picea_abies	PaVIII | isolate: SRDX_PaMYB11 embryogenic tissue2	mutant or transgenic	PaVIII	PaMYB11	claude-sonnet-5-5	2026-12-24
+Picea_abies	PaVIII | isolate: SRDX_PaMYB11 embryogenic tissue3	mutant or transgenic	PaVIII	PaMYB11	claude-sonnet-5-5	2026-12-24
+Picea_abies	PaVIII | isolate: wild type embryogenic tissue1	accession	PaVIII		claude-sonnet-5-5	2026-12-24
+Picea_abies	PaVIII | isolate: wild type embryogenic tissue2	accession	PaVIII		claude-sonnet-5-5	2026-12-24
+Picea_abies	PaVIII | isolate: wild type embryogenic tissue3	accession	PaVIII		claude-sonnet-5-5	2026-12-24
+Picea_abies	Provenance: Fi 89 (2.1/ts)	accession	Fi 89		claude-opus-5-6	2026-12-24
+Picea_abies	S21K7622126	accession	S21K7622126		claude-sonnet-5-5	2026-12-24
+Picea_abies	S21K7622184	accession	S21K7622184		claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 1	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 10	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 11	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 12	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 2	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 3	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 4	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 5	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 6	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 7	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 8	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	Slow | isolate: Tree from chamber 9	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	WT	wild type			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: Clone 137	accession	Clone 137		claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: Norway spruce tree 1	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: Norway spruce tree 2	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: Norway spruce tree 3	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: Norway spruce tree 4	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: Norway spruce tree 5	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: clone Marienberg, ramet 1	accession	Marienberg		claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: clone Marienberg, ramet 2	accession	Marienberg		claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: clone Marienberg, ramet 3	accession	Marienberg		claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: clone Marienberg, ramet 6	accession	Marienberg		claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: clone Marienberg, ramet 7	accession	Marienberg		claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: clone Marienberg, ramet 8	accession	Marienberg		claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: samples after 44 degree heat stress	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: samples after 52 degree heat stress	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: samples before 44 degree heat stress	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: samples before 52 degree heat stress	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: samples under 44 degree heat stress	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	isolate: samples under 52 degree heat stress	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	seeds from the Center of Tree Seed of Canada | Picea abies | isolate: R17029541	not stated			claude-opus-5-6	2026-12-24
+Picea_abies	seeds from the Center of Tree Seed of Canada | Picea abies | isolate: R17029551	not stated			claude-opus-5-6	2026-12-24
+Picea_abies	seeds from the Center of Tree Seed of Canada | Picea abies | isolate: R17029551--R80	not stated			claude-opus-5-6	2026-12-24
+Picea_abies	seeds from the Center of Tree Seed of Canada | Picea abies | isolate: R17029551--R85	not stated			claude-opus-5-6	2026-12-24
+Picea_abies	susceptible1	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	susceptible2	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	susceptible3	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	tolerant1	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	tolerant2	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	tolerant3	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	tolerant4	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	tolerant5	not stated			claude-sonnet-5-5	2026-12-24
+Picea_abies	wild type	wild type			claude-sonnet-5-5	2026-12-24
+Picea_abies	wild type genotype	wild type			claude-sonnet-5-5	2026-12-24
+Picea_abies	wt	wild type			claude-sonnet-5-5	2026-12-24
 Piper_sarmentosum	isolate: Piper	not stated			claude-sonnet-5-5	2026-12-23
 Pisum_sativum	00-5001, 00-5003, 00-5004, 00-5007	cross or population	00-5001 x 00-5003 x 00-5004 x 00-5007		claude-sonnet-5-5	2026-12-23
 Pisum_sativum	11HP302-12HO-1	accession	11HP302-12HO-1		claude-sonnet-5-5	2026-12-23
@@ -41757,6 +42509,12 @@ Pisum_sativum	veg2-1 | NGB5839	mutant or transgenic	NGB5839	veg2	claude-sonnet-5
 Pisum_sativum	wild type genotype | Caméor	accession	Caméor		claude-sonnet-5-5	2026-12-23
 Pisum_sativum	wild type genotype | Thomas Laxton	accession	Thomas Laxton		claude-sonnet-5-5	2026-12-23
 Pisum_sativum	wild-type | NGB5839	accession	NGB5839		claude-sonnet-5-5	2026-12-23
+Platycladus_orientalis	Dieye	accession	Dieye		claude-sonnet-5-5	2026-12-24
+Platycladus_orientalis	Mancheng No.1	accession	Mancheng No.1		claude-sonnet-5-5	2026-12-24
+Platycladus_orientalis	isolate: female cone collected at the pollination stage	not stated			claude-sonnet-5-5	2026-12-24
+Platycladus_orientalis	isolate: female cone collected at the pre-pollination stage	not stated			claude-sonnet-5-5	2026-12-24
+Platycladus_orientalis	isolate: non-root pruning and root pruning	not stated			claude-sonnet-5-5	2026-12-24
+Platycladus_orientalis	isolate: seed	not stated			claude-sonnet-5-5	2026-12-24
 Populus_adenopoda	isolate: PAD01	accession	PAD01		claude-sonnet-5-5	2026-12-23
 Populus_adenopoda	isolate: PAD02	accession	PAD02		claude-sonnet-5-5	2026-12-23
 Populus_adenopoda	isolate: PAD03	accession	PAD03		claude-sonnet-5-5	2026-12-23
@@ -43546,6 +44304,11 @@ Selaginella_moellendorffii	China	not stated			claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	WT	wild type			claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	wild type	wild type			claude-sonnet-5-5	2026-12-23
 Selaginella_moellendorffii	wild type genotype	wild type			claude-sonnet-5-5	2026-12-23
+Selenicereus_megalanthus	Yellow pitaya | K. Schum. Ex Vaupel-Ralf Bauer | isolate: K. Schum. Ex Vaupel-Ralf Bauer	not stated			claude-sonnet-5-5	2026-12-24
+Selenicereus_megalanthus	mising | Huanglong | isolate: Green peel	accession	Huanglong		claude-sonnet-5-5	2026-12-24
+Selenicereus_megalanthus	mising | Huanglong | isolate: Peel from green to yellow	accession	Huanglong		claude-sonnet-5-5	2026-12-24
+Selenicereus_megalanthus	mising | Huanglong | isolate: Yellow peel	accession	Huanglong		claude-sonnet-5-5	2026-12-24
+Selenicereus_megalanthus	mising | Wucihuanglong	accession	Wucihuanglong		claude-sonnet-5-5	2026-12-24
 Selenicereus_undatus	Hong hua qing bai	accession	Hong hua qing bai		claude-sonnet-5-5	2026-12-23
 Selenicereus_undatus	Hylocereus polyrhizus	not stated			claude-sonnet-5-5	2026-12-23
 Selenicereus_undatus	Jin du	accession	Jin du		claude-sonnet-5-5	2026-12-23
@@ -58005,6 +58768,256 @@ Triticum_dicoccoides	isolate: WT6T3	not stated			claude-sonnet-5-5	2026-12-23
 Triticum_dicoccoides	isolate: WT7C2	not stated			claude-sonnet-5-5	2026-12-23
 Triticum_dicoccoides	isolate: Y12-3 and A24-39	cross or population	Y12-3 x A24-39		claude-sonnet-5-5	2026-12-23
 Triticum_dicoccoides	moderate resistance	not stated			claude-sonnet-5-5	2026-12-23
+Triticum_turgidum	A-9-30-1	accession	A-9-30-1		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	AABB	not stated			claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	AABB | isolate: dAABB RNA-seq repeat 1	not stated			claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	AABB | isolate: dAABB RNA-seq repeat 2	not stated			claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	AE3	accession	AE3		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	AE3N	accession	AE3N		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	AG1	accession	AG1		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	AG1N	accession	AG1N		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	AG2	accession	AG2		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	AG2N	accession	AG2N		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Altar 84	accession	Altar 84		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Anco Marzio	accession	Anco Marzio		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Appulo	accession	Appulo		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	CBW0101	accession	CBW0101		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	CDC Fortitude	accession	CDC Fortitude		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	CDC Fortitude mutant	mutant or transgenic	CDC Fortitude		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	CDC commander	accession	CDC commander		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	CIRNO C2008	accession	CIRNO C2008		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	CItr 17675	accession	CItr 17675		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Capeiti 8	accession	Capeiti 8		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Capeiti-8	accession	Capeiti-8		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Cappelli	accession	Cappelli		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Chili	accession	Chili		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Cirillo	accession	Cirillo		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Claudio	accession	Claudio		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Creso	accession	Creso		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	C×S	cross or population	C x S		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	D051	accession	D051		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	D051N	accession	D051N		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	DBA Artemis	accession	DBA Artemis		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	DBA Aurora	accession	DBA Aurora		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	DBA Aurora (Stress-tolerant)	accession	DBA Aurora		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	DR638	accession	DR638		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Dhahbi	accession	Dhahbi		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Durum wheat cv. Svevo	accession	Svevo		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Edmore	accession	Edmore		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	F1 hybrid of Jinying8 X SCAUP	cross or population	Jinying8 x SCAUP		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	F1 hybrid of SCAUP X Jinying8	cross or population	SCAUP x Jinying8		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	G3 | Durum wheat genotype	accession	G3		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	G4 | Durum wheat genotype	accession	G4		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	GAN-A631	accession	GAN-A631		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	INRAT100	accession	INRAT100		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Inbar and Svevo	cross or population	Inbar x Svevo		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	JIN8 | isolate: JIN8	accession	JIN8		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Jinying8	accession	Jinying8		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Joyau	accession	Joyau		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Karim	accession	Karim		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Khiar	accession	Khiar		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kofa	accession	Kofa		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: WT infected by CYR32	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: WT not infected	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: WT rep1	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: WT rep2	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: WT rep3	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: WT_rep1	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: WT_rep2	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: WT_rep3	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: Wild type	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: Wild type rep1	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: Wild type rep2	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: mutant infected by CYR32 rep1	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: mutant infected by CYR32 rep2	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: mutant infected by CYR32 rep3	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: mutant not infected	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: mutant rep1	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: mutant rep2	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: mutant rep3	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: mutant_rep1	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: mutant_rep2	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: mutant_rep3	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: overexpression rep1	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: overexpression rep2	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: overexpression rep3	mutant or transgenic	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: sensitive simple infected by CYR32 rep1	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: sensitive simple infected by CYR32 rep2	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: sensitive simple infected by CYR32 rep3	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | Durum | isolate: sensitive simple not infected	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Kronos | durum	accession	Kronos		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	L6 (Stres-sensitive)	accession	L6		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	LDN | isolate: LDN	accession	LDN		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	LP29 | isolate: SN2000	accession	LP29		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	LP29 | isolate: SN2000SnTox5	accession	LP29		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	LP29 | isolate: Sn79-1087	accession	LP29		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	LP29 | isolate: Sn79-1087+SnTox5	accession	LP29		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	LPGKU2272 | Langdon	accession	Langdon		claude-opus-5-6	2026-12-24
+Triticum_turgidum	Langdon	accession	Langdon		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Langdon with Golden Ball 3B substitution	cross or population	Langdon x Golden Ball		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Langdon(Dic-3A)-10	cross or population	Langdon		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Lucanica	accession	Lucanica		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	MG 5293/1	accession	MG 5293/1		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	MG 5350	accession	MG 5350		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	MG 5473	accession	MG 5473		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	MRP3 mutant | Triticum turgidum subsp. Durum | Kronos	mutant or transgenic	Kronos	MRP3	claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Maali	accession	Maali		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Mahmoudi	accession	Mahmoudi		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Meridiano	accession	Meridiano		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Molise Sel. Colli	accession	Molise Sel. Colli		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	NIL 3ALa	cross or population			claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	NIL 3ALb	cross or population			claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Neodur	accession	Neodur		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Ofanto	accession	Ofanto		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	PDW274	accession	PDW274		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	PI 254169	accession	PI 254169		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	PI 352347	accession	PI 352347		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	PI 41353	accession	PI 41353		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	PI 470739	accession	PI 470739		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	PI 74106	accession	PI 74106		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	PI377655	accession	PI377655		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	PR22D89	accession	PR22D89		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Pedroso	accession	Pedroso		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Pierce	accession	Pierce		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Razzek	accession	Razzek		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	SCAUP	accession	SCAUP		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Salim	accession	Salim		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Saragolla	accession	Saragolla		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Simeto	accession	Simeto		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Strong Field (Tetraploid wheat, AABB genome)	accession	Strong Field		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Strongfield	accession	Strongfield		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	S×C	cross or population	S x C		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	TD265 | isolate: wAABB RNA-seq repeat 1	accession	TD265		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	TD265 | isolate: wAABB RNA-seq repeat 2	accession	TD265		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	TL 8982-H (High-Cd)	accession	TL 8982-H		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	TL 8982-L (Low-Cd)	accession	TL 8982-L		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	TTR13	accession	TTR13		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Tetra Chinese Spring	accession	Tetra Chinese Spring		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Timilia	accession	Timilia		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Trinakria	accession	Trinakria		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Valnova	accession	Valnova		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	W9262-260D3	accession	W9262-260D3		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	WT	wild type			claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	YAQUI VALLEY | CIRNO C2008 | isolate: seedlings control	accession	CIRNO C2008		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	YAQUI VALLEY | CIRNO C2008 | isolate: seedlings under heat	accession	CIRNO C2008		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	Yavaros 79	accession	Yavaros 79		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	breeding line | PI 209274 | isolate: wheat	accession	PI 209274		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	breeding line/cultivar | PI 209274xRusty Resistant bulk | isolate: wheat	cross or population	PI 209274 x Rusty		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	breeding line/cultivar | PI 209274xRusty Susceptible bulk | isolate: wheat	cross or population	PI 209274 x Rusty		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	cultivar | Divide | isolate: wheat	accession	Divide		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	cultivar | Rusty | isolate: wheat	accession	Rusty		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	dark | Triticum turgidum L. ssp. dicoccon cv. B086 | isolate: seedlings_dew_rep1	accession	B086		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	dark | Triticum turgidum L. ssp. dicoccon cv. B086 | isolate: seedlings_dew_rep2	accession	B086		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	dark | Triticum turgidum L. ssp. dicoccon cv. B086 | isolate: seedlings_dew_rep3	accession	B086		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	durum	not stated			claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	durum | TTR13	accession	TTR13		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	gpc-a1	mutant or transgenic		gpc-a1	claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	gpc-a1/gpc-b2	mutant or transgenic		gpc-a1|gpc-b2	claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-1	accession	ETW-1		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-112	accession	ETW-112		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-113	accession	ETW-113		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-116	accession	ETW-116		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-130	accession	ETW-130		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-132	accession	ETW-132		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-136	accession	ETW-136		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-138	accession	ETW-138		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-141	accession	ETW-141		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-151	accession	ETW-151		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-154	accession	ETW-154		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-159	accession	ETW-159		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-16	accession	ETW-16		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-161	accession	ETW-161		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-17	accession	ETW-17		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-18	accession	ETW-18		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-182	accession	ETW-182		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-183	accession	ETW-183		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-184	accession	ETW-184		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-185	accession	ETW-185		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-186	accession	ETW-186		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-188	accession	ETW-188		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-189	accession	ETW-189		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-190	accession	ETW-190		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-191	accession	ETW-191		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-192	accession	ETW-192		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-194	accession	ETW-194		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-195	accession	ETW-195		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-197	accession	ETW-197		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-198	accession	ETW-198		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-199	accession	ETW-199		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-2	accession	ETW-2		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-201	accession	ETW-201		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-202	accession	ETW-202		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-203	accession	ETW-203		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-205	accession	ETW-205		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-206	accession	ETW-206		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-207	accession	ETW-207		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-208	accession	ETW-208		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-209	accession	ETW-209		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-21	accession	ETW-21		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-210	accession	ETW-210		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-211	accession	ETW-211		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-212	accession	ETW-212		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-215	accession	ETW-215		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-217	accession	ETW-217		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-218	accession	ETW-218		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-219	accession	ETW-219		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-221	accession	ETW-221		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-26	accession	ETW-26		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-28	accession	ETW-28		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-32	accession	ETW-32		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-33	accession	ETW-33		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-34	accession	ETW-34		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-37	accession	ETW-37		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-38	accession	ETW-38		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-4	accession	ETW-4		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-43	accession	ETW-43		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-46	accession	ETW-46		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-47	accession	ETW-47		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-5	accession	ETW-5		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-50	accession	ETW-50		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-54	accession	ETW-54		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-56	accession	ETW-56		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-6	accession	ETW-6		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-60	accession	ETW-60		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-7	accession	ETW-7		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-70	accession	ETW-70		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-71	accession	ETW-71		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-78	accession	ETW-78		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-8	accession	ETW-8		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-84	accession	ETW-84		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-85	accession	ETW-85		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-9	accession	ETW-9		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-G2	accession	ETW-G2		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-G3	accession	ETW-G3		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-G4	accession	ETW-G4		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-G5	accession	ETW-G5		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: ETW-G9	accession	ETW-G9		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: Hybrid	cross or population			claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: Strongfield	accession	Strongfield		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: TIR_1796	accession	TIR_1796		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: TT2025-5	accession	TT2025-5		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: TTR13-1	accession	TTR13-1		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: TTR13-2	accession	TTR13-2		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: TTR13-3	accession	TTR13-3		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: TTR13-5	accession	TTR13-5		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: TTR13-7	accession	TTR13-7		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: TTR13-G4	accession	TTR13-G4		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: TTR13-G5	accession	TTR13-G5		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: TTR13-G6	accession	TTR13-G6		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	isolate: Triticum	not stated			claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	landrace | PI 244061 | isolate: wheat	accession	PI 244061		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	landrace/cultivar | PI 244061xDivide Resistant bulk | isolate: wheat	cross or population	PI 244061 x Divide		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	landrace/cultivar | PI 244061xDivide Susceptible bulk | isolate: wheat	cross or population	PI 244061 x Divide		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	phyB null mutants	mutant or transgenic		phyB	claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	phyBnull	mutant or transgenic		phyB	claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	phyC null mutants	mutant or transgenic		phyC	claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	phyCnull	mutant or transgenic		phyC	claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	wild type	wild type			claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	wild type genotype | AC Avonlea	accession	AC Avonlea		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	wild type genotype | Greenshank	accession	Greenshank		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	wild type genotype | Greenshank x Avonlea DH	cross or population	Greenshank x Avonlea		claude-sonnet-5-5	2026-12-24
+Triticum_turgidum	wild type genotype | Triticum turgidum subsp. Durum | Kronos	accession	Kronos		claude-sonnet-5-5	2026-12-24
 Triticum_urartu	AADD	not stated			claude-sonnet-5-5	2026-12-23
 Triticum_urartu	AADD | AT3 | isolate: Control	accession	AT3		claude-sonnet-5-5	2026-12-23
 Triticum_urartu	AADD | AT3 | isolate: Hyper-osmatic	accession	AT3		claude-sonnet-5-5	2026-12-23
@@ -58066,6 +59079,7 @@ Triticum_urartu	Triticum urartu | TMU38 | isolate: Hyper-osmatic	accession	TMU38
 Triticum_urartu	Triticum urartu | TMU38 | isolate: Salinity	accession	TMU38		claude-sonnet-5-5	2026-12-23
 Triticum_urartu	isolate: TMU38	accession	TMU38		claude-sonnet-5-5	2026-12-23
 Triticum_urartu	urartu | diploid | isolate: diploid	not stated			claude-sonnet-5-5	2026-12-23
+Urochloa_fusca	LBJWC-52	accession	LBJWC-52		claude-sonnet-5-5	2026-12-24
 Vicia_faba	(HxP)2_2_4	cross or population	H x P		claude-sonnet-5-5	2026-12-23
 Vicia_faba	(HxP)2_4_4	cross or population	H x P		claude-sonnet-5-5	2026-12-23
 Vicia_faba	29H	accession	29H		claude-sonnet-5-5	2026-12-23

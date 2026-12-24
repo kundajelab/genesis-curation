@@ -748,7 +748,13 @@ def classify_sample(
         study_text=run.get("study_title", ""),
     )
     stimulus = curated_stimulus(species.folder, run) if curated else ""
-    if stimulus:
+    if stimulus == CURATED_CONTROL:
+        # The record states the study's treatment for its controls too ("heat" at 25 C).
+        treatment = "control / untreated"
+        canon = treatment_ontology.CanonicalTreatment(
+            "control", is_control=True, basis=treatment_ontology.BASIS_CURATED
+        )
+    elif stimulus:
         # Named with the evidence: the cached model answer or the patterns misread the text
         # ("Non-Pi stress" as no stress, "28C" growth conditions as heat).
         alone = treatment_ontology.by_patterns("treated", curated)
@@ -817,6 +823,10 @@ def sample_codes(folder: str, sample: Sample, run: Run) -> dict[str, str]:
     return found
 
 
+# In data/treatments.yaml: the runs are the study's untreated controls, whatever their text says.
+CURATED_CONTROL = "control"
+
+
 @cache
 def curated_treatments(folder: str) -> dict[str, str]:
     """data/treatments.yaml for one species: run or study accession -> treatment."""
@@ -841,7 +851,7 @@ def curated_stimuli(folder: str) -> dict[str, str]:
     """data/treatments.yaml for one species: run or study accession -> the stimulus an entry
     names, for a treatment whose text the cached model answer and the patterns misread."""
     data = yaml.safe_load((DATA / "treatments.yaml").read_text()) or {}
-    known = treatment_ontology.term_ids() | {"other"}
+    known = treatment_ontology.term_ids() | {"other", CURATED_CONTROL}
     table: dict[str, str] = {}
     for entry in data.get(folder) or []:
         if not (stimulus := entry.get("stimulus")):

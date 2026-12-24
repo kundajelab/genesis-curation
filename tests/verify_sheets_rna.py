@@ -763,7 +763,7 @@ def check_assays() -> None:
     rule = classify.StudyTitles(AT, own)
     assert rule.flag(own[0]) != "" and rule.flag(own[1]) == ""
     # issue #13: a treatment stated only in the study text comes from data/treatments.yaml
-    known = treatment_ontology.term_ids() | {"other"}
+    known = treatment_ontology.term_ids() | {"other", classify.CURATED_CONTROL}
     treated = run(run_accession="DRR737566", study_accession="PRJDB36269")
     assert "nitrogen deprivation" in classify.curated_treatment("Oryza_sativa", treated)
     assert classify.curated_treatment("Oryza_sativa", run(run_accession="DRR1")) == ""
@@ -782,6 +782,16 @@ def check_assays() -> None:
     ), named
     assert "Non-Pi stress of day 3" in named.treatment_text, named
     assert classify.curated_stimulus("Oryza_sativa", treated) == ""
+    # Pearl millet PRJNA926343 writes "heat" for its 25 C controls too; its 42 C runs stay treated.
+    heat = Sample("SAMN3", attributes={"treatment": "heat"})
+    millet = species.load("Pennisetum_glaucum")
+    for accession, expected in (
+        ("SRR23185784", ("control / untreated", "control")),
+        ("SRR23185787", ("treated", "heat")),
+    ):
+        told = run(run_accession=accession, study_accession="PRJNA926343")
+        named = classify.classify_sample(millet, heat, told)
+        assert (named.treatment, named.treatment_canonical) == expected, named
     print("PASS assay flags (lookarounds, not \\b), transgene and within-study title rules")
 
 
