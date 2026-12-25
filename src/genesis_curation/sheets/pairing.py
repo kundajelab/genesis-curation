@@ -429,6 +429,8 @@ def assign(runs: Sequence[Run], rule: StudyRule) -> list[Unit]:
             if re.search(pattern, unit.label):
                 unit.note = note
     split_mates(units)
+    if not (rule.controls or rule.pairs or rule.external_controls):  # these name exact labels
+        number_replicates(units)
     controls = list({u.label: u for u in units if u.role == "control" and not u.reason}.values())
     for unit in units:
         if unit.role != "treatment" or unit.reason:
@@ -442,6 +444,20 @@ def assign(runs: Sequence[Run], rule: StudyRule) -> list[Unit]:
             if controls:
                 unit.control, unit.pairing = auto_control(unit, controls)
     return units
+
+
+def number_replicates(units: Sequence[Unit]) -> None:
+    """Libraries of different BioSamples that share one label are replicates (PRJNA678238: three
+    controls and three treatments, two titles), not one library sequenced again."""
+    samples: dict[str, list[str]] = {}
+    for unit in sorted(units, key=lambda u: u.run["run_accession"]):
+        seen = samples.setdefault(unit.label, [])
+        if (sample := unit.run.get("sample_accession", "")) and sample not in seen:
+            seen.append(sample)
+    for unit in units:
+        seen = samples[unit.label]
+        if len(seen) > 1 and unit.run.get("sample_accession"):
+            unit.label += f" rep{seen.index(unit.run['sample_accession']) + 1}"
 
 
 def split_mates(units: Sequence[Unit]) -> None:

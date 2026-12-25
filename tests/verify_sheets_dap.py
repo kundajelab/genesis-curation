@@ -451,6 +451,28 @@ def check_quiet_controls() -> None:
     print("PASS controls marked by IN/IP, an empty vector or only the sample alias")
 
 
+def check_replicates_with_one_title() -> None:
+    title = "NextSeq 500 sequencing: library enriched by recombinant {} protein"
+    runs = [
+        run(f"SRR{i}", title.format(bait), sample_accession=f"SAMN{sample}")
+        for i, (bait, sample) in enumerate(
+            [("Halo-Tag control", 1), ("Halo-Tag control", 2), ("PF1~Halo", 3), ("PF1~Halo", 4)]
+            + [("PF1~Halo", 4)]  # the last library sequenced again
+        )
+    ]
+    units = pairing.assign(runs, StudyRule("PRJNA1"))
+    assert [u.label.rsplit(" ", 1)[1] for u in units] == ["rep1", "rep2", "rep1", "rep2", "rep2"]
+    assert [u.control.rsplit(" ", 1)[-1] for u in units[2:]] == ["rep1", "rep2", "rep2"], units
+    quiet = [
+        run(f"SRR{i}", f"NovaSeq 6000 sequencing: {bait}", sample_accession=f"SAMN{i}")
+        for i, bait in enumerate(("halo_nac", "halo_nac", "NAC61", "NAC61"))
+    ]
+    units = pairing.assign(quiet, StudyRule("PRJNA1"))
+    assert [u.role for u in units] == ["control"] * 2 + ["treatment"] * 2, units
+    assert [u.control for u in units[2:]] == ["halo_nac rep1", "halo_nac rep2"], units
+    print("PASS samples that share one title are replicates")
+
+
 def check_run_alias() -> None:
     """A study whose titles and samples are all alike is told apart by the runs' own names."""
     names = ["X:Control_TF_DNA_r1", "X:Bradi1g04510_r1", "X:Bradi1g48525_r1", "X:Bradi2g00280_r1"]
@@ -731,6 +753,7 @@ def main() -> None:
     check_described_studies()
     check_quiet_controls()
     check_run_alias()
+    check_replicates_with_one_title()
     check_borrowed_maize_controls()
     check_multidap_species()
     check_subspecies()
