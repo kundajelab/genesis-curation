@@ -817,6 +817,13 @@ def check_assays() -> None:
     ), named
     assert "Non-Pi stress of day 3" in named.treatment_text, named
     assert classify.curated_stimulus("Oryza_sativa", treated) == ""
+    # Codes whose meaning only the study description gives: Eplus roots carry an endophyte.
+    for accession, expected in (
+        ("SRR39623924", "beneficial_microbe"),
+        ("SRR39623953", classify.CURATED_CONTROL),
+    ):
+        coded = run(run_accession=accession, study_accession="PRJNA1495289")
+        assert classify.curated_stimulus("Arabidopsis_thaliana", coded) == expected, accession
     # Time zero of that series is starved but not resupplied yet.
     zero = run(run_accession="DRR737566", study_accession="PRJDB36269")
     assert classify.curated_stimulus("Oryza_sativa", zero) == "nitrogen_deficiency"
@@ -1043,6 +1050,34 @@ def check_duplicates() -> None:
     else:
         raise AssertionError("expected zlib.error on non-gzip input")
     print("PASS duplicate submissions by equal read counts and first reads")
+
+
+def check_measured_copies() -> None:
+    """Copies whose first reads the archive did not serve (peanut PRJNA1259747 holds 500 samples
+    twice) are found by their read count and strand measurement."""
+
+    def candidate(run: str, count: str, forward: str, genes: str) -> rna.Candidate:
+        call = strand.StrandCall(run, "reverse", 20000, 0, 0, forward, genes)
+        return rna.Candidate({"run_accession": run, "read_count": count}, call=call)
+
+    kept = [
+        candidate("SRR29012025", "25359579", "0.021", "0.713"),
+        candidate("SRR33516404", "25359579", "0.021", "0.713"),
+        candidate("SRR33516405", "25359579", "0.022", "0.713"),  # another library
+        candidate("SRR7", "20000000", "0.021", "0.713"),  # a round count says nothing
+        candidate("SRR8", "20000000", "0.021", "0.713"),
+        candidate("SRR9", "31234567", "NA", "NA"),  # not measured
+        candidate("SRR10", "31234567", "NA", "NA"),
+    ]
+    every = [c.run["run_accession"] for c in kept]
+    assert rna.measured_copies(kept, every, ()) == {"SRR33516404": "SRR29012025"}
+    # First reads that were compared settle it; one missing side is enough to need this check.
+    assert rna.measured_copies(kept, (), ()) == {}
+    assert rna.measured_copies(kept, ["SRR33516404"], ()) == {"SRR33516404": "SRR29012025"}
+    # A published run stays, and its copy leaves; two published runs both stay.
+    assert rna.measured_copies(kept, every, {"SRR33516404"}) == {"SRR29012025": "SRR33516404"}
+    assert rna.measured_copies(kept, every, {"SRR29012025", "SRR33516404"}) == {}
+    print("PASS copies by read count and measurements where first reads are missing")
 
 
 def check_writers() -> None:
@@ -2384,6 +2419,7 @@ def main() -> None:
     check_strand()
     check_duplicates()
     check_unindexed_runs()
+    check_measured_copies()
     check_writers()
     check_archive_retries()
     check_stopped_measuring()

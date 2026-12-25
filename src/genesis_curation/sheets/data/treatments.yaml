@@ -175,6 +175,21 @@ Physcomitrium_patens:
       Gametophores in medium with zeocin beside medium without it: a DNA-damage treatment, which
       the saved answers read as selection of transformants.
 Arabidopsis_thaliana:
+  - study: PRJNA1495289
+    runs: [SRR39623924, SRR39623925, SRR39623926, SRR39623927, SRR39623928, SRR39623942,
+           SRR39623943, SRR39623944, SRR39623945, SRR39623946]
+    treatment: endophytic yeast Sporobolomyces ruberrimus
+    stimulus: beneficial_microbe
+    why: >-
+      Titles ending in Eplus: roots inoculated with the endophyte, by the study description;
+      Eminus is uninoculated.
+  - study: PRJNA1495289
+    runs: [SRR39623929, SRR39623930, SRR39623941, SRR39623947, SRR39623948, SRR39623949,
+           SRR39623950, SRR39623951, SRR39623952, SRR39623953]
+    treatment: none (uninoculated)
+    stimulus: control
+    why: >-
+      Titles ending in Eminus, without ACC: no endophyte, by the study description.
   - study: PRJEB34959
     runs: [ERR3604746, ERR3604747, ERR3604748, ERR3604749, ERR3604752, ERR3604753, ERR3604754, ERR3604755, ERR3604758, ERR3604759, ERR3604760, ERR3604761, ERR3604765, ERR3604766, ERR3604767, ERR3604768, ERR3604769, ERR3604770, ERR3604775, ERR3604776, ERR3604777, ERR3604778]
     treatment: none (mock or untreated)
@@ -263,3 +278,19 @@ Cucumis_sativus:
     stimulus: nitrogen_deficiency
     why: >-
       growth_protocol "Hydroponic culture with low nitrogen (LN)".
+Fragaria_x_ananassa:
+  - study: PRJNA1505151
+    runs: [SRR39978691, SRR39978692, SRR39978693, SRR39978694, SRR39978698, SRR39978699,
+           SRR39978700, SRR39978704, SRR39978705, SRR39978706, SRR39978717, SRR39978718]
+    treatment: Fusarium oxysporum f. sp. fragariae
+    stimulus: fungal_pathogen
+    why: >-
+      Titles NY and ZJ with 1d or 5d: days after inoculation, by the study description; CK
+      samples are its controls.
+  - study: PRJNA1505151
+    runs: [SRR39978695, SRR39978696, SRR39978697, SRR39978701, SRR39978702, SRR39978703,
+           SRR39978707, SRR39978709, SRR39978710, SRR39978714, SRR39978715, SRR39978716]
+    treatment: none (mock)
+    stimulus: control
+    why: >-
+      Titles with CK: the uninoculated controls of the Fusarium series.

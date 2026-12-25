@@ -26,7 +26,7 @@ import csv
 import re
 import time
 from collections import Counter, defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
@@ -294,6 +294,30 @@ def unstated_pool(candidates: list[Candidate]) -> set[str]:
     return adjudication.unstated_pool(candidates)
 
 
+def measured_copies(
+    kept: list[Candidate], uncompared: Collection[str], prefer: Collection[str]
+) -> dict[str, str]:
+    """run -> the run it duplicates, where an archive did not serve the first reads that settle
+    it (`uncompared`): the read counts are equal, and so are the shares of the same first reads
+    that fall on genes and on their strand. Two different libraries with one read count
+    practically never agree in both. A `prefer` run (kept in a release) is never dropped."""
+    by_run = {c.run["run_accession"]: c for c in kept}
+    found = {}
+    counts = {run: c.run["read_count"] for run, c in by_run.items()}
+    for group in duplicates.candidate_groups(counts):
+        alike: dict[tuple[str, str], list[str]] = defaultdict(list)
+        for run in group:
+            call = by_run[run].call
+            if call and "NA" not in (call.forward_fraction, call.gene_fraction):
+                alike[call.forward_fraction, call.gene_fraction].append(run)
+        for runs in alike.values():
+            first = next((run for run in runs if run in prefer), runs[0])
+            for run in runs:
+                if run != first and run not in prefer and {run, first} & set(uncompared):
+                    found[run] = first
+    return found
+
+
 def build(
     species: Species,
     archive: Archive,
@@ -306,6 +330,8 @@ def build(
     candidates = metadata(species, archive, log, released)
     kept = [c for c in candidates if c.sample and not c.reason]
     log(f"{species.folder}: {len(kept)} runs kept on metadata")
+    uncompared: list[str] = []
+    published = {run for run, row in released.items() if row["in_sheet"] == "yes"}
     if options.probe_duplicates:
         counts = {c.run["run_accession"]: c.run["read_count"] for c in kept}
         found = duplicates.find(
@@ -313,10 +339,13 @@ def build(
             {c.run["run_accession"]: c.reads.read1 for c in kept},
             options.cache,
             offline=archive.offline,
-            prefer={run for run, row in released.items() if row["in_sheet"] == "yes"},
+            prefer=published,
         )
-        if missing := duplicates.unread(counts, options.cache):
-            log(f"{len(missing)} runs not compared for duplicates, no reads: {', '.join(missing)}")
+        if uncompared := duplicates.unread(counts, options.cache):
+            log(
+                f"{len(uncompared)} runs not compared for duplicates, no reads: "
+                + ", ".join(uncompared)
+            )
         for item in kept:
             if item.run["run_accession"] in found:
                 item.reason = (
@@ -387,6 +416,11 @@ def build(
         value = item.call.strandedness if item.call else "strandedness not measured"
         if value not in strand.CALLS:
             item.reason = value
+
+    copies = measured_copies([c for c in kept if not c.reason], uncompared, published)
+    for item in kept:
+        if first := copies.get(item.run["run_accession"]):
+            item.reason = f"duplicate submission of {first} (same read count and measurements)"
 
     rows, qc = sheet_rows(species, candidates)
     writers.write_runs_qc(out / f"{WORKFLOW}.runs-qc.tsv", qc)
