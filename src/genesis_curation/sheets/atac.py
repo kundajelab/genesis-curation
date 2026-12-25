@@ -372,7 +372,59 @@ def same_reads(kept: list[Candidate]) -> dict[str, str]:
             key=lambda c: (-int(c.run.get("read_count") or 0), c.run["run_accession"]),
         )
         copies |= {c.run["run_accession"]: first.run["run_accession"] for c in others}
-    return copies
+    return copies | mirrored(kept, copies)
+
+
+def number(run: str) -> int:
+    return int(re.sub(r"\D", "", run))
+
+
+def alike(one: Candidate, two: Candidate) -> bool:
+    """Whether two samples can come from one library: two shares within 0.02 and the TSS
+    enrichment within 10%."""
+    pair = [
+        [checks.number(getattr(item.metrics, name, "") or "NA") for item in (one, two)]
+        for name in ("mapped_fraction", "organelle_fraction", "tss_enrichment")
+    ]
+    if any(value is None for values in pair for value in values):
+        return False
+    mapped, organelle, tss = [[value or 0.0 for value in values] for values in pair]
+    near = all(abs(a - b) <= 0.02 for a, b in (mapped, organelle))
+    return near and abs(tss[0] - tss[1]) <= 0.1 * max(tss)
+
+
+def mirrored(kept: list[Candidate], copies: dict[str, str]) -> dict[str, str]:
+    """The GSA runs of a study mirrored at INSDC that `same_reads` could not prove one by one:
+    a slow GSA download gives fewer pairs, and the measurements then differ a little. A mirror
+    keeps the order of the runs (CRR2378265-73 are DRR1225877-85), so when two or more runs of
+    the two studies are copies at one distance, so is every other pair at that distance that
+    measures alike."""
+    items = {c.run["run_accession"]: c for c in kept}
+
+    def series(copy: str, original: str) -> tuple[str, str, int]:
+        study, mirror = (items[run].run.get("study_accession", "") for run in (copy, original))
+        return study, mirror, number(original) - number(copy)
+
+    gsa = {run: item for run, item in items.items() if run.startswith("CRR")}
+    proven = Counter(
+        series(copy, original)
+        for copy, original in copies.items()
+        if copy in gsa and original not in gsa
+    )
+    found = {}
+    for original, item in items.items():
+        for (study, mirror, distance), pairs in proven.items():
+            copy = f"CRR{number(original) - distance}"
+            if (
+                pairs > 1
+                and original not in gsa
+                and copy in gsa
+                and copy not in copies
+                and series(copy, original) == (study, mirror, distance)
+                and alike(gsa[copy], item)
+            ):
+                found[copy] = original
+    return found
 
 
 def measure(

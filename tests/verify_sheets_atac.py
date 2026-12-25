@@ -612,6 +612,32 @@ def check_copies() -> None:
     assert atac.same_reads(runs[::-1]) == expected
     print("PASS copies: the same reads under several accessions stay once")
 
+    # A GSA study mirrored at DDBJ: two runs are proven copies, a third got fewer reads from GSA.
+    def of(study: str, accession: str, reads: str, **values: str) -> atac.Candidate:
+        item = kept(accession, reads, **values)
+        item.run["study_accession"] = study
+        return item
+
+    pairs = [("4.01", "4.01"), ("3.02", "3.02"), ("2.50", "2.62"), ("2.00", "3.00")]
+    mirror = [
+        item
+        for n, (gsa, ddbj) in enumerate(pairs, 1)
+        for item in (
+            of("CRA1", f"CRR10{n}", "", tss_enrichment=gsa),
+            of("PRJDB1", f"DRR20{n}", "900", tss_enrichment=ddbj),
+        )
+    ]
+    # The fourth pair measures differently, so it is kept twice rather than guessed.
+    assert atac.same_reads(mirror) == {f"CRR10{n}": f"DRR20{n}" for n in (1, 2, 3)}
+    # One proven copy alone tells nothing about the others.
+    assert atac.same_reads(mirror[2:]) == {"CRR102": "DRR202"}
+    # Another study at the same distance is not the mirrored one.
+    other = of("CRA2", "CRR103", "", tss_enrichment="2.50")
+    assert "CRR103" not in atac.same_reads(
+        [other, *(m for m in mirror if m.run["run_accession"] != "CRR103")]
+    )
+    print("PASS copies: a GSA study mirrored at DDBJ is recognized as a series")
+
 
 def main() -> None:
     check_processed()
