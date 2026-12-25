@@ -830,6 +830,22 @@ def check_assays() -> None:
     for folder, entries in yaml.safe_load((DATA / "treatments.yaml").read_text()).items():
         assert all(e.get("why") and e.get("treatment") for e in entries), folder
         assert all(e.get("stimulus", "other") in known for e in entries), folder
+    # Titles that only suggest a treatment are settled in data/study_treatments.tsv.
+    with (DATA / "study_treatments.tsv").open(newline="") as handle:
+        settled = list(csv.DictReader(handle, delimiter="\t"))
+    accessions = [(row["species"], name) for row in settled for name in row["runs"].split()]
+    assert len(set(accessions)) == len(accessions) > 12_000
+    assert all(row["treatment"] and row["evidence"] for row in settled)  # some runs name no study
+    assert not [a for f, a in accessions if a in classify.curated_treatments(f)]
+    for folder, accession, title, expected in (
+        ("Arabidopsis_thaliana", "SRR26319254", "seedlings", ("treated", "selection_marker")),
+        ("Arabidopsis_thaliana", "SRR13344615", "Bur-0", ("control / untreated", "control")),
+    ):
+        told = run(run_accession=accession, study_accession="PRJX", sample_title=title)
+        others = [told, run(run_accession="SRR2", study_accession="PRJX", sample_title="mock 1")]
+        coded = classify.classify_sample(species.load(folder), Sample("S", title=title), told)
+        coded = classify.StudyTitles(species.load(folder), others).record(coded, told)
+        assert (coded.treatment, coded.treatment_canonical) == expected, coded
     # A stimulus the cached model answer misread ("Non-Pi stress" as no stress, rice
     # PRJNA1067651) is named in data/treatments.yaml, with its evidence.
     starved = run(run_accession="SRR27683499", study_accession="PRJNA1067651")

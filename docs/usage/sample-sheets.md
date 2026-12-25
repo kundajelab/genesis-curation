@@ -436,6 +436,7 @@ Some decisions cannot be made from archive metadata or reads. They live in data 
 | `species.yaml` | Per-species settings (see above) |
 | `exceptions.yaml` | Runs to leave out of RNA or ATAC sheets, or a curated genotype label, with a reason |
 | `treatments.yaml` | Treatments stated only in a study description, recorded in runs-qc (treated samples are kept) |
+| `study_treatments.tsv` | Runs whose title only suggested a treatment, settled on the study's records: control, or the treatment by name, with the words that say so |
 | `tss.yaml` | TSS method or exclusion for studies the archive describes wrongly |
 | `dap_studies.yaml` | DAP studies whose libraries and controls need explicit pairing rules |
 | `scatac.yaml` | scATAC libraries to merge, mark as duplicates or exclude |

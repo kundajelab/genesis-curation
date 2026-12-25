@@ -9,6 +9,7 @@ means a mutant) come from `species.yaml`.
 
 from __future__ import annotations
 
+import csv
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -762,9 +763,16 @@ def classify_sample(
     ]
     tissue, tissue_po, tissue_basis = tissue_match(sources, species.folder)
     curated = curated_treatment(species.folder, run)
+    settled = (
+        "" if curated else study_treatments(species.folder).get(run.get("run_accession", ""), "")
+    )
     if curated:
         treatment = "treated"
         treatment_text = joined(curated, treatment_text)
+    elif settled == CURATED_CONTROL:
+        treatment = "control / untreated"
+    elif settled:
+        treatment, treatment_text, treatment_fallback = "treated", settled, ""
     canon = treatment_ontology.canonicalize(
         treatment,
         treatment_text,
@@ -772,7 +780,7 @@ def classify_sample(
         study_text=run.get("study_title", ""),
     )
     stimulus = curated_stimulus(species.folder, run) if curated else ""
-    if stimulus == CURATED_CONTROL:
+    if CURATED_CONTROL in (stimulus, settled):
         # The record states the study's treatment for its controls too ("heat" at 25 C).
         treatment = "control / untreated"
         canon = treatment_ontology.CanonicalTreatment(
@@ -887,6 +895,16 @@ def curated_treatments(folder: str) -> dict[str, str]:
         for key in entry.get("runs") or [entry["study"]]:
             table[key] = entry["treatment"]
     return table
+
+
+@cache
+def study_treatments(folder: str) -> dict[str, str]:
+    """data/study_treatments.tsv for one species: run -> "control", or its treatment by name.
+    These runs' titles suggested a treatment without naming it; each was settled on the study's
+    records, whose words the table quotes."""
+    with (DATA / "study_treatments.tsv").open(newline="") as handle:
+        rows = [r for r in csv.DictReader(handle, delimiter="\t") if r["species"] == folder]
+    return {run: row["treatment"] for row in rows for run in row["runs"].split()}
 
 
 def curated_treatment(folder: str, run: Run) -> str:
