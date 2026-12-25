@@ -207,6 +207,10 @@ def check_decisions() -> None:
     chosen = scatac.decisions(SB)
     assert chosen.studies["SRP474955"] == {"genotype": "BTx623"}
     assert scatac.decisions(AT).studies["SRP273727"] == {"treatment": "untreated"}
+    # Read lengths of a 10x multiome library, but the barcodes of a 10x ATAC one read in 24 cycles.
+    adapter = scatac.decisions(species.load("Rhynchospora_tenuis")).exclude
+    assert set(adapter) == {"ERX17131902", "ERX17131903"}, adapter
+    assert all("24 cycles" in reason for reason in adapter.values()), adapter
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "scatac.yaml"
         path.write_text("Arabidopsis_thaliana:\n  merge:\n    - experiments: [SRX1, SRX2]\n")

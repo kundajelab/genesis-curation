@@ -22,6 +22,18 @@ Arabidopsis_thaliana:
         The treatment field says "Fresh" for both root libraries (GSE155178, the maize
         cis-regulatory atlas study, where Arabidopsis root is a comparison): freshly
         isolated nuclei, the only condition of these libraries, not a treatment.
+Rhynchospora_tenuis:
+  exclude:
+    - experiments: [ERX17131902, ERX17131903]
+      reason: >-
+        10x ATAC library whose 16-base barcode was read in 24 cycles (barcode, then adapter):
+        not a barcode read the workflow takes
+      why: >-
+        The read lengths of ERP180454's two pollen libraries (50, 24, 49 bases) look like 10x
+        multiome ATAC, but their index reads lack its spacer CAGACGCG and end in the adapter
+        GTGTAGAT. Of 2,000 barcodes of ERR17741381 and ERR17741382, 93% and 92% are in the 10x
+        ATAC list (737K-cratac-v1) when read from the first base, and none in the multiome
+        list. The workflow takes a 16-base read for 10x ATAC and stopped on both.
 Sorghum_bicolor:
   studies:
     SRP474955:
