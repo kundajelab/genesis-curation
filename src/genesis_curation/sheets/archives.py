@@ -33,6 +33,7 @@ from .connect import open_url
 
 BROWSER_XML = "https://www.ebi.ac.uk/ena/browser/api/xml/"
 SAMPLE_BATCH = 80
+SPLIT_FIRST = 8  # a refused batch up to this size is split before NCBI is asked
 SERVER_ERROR = re.compile(r"HTTP Error 5\d\d")
 RUN_BATCH = 300
 # GSA (China National Center for Bioinformation) keeps each run on one of several download
@@ -340,8 +341,14 @@ class Archive:
             batches = [todo[i : i + SAMPLE_BATCH] for i in range(0, len(todo), SAMPLE_BATCH)]
             store.parent.mkdir(parents=True, exist_ok=True)
             with store.open("a") as handle, ThreadPoolExecutor(self.workers) as pool:
-                for batch, found in zip(batches, pool.map(self.sample_batch, batches), strict=True):
-                    found |= ncbi_samples(self, [a for a in batch if a not in found])
+                for batch, whole in zip(batches, pool.map(self.whole_batch, batches), strict=True):
+                    if whole is None:  # ENA lacks one or more
+                        found = ncbi_samples(self, batch)
+                        left = [a for a in batch if a not in found]
+                        found |= self.sample_batch(left) if left else {}
+                    else:
+                        found = whole
+                        found |= ncbi_samples(self, [a for a in batch if a not in found])
                     for accession in batch:
                         sample = found.get(accession, Sample(accession, missing=True))
                         known[accession] = sample
@@ -349,6 +356,21 @@ class Archive:
             new_stat = store.stat()
             self._samples_stat = (new_stat.st_size, new_stat.st_mtime_ns)
         return {a: known[a] for a in wanted}
+
+    def whole_batch(self, batch: list[str]) -> dict[str, Sample] | None:
+        """ENA's samples of a batch, or None when ENA refuses a large batch because it lacks some.
+        Runs ENA lists without a species mostly have such samples: finding them by splitting
+        costs up to two slow requests each, while NCBI returns all of them at once."""
+        if len(batch) > SPLIT_FIRST:
+            try:
+                xml = self.request(BROWSER_XML + ",".join(batch), keep=False, attempts=2)
+                return {sample.accession: sample for sample in parse_samples(xml)}
+            except ValueError as error:
+                if "HTTP 404" in str(error) or "HTTP 400" in str(error):
+                    return None
+                if len(batch) == 1 or not SERVER_ERROR.search(str(error)):
+                    raise
+        return self.sample_batch(batch)
 
     def sample_batch(self, batch: list[str]) -> dict[str, Sample]:
         """ENA answers 404 for a whole batch when one of its samples is unknown (BioSamples

@@ -1185,6 +1185,28 @@ def check_archive_retries() -> None:
         assert found["SAMEA7"].missing and found["SAMC3"].missing and "SAMN07" not in found, found
     print("PASS samples ENA lacks come from NCBI, by their exact accession")
 
+    asked: list[str] = []
+
+    def lacks_many(url: str, data: bytes | None) -> str:
+        """ENA holds SAMN20 only and NCBI all others; a refused batch is not split for them."""
+        if "esearch" in url:
+            ids = "".join(f"<Id>{n}</Id>" for n in range(20))
+            return f"<eSearchResult><Count>20</Count><IdList>{ids}</IdList></eSearchResult>"
+        if "efetch" in url:
+            packages = (package.format(x=f"X{n}", name=f"SAMN{n}", title="t") for n in range(20))
+            return f"<EXPERIMENT_PACKAGE_SET>{''.join(packages)}</EXPERIMENT_PACKAGE_SET>"
+        asked.append(url)
+        if url.endswith("/SAMN20"):
+            return unknown_sample(url, data).replace("SAMN1", "SAMN20")
+        return gone(url)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        arch = Archive(Path(tmp), fetcher=lacks_many, sleep=lambda _: None)
+        found = arch.samples(f"SAMN{n}" for n in range(21))
+        assert not any(sample.missing for sample in found.values()), found
+        assert len(asked) == 2, asked  # the batch, then the one sample NCBI lacks
+    print("PASS a batch of samples ENA lacks is asked of NCBI at once")
+
     def flaky_batches(url: str, data: bytes | None) -> str:
         names = url.rsplit("/", 1)[-1].split(",")
         if len(names) > 2 or "SAMN9" in names:

@@ -43,10 +43,15 @@ CONTROL_WORDS = re.compile(
     r"bead[-_ ]?only|(?<![a-z])mock(?![a-z])|no[-_ ]?(bait|protein|tf)(?![a-z])|"
     r"(?<![a-z])empty(?![a-z])|(?<![a-z])igg(?![a-z])|"
     r"control|(?<![a-z])ctrl(?![a-z])|negative|"
+    r"(?<![a-z])(halo[-_ ]gst|gst[-_ ]halo)(?![a-z])|"  # two tags and no protein
     # "CK" (check), the usual control name in many submissions, as a whole label: CK-1.
     r"^ck(?:[-_ ]\d+)?$",
     re.I,
 )
+PULLED_DOWN = re.compile(r"^ip[-_]", re.I)
+INPUT_MARK = re.compile(r"^in[-_]", re.I)
+DAP_INPUT = re.compile(r"dap[-_ ]?in(?![a-z])", re.I)
+EMPTY_VECTOR = re.compile(r"^(?:[a-z]{2})?(?:pix|p)?halo(?=[-_ ]|$)", re.I)
 TAG = re.compile(r"^(p|pix|pixh)?(halo|halotag|gst|gfp|egfp|gus|sbp|mbp|pix)$|^\d*x?flag$", re.I)
 REPLICATE = re.compile(
     r"(?<![a-z])(?:rep(?:licate|eat)?|r|bio)[-_ ]?(\d+)(?![0-9])|[-_ ](\d)$", re.I
@@ -259,6 +264,20 @@ def is_control(label: str) -> bool:
     return any(TAG.match(t) for t in words) and not names(label)
 
 
+def study_controls(labels: Iterable[str]) -> set[str]:
+    """The control labels of a study in which no label names one in words (`is_control`):
+    "IN_GmTCP2_1" beside "IP_GmTCP2_1_1", "Lf2DAPIn" beside "Lf2DAP1", or the empty vector
+    ("pIXHALO_PN94-B_r1", "halo_nac_r1", "CmHALO-rep1") beside labels that start otherwise."""
+    found = set(labels)
+    if named := {label for label in found if is_control(label)}:
+        return named
+    if any(PULLED_DOWN.search(label) for label in found):
+        named = {label for label in found if INPUT_MARK.search(label)}
+    named = named or {label for label in found if DAP_INPUT.search(label)}
+    named = named or {label for label in found if EMPTY_VECTOR.search(label)}
+    return named if named < found else set()
+
+
 def replicate(label: str) -> str:
     found = REPLICATE.search(label)
     return (found.group(1) or found.group(2)) if found else ""
@@ -373,6 +392,16 @@ def assign(runs: Sequence[Run], rule: StudyRule) -> list[Unit]:
     treatment a control label. Runs already left out are not passed in."""
     name = label_field(runs, rule)
     units = [Unit(run, run_label(run, name, rule)) for run in runs]
+    controls_found: set[str] = set()
+    if not (rule.controls or rule.pairs or rule.external_controls):
+        # When the chosen field shows no control, another one may (the sample alias among them).
+        fields = (name,) if rule.label else (name, *LABEL_FIELDS, "sample_alias")
+        for field_name in fields:
+            labels = [run_label(run, field_name, rule) for run in runs]
+            if controls_found := study_controls(labels):
+                if field_name != name:
+                    units = [Unit(run, label) for run, label in zip(runs, labels, strict=True)]
+                break
     for unit in units:
         for skip in rule.skip:
             if skip.match.search(unit.label):
@@ -380,7 +409,11 @@ def assign(runs: Sequence[Run], rule: StudyRule) -> list[Unit]:
                 break
         if unit.reason:
             continue
-        control = rule.controls.search(unit.label) if rule.controls else is_control(unit.label)
+        control = (
+            rule.controls.search(unit.label)
+            if rule.controls
+            else unit.label in controls_found or is_control(unit.label)
+        )
         unit.role = "control" if control else "treatment"
         for pattern, note in rule.notes.items():
             if re.search(pattern, unit.label):

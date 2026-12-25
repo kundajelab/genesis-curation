@@ -410,6 +410,47 @@ def check_described_studies() -> None:
     print("PASS studies DAP-seq by description only, and DNA lines from the sample record")
 
 
+def check_quiet_controls() -> None:
+    """Controls no word marks, and controls only another field names."""
+
+    def paired(rows: list[tuple[str, str, str]]) -> dict[str, tuple[str, str]]:
+        """alias, library name, title of each run -> its label and control."""
+        runs = [
+            run(
+                f"SRR{i}", f"NovaSeq 6000 sequencing: {title}", sample_alias=alias, library_name=lib
+            )
+            for i, (alias, lib, title) in enumerate(rows)
+        ]
+        units = pairing.assign(runs, StudyRule("PRJNA1"))
+        return {u.run["run_accession"]: (u.role, u.control) for u in units}
+
+    soybean = [
+        ("IN_GmTCP2_1", "Glycine max-632", "DAP-seq of GmTCP2 in soybean"),
+        ("IP_GmTCP2_1_1", "Glycine max-634", "DAP-seq of GmTCP2 in soybean"),
+        ("IP_GmTCP2_2_1", "Glycine max-636", "DAP-seq of GmTCP2 in soybean"),
+    ]
+    assert paired(soybean) == {
+        "SRR0": ("control", ""),
+        "SRR1": ("treatment", "IN_GmTCP2_1"),
+        "SRR2": ("treatment", "IN_GmTCP2_1"),
+    }, paired(soybean)
+    for labels in (
+        ["pHALO-1", "MYB30A-1"],
+        ["pIXHALO_PN94-B_r1", "VvMYB13_PN94-B_r1"],
+        ["halo_nac_r1", "NAC61_rep1"],
+        ["CmHALO-rep1", "CmWIP1-N-rep1"],
+        ["HALO-GST_500_berry", "VvNAC33_500_berry"],
+        ["Lf2DAPIn", "Lf2DAP1"],
+    ):
+        found = paired([("", "", label) for label in labels])
+        assert found == {"SRR0": ("control", ""), "SRR1": ("treatment", labels[0])}, found
+    # Every bait on the vector, and a study without any control: nothing is made a control.
+    for labels in (["pIXHALO_MYB1", "pIXHALO_MYB2"], ["IP_MYB1", "IP_MYB2"], ["MYB1", "MYB2"]):
+        found = paired([("", "", label) for label in labels])
+        assert {role for role, _ in found.values()} == {"treatment"}, found
+    print("PASS controls marked by IN/IP, an empty vector or only the sample alias")
+
+
 def check_borrowed_maize_controls() -> None:
     """Maize studies without a usable control of their own borrow PRJNA660361's GST control made
     from the same DNA line, with a note; each library's DNA line comes from its title."""
@@ -661,6 +702,7 @@ def main() -> None:
     check_build()
     check_listed_studies()
     check_described_studies()
+    check_quiet_controls()
     check_borrowed_maize_controls()
     check_multidap_species()
     check_subspecies()
