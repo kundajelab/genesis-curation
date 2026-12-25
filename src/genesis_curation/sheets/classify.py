@@ -47,7 +47,9 @@ MUTANT = re.compile(
     rf"\b(?-i:{ALLELE})\b|\b(?-i:{ALLELE_CROSS})|"  # alleles: abi3-1, pif4-101, abi3 x abi5
     rf"\b(?-i:{OS_ALLELE})\b|\b35s:|"  # rice OsNTF2-7; 35S promoter constructs
     r"complement|reporter|gfp|(?<![a-z0-9])(?:e|m|s|sf|er|nls)?(?:yfp|cfp|rfp|mcherry|tdtomato)"
-    r"(?![a-z0-9])|gus\b|::|>>|\bline\s*\d|(?:^|[\w\s(])-/-|"  # wrky22-/-, syd-/-, RPS5A>>ATML1
+    r"(?![a-z0-9])|gus\b|::|>>|(?:^|[\w\s(])-/-|"  # wrky22-/-, syd-/-, RPS5A>>ATML1
+    # "line 12" of a transformation, but not a numbered breeding line ("inbred line 6457")
+    r"(?<!inbred[ -])(?<!breeding[ -])(?<!elite )(?<!cucumber )\bline\s*\d|"
     r"\bp[a-z0-9]{2,8}:[a-z0-9]|\bntf\d?\b|\bintact\b",  # promoter fusions: p35S:NTF2, pER8:3xFlag
     re.I,
 )

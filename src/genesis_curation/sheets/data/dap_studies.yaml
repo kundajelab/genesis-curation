@@ -1,7 +1,9 @@
 # DAP-seq studies whose libraries and controls need more than the automatic pairer
 # (sheets/pairing.py), read from GEO and the papers' methods. Studies not listed here are
 # paired automatically. Every key is optional:
-#   species: species folder; listed studies are always searched for that species.
+#   species: species folder, or a list of them; listed studies are always searched for these.
+#   described: true when no title names DAP-seq and the study description, protocol or paper
+#     does; its runs of a strategy such as OTHER or ChIP-Seq are then DAP-seq.
 #   name: GEO series or paper, for notes.
 #   exclude: leave every run of the study out with this reason.
 #   genotype: the gDNA's genotype (used in sample IDs; default from the run's attributes).
@@ -382,3 +384,149 @@ studies:
     species: Zea_mays
     name: DNA of wild-type and zmros1ab endosperm
     genotypes: {'zmros1ab mutant': zmros1ab mutant}
+  # DAP-seq by the study description, protocol or paper only.
+  PRJDB12795:
+    species: Solanum_lycopersicum
+    name: SlRIN, SlNOR and other tomato TFs
+    described: true
+  PRJDB36684:
+    species: Zea_mays
+    name: ZmMYB92; its protein was incubated with genomic DNA
+    described: true
+  PRJDB37175:
+    species: Populus_tomentosa
+    name: GRF1
+    described: true
+  PRJDB38846:
+    species: Oryza_sativa
+    name: one rice TF, unnamed in the titles
+    described: true
+  PRJDB41374:
+    species: Brassica_napus
+    name: TCP9
+    described: true
+  PRJDB41495:
+    species: Brassica_napus
+    name: ARF14
+    described: true
+  PRJDB31133:
+    species: Populus_tomentosa
+    name: PtoMYB170
+    described: true
+  PRJDB41148:
+    species: Hordeum_vulgare
+    name: HvNAC92
+    described: true
+  PRJDB44410:
+    species: Zea_mays
+    name: ALOG1
+    described: true
+  PRJNA1029020:
+    species: Gossypium_hirsutum
+    name: GhD53
+    described: true
+  PRJNA1052585:
+    species: Arabidopsis_thaliana
+    name: SPL10
+    described: true
+  PRJNA1162020:
+    species: [Sorghum_bicolor, Oryza_sativa, Zea_mays]
+    name: GRAS TFs on the DNA of three species
+    described: true
+  PRJNA1250260:
+    species: Cucumis_sativus
+    name: CsAPRR2
+    described: true
+  PRJNA1390732:
+    species: Picea_abies
+    name: SPL1
+    described: true
+  PRJNA1391016:
+    species: Oryza_sativa
+    name: NAC15
+    described: true
+  PRJNA1391027:
+    species: Oryza_sativa
+    name: bZIP64
+    described: true
+  PRJNA1391050:
+    species: Oryza_sativa
+    name: DLN129
+    described: true
+  PRJNA1391348:
+    species: Oryza_sativa
+    name: ERF100
+    described: true
+  PRJNA1391372:
+    species: Oryza_sativa
+    name: OsDREB1I
+    described: true
+  PRJNA1417159:
+    species: Oryza_sativa
+    name: OsGTL1
+    described: true
+  PRJNA1537511:
+    species: Glycine_max
+    name: GmNAC181
+    described: true
+  PRJNA556351:
+    species: Arabidopsis_thaliana
+    name: NDX
+    described: true
+  PRJNA649771:
+    species: Vitis_vinifera
+    name: VviNAC33
+    described: true
+  PRJNA682336:
+    species: Glycine_max
+    name: GmRAV (ZL11)
+    described: true
+  PRJNA748348:
+    species: Vitis_vinifera
+    name: VvMYB13, VvMYB14 and VvMYB15
+    described: true
+  PRJNA774973:
+    species: Vitis_vinifera
+    name: VvNAC03, VvNAC33 and VvCARPO
+    described: true
+  PRJNA793259:
+    species: Triticum_aestivum
+    name: many wheat TFs
+    described: true
+  PRJNA816495:
+    species: Vitis_vinifera
+    name: VvMYB24
+    described: true
+  PRJNA824488:
+    species: Triticum_aestivum
+    name: CCA1
+    described: true
+  PRJNA847166:
+    species: Cucumis_melo
+    name: CmWIP1
+    described: true
+  PRJNA864049:
+    species: Solanum_lycopersicum
+    name: SlWUS
+    described: true
+  PRJNA891233:
+    species: Citrus_reticulata
+    name: one citrus TF, unnamed in the titles
+    described: true
+  PRJNA949553:
+    species: Arabidopsis_thaliana
+    name: PLT3
+    described: true
+  PRJNA957801:
+    species: Vitis_vinifera
+    name: NAC61
+    described: true
+  PRJNA957804:
+    species: Vitis_vinifera
+    name: MYBPA1
+    described: true
+  PRJNA1393014:
+    species: Oryza_sativa
+    name: rice grassy stunt virus P3
+    described: true
+    exclude: bait is a viral protein (RGSV P3), not a plant TF

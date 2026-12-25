@@ -44,7 +44,7 @@ import yaml
 
 from . import adjudicate as adjudication
 from . import classify, files, genotype_terms, processed, treatment_ontology, writers
-from .archives import RUN_FIELDS, Archive, Run, Sample, organism
+from .archives import RUN_FIELDS, Archive, Run, Sample, organism, unlisted_runs
 from .measure import duplicates
 from .measure import tss as signal
 from .species import DATA, Species
@@ -77,6 +77,17 @@ SEARCH_TERMS = (
     "nanoPARE",
     "NAD_",
     "GRO-cap",
+)
+# NCBI also searches study abstracts and protocols, so only the methods' names are asked for.
+NCBI_TERM = " OR ".join(
+    (
+        "cage[Selection]",
+        *(
+            f'"{name}"[All Fields]'
+            for name in ("TSS-seq", "CAGE-seq", "nanoCAGE", "nAnT-iCAGE", "csRNA-seq", "RAMPAGE")
+        ),
+        *(f'"{name}"[All Fields]' for name in ("Smar2C2", "STRIPE-seq", "nanoPARE", "GRO-cap")),
+    )
 )
 SEARCH_FIELDS = ("study_title", "experiment_title", "sample_title", "library_name")
 
@@ -319,6 +330,8 @@ def discover(species: Species, archive: Archive, log: Callable[[str], None]) -> 
     for query in (f'{taxon} AND library_selection="CAGE"', f"{taxon} AND ({text})"):
         for run in archive.search(query, FIELDS):
             found[run["run_accession"]] = run
+    more = unlisted_runs(archive, species.taxa, NCBI_TERM, found, FIELDS)
+    found.update((run["run_accession"], run) for run in more)
     studies = sorted({run["study_accession"] for run in found.values() if run["study_accession"]})
     for start in range(0, len(studies), 50):
         chunk = " OR ".join(f'study_accession="{s}"' for s in studies[start : start + 50])

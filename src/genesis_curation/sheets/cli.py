@@ -21,12 +21,15 @@ from ..llm import providers
 from . import (
     adjudicate,
     atac,
+    audit,
     classify,
     dap,
     lowrep,
     merging,
     normalize,
     order,
+    reference_check,
+    relabel,
     rna,
     scatac,
     species,
@@ -216,7 +219,11 @@ def keep_released_ids(out: Path, workflow: str, released: Path) -> int:
 def build_sheets(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     chosen = species.load(args.species)
     cache = args.cache or args.out / "cache"
-    archive = Archive(cache / "ena", offline=args.offline)
+    archive = Archive(
+        cache / "ena",
+        offline=args.offline,
+        ncbi_search=not getattr(args, "no_ncbi_search", False),
+    )
     review = adjudication_settings(args)
     if args.workflow == "tss-seq":
         summary = tss.build(
@@ -325,6 +332,7 @@ def build_namespace(**values: object) -> argparse.Namespace:
         "vdb_dump": None,
         "skip_runs_in": [],
         "offline": False,
+        "no_ncbi_search": False,
         "references": None,
         "star_index": None,
         "star": None,
@@ -370,6 +378,7 @@ def run_campaign(
             out=out,
             cache=cache / workflow,
             offline=args.offline,
+            no_ncbi_search=getattr(args, "no_ncbi_search", False),
             no_probe=args.no_probe,
             strandedness_from=reuse if workflow == "rna-seq" else None,
             measure_from=reuse if workflow in ("tss-seq", "atac-seq") else None,
@@ -617,6 +626,10 @@ def run_low_replicate(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(lines) + "\n")
     report: dict[str, Any] = {"sheet": str(args.out), **counts}
+    controls = {row.get("control_sample", "-") for row in kept} - {"-", ""}
+    if not kept or (args.workflow == "dap-seq" and not controls):
+        report["unusable"] = "no rows" if not kept else "no library with its control"
+        log(f"low-replicate: {report['unusable']}: release no subset, and withdraw an older one")
     if conflicts:
         report["conflicting_biosample_details"] = conflicts
     return report, 0
@@ -631,6 +644,32 @@ def run_merge_groups(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n")
     return {"sheet": str(out), **counts}, 0
+
+
+def run_relabel(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    rows, report = relabel.relabel(read_tsv(args.released), read_tsv(args.rebuilt))
+    columns = tsv_header(args.released)
+    audit.write(args.out, columns, ([row[c] for c in columns] for row in rows))
+    return {"runs_qc": str(args.out), **report}, 0
+
+
+def run_audit(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    findings, counts = audit.audit(args.folder)
+    if args.out:
+        audit.write(args.out, audit.Finding._fields, findings)
+    if args.counts:
+        header = list(counts[0]) if counts else []
+        audit.write(args.counts, header, (row.values() for row in counts))
+    checks = Counter(finding.check for finding in findings)
+    report: dict[str, Any] = {"tables": len(counts), "findings": dict(checks.most_common())}
+    if not args.out:
+        report["details"] = [finding._asdict() for finding in findings]
+    return report, 0
+
+
+def run_check_reference(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
+    report = reference_check.check(args.fasta, args.gff, tuple(args.organelles))
+    return report, 1 if report["problems"] else 0
 
 
 def run_order(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
@@ -702,6 +741,12 @@ def configure(parser: argparse.ArgumentParser) -> None:
         "in it: 'in repository sheet NAME'); repeatable",
     )
     build.add_argument("--offline", action="store_true", help="Use only cached ENA responses")
+    build.add_argument(
+        "--no-ncbi-search",
+        action="store_true",
+        help="Search ENA only, which misses every run ENA serves without a species (needed with"
+        " --offline and a cache made before the NCBI search existed)",
+    )
     build.add_argument("--references", type=Path, help="Folder with the species' references")
     build.add_argument("--star-index", type=Path, help="Default: REFERENCES/<fasta>.<gff>.star")
     build.add_argument("--star", help="STAR executable (default: on PATH)")
@@ -836,6 +881,9 @@ def configure(parser: argparse.ArgumentParser) -> None:
     )
     campaign.add_argument("--cache", type=Path, help="Default: OUT/cache")
     campaign.add_argument("--offline", action="store_true", help="Use only cached responses")
+    campaign.add_argument(
+        "--no-ncbi-search", action="store_true", help="Search ENA only (see build)"
+    )
     campaign.add_argument("--no-probe", action="store_true", help="Skip read probes")
     for workflow, attr in EXTRA_RUNS_ARGS.items():
         campaign.add_argument(
@@ -942,6 +990,38 @@ def configure(parser: argparse.ArgumentParser) -> None:
     reorder.add_argument("--runs-qc", type=Path, required=True, help="Its runs-qc table (TSV)")
     reorder.add_argument("--out", type=Path, help="Default: rewrite --sheet in place")
     reorder.set_defaults(curation_handler=run_order)
+
+    labels = commands.add_parser(
+        "relabel",
+        help="A released runs-qc table with the labels of a rebuild: rows, ids and measurements "
+        "stay, and no label is replaced by a vaguer one",
+    )
+    labels.add_argument("--released", type=Path, required=True, help="Released runs-qc (TSV)")
+    labels.add_argument("--rebuilt", type=Path, required=True, help="Rebuilt runs-qc (TSV)")
+    labels.add_argument("--out", type=Path, required=True, help="The runs-qc table to write")
+    labels.set_defaults(curation_handler=run_relabel)
+
+    check = commands.add_parser(
+        "audit",
+        help="Studies and subsets to look at in a folder of curated tables "
+        "(<Species>/<workflow>-curated*.tsv), and the row counts of every sheet",
+    )
+    check.add_argument("folder", type=Path)
+    check.add_argument("--out", type=Path, help="Write the findings here (TSV)")
+    check.add_argument("--counts", type=Path, help="Write the row counts here (TSV)")
+    check.set_defaults(curation_handler=run_audit)
+
+    genome = commands.add_parser(
+        "check-reference",
+        help="Problems of a genome and its annotation that lose reads: exons or sequences "
+        "missing, gene models of another assembly, every allele of a chromosome present",
+    )
+    genome.add_argument("--fasta", type=Path, required=True)
+    genome.add_argument("--gff", type=Path, required=True, help="GFF3")
+    genome.add_argument(
+        "--organelles", nargs="*", default=["Mt", "Pt"], help="Sequences whose RNA is edited"
+    )
+    genome.set_defaults(curation_handler=run_check_reference)
 
     norm = commands.add_parser(
         "normalize",

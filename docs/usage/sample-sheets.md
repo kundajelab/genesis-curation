@@ -96,6 +96,10 @@ Useful options for every workflow:
 
 - `--cache DIR`: archive responses and measurements (default `OUT/cache`). Reusing a cache makes
   a rebuild fast; `--offline` uses only the cache.
+- `--no-ncbi-search`: search ENA only. By default every build also asks NCBI, because ENA serves
+  tens of thousands of runs with an empty species that no search by species returns (about one
+  RNA-seq run in thirteen in December 2026, mostly released from 2025 on). Needed with `--offline`
+  and a cache made before this search existed.
 - `--no-probe`: skip the cheap read probes (duplicate reads, instruments, read lengths).
 - `--threads N`: threads for read measurement.
 - `--exclude-weird-treatment` / `--no-exclude-weird-treatment`: exclude niche/unusual treatments
@@ -402,6 +406,25 @@ and every row of the other workflows, has a blank `merge_group`, which genesis-p
 reads as the row's own `sample_id`. Names keep only letters and digits between underscores, as
 genesis-preprocessing requires (`[A-Za-z0-9_][A-Za-z0-9_.-]*`). The log counts groups whose rows
 mix single-end and paired-end reads (`mixed_layout_groups`), which cannot be merged as they are.
+
+## Check a reference, and released tables
+
+```bash
+genesis sheets check-reference --fasta GENOME.fa.gz --gff GENES.gff3.gz   # exit 1 on a problem
+genesis sheets audit TABLES --out findings.tsv --counts counts.tsv
+genesis sheets relabel --released RUNS_QC --rebuilt NEW_RUNS_QC --out OUT
+```
+
+- `check-reference` finds what later shows only as lost reads: exons or sequences missing, one
+  exon across the introns, gene models that do not fit the sequence, a genome that holds every
+  allele of each chromosome.
+- `audit` reads a folder of released tables (`<Species>/<workflow>-curated*.tsv`) and lists
+  studies worth reading again (no untreated run, a label against the sample's own text, one
+  BioSample with several tissues), runs in two sheets, and subsets that no longer follow their
+  sheet. `--counts` gives the numbers a README should state. It changes nothing.
+- `relabel` puts the labels of a rebuild into a released runs-qc table. Rows, ids and
+  measurements stay, and a label is not replaced by one that says less; the report lists what
+  was kept, and the runs the rebuild adds or leaves out.
 
 ## Curated decisions
 

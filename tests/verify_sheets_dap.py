@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlparse
 from helpers import rejects
 
 from genesis_curation.sheets import dap, lowrep, pairing, probes, species
-from genesis_curation.sheets.archives import Archive
+from genesis_curation.sheets.archives import Archive, Sample
 from genesis_curation.sheets.pairing import Catalog, Library, StudyRule
 from genesis_curation.sheets.tables import load_runs_qc, load_sheet, read_tsv
 
@@ -377,6 +377,39 @@ def check_listed_studies() -> None:
     print("PASS studies that never name DAP-seq are found from the catalog")
 
 
+def check_described_studies() -> None:
+    """A study listed as `described`, and the DNA's line from the sample record."""
+    rules = pairing.catalog()
+    for folder in ("Sorghum_bicolor", "Oryza_sativa", "Zea_mays"):
+        assert rules.of(folder).rule("PRJNA1162020").described, folder
+    assert not rules.of("Arabidopsis_thaliana").rule("PRJNA1162020").described
+    geo = run("SRR1", "GSM1: GmNAC181_1 Glycine max ChIP-Seq", library_strategy="ChIP-Seq")
+    assert dap.assay_reason(geo, {"ChIP-Seq"}, described=True) == ""
+    assert dap.assay_reason(geo, {"ChIP-Seq"}).startswith("not DAP-seq (ChIP")
+    named = run("SRR2", "H3K4me3 ChIP of leaf", library_strategy="ChIP-Seq")
+    assert dap.assay_reason(named, {"ChIP-Seq"}, described=True).startswith("not DAP-seq")
+    assert dap.names_dap("NovaSeq 6000 sequencing: DAPSeqofLf2") and not dap.names_dap("DAPI")
+
+    lines = {
+        "S1": {"accession": "G1812 (PI428198)", "cultivar": "wheat"},
+        "S2": {"genotype": "wild type"},
+        "S3": {"cultivar": "Chinese Spring"},
+    }
+    items = [
+        dap.Candidate(run(f"SRR{i}", "x", sample_accession=name), genotype="unknown")
+        for i, name in enumerate(lines)
+    ]
+    items.append(dap.Candidate(run("SRR9", "x", sample_accession="S3"), genotype="Fielder"))
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = Archive(Path(tmp))
+        samples = {name: Sample(name, attributes=values) for name, values in lines.items()}
+        with mock.patch.object(archive, "samples", side_effect=lambda wanted: samples):
+            dap.line_from_samples(species.load("Triticum_aestivum"), archive, items)
+    assert [c.genotype for c in items][:2] == ["G1812 (PI428198)", "unknown"], items
+    assert items[2].genotype_class == "reference" and items[3].genotype == "Fielder", items
+    print("PASS studies DAP-seq by description only, and DNA lines from the sample record")
+
+
 def check_borrowed_maize_controls() -> None:
     """Maize studies without a usable control of their own borrow PRJNA660361's GST control made
     from the same DNA line, with a note; each library's DNA line comes from its title."""
@@ -627,6 +660,7 @@ def main() -> None:
     check_probe()
     check_build()
     check_listed_studies()
+    check_described_studies()
     check_borrowed_maize_controls()
     check_multidap_species()
     check_subspecies()

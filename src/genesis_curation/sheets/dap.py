@@ -35,8 +35,8 @@ from urllib.parse import urlencode
 
 from ..web.mining_sources import ENA as PORTAL
 from . import adjudicate as adjudication
-from . import files, pairing, probes, processed, writers
-from .archives import RUN_FIELDS, Archive, Run, organism, parse_tsv
+from . import classify, files, pairing, probes, processed, writers
+from .archives import RUN_FIELDS, Archive, Run, organism, parse_tsv, unlisted_runs
 from .pairing import Library, StudyRule, Unit
 from .species import Species
 from .tables import read_tsv, runs_in
@@ -52,10 +52,17 @@ SEARCHES = (
     ("experiment_title", "*affinity purif*"),
     ("study_title", "*affinity purif*"),
 )
+# NCBI also searches study abstracts and protocols (GEO series), where many submitters name the
+# assay only.
+NCBI_TERM = " OR ".join(
+    f'"{name}"[All Fields]'
+    for name in ("DAP-seq", "DAPseq", "ampDAP-seq", "DNA affinity purification")
+)
 # DAP-seq named as a word: not "adaptation" or "DAPI", and not days after pollination
 # ("16DAP", "DAP6", "16 DAP", "DAP 6"; a bare number before or after, see names_dap).
 DAP = re.compile(
     r"(?<![a-z0-9])(?:amp|seq[-_ ]?)?dap(?:[-_ ]?seq)?(?![a-z0-9])(?! \d)|"
+    r"(?<![a-z0-9])(?:amp)?dap[-_ ]?seq|"  # also "DAPSeqofLf2"
     r"dna affinity purification",
     re.I,
 )
@@ -68,6 +75,11 @@ OTHER_ASSAY = re.compile(
     r"(?<![a-z])hi-?c(?![a-z])|small rna",
     re.I,
 )
+DESCRIBED_REASON = (
+    "DAP-seq named only in the study's description or protocol: check the study and list it in"
+    " dap_studies.yaml if this library is DAP-seq"
+)
+UNKNOWN_SPECIES = "species stated by neither ENA nor NCBI's record of this species"
 DAYS_REASON = "not DAP-seq: 'DAP' means days after pollination/anthesis or is part of another word"
 
 
@@ -160,8 +172,14 @@ def dap_strategies(runs: Sequence[Run]) -> set[str]:
     return {r.get("library_strategy", "") for r in runs} - other
 
 
-def assay_reason(run: Run, strategies: set[str]) -> str:
+def assay_reason(run: Run, strategies: set[str], described: bool = False) -> str:
+    """Why a run of a DAP-seq study is another assay, or ''. In a study listed as `described` no
+    title names DAP-seq, so the strategy GEO appends to a title ("... Glycine max ChIP-Seq") is
+    not read as the assay's name."""
     text = own_text(run)
+    strategy = run.get("library_strategy", "")
+    if described and strategy:
+        text = re.sub(rf" {re.escape(strategy)}(?= \||$)", "", text)
     if names_dap(text):
         return ""
     other = OTHER_ASSAY.search(text)
@@ -182,6 +200,8 @@ def common_names(species: Species) -> set[str]:
     return {name, *(word.lower() for word in COMMON_NAMES.get(species.folder, ()))}
 
 
+# BioSample attributes that name the line, most specific first.
+SAMPLE_LINES = ("cultivar", "ecotype", "accession", "strain", "variety", "background", "genotype")
 COMMON_NAMES = {
     "Malus_domestica": ("apple",),
     "Solanum_tuberosum": ("potato",),
@@ -207,6 +227,26 @@ def genotype(species: Species, rule: StudyRule, run: Run) -> str:
     return "unknown"
 
 
+def line_from_samples(species: Species, archive: Archive, items: Iterable[Candidate]) -> None:
+    """The DNA's line from the BioSample record, for runs whose ENA fields and rule state none
+    (118 wheat runs of PRJNA703960 name G1812 only in their `accession` attribute)."""
+    wanted = [c for c in items if c.genotype == "unknown" and c.run.get("sample_accession")]
+    samples = archive.samples({c.run["sample_accession"] for c in wanted})
+    for item in wanted:
+        sample = samples.get(item.run["sample_accession"])
+        attributes = sample.attributes if sample else {}
+        for name in SAMPLE_LINES:
+            value = attributes.get(name, "").strip()
+            if not value or NO_LINE.match(value) or value.lower() in common_names(species):
+                continue
+            if classify.states_wild_type(value) or len(value) > 60:
+                continue  # "wild type" names no line
+            item.genotype = species.reference_genotype if species.reference.search(value) else value
+            item.genotype_class = genotype_class(item.genotype, species.reference_genotype)
+            item.run["ecotype"] = value
+            break
+
+
 def short(genotype: str) -> str:
     return genotype.split(" (")[0]
 
@@ -227,6 +267,12 @@ def discover(
 ) -> tuple[list[Run], set[str]]:
     """Candidate runs (search hits plus every run of each DAP-seq study) and the DAP studies."""
     hits = search(archive, species.tax_query)
+    more = unlisted_runs(
+        archive, species.taxa, NCBI_TERM, (r["run_accession"] for r in hits), FIELDS
+    )
+    if more:
+        log(f"{species.folder}: {len(more)} more runs from NCBI's search")
+        hits += more
     by_study: dict[str, list[Run]] = defaultdict(list)
     for run in hits:
         by_study[run["study_accession"]].append(run)
@@ -241,7 +287,24 @@ def discover(
         for found in pool.map(lambda s: filereport(archive, s), sorted(studies)):
             for run in found:
                 runs[run["run_accession"]] = run
+    # A study may hold DNA of several species, so a run without a taxon at ENA is this
+    # species' only when NCBI says so (`build` leaves the others out).
+    unstated = sorted({r["study_accession"] for r in runs.values() if not r.get("tax_id")})
+    stated = {accession for accession, run in runs.items() if run.get("tax_id")}
+    for start in range(0, len(unstated), 50):
+        term = " OR ".join(f"{study}[BioProject]" for study in unstated[start : start + 50])
+        for run in unlisted_runs(archive, species.taxa, term, stated, FIELDS):
+            if run["run_accession"] in runs:
+                runs[run["run_accession"]] = run
     return list(runs.values()), studies
+
+
+def undecided_reason(run: Run) -> str:
+    """Why a run of a study that no title names a DAP-seq study is left out."""
+    text = own_text(run) + " | " + run.get("study_title", "")
+    if re.search("dap|affinity purif", text, re.I):
+        return DAYS_REASON
+    return assay_reason(run, dap_strategies([run])) or DESCRIBED_REASON
 
 
 def build(
@@ -278,12 +341,13 @@ def build(
                     reason
                     for reason in (
                         skip.get(item.accession, "") or covered.get(study, ""),
-                        "" if study in studies else DAYS_REASON,
+                        "" if study in studies else undecided_reason(run),
                         rule.exclude,
                         f"DNA of another species ({run.get('scientific_name') or 'taxon '})"
                         if other_taxon
                         else "",
-                        assay_reason(run, strategies),
+                        UNKNOWN_SPECIES if archive.ncbi_search and not run.get("tax_id") else "",
+                        assay_reason(run, strategies, rule.described),
                         bait,
                     )
                     if reason
@@ -292,6 +356,8 @@ def build(
             )
             item.genotype = genotype(species, rule, run)
             item.genotype_class = genotype_class(item.genotype, species.reference_genotype)
+    if archive.ncbi_search:  # a full search, not a rebuild from an older cache
+        line_from_samples(species, archive, (c for c in candidates.values() if not c.reason))
     options.timings["metadata_seconds"] = round(time.monotonic() - started, 1)
 
     reviewed: dict[str, Any] = {}

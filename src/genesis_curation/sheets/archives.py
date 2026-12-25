@@ -161,7 +161,8 @@ def http_fetch(url: str, data: bytes | None) -> str:
 
 class Archive:
     """Cached ENA access. `fetcher` is replaceable for offline tests; `offline` refuses any
-    request that is not already cached."""
+    request that is not already cached. With `ncbi_search` the builders also search NCBI for
+    runs that ENA's taxon search cannot return (`unlisted_runs`)."""
 
     def __init__(
         self,
@@ -171,8 +172,10 @@ class Archive:
         fetcher: Fetcher = http_fetch,
         offline: bool = False,
         sleep: Callable[[float], None] = time.sleep,
+        ncbi_search: bool = False,
     ) -> None:
         self.cache = cache
+        self.ncbi_search = ncbi_search
         self.workers = min(workers, 8)
         self.attempts = attempts
         self.fetcher = fetcher
@@ -377,6 +380,7 @@ class Archive:
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 SRA_BATCH = 200
 SRA_PAGE = 10_000
+SRA_LIST_BATCH = 2_000  # experiments per run-list request
 INSDC_SAMPLE = re.compile(r"SAM(?:N|D|EA?)\d+")
 NCBI_INTERVAL = 0.4  # E-utilities allow 3 requests a second without an API key
 
@@ -552,6 +556,69 @@ def sra_search(archive: Archive, term: str) -> list[str]:
         uids.extend(page)
         if not page or len(uids) >= int(root.findtext("Count") or 0):
             return uids
+
+
+def sra_accessions(archive: Archive, term: str) -> list[str]:
+    """Run accessions of the SRA experiments matching an Entrez query. A response that is not
+    a run list (an error page) is dropped from the cache and asked once more."""
+    uids = sra_search(archive, term)
+    found: list[str] = []
+    for start in range(0, len(uids), SRA_LIST_BATCH):
+        form = {
+            "db": "sra",
+            "id": ",".join(uids[start : start + SRA_LIST_BATCH]),
+            "rettype": "acclist",
+            "retmode": "text",
+            "retmax": str(100 * SRA_LIST_BATCH),
+        }
+        for attempt in (0, 1):
+            lines = ncbi(archive, "efetch.fcgi", form).split()
+            if lines[:1] == ["acc"]:
+                break
+            archive.cache_path(EUTILS + "efetch.fcgi", form).unlink(missing_ok=True)
+            if attempt or archive.offline:
+                raise ValueError(f"Not an SRA run list: {' '.join(lines)[:200]}")
+        found += lines[1:]
+    return list(dict.fromkeys(found))
+
+
+def taxon_name(archive: Archive, taxon: int) -> str:
+    """The scientific name of an NCBI taxon."""
+    root = ET.fromstring(ncbi(archive, "esummary.fcgi", {"db": "taxonomy", "id": str(taxon)}))
+    return next(
+        (node.text or "" for node in root.iter("Item") if node.get("Name") == "ScientificName"), ""
+    )
+
+
+def unlisted_runs(
+    archive: Archive,
+    taxa: Iterable[int],
+    term: str,
+    known: Iterable[str],
+    fields: Iterable[str] = RUN_FIELDS,
+) -> list[Run]:
+    """ENA records of the runs NCBI finds for an Entrez query in these taxa and `known` lacks.
+
+    ENA serves tens of thousands of runs with an empty taxon (most RNA-seq released from 2025
+    on), so no search by species returns them, and it searches only a few text fields. Such a
+    run gets the taxon and name NCBI files it under; a run ENA files under another taxon is
+    left alone. Returns nothing unless the archive has `ncbi_search`."""
+    if not archive.ncbi_search:
+        return []
+    seen = set(known)
+    allowed = {str(taxon) for taxon in taxa}
+    found: list[Run] = []
+    for taxon in sorted(allowed, key=int):
+        accessions = sra_accessions(archive, f"txid{taxon}[Organism:noexp] AND ({term})")
+        wanted = [run for run in accessions if run not in seen]
+        seen.update(wanted)
+        for run in archive.runs(wanted, fields) if wanted else []:
+            if not run.get("tax_id"):
+                name = run.get("scientific_name") or taxon_name(archive, int(taxon))
+                run = run | {"tax_id": taxon, "scientific_name": name}
+            if run["tax_id"] in allowed:
+                found.append(run)
+    return found
 
 
 def sra_experiments(archive: Archive, uids: Iterable[str]) -> list[SraExperiment]:

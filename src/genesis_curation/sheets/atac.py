@@ -42,13 +42,14 @@ import yaml
 
 from . import adjudicate as adjudication
 from . import classify, files, genotype_terms, processed, treatment_ontology, writers
-from .archives import Archive, Run, Sample, organism
+from .archives import Archive, Run, Sample, organism, unlisted_runs
 from .measure import atac as checks
 from .species import DATA, Species
 from .tabs import tab_rows
 
 WORKFLOW = "atac-seq"
 STRATEGY = "ATAC-seq"
+NCBI_TERM = '"atac seq"[Strategy] OR ATAC*[Title]'
 TITLED = "ena, title"  # source of runs found by their experiment title, not their strategy
 # ATAC as a word in an experiment title: "ATAC-seq", "ATACseq", "ATAC_WT"; not gene names
 # such as "Atacyr1" that ENA's `*ATAC*` wildcard also returns.
@@ -175,6 +176,17 @@ def gather(
     for run in titled:
         candidates[run["run_accession"]] = Candidate(run, TITLED)
     log(f"{species.folder}: {len(titled)} ENA runs of another strategy titled ATAC")
+    more = 0
+    for run in unlisted_runs(archive, species.taxa, NCBI_TERM, candidates):
+        if run["library_strategy"] == STRATEGY:
+            candidates[run["run_accession"]] = Candidate(run, "ncbi")
+        elif ATAC_TITLE.search(run.get("experiment_title", "")):
+            candidates[run["run_accession"]] = Candidate(run, TITLED)
+        else:
+            continue
+        more += 1
+    if more:
+        log(f"{species.folder}: {more} more runs from NCBI's search")
     gsa_samples: dict[str, Sample] = {}
     if extra:
         tab = tab_rows(extra, species)

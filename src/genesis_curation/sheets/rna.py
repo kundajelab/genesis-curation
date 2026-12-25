@@ -35,12 +35,15 @@ import yaml
 
 from . import adjudicate as adjudication
 from . import classify, files, genotype_terms, treatment_ontology, writers
-from .archives import Archive, Run, Sample
+from .archives import Archive, Run, Sample, unlisted_runs
 from .measure import duplicates, strand
 from .species import DATA, Species
 
 WORKFLOW = "rna-seq"
 MIN_SAMPLE_READS = 1_000_000
+# "ssRNA-seq" (strand-specific) is a newer strategy name for the same bulk libraries.
+STRATEGIES = ("RNA-Seq", "ssRNA-seq")
+NCBI_TERM = '"rna seq"[Strategy] OR "ssrna seq"[Strategy]'
 REUSED = {
     "too_few_reads": "too few reads on genes",
     "unclear": "strandedness unclear",
@@ -193,6 +196,10 @@ def metadata(
     """Every ENA RNA-Seq run of the species with its metadata reason ('' when kept so far)."""
     runs = archive.search_runs(species.tax_query, "RNA-Seq")
     log(f"{species.folder}: {len(runs)} ENA RNA-Seq runs")
+    more = unlisted_runs(archive, species.taxa, NCBI_TERM, (r["run_accession"] for r in runs))
+    if more := [run for run in more if run["library_strategy"] in STRATEGIES]:
+        log(f"{species.folder}: {len(more)} more runs from NCBI's search")
+        runs += more
     if restored := unindexed_runs(species, archive, runs, released or {}):
         log(f"{species.folder}: {len(restored)} released runs ENA lists with no taxon")
         runs += restored

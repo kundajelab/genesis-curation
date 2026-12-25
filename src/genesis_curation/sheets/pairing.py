@@ -90,8 +90,9 @@ class StudyRule:
     """One study's entry in `dap_studies.yaml`; every key is optional."""
 
     accession: str
-    species: str = ""
+    species: tuple[str, ...] = ()  # folders of the species whose DNA the entry is about
     name: str = ""
+    described: bool = False  # DAP-seq by its description or protocol; no title says so
     exclude: str = ""  # leave every run out with this reason
     genotype: str = ""
     genotypes: dict[str, str] = field(default_factory=dict)  # title regex -> genotype
@@ -112,6 +113,7 @@ class StudyRule:
         known = {
             "species",
             "name",
+            "described",
             "exclude",
             "genotype",
             "genotypes",
@@ -133,9 +135,11 @@ class StudyRule:
         label = entry.get("label", "")
         if label and label not in LABEL_FIELDS:
             raise ValueError(f"{accession}: label must be one of {LABEL_FIELDS}")
+        folders = entry.get("species") or ()
         return cls(
             accession=accession,
-            species=entry.get("species", ""),
+            species=(folders,) if isinstance(folders, str) else tuple(folders),
+            described=bool(entry.get("described", False)),
             name=entry.get("name", ""),
             exclude=entry.get("exclude", ""),
             genotype=entry.get("genotype", ""),
@@ -162,13 +166,17 @@ class Catalog:
     bait_exclusions: tuple[Skip, ...]
 
     def for_species(self, folder: str) -> list[StudyRule]:
-        return [rule for rule in self.studies.values() if rule.species == folder]
+        return [rule for rule in self.studies.values() if folder in rule.species]
 
     def of(self, folder: str) -> Catalog:
         """The rules for one species' sheet: a study may hold the DNA of several species, and a
         rule written for one of them (its genotype, controls and skipped libraries) says nothing
         about the others (Marchantia and tomato in PRJNA649293 and PRJNA1200602)."""
-        studies = {a: rule for a, rule in self.studies.items() if rule.species in ("", folder)}
+        studies = {
+            a: rule
+            for a, rule in self.studies.items()
+            if not rule.species or folder in rule.species
+        }
         return Catalog(studies, self.bait_exclusions)
 
     def rule(self, study: str) -> StudyRule:
