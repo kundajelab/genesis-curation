@@ -1,6 +1,6 @@
 # What the codes in a study's sample titles mean, where the archive records state it elsewhere
 # (the study text, or a field the archive search does not return). species -> study -> list of
-# {match: pattern on the sample title, alias or description, attribute: value}; "\1" in a value is
+# {match: pattern on the sample title, alias, description or experiment title, attribute: value}; "\1" in a value is
 # the pattern's first group. A value fills a BioSample attribute only when the record leaves it
 # empty; every matching entry applies. With `instead: true` it stands in place of what the record
 # says (an empty value clears a field that holds something else). `runs` limits an entry to those
@@ -165,6 +165,12 @@ Vicia_faba:
     - {match: '^230-5-', cultivar: Wonjam1-ho}
     - {match: '^43-2-', cultivar: PI 271634}
 Arabidopsis_thaliana:
+  # Experiment titles "Col-0 in 0.1 mM SA and 0.33 mM JA": a dilution series of both hormones.
+  PRJNA1232845:
+    - {match: ' in (mock|Untreatment|0 mM SA and 0 mM JA)$', treatment: mock, instead: true}
+    - {match: ' in 0 mM SA and (0\.\d+|1) mM JA$', treatment: '\1 mM jasmonic acid', instead: true}
+    - {match: ' in (0\.\d+|1) mM SA and 0 mM JA$', treatment: '\1 mM salicylic acid', instead: true}
+    - {match: ' in (0\.\d+|1) mM SA and (0\.\d+|1) mM JA$', treatment: '\1 mM salicylic acid and \2 mM jasmonic acid', instead: true}
   # Titles "Leaves, DEPs_ETI_1h, Rep2"; "50 uM Ed" is the estradiol that switches the effector on.
   PRJNA807671:
     - {match: '_(ETI|Ed)_', treatment: 50 uM estradiol, instead: true}
@@ -234,6 +240,9 @@ Oryza_sativa:
   CRA003251:
     - {runs: [CRR190728, CRR608922], cultivar: Da Gang Zhan, genotype: '', instead: true}
 Zea_mays:
+  # "RNA-Seq of IBM-RIL backcross hybrids": the titles are genotype, replicate and plate position.
+  PRJNA923128:
+    - {match: '^', treatment: none, instead: true}
   # Study text: "Z. mays L. cultivar B73".
   PRJNA978596:
     - {match: '^', cultivar: B73}
@@ -305,3 +314,14 @@ Aegilops_tauschii:
   # "acc AL8/78" is the accession, not the ethylene precursor.
   PRJEB29869:
     - {match: '^', treatment: '', instead: true}
+Brachypodium_distachyon:
+  # "Bd21-3, Mutant, M0950, juvenile leaf tissue": mutagenized lines of Bd21-3 and its controls;
+  # the treatment field says Mutant or Control.
+  PRJNA1434317:
+    - {match: 'Bd21-3, Mutant, (M\d+),', genotype: 'mutant line \1', cultivar: Bd21-3, treatment: none, instead: true}
+    - {match: 'Bd21-3, Control, ', cultivar: Bd21-3, treatment: none, instead: true}
+Vitis_vinifera:
+  # A tissue atlas of Pixie beside a smoke experiment; only the smoke titles name an exposure.
+  PRJNA1223384:
+    - {match: ' tissue from Pixie, biological replicate', treatment: none, instead: true}
+    - {match: '(?<!non-)exposed to smoke', treatment: smoke exposure}

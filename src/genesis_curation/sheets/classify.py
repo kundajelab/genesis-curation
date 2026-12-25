@@ -851,7 +851,7 @@ def _sample_codes() -> dict[str, dict[str, list[SampleCode]]]:
 
 
 def sample_codes(folder: str, sample: Sample, run: Run) -> dict[str, tuple[str, bool]]:
-    """Attributes the codes in the sample's title, alias or description state
+    """Attributes the codes in the sample's title, alias, description or experiment title state
     (data/sample_codes.yaml), each with whether it stands instead of the record's own; each
     pattern is read on the first of these it matches."""
     entries = _sample_codes().get(folder, {}).get(run.get("study_accession", ""), [])
@@ -861,6 +861,7 @@ def sample_codes(folder: str, sample: Sample, run: Run) -> dict[str, tuple[str, 
         sample.title or run.get("sample_title") or "",
         run.get("sample_alias") or "",
         sample.description or "",
+        run.get("experiment_title") or "",
     )
     found: dict[str, tuple[str, bool]] = {}
     for code in entries:

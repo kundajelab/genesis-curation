@@ -396,6 +396,31 @@ def check_classes() -> None:
         run(run_accession="SRR36984040", study_accession="PRJNA1399385"),
     )
     assert value.tissue == "flower", value.tissue
+    # Codes are read in the experiment title too, when no other text matches.
+    for folder, study, title, expected in (
+        ("Arabidopsis_thaliana", "PRJNA1232845", "Col-0 in 0 mM SA and 1 mM JA", "jasmonate"),
+        ("Arabidopsis_thaliana", "PRJNA1232845", "Col-0 in 1 mM SA and 0 mM JA", "salicylic_acid"),
+        (
+            "Arabidopsis_thaliana",
+            "PRJNA1232845",
+            "npr3-1 npr4-3 in 0.1 mM SA and 0.33 mM JA",
+            "jasmonate+salicylic_acid",
+        ),
+        ("Arabidopsis_thaliana", "PRJNA1232845", "Col-0 in 0 mM SA and 0 mM JA", "control"),
+        ("Vitis_vinifera", "PRJNA1223384", "berries non-exposed to smoke (control)", "control"),
+        ("Vitis_vinifera", "PRJNA1223384", "berries from cluster V5exposed to smoke", "other"),
+    ):
+        told = run(run_accession="SRR1", study_accession=study, experiment_title=title)
+        coded = classify.classify_sample(species.load(folder), Sample("S"), told)
+        assert coded.treatment_canonical == expected, (title, coded.treatment_canonical)
+    told = run(
+        run_accession="SRR1",
+        study_accession="PRJNA1434317",
+        experiment_title="GSM1: Bd21-3, Mutant, M0950, juvenile leaf tissue",
+    )
+    line = Sample("S", attributes={"cultivar": "M0950", "treatment": "Mutant"})
+    coded = classify.classify_sample(species.load("Brachypodium_distachyon"), line, told)
+    assert (coded.genotype, coded.treatment) == ("mutant / transgenic", "control / untreated")
     # Neutral reporter-only lines in reference background merge into reference with a note;
     # mutants, inducible TFs, and functional gene fusions stay mutant / transgenic.
     for attrs, expected_reporter in (
