@@ -2,8 +2,9 @@
 
 File checksums always differ (ENA writes the run accession into read names), so candidates
 are runs sharing a read count that is not a round chunk size, confirmed by identical first
-read sequences (the first 64 KB of read 1). The earliest accession of a group (by number) is kept,
-or a run that an earlier release kept.
+read sequences (the first 64 KB of read 1), or mostly the same ones: an archive that converted a
+file again may write neighbouring reads in another order. The earliest accession of a group (by
+number) is kept, or a run that an earlier release kept.
 """
 
 from __future__ import annotations
@@ -54,6 +55,13 @@ def candidate_groups(read_counts: dict[str, str]) -> list[list[str]]:
     return [sorted(runs, key=accession_order) for runs in groups.values() if len(runs) > 1]
 
 
+def same_reads(a: list[str], b: list[str]) -> bool:
+    """Equal first reads, or 10 different ones in common: 41 of 50 where a file was written again
+    in a slightly different order. In 1,400 pairs of unrelated runs with one read count, none
+    shared more than 4; the copies shared 15 or more."""
+    return a == b or len(set(a) & set(b)) >= 10
+
+
 def unread(read_counts: dict[str, str], cache: Path) -> list[str]:
     """Runs of equal read counts whose first reads could not be fetched: not compared, so a
     later build that fetches them may find new duplicates."""
@@ -73,7 +81,7 @@ def find(
     offline: bool = False,
     prefer: Collection[str] = (),
 ) -> dict[str, str]:
-    """run -> the run it duplicates, for runs whose first reads equal a lower accession's
+    """run -> the run it duplicates, for runs whose first reads are those of a lower accession
     in a group of equal read counts; a `prefer` run (kept in a release) stays ahead of the
     others, so a wider search does not replace it. First reads are cached in
     `cache/first-reads.json`."""
@@ -108,11 +116,15 @@ def find(
             part.unlink(missing_ok=True)
     duplicates: dict[str, str] = {}
     for group in groups:
-        by_reads: dict[tuple[str, ...], list[str]] = defaultdict(list)
+        alike: list[list[str]] = []
         for run in group:
             if known.get(run):
-                by_reads[tuple(known[run])].append(run)
-        for runs in by_reads.values():
+                same = next((g for g in alike if same_reads(known[g[0]], known[run])), None)
+                if same is None:
+                    alike.append([run])
+                else:
+                    same.append(run)
+        for runs in alike:
             first = next((run for run in runs if run in prefer), runs[0])
             for run in runs:
                 if run != first and run not in prefer:

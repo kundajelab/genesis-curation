@@ -1012,6 +1012,11 @@ def check_duplicates() -> None:
     def head(url: str) -> bytes:
         return gzip.compress(b"@x\n%s\n+\nI\n" % (reads[url] * 20) * 60)
 
+    # A file written again in a slightly different order is a copy; a few common reads are not.
+    first = [f"{i:05d}" for i in range(50)]
+    assert duplicates.same_reads(first, [*first[15:], *(f"x{i}" for i in range(15))])
+    assert not duplicates.same_reads(first, [*first[:4], *(f"x{i}" for i in range(46))])
+    assert not duplicates.same_reads(["AAAA"] * 50, ["AAAA"] * 49 + ["CCCC"])
     counts = {"SRR1": "12345678", "SRR2": "12345678", "SRR3": "12345678", "SRR4": "2000000"}
     assert duplicates.candidate_groups(counts) == [["SRR1", "SRR2", "SRR3"]]
     with tempfile.TemporaryDirectory() as tmp:
