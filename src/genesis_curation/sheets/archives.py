@@ -163,7 +163,8 @@ def http_fetch(url: str, data: bytes | None) -> str:
 class Archive:
     """Cached ENA access. `fetcher` is replaceable for offline tests; `offline` refuses any
     request that is not already cached. With `ncbi_search` the builders also search NCBI for
-    runs that ENA's taxon search cannot return (`unlisted_runs`)."""
+    runs that ENA's taxon search cannot return (`unlisted_runs`); `not_at_ena` collects those
+    ENA has no record of at all, which no sheet can use because the read files come from ENA."""
 
     def __init__(
         self,
@@ -183,6 +184,7 @@ class Archive:
         self.offline = offline
         self.sleep = sleep
         self.requests = 0
+        self.not_at_ena: set[str] = set()
         self.lock = threading.Lock()
         self._samples: dict[str, Sample] | None = None
         self._samples_stat: tuple[int, int] | None = None
@@ -634,7 +636,9 @@ def unlisted_runs(
         accessions = sra_accessions(archive, f"txid{taxon}[Organism:noexp] AND ({term})")
         wanted = [run for run in accessions if run not in seen]
         seen.update(wanted)
-        for run in archive.runs(wanted, fields) if wanted else []:
+        records = archive.runs(wanted, fields) if wanted else []
+        archive.not_at_ena.update(set(wanted) - {run["run_accession"] for run in records})
+        for run in records:
             if not run.get("tax_id"):
                 name = run.get("scientific_name") or taxon_name(archive, int(taxon))
                 run = run | {"tax_id": taxon, "scientific_name": name}

@@ -333,7 +333,7 @@ Each build writes three files to `--out`:
 | --- | --- |
 | `<workflow>.tsv` | The sample sheet, validated against the workflow's schema from genesis-preprocessing |
 | `<workflow>.runs-qc.tsv` | Every candidate run with `run`, `study`, `sample_id`, `in_sheet` (`yes`/`no`) and `reason_left_out`, followed by the metadata and measurements behind the decision |
-| `build.json` | Counts of runs kept and left out by reason, archive requests and step timings |
+| `build.json` | Counts of runs kept and left out by reason, archive requests and step timings; `not_at_ena` lists runs NCBI has and ENA does not have yet |
 
 Every left-out run has exactly one reason: the first rule that applies. The rule order for each
 workflow is documented at the top of its module (`rna.py`, `atac.py`, `tss.py`, `dap.py`,

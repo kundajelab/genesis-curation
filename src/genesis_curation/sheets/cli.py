@@ -174,8 +174,20 @@ def run_build(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
     released = getattr(args, "keep_ids_from", None)
     if released is not None and code == 0:
         summary["kept_released_ids"] = keep_released_ids(args.out, args.workflow, released)
-        (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
+        write_report(args.out, summary)
     return summary, code
+
+
+def write_report(out: Path, summary: dict[str, Any]) -> None:
+    (out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
+
+
+def note_not_at_ena(archive: Archive, summary: dict[str, Any]) -> None:
+    """Tell of runs only NCBI has: they are new or withheld at ENA, and a later build may
+    take them."""
+    if archive.not_at_ena:
+        summary["not_at_ena"] = sorted(archive.not_at_ena)
+        log(f"{len(archive.not_at_ena)} runs are at NCBI but not yet at ENA (see build.json)")
 
 
 def keep_released_ids(out: Path, workflow: str, released: Path) -> int:
@@ -229,7 +241,8 @@ def build_sheets(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         summary = tss.build(
             chosen, archive, args.out, tss.options(args, cache, adjudicate=review), log=log
         )
-        (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
+        note_not_at_ena(archive, summary)
+        write_report(args.out, summary)
         return summary, 0
     if args.workflow == "scatac-reads":
         found = scatac.build(
@@ -251,18 +264,21 @@ def build_sheets(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
             ),
             log=log,
         )
-        (args.out / "build.json").write_text(json.dumps(found, indent=2) + "\n")
+        note_not_at_ena(archive, found)
+        write_report(args.out, found)
         return found, 0
     if args.workflow == "dap-seq":
         options = dap.Options(
             cache, probe=not args.no_probe, skip_runs_in=args.skip_runs_in, adjudicate=review
         )
         summary = dap.build(chosen, archive, args.out, options, log=log)
-        (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
+        note_not_at_ena(archive, summary)
+        write_report(args.out, summary)
         return summary, 0
     if args.workflow == "atac-seq":
         summary = atac.build(chosen, archive, args.out, atac_options(args, cache), log=log)
-        (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
+        note_not_at_ena(archive, summary)
+        write_report(args.out, summary)
         return summary, 0
     tools = None
     if not args.no_measure:
@@ -285,7 +301,8 @@ def build_sheets(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         exclude_unnamed_mutants=getattr(args, "exclude_unnamed_mutants", False),
     )
     summary = rna.build(chosen, archive, args.out, options, log=log)
-    (args.out / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
+    note_not_at_ena(archive, summary)
+    write_report(args.out, summary)
     return summary, 0
 
 

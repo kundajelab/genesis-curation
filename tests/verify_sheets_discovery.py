@@ -5,6 +5,7 @@ from __future__ import annotations
 import tempfile
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 from unittest import mock
 from urllib.parse import parse_qs
 
@@ -12,6 +13,7 @@ from helpers import rejects
 
 from genesis_curation.sheets import atac, dap, rna, species
 from genesis_curation.sheets.archives import Archive, unlisted_runs
+from genesis_curation.sheets.cli import note_not_at_ena
 
 RICE = species.load("Oryza_sativa")
 
@@ -95,6 +97,7 @@ def check_unlisted() -> None:
         # The taxon and its name are NCBI's; a run ENA files under maize is left alone.
         assert rows["SRR2"] == ("39947", "Taxon 39947"), rows
         assert rows["SRR3"] == ("4530", "Taxon 4530") and "SRR4" not in rows, rows
+        assert not archive.not_at_ena, archive.not_at_ena
 
     with_archive(found)
 
@@ -102,6 +105,21 @@ def check_unlisted() -> None:
         assert unlisted_runs(archive, RICE.taxa, rna.NCBI_TERM, []) == []
 
     with_archive(silent, ncbi_search=False)
+
+    def absent(url: str, data: bytes | None) -> str:
+        form = {k: v[0] for k, v in parse_qs((data or b"").decode()).items()}
+        if "includeAccessions" in form:
+            form["includeAccessions"] = form["includeAccessions"].replace("SRR3", "SRR1")
+            return ena_rows(form["includeAccessions"].split(","), form["fields"])
+        return fetch(url, data)
+
+    # A run NCBI has and ENA lacks is reported in build.json, not dropped in silence.
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = Archive(Path(tmp), fetcher=absent, sleep=lambda _: None, ncbi_search=True)
+        unlisted_runs(archive, [4530], rna.NCBI_TERM, ["SRR1"])
+        summary: dict[str, Any] = {}
+        note_not_at_ena(archive, summary)
+        assert summary == {"not_at_ena": ["SRR3"]}, summary
 
     with tempfile.TemporaryDirectory() as tmp:
         pages: list[str] = []
