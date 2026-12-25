@@ -9,7 +9,8 @@
 #   genotype: the gDNA's genotype (used in sample IDs; default from the run's attributes).
 #   genotypes: {regex: genotype}: the gDNA's genotype of runs whose titles match (first match
 #     wins; before `genotype`).
-#   label: the field that names libraries (title, sample_title, library_name, sample_description).
+#   label: the field that names libraries (title, sample_title, library_name, sample_description,
+#     or run_alias, the submitter's own name of the run).
 #   replace: [regex, replacement] pairs applied to labels, in order.
 #   skip: {match, reason}: leave out libraries whose label matches (first match wins).
 #   controls: regex; labels that match are controls (default: automatic, see pairing.py).
@@ -413,10 +414,6 @@ studies:
     species: Populus_tomentosa
     name: PtoMYB170
     described: true
-  PRJDB41148:
-    species: Hordeum_vulgare
-    name: HvNAC92
-    described: true
   PRJDB44410:
     species: Zea_mays
     name: ALOG1
@@ -489,10 +486,6 @@ studies:
     species: Vitis_vinifera
     name: VvNAC03, VvNAC33 and VvCARPO
     described: true
-  PRJNA793259:
-    species: Triticum_aestivum
-    name: many wheat TFs
-    described: true
   PRJNA816495:
     species: Vitis_vinifera
     name: VvMYB24
@@ -530,3 +523,33 @@ studies:
     name: rice grassy stunt virus P3
     described: true
     exclude: bait is a viral protein (RGSV P3), not a plant TF
+  PRJEB122876:
+    species: Brachypodium_distachyon
+    name: multiDAP (JGI), E-MTAB-17382, Brachypodium distachyon Bd21 gDNA
+    genotype: Bd21
+    # Every title and sample is alike; the run's own name holds the TF's gene and the plate.
+    label: run_alias
+    replace:
+      - ['^E-MTAB-17382:', '']
+      - ['_R$', '']
+    sample_id: '{label}'
+    keep_unused_controls: true
+    controls: '^Control_TF_DNA'
+    pairs:
+      # The deepest of the 79 controls, as in the other multiDAP studies.
+      - {match: '.', control: Control_TF_DNA_B_distachyon_Bd21_DAPi711H12-ORGi5094-96P841}
+  PRJNA793259:
+    species: Triticum_aestivum
+    name: many wheat TFs
+    described: true
+    # SBP-7B-2 and its like are squamosa-promoter binding proteins, not the SBP tag.
+    controls: '^Halo-merge$'
+    pairs:
+      - {match: '.', control: Halo-merge}
+  PRJDB41148:
+    species: Hordeum_vulgare
+    name: HvNAC92
+    described: true
+    skip:
+      - match: '^GP-Root'
+        reason: not DAP-seq (a cDNA library of the study's RNA-seq)

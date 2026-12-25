@@ -451,6 +451,33 @@ def check_quiet_controls() -> None:
     print("PASS controls marked by IN/IP, an empty vector or only the sample alias")
 
 
+def check_run_alias() -> None:
+    """A study whose titles and samples are all alike is told apart by the runs' own names."""
+    names = ["X:Control_TF_DNA_r1", "X:Bradi1g04510_r1", "X:Bradi1g48525_r1", "X:Bradi2g00280_r1"]
+    table = "run_accession\trun_alias\n" + "".join(f"SRR{i}\t{n}\n" for i, n in enumerate(names))
+    runs = [run(f"SRR{i}", "NovaSeq 6000 sequencing: DAPseq") for i in range(4)]
+    rule = StudyRule("PRJNA1")
+    assert pairing.alike(runs, rule) and not pairing.alike(runs[:3], rule)
+    with tempfile.TemporaryDirectory() as tmp:
+        dap.add_run_aliases(Archive(Path(tmp), fetcher=lambda *_: table), "PRJNA1", runs)
+    units = pairing.assign(runs, rule)
+    assert [u.role for u in units] == ["control"] + ["treatment"] * 3, units
+    assert {u.control for u in units[1:]} == {names[0]}, units
+    # The declared studies: Brachypodium's names, and wheat SBP genes beside an SBP tag.
+    catalog = pairing.catalog()
+    alias = "E-MTAB-17382:Bradi1g04510.5.v3.2_B_distachyon_Bd21_DAPi709A01-ORGi5002-96P176_R"
+    brachy = catalog.rule("PRJEB122876")
+    unit = pairing.assign([run("ERR1", "DAPseq", run_alias=alias)], brachy)[0]
+    assert unit.label == alias[13:-2] and unit.control.startswith("Control_TF_DNA"), unit
+    wheat = [
+        run(f"SRR{i}", f"NovaSeq 6000 sequencing: {name}")
+        for i, name in enumerate(("Halo-merge", "SBP-7B-2"))
+    ]
+    units = pairing.assign(wheat, catalog.rule("PRJNA793259"))
+    assert [(u.role, u.control) for u in units] == [("control", ""), ("treatment", "Halo-merge")]
+    print("PASS runs all titled alike are named by their run alias")
+
+
 def check_borrowed_maize_controls() -> None:
     """Maize studies without a usable control of their own borrow PRJNA660361's GST control made
     from the same DNA line, with a note; each library's DNA line comes from its title."""
@@ -703,6 +730,7 @@ def main() -> None:
     check_listed_studies()
     check_described_studies()
     check_quiet_controls()
+    check_run_alias()
     check_borrowed_maize_controls()
     check_multidap_species()
     check_subspecies()

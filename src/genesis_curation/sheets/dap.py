@@ -150,6 +150,22 @@ def filereport(archive: Archive, accession: str) -> list[Run]:
     return parse_tsv(archive.request(PORTAL + "filereport?" + urlencode(query)))
 
 
+def add_run_aliases(archive: Archive, study: str, runs: Sequence[Run]) -> None:
+    """The submitter's name of each run, for a study whose titles and samples do not name the
+    protein (PRJEB122876: 652 runs, all "Brachypodium DAPseq")."""
+    query = {
+        "accession": study,
+        "result": "read_run",
+        "fields": f"run_accession,{pairing.RUN_ALIAS}",
+        "format": "tsv",
+        "limit": "0",
+    }
+    found = parse_tsv(archive.request(f"{PORTAL}filereport?{urlencode(query)}"))
+    aliases = {row["run_accession"]: row.get(pairing.RUN_ALIAS, "") for row in found}
+    for run in runs:
+        run[pairing.RUN_ALIAS] = aliases.get(run["run_accession"], "")
+
+
 def skipped_runs(paths: Iterable[Path]) -> dict[str, str]:
     """run -> 'in repository sheet <name>' for every run named in these sheets (`build`
     extends it to every run of their studies, which those sheets already cover)."""
@@ -377,7 +393,10 @@ def build(
         kept = [c for c in items if not c.reason]
         if not kept:
             continue
-        units = pairing.assign([c.run for c in kept], rule)
+        runs = [c.run for c in kept]
+        if rule.label == pairing.RUN_ALIAS or (archive.ncbi_search and pairing.alike(runs, rule)):
+            add_run_aliases(archive, study, runs)
+        units = pairing.assign(runs, rule)
         for item, unit in zip(kept, units, strict=True):
             item.unit = unit
             item.reason = unit.reason

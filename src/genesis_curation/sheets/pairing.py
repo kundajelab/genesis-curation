@@ -37,6 +37,8 @@ from .archives import Run
 from .species import DATA
 
 LABEL_FIELDS = ("title", "sample_title", "library_name", "sample_description")
+# The submitter's own name of the run; asked of ENA only for a study that needs it.
+RUN_ALIAS = "run_alias"
 
 CONTROL_WORDS = re.compile(
     r"input|empty[-_ ]?vector|(?<![a-z])vec(tor)?(?![a-z])|(?<![a-z])beads?(?![a-z])|"
@@ -138,8 +140,8 @@ class StudyRule:
         if unknown:
             raise ValueError(f"{accession}: unknown keys {sorted(unknown)} in dap_studies.yaml")
         label = entry.get("label", "")
-        if label and label not in LABEL_FIELDS:
-            raise ValueError(f"{accession}: label must be one of {LABEL_FIELDS}")
+        if label and label not in (*LABEL_FIELDS, RUN_ALIAS):
+            raise ValueError(f"{accession}: label must be one of {(*LABEL_FIELDS, RUN_ALIAS)}")
         folders = entry.get("species") or ()
         return cls(
             accession=accession,
@@ -227,6 +229,8 @@ def label_field(runs: Sequence[Run], rule: StudyRule) -> str:
     values, then the earlier field."""
     if rule.label:
         return rule.label
+    if any(run.get(RUN_ALIAS) for run in runs):
+        return RUN_ALIAS
 
     def rank(name: str) -> tuple[int, int, int]:
         values = {field_value(run, name) for run in runs} - {""}
@@ -234,6 +238,12 @@ def label_field(runs: Sequence[Run], rule: StudyRule) -> str:
         return named, len(values), -LABEL_FIELDS.index(name)
 
     return max(LABEL_FIELDS, key=rank)
+
+
+def alike(runs: Sequence[Run], rule: StudyRule) -> bool:
+    """Whether no field tells the libraries of a study (four runs or more) apart."""
+    fields = (rule.label,) if rule.label else (*LABEL_FIELDS, "sample_alias")
+    return len(runs) > 3 and all(len({field_value(r, f) for r in runs}) == 1 for f in fields)
 
 
 def run_label(run: Run, name: str, rule: StudyRule) -> str:
