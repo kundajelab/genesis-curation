@@ -105,7 +105,17 @@ ISOLATE_MUTANT = re.compile(
     r"t-dna|transgen",
     re.I,
 )
-ISOLATE_WILD_TYPE = re.compile(r"wil?de?[- ]?type|\bwt\b", re.I)
+ISOLATE_WILD_TYPE = re.compile(r"wil?de?[- ]?type|(?<![a-z])wt(?![a-z])", re.I)
+# A knockout or overexpression line as sample names write it: atac_oe_2, OE5_3, CYC-KO27-1,
+# miR394A-OX. In a genotype field the accession "Ko-2", the maize line "KO679Y" and the cabbage
+# "OX-heart 923" look alike, so only these forms count there: OE3, KO_PPR78, KO353C_Wk2,
+# Thil_KO, at4g33780-ko-1.
+LINE_CODE = re.compile(r"(?<![a-z0-9])(?:ko|oe|ox)\d{0,2}(?![a-z0-9])", re.I)
+FIELD_LINE_CODE = re.compile(
+    r"(?<![A-Za-z0-9])(?:KO|OE)\d{1,2}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])(?:KO|OE|OX)(?:\d{1,3}[A-Z]?)?_|"
+    r"(?<=[A-Za-z0-9][-_])(?:KO|OE|OX|ko|oe|ox)(?![A-Za-z0-9])"
+)
 GENE_ALLELE = re.compile(r"\b(at)?[a-z]{3,6}\d{1,3}[a-z]?\b", re.I)
 # Strictly lowercase gene/allele patterns safe to check even inside `ecotype`/`cultivar` when
 # `species.gene_names_mean_mutant` is True (e.g. pif3, npr1, tpst-1, hy5/hyh) without matching
@@ -630,7 +640,14 @@ def classify_sample(
         bool(MUTANT.search(mutant_check))
         or bool(EXPLICIT_MUTANT.search(accession_source))
         or any(term.search(clean_genotype_text) for term in species.mutant_terms)
-        or (bool(ISOLATE_MUTANT.search(isolate)) and not ISOLATE_WILD_TYPE.search(isolate))
+        or (
+            bool(ISOLATE_MUTANT.search(isolate) or LINE_CODE.search(isolate))
+            and not ISOLATE_WILD_TYPE.search(isolate)
+        )
+        or (
+            bool(FIELD_LINE_CODE.search(genotype_text))
+            and not ISOLATE_WILD_TYPE.search(genotype_text)
+        )
     )
     # a bare "MT" or "mut" in the genotype field, beside "WT" samples of the same study
     bare_mutant = re.fullmatch(r"\s*(mt|mut)\s*", a.get("genotype") or "", re.I)

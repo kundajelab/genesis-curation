@@ -275,6 +275,19 @@ Solanum_lycopersicum:
     - {match: '^YS', cultivar: YS006, instead: true}
     - {match: '^JF', cultivar: JF308, instead: true}
 Glycine_max:
+  # "ATAC-seq and RNA-seq data of H2A overexpression lines in soybean"; library names
+  # "ATAC_CK_R1", "ATAC_OEB1_R1", "RNA_OEC2_R2". The records name only the background.
+  PRJDB45320:
+    - {runs: [DRR1262957, DRR1262958, DRR1262967, DRR1262968], genotype: H2A overexpression line OEB1, treatment: none}
+    - {runs: [DRR1262959, DRR1262960, DRR1262969, DRR1262970], genotype: H2A overexpression line OEB5, treatment: none}
+    - {runs: [DRR1262961, DRR1262962, DRR1262971], genotype: H2A overexpression line OEC1, treatment: none}
+    - {runs: [DRR1262963, DRR1262964, DRR1262972, DRR1262973], genotype: H2A overexpression line OEC2, treatment: none}
+  # The same study at GSA.
+  CRA041908:
+    - {runs: [CRR2950607, CRR2950608], genotype: H2A overexpression line OEB1, treatment: none}
+    - {runs: [CRR2950609, CRR2950610], genotype: H2A overexpression line OEB5, treatment: none}
+    - {runs: [CRR2950611, CRR2950612], genotype: H2A overexpression line OEC1, treatment: none}
+    - {runs: [CRR2950613, CRR2950614], genotype: H2A overexpression line OEC2, treatment: none}
   # Library names "scATAC-seq_Pod.rep4".
   SRP514240:
     - {runs: [SRR29429334, SRR29429335, SRR29429336, SRR29429337], tissue: pod}

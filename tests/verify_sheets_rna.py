@@ -362,6 +362,34 @@ def check_classes() -> None:
         ).genotype
         == "mutant / transgenic"
     )
+    # A line name in the isolate or genotype field, glued to digits or underscores, beside a field
+    # that gives only the background; accessions and cultivars that look alike stay what they are.
+    for attrs, expected_line in (
+        ({"cultivar": "Col-0", "isolate": "OE5_3"}, "mutant / transgenic"),
+        ({"cultivar": "Col-0", "isolate": "atac_oe_2"}, "mutant / transgenic"),
+        ({"cultivar": "Col-0", "isolate": "CYC-KO27-1"}, "mutant / transgenic"),
+        ({"cultivar": "Col-0", "isolate": "miR394A-OX plants rep2"}, "mutant / transgenic"),
+        ({"genotype": "OE3", "ecotype": "Col-0"}, "mutant / transgenic"),
+        ({"genotype": "Thil_KO", "ecotype": "Col-0"}, "mutant / transgenic"),
+        ({"genotype": "KO353C_Wk2_Ctrl_1", "ecotype": "Col-0"}, "mutant / transgenic"),
+        ({"genotype": "at4g33780-ko-1", "ecotype": "Col-0"}, "mutant / transgenic"),
+        ({"ecotype": "Col-0", "isolate": "atac_wt_2"}, "reference (Col-0)"),
+        ({"ecotype": "Col-0", "isolate": "NAC-KO_WT"}, "reference (Col-0)"),
+        ({"ecotype": "Ko-2"}, "other accession / cultivar"),
+    ):
+        got = classify.classify_sample(AT, Sample("S", attributes=attrs), run()).genotype
+        assert got == expected_line, (attrs, got)
+    for name, text in (("Zea_mays", "KO679Y"), ("Brassica_oleracea", "OX-heart 923")):
+        value = classify.classify_sample(
+            species.load(name), Sample("S", attributes={"cultivar": text}), run()
+        )
+        assert value.genotype == "other accession / cultivar", (name, value.genotype)
+    value = classify.classify_sample(
+        species.load("Glycine_max"),
+        Sample("S", attributes={"cultivar": "Williams 82"}),
+        run(run_accession="DRR1262957", study_accession="PRJDB45320"),
+    )
+    assert value.genotype == "mutant / transgenic" and value.treatment == "control / untreated"
     # Neutral reporter-only lines in reference background merge into reference with a note;
     # mutants, inducible TFs, and functional gene fusions stay mutant / transgenic.
     for attrs, expected_reporter in (
