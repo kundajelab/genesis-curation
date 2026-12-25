@@ -473,6 +473,30 @@ def check_replicates_with_one_title() -> None:
     print("PASS samples that share one title are replicates")
 
 
+def check_rna_libraries() -> None:
+    """RNA of a study that also declares genomic libraries is not DAP-seq; where every library is
+    declared as RNA, the field says nothing."""
+    dna = run("SRR1", "ip1", library_strategy="OTHER", library_source="GENOMIC")
+    rna = run("SRR2", "MS1", library_strategy="OTHER", library_source="TRANSCRIPTOMIC")
+    cell = rna | {"library_source": "TRANSCRIPTOMIC SINGLE CELL"}
+    named = rna | {"experiment_title": "DAP-seq of SlGATA6 ip1"}
+    mixed = dap.has_genomic([dna, rna], {"OTHER"})
+    assert mixed and not dap.has_genomic([rna, named], {"OTHER"})
+    wgs = dna | {"library_strategy": "WGS"}
+    assert not dap.has_genomic([wgs, rna], {"OTHER"})
+    for item, expected in ((dna, ""), (named, ""), (rna, "TRANSCRIPTOMIC"), (cell, "SINGLE CELL")):
+        reason = dap.assay_reason(item, {"OTHER"}, genomic=mixed)
+        assert expected in reason and bool(reason) == bool(expected), (item, reason)
+    assert dap.assay_reason(rna, {"OTHER"}) == ""
+    for title in ("merip-TK1-IP", "MeRIP input", "m6A IP 1"):
+        assert dap.assay_reason(run("SRR3", title, library_strategy="OTHER"), {"OTHER"}), title
+    titles = ("GPC6 DAP replicate 1-1", "GPC6 DAP replicate 2-1", "NIP endosperm replicate 1")
+    rule = pairing.catalog().of("Oryza_sativa").rule("PRJNA1460285")
+    units = pairing.assign([run(f"SRR{i}", t) for i, t in enumerate(titles)], rule)
+    assert [u.role for u in units] == ["treatment", "treatment", "control"], units
+    print("PASS RNA libraries of a mixed study, m6A, and a control named by its study's entry")
+
+
 def check_run_alias() -> None:
     """A study whose titles and samples are all alike is told apart by the runs' own names."""
     names = ["X:Control_TF_DNA_r1", "X:Bradi1g04510_r1", "X:Bradi1g48525_r1", "X:Bradi2g00280_r1"]
@@ -753,6 +777,7 @@ def main() -> None:
     check_described_studies()
     check_quiet_controls()
     check_run_alias()
+    check_rna_libraries()
     check_replicates_with_one_title()
     check_borrowed_maize_controls()
     check_multidap_species()

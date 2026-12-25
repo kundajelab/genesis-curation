@@ -72,7 +72,7 @@ OTHER_ASSAY = re.compile(
     r"(?<![a-z0-9])(?!(?:amp|seq)?dap[-_ ]?seq|(?:hi|next|mi|nova|i|bgi|dnb)seq)"
     r"[a-z0-9]*[a-z][a-z0-9]*[-_ ]?seq"
     r"(?![a-z])|(?<![a-z])mrna|(?<![a-z])atac|bisulfite|wgbs|cut ?& ?(run|tag)|"
-    r"(?<![a-z])hi-?c(?![a-z])|small rna",
+    r"(?<![a-z])hi-?c(?![a-z])|small rna|(?<![a-z0-9])me-?rip|(?<![a-z0-9])m6a(?![a-z0-9])",
     re.I,
 )
 DESCRIBED_REASON = (
@@ -188,10 +188,22 @@ def dap_strategies(runs: Sequence[Run]) -> set[str]:
     return {r.get("library_strategy", "") for r in runs} - other
 
 
-def assay_reason(run: Run, strategies: set[str], described: bool = False) -> str:
+def has_genomic(runs: Iterable[Run], strategies: set[str]) -> bool:
+    """Are some of the study's possible DAP-seq libraries declared as genomic DNA?"""
+    return any(
+        r.get("library_source") == "GENOMIC" and r.get("library_strategy", "") in strategies
+        for r in runs
+    )
+
+
+def assay_reason(
+    run: Run, strategies: set[str], described: bool = False, genomic: bool = False
+) -> str:
     """Why a run of a DAP-seq study is another assay, or ''. In a study listed as `described` no
     title names DAP-seq, so the strategy GEO appends to a title ("... Glycine max ChIP-Seq") is
-    not read as the assay's name."""
+    not read as the assay's name. `genomic`: the study declares other libraries as genomic, so
+    one declared as RNA is RNA (PRJDB38846 holds a DAP-seq experiment and 131 RNA libraries of
+    strategy OTHER); without any, the field was filled in carelessly (PRJDB37175)."""
     text = own_text(run)
     strategy = run.get("library_strategy", "")
     if described and strategy:
@@ -203,6 +215,8 @@ def assay_reason(run: Run, strategies: set[str], described: bool = False) -> str
         return f"not DAP-seq ({other.group(0)})"
     if run.get("library_strategy", "") not in strategies:
         return f"not DAP-seq ({run.get('library_strategy') or 'another assay'})"
+    if genomic and run.get("library_source", "").startswith("TRANSCRIPTOMIC"):
+        return f"not DAP-seq (library source {run['library_source']})"
     return ""
 
 
@@ -346,6 +360,7 @@ def build(
     for study, items in by_study.items():
         rule = catalog.rule(study)
         strategies = dap_strategies([c.run for c in items])
+        genomic = has_genomic((c.run for c in items), strategies)
         for item in items:
             run = item.run
             text = own_text(run) + " | " + run.get("study_title", "")
@@ -363,7 +378,7 @@ def build(
                         if other_taxon
                         else "",
                         UNKNOWN_SPECIES if archive.ncbi_search and not run.get("tax_id") else "",
-                        assay_reason(run, strategies, rule.described),
+                        assay_reason(run, strategies, rule.described, genomic),
                         bait,
                     )
                     if reason

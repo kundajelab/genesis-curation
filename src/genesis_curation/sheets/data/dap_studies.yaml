@@ -553,3 +553,14 @@ studies:
     skip:
       - match: '^GP-Root'
         reason: not DAP-seq (a cDNA library of the study's RNA-seq)
+  PRJDB38846:
+    species: Oryza_sativa
+    name: umbrella project of a space mission; its one DAP-seq experiment is ip1, ip2 and input
+    skip:
+      - match: '^SVT1'
+        reason: not DAP-seq (declared as ChIP-Seq)
+  PRJNA1460285:
+    species: Oryza_sativa
+    name: GPC6
+    # Both GPC6 libraries are treatments; the third is DNA of the same endosperm without GPC6.
+    controls: '^NIP endosperm'
