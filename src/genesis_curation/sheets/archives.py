@@ -35,6 +35,9 @@ BROWSER_XML = "https://www.ebi.ac.uk/ena/browser/api/xml/"
 SAMPLE_BATCH = 80
 SPLIT_FIRST = 8  # a refused batch up to this size is split before NCBI is asked
 SERVER_ERROR = re.compile(r"HTTP Error 5\d\d")
+# ENA too busy to serve a batch of samples: a server error, or no answer in SAMPLE_TIMEOUT.
+BUSY = re.compile(r"HTTP Error 5\d\d|timed out|Remote end closed|Connection reset", re.I)
+SAMPLE_TIMEOUT = 150  # seconds without data; searches over a whole species can need 600
 RUN_BATCH = 300
 # GSA (China National Center for Bioinformation) keeps each run on one of several download
 # servers; a run folder lists its FASTQ files with their sizes.
@@ -156,7 +159,7 @@ Fetcher = Callable[[str, bytes | None], str]
 
 def http_fetch(url: str, data: bytes | None) -> str:
     request = Request(url, data=data, headers={"User-Agent": "genesis-curation"})
-    with open_url(request, timeout=600) as response:
+    with open_url(request, SAMPLE_TIMEOUT if url.startswith(BROWSER_XML) else 600) as response:
         return response.read().decode()
 
 
@@ -186,6 +189,7 @@ class Archive:
         self.requests = 0
         self.not_at_ena: set[str] = set()
         self.lock = threading.Lock()
+        self.busy = False  # ENA failed on a batch of samples: ask NCBI first from then on
         self._samples: dict[str, Sample] | None = None
         self._samples_stat: tuple[int, int] | None = None
 
@@ -360,19 +364,23 @@ class Archive:
         return {a: known[a] for a in wanted}
 
     def whole_batch(self, batch: list[str]) -> dict[str, Sample] | None:
-        """ENA's samples of a batch, or None when ENA refuses a large batch because it lacks some.
-        Runs ENA lists without a species mostly have such samples: finding them by splitting
-        costs up to two slow requests each, while NCBI returns all of them at once."""
-        if len(batch) > SPLIT_FIRST:
-            try:
-                xml = self.request(BROWSER_XML + ",".join(batch), keep=False, attempts=2)
-                return {sample.accession: sample for sample in parse_samples(xml)}
-            except ValueError as error:
-                if "HTTP 404" in str(error) or "HTTP 400" in str(error):
-                    return None
-                if len(batch) == 1 or not SERVER_ERROR.search(str(error)):
-                    raise
-        return self.sample_batch(batch)
+        """ENA's samples of a batch, or None to ask NCBI for them first: when ENA refuses a large
+        batch because it lacks some, and when it is too busy to serve one (2026-12-24: 80 samples
+        took over 90 s and a build stood still for two hours, NCBI returned them in 0.2 s).
+        Finding the missing ones by splitting costs up to two slow requests each."""
+        if len(batch) <= SPLIT_FIRST:
+            return self.sample_batch(batch)
+        if self.busy:
+            return None
+        try:
+            xml = self.request(BROWSER_XML + ",".join(batch), keep=False, attempts=1)
+            return {sample.accession: sample for sample in parse_samples(xml)}
+        except ValueError as error:
+            if BUSY.search(str(error)):
+                self.busy = True
+            elif not ("HTTP 404" in str(error) or "HTTP 400" in str(error)):
+                raise
+            return None
 
     def sample_batch(self, batch: list[str]) -> dict[str, Sample]:
         """ENA answers 404 for a whole batch when one of its samples is unknown (BioSamples
@@ -644,7 +652,26 @@ def unlisted_runs(
                 run = run | {"tax_id": taxon, "scientific_name": name}
             if run["tax_id"] in allowed:
                 found.append(run)
-    return found
+    return with_samples(archive, found)
+
+
+def with_samples(archive: Archive, runs: list[Run]) -> list[Run]:
+    """The runs, each with a sample accession: ENA leaves it blank for some runs (594 sorghum
+    libraries of JGI, 2026-12-24) whose NCBI experiment names the sample."""
+    lacking = {r.get("experiment_accession", "") for r in runs if not r.get("sample_accession")}
+    wanted = sorted(lacking - {""})
+    samples: dict[str, str] = {}
+    for start in range(0, len(wanted), SAMPLE_BATCH):
+        uids = sra_search(archive, " OR ".join(wanted[start : start + SAMPLE_BATCH]))
+        for experiment in sra_experiments(archive, uids):
+            if INSDC_SAMPLE.fullmatch(experiment.sample.accession):
+                samples[experiment.accession] = experiment.sample.accession
+    return [
+        run
+        if run.get("sample_accession")
+        else run | {"sample_accession": samples.get(run.get("experiment_accession", ""), "")}
+        for run in runs
+    ]
 
 
 def sra_experiments(archive: Archive, uids: Iterable[str]) -> list[SraExperiment]:

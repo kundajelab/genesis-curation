@@ -12,7 +12,7 @@ from urllib.parse import parse_qs
 from helpers import rejects
 
 from genesis_curation.sheets import atac, dap, rna, species
-from genesis_curation.sheets.archives import Archive, unlisted_runs
+from genesis_curation.sheets.archives import Archive, unlisted_runs, with_samples
 from genesis_curation.sheets.cli import note_not_at_ena
 
 RICE = species.load("Oryza_sativa")
@@ -120,6 +120,29 @@ def check_unlisted() -> None:
         summary: dict[str, Any] = {}
         note_not_at_ena(archive, summary)
         assert summary == {"not_at_ena": ["SRR3"]}, summary
+
+    # ENA can leave the sample blank (JGI's sorghum libraries): NCBI's experiment names it.
+    def package(url: str, data: bytes | None) -> str:
+        if "esearch" in url:
+            form = parse_qs((data or b"").decode())
+            assert form["term"] == ["SRX1 OR SRX2"], form
+            return "<eSearchResult><Count>1</Count><IdList><Id>7</Id></IdList></eSearchResult>"
+        sample = (
+            "<SAMPLE accession='SRS1'><IDENTIFIERS><EXTERNAL_ID namespace='BioSample'>SAMN7"
+            "</EXTERNAL_ID></IDENTIFIERS></SAMPLE>"
+        )
+        experiment = f"<EXPERIMENT accession='SRX1'/>{sample}"
+        return (
+            "<EXPERIMENT_PACKAGE_SET><EXPERIMENT_PACKAGE>"
+            f"{experiment}</EXPERIMENT_PACKAGE></EXPERIMENT_PACKAGE_SET>"
+        )
+
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = Archive(Path(tmp), fetcher=package, sleep=lambda _: None, ncbi_search=True)
+        given = [("SRX1", ""), ("SRX2", ""), ("SRX3", "SAMN3")]
+        blank = [{"experiment_accession": x, "sample_accession": s} for x, s in given]
+        filled = [run["sample_accession"] for run in with_samples(archive, blank)]
+        assert filled == ["SAMN7", "", "SAMN3"], filled
 
     with tempfile.TemporaryDirectory() as tmp:
         pages: list[str] = []

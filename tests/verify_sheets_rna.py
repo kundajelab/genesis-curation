@@ -1207,6 +1207,33 @@ def check_archive_retries() -> None:
         assert len(asked) == 2, asked  # the batch, then the one sample NCBI lacks
     print("PASS a batch of samples ENA lacks is asked of NCBI at once")
 
+    for busy in (HTTPError("x", 500, "busy", Message(), None), TimeoutError("timed out")):
+
+        def too_busy(url: str, data: bytes | None, error: Exception = busy) -> str:
+            """ENA serves no batch of samples; a single one still comes."""
+            if "," in url:
+                asked.append(url)
+                raise error
+            return lacks_many(url, data)
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(archives, "SAMPLE_BATCH", 10):
+            asked.clear()
+            arch = Archive(Path(tmp), workers=1, fetcher=too_busy, sleep=lambda _: None)
+            found = arch.samples(f"SAMN{n}" for n in range(20))
+            assert not any(sample.missing for sample in found.values()), found
+            assert len(asked) == 1, asked  # the second batch goes to NCBI without asking ENA
+    timeouts: list[float] = []
+
+    def opened(_request: Request, timeout: float) -> HTTPResponse:
+        timeouts.append(timeout)
+        raise TimeoutError("timed out")
+
+    with mock.patch.object(archives, "open_url", opened):
+        for url in (archives.BROWSER_XML + "SAMN1", archives.PORTAL + "search"):
+            rejects(lambda url=url: archives.http_fetch(url, None), "timed out")
+    assert timeouts == [archives.SAMPLE_TIMEOUT, 600]
+    print("PASS when ENA is too busy for a batch of samples, NCBI is asked instead")
+
     def flaky_batches(url: str, data: bytes | None) -> str:
         names = url.rsplit("/", 1)[-1].split(",")
         if len(names) > 2 or "SAMN9" in names:
