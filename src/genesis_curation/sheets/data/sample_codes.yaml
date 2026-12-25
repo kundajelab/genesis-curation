@@ -274,6 +274,11 @@ Solanum_lycopersicum:
   PRJNA937410:
     - {match: '^YS', cultivar: YS006, instead: true}
     - {match: '^JF', cultivar: JF308, instead: true}
+Cucumis_melo:
+  # "... associated with floral organ development, with a focus on altered petal and nectary
+  # phenotypes"; the tissue field says only "Nectary".
+  PRJNA1399385:
+    - {runs: [SRR36984040, SRR36984051, SRR36984062, SRR36984073, SRR36984138, SRR36984139], tissue: floral nectary (flower), instead: true}
 Glycine_max:
   # "ATAC-seq and RNA-seq data of H2A overexpression lines in soybean"; library names
   # "ATAC_CK_R1", "ATAC_OEB1_R1", "RNA_OEC2_R2". The records name only the background.

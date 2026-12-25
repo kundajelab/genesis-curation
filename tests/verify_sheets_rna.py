@@ -390,6 +390,12 @@ def check_classes() -> None:
         run(run_accession="DRR1262957", study_accession="PRJDB45320"),
     )
     assert value.genotype == "mutant / transgenic" and value.treatment == "control / untreated"
+    value = classify.classify_sample(
+        species.load("Cucumis_melo"),
+        Sample("S", attributes={"tissue": "Nectary"}),
+        run(run_accession="SRR36984040", study_accession="PRJNA1399385"),
+    )
+    assert value.tissue == "flower", value.tissue
     # Neutral reporter-only lines in reference background merge into reference with a note;
     # mutants, inducible TFs, and functional gene fusions stay mutant / transgenic.
     for attrs, expected_reporter in (
