@@ -1033,6 +1033,9 @@ def check_duplicates() -> None:
     assert duplicates.same_reads(first, [*first[15:], *(f"x{i}" for i in range(15))])
     assert not duplicates.same_reads(first, [*first[:4], *(f"x{i}" for i in range(46))])
     assert not duplicates.same_reads(["AAAA"] * 50, ["AAAA"] * 49 + ["CCCC"])
+    # Files that start with reads of N only are not shown to be copies.
+    assert not duplicates.same_reads(["NNNN"] * 50, ["NNNN"] * 50)
+    assert duplicates.same_reads(["NNNN"] * 48 + ["ACGT"] * 2, ["NNNN"] * 48 + ["ACGT"] * 2)
     counts = {"SRR1": "12345678", "SRR2": "12345678", "SRR3": "12345678", "SRR4": "2000000"}
     assert duplicates.candidate_groups(counts) == [["SRR1", "SRR2", "SRR3"]]
     with tempfile.TemporaryDirectory() as tmp:
@@ -1056,7 +1059,8 @@ def check_duplicates() -> None:
         both = duplicates.find(
             counts, {r: r for r in counts}, cache, fetch=head, prefer={"SRR1", "SRR3"}
         )
-        assert both == {}, both
+        # A release that kept both counted the same reads twice: the first one stays.
+        assert both == {"SRR3": "SRR1"}, both
         assert duplicates.unread(counts, cache) == []
         assert duplicates.unread(counts | {"SRR8": "123457", "SRR9": "123457"}, cache) == [
             "SRR8",
@@ -1120,9 +1124,10 @@ def check_measured_copies() -> None:
     # First reads that were compared settle it; one missing side is enough to need this check.
     assert rna.measured_copies(kept, (), ()) == {}
     assert rna.measured_copies(kept, ["SRR33516404"], ()) == {"SRR33516404": "SRR29012025"}
-    # A published run stays, and its copy leaves; two published runs both stay.
+    # A published run stays, and its copy leaves; of two published runs the first stays.
     assert rna.measured_copies(kept, every, {"SRR33516404"}) == {"SRR29012025": "SRR33516404"}
-    assert rna.measured_copies(kept, every, {"SRR29012025", "SRR33516404"}) == {}
+    both = {"SRR29012025", "SRR33516404"}
+    assert rna.measured_copies(kept, every, both) == {"SRR33516404": "SRR29012025"}
     print("PASS copies by read count and measurements where first reads are missing")
 
 

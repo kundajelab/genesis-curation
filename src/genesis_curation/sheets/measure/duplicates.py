@@ -58,8 +58,9 @@ def candidate_groups(read_counts: dict[str, str]) -> list[list[str]]:
 def same_reads(a: list[str], b: list[str]) -> bool:
     """Equal first reads, or 10 different ones in common: 41 of 50 where a file was written again
     in a slightly different order. In 1,400 pairs of unrelated runs with one read count, none
-    shared more than 4; the copies shared 15 or more."""
-    return a == b or len(set(a) & set(b)) >= 10
+    shared more than 4; the copies shared 15 or more. Reads without one called base say nothing."""
+    common = {read for read in set(a) & set(b) if read.strip("N")}
+    return bool(common) and (a == b or len(common) >= 10)
 
 
 def unread(read_counts: dict[str, str], cache: Path) -> list[str]:
@@ -83,8 +84,8 @@ def find(
 ) -> dict[str, str]:
     """run -> the run it duplicates, for runs whose first reads are those of a lower accession
     in a group of equal read counts; a `prefer` run (kept in a release) stays ahead of the
-    others, so a wider search does not replace it. First reads are cached in
-    `cache/first-reads.json`."""
+    others, so a wider search does not replace it. One run of a group stays, also when a release
+    kept several. First reads are cached in `cache/first-reads.json`."""
     groups = candidate_groups(read_counts)
     store = cache / "first-reads.json"
     known: dict[str, list[str]] = json.loads(store.read_text()) if store.exists() else {}
@@ -127,6 +128,6 @@ def find(
         for runs in alike:
             first = next((run for run in runs if run in prefer), runs[0])
             for run in runs:
-                if run != first and run not in prefer:
+                if run != first:
                     duplicates[run] = first
     return duplicates

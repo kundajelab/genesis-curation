@@ -300,7 +300,8 @@ def measured_copies(
     """run -> the run it duplicates, where an archive did not serve the first reads that settle
     it (`uncompared`): the read counts are equal, and so are the shares of the same first reads
     that fall on genes and on their strand. Two different libraries with one read count
-    practically never agree in both. A `prefer` run (kept in a release) is never dropped."""
+    practically never agree in both. A `prefer` run (kept in a release) stays ahead of
+    the others, and one run of a group stays."""
     by_run = {c.run["run_accession"]: c for c in kept}
     found = {}
     counts = {run: c.run["read_count"] for run, c in by_run.items()}
@@ -313,7 +314,7 @@ def measured_copies(
         for runs in alike.values():
             first = next((run for run in runs if run in prefer), runs[0])
             for run in runs:
-                if run != first and run not in prefer and {run, first} & set(uncompared):
+                if run != first and {run, first} & set(uncompared):
                     found[run] = first
     return found
 
