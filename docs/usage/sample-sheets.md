@@ -415,9 +415,9 @@ genesis sheets audit TABLES --out findings.tsv --counts counts.tsv
 genesis sheets relabel --released RUNS_QC --rebuilt NEW_RUNS_QC --out OUT
 ```
 
-- `check-reference` finds what later shows only as lost reads: exons or sequences missing, one
-  exon across the introns, gene models that do not fit the sequence, a genome that holds every
-  allele of each chromosome.
+- `check-reference` finds what later shows only as lost reads or a failed count: exons or
+  sequences missing, one exon across the introns, exons with no transcript, gene models that do
+  not fit the sequence, a genome that holds every allele of each chromosome.
 - `audit` reads a folder of released tables (`<Species>/<workflow>-curated*.tsv`) and lists
   studies worth reading again (no untreated run, a label against the sample's own text, one
   BioSample with several tissues), runs in two sheets, and subsets that no longer follow their

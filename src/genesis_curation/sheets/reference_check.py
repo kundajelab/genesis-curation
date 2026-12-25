@@ -5,6 +5,8 @@
 - transcripts with coding parts and no exon (featureCounts then counts no read), and exons that
   run across the introns their coding parts show (introns are then counted, and the aligner is
   given no splice sites);
+- exons that hang on the gene itself, as in RefSeq pseudogenes: gffread writes them without a
+  `gene_id`, and featureCounts then stops for every sample;
 - coding sequences that hold inner stops: the gene models belong to another assembly, are
   shifted, or sit on a chromosome that was turned around. This is judged by sequence, since one
   bad chromosome hides in a genome-wide mean. Few starts with ATG but no inner stops are
@@ -80,6 +82,7 @@ def check(fasta: Path, gff: Path, organelles: tuple[str, ...] = ("Mt", "Pt")) ->
     exons: Counter[str] = Counter()  # by transcript, and by the gene of the transcript
     genes_of: dict[str, str] = {}
     odd: set[str] = set()
+    gene_names: set[str] = set()
     genes = 0
     with opened(gff) as handle:
         for line in handle:
@@ -92,6 +95,8 @@ def check(fasta: Path, gff: Path, organelles: tuple[str, ...] = ("Mt", "Pt")) ->
             ends[name] = max(ends[name], int(end))
             genes += kind == "gene"
             own = IDENTIFIER.search(notes)
+            if own and kind.endswith("gene"):
+                gene_names.add(own[1])
             if own and EXCEPTION.search(notes):
                 odd.add(own[1])
             parent = PARENT.search(notes)
@@ -143,6 +148,11 @@ def check(fasta: Path, gff: Path, organelles: tuple[str, ...] = ("Mt", "Pt")) ->
         problems.append(f"features past the end of {len(past)} sequences: {past[:5]}")
     if repeated := [names for names in copies.values() if len(names) > 1]:
         problems.append(f"{len(repeated)} sequences present more than once: {repeated[:3]}")
+    if direct := exons.keys() & gene_names:
+        problems.append(
+            f"{len(direct)} genes hold their exons themselves, with no transcript between:"
+            " featureCounts stops on the exons gffread leaves without a gene_id; add a transcript"
+        )
     # Coding parts may hang on the gene itself (genomes annotated at EMBL).
     for transcript, count in list(exons.items()):
         if gene := genes_of.get(transcript):

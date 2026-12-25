@@ -179,6 +179,14 @@ def check_references() -> None:
                 lines.append(line)
         gff.write_text("\n".join(lines) + "\n")
         assert "60 of 60 spliced" in check(fasta, gff)["problems"][0]
+        # A RefSeq pseudogene: its exons have no transcript.
+        fasta, gff = genome(root)
+        gff.write_text(
+            gff.read_text() + "chr1\tx\tpseudogene\t1\t90\t.\t+\t.\tID=p\n"
+            "chr1\tx\texon\t1\t30\t.\t+\t.\tID=e1;Parent=p\n"
+            "chr1\tx\texon\t60\t90\t.\t+\t.\tID=e2;Parent=p\n"
+        )
+        assert "1 genes hold their exons themselves" in " ".join(check(fasta, gff)["problems"])
         assert "every allele" in check(*genome(root, copies=4))["problems"][0]
         fasta, gff = genome(root)
         gff.write_text(
