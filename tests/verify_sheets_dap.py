@@ -53,8 +53,23 @@ def check_merge_group() -> None:
     wt = {group("PRJ1", f"ZmO2_DAP_Seq_endosperm_from_WT_(replicate_{r})") for r in (1, 2)}
     assert wt == {"PRJ1_ZmO2_DAP_Seq_endosperm_from_WT"}, wt
     assert group("PRJ1", "GST_OsHSFA4d_DAPseq_(CRX1621361_CRA024613)") == (
-        "PRJ1_GST_OsHSFA4d_DAPseq_CRX1621361_CRA024613"
+        "PRJ1_GST_OsHSFA4d_DAPseq"
     )
+    # An accession, a technical replicate's letter or a pull-down's number is no experiment.
+    for one, two, name in (
+        ("SEP1_1 (CRX2241107)", "SEP1_2 (CRX2241109)", "SEP1"),
+        ("NIGT2-1 (CRX1775009 CRA026752)", "NIGT2-2 (CRX1775010 CRA026752)", "NIGT2"),
+        ("AtBIM1-DAP-ip1 (CRX2780739)", "AtBIM1-DAP-ip2 (CRX2780740)", "AtBIM1_DAP_ip"),
+        ("SlGATA6_ip1", "SlGATA6_ip2", "SlGATA6_ip"),
+        (
+            "IDD7 library from biological replicate 2, technical replicate A",
+            "IDD7 library from biological replicate 4, technical replicate B",
+            "IDD7_library_from_biological",
+        ),
+    ):
+        assert group("PRJ1", one) == group("PRJ1", two) == f"PRJ1_{name}", (one, two)
+    assert group("PRJ1", "SEP1_1 (CRX2241107)") != group("PRJ1", "SEP3_1 (CRX2241108)")
+    assert group("PRJ1", "MpBES1-DAP-ip1") != group("PRJ1", "MpBIM1-DAP-ip1")
     # Adam He's report (2026-12-21): replicates told apart only by an accession (PRJDB45489),
     # O'Malley `col_a`/`col_b` (not `colamp`), PRJNA817215 `_p1`/`_p2`; elsewhere a letter
     # and digit suffix stays.
@@ -77,6 +92,9 @@ def check_merge_group() -> None:
     # A GFP pull-down is a control, whatever the file extension left in its label.
     assert pairing.is_control("GFP-1.fq") and pairing.is_control("GFP-2.fastq")
     assert not pairing.is_control("ZmEREB97-1.fq")
+    # Nor does the archive's accession make it a protein (PRJDB37124).
+    assert pairing.is_control("GFP-1 (CRX1775007 CRA026752)")
+    assert not pairing.is_control("NIGT2-1 (CRX1775009 CRA026752)")
     # JGI multiDAP: one TF on one gDNA on several plates (and a re-pooled well) is one
     # experiment; another TF, or the same TF on another genotype, is not.
     plates = {

@@ -61,7 +61,7 @@ REPLICATE = re.compile(
 REPLICATE_WORDS = frozenset({"rep", "replicate", "repeat", "bio"})
 NOT_NAMES = re.compile(
     r"^(rep(licate|eat)?|r|bio|lib|v)\d*[a-z]?$|^\d+([a-z]{0,6})?$|^[a-z]$|"
-    r"^(gs[em]|[csed]r[rxsp]|sam[nde]a?|prj[a-z]+)\d+$|"
+    r"^(gs[em]|[csed]r[rxsp]|cra|sam[cnde]a?|prj[a-z]+)\d+$|"
     # File extensions left in labels (PRJNA555523's `GFP-1.fq`, `GFP-2.fastq`).
     r"^(fq|fastq|fa|gz|bam)$|"
     # Plasmid backbones (pUC57-Halo, pET28a-GST), not proteins.
@@ -314,11 +314,14 @@ PLATE_WELL = re.compile(
 )
 
 
-# Studies whose replicates differ only by an archive accession in the label: PRJDB45489's
-# `Rep1 (CRX2804437)`, `Rep2 (CRX2804438)`. Elsewhere accessions stay in the name, so released
-# merge groups keep their names (`..._CRX1621361_CRA024613`).
-ACCESSION = re.compile(r"^(gs[em]|[csed]r[rxsp]|sam[cnde]a?|prj[a-z]+)\d+$", re.I)
-ACCESSION_REPLICATE_STUDIES = frozenset({"PRJDB45489"})
+# An archive accession in a label names a run, not a protein: PRJDB45489's `Rep1 (CRX2804437)` and
+# `Rep2 (CRX2804438)`, or PRJDB41864's `SEP1_1 (CRX2241107)` and `SEP1_2 (CRX2241109)`, are one
+# experiment. GSA studies mirrored at DDBJ carry them in every label.
+ACCESSION = re.compile(r"^(gs[em]|[csed]r[rxsp]|cra|sam[cnde]a?|prj[a-z]+)\d+$", re.I)
+# `biological replicate 4, technical replicate B` (PRJNA1452768): the letter counts replicates too.
+LETTER_REPLICATE = re.compile(r"(?<![a-z])technical replicate [a-d](?![a-z0-9])", re.I)
+# Numbered pull-downs, `ip1` and `ip2`, are replicates of one protein's pull-down.
+PULL_DOWN = re.compile(r"^(ip)\d$", re.I)
 # A replicate letter after the gDNA name: O'Malley 2016 (PRJNA257556) `<TF>_col_a`, `<TF>_col_b`
 # are replicates on Col-0 gDNA; `colamp` (amplified, unmethylated gDNA) is another experiment.
 GDNA_REPLICATE = re.compile(r"(?<=[-_ .])(col|colamp)[-_ .]([a-d])$", re.I)
@@ -339,11 +342,12 @@ def merge_group(study: str, label: str) -> str:
     label = GDNA_REPLICATE.sub(r"\1", label)
     if study in BATCH_REPLICATE_STUDIES:
         label = BATCH_REPLICATE.sub(r"\1", label)
+    label = LETTER_REPLICATE.sub(" ", label)
     words = [
-        w
+        PULL_DOWN.sub(r"\1", w)
         for w in re.split(r"[^A-Za-z0-9]+", SEQUENCING.sub(" ", PLATE_WELL.sub(" ", label)))
         if w
-        and not (study in ACCESSION_REPLICATE_STUDIES and ACCESSION.match(w))
+        and not ACCESSION.match(w)
         and not REPLICATE.fullmatch(w)
         and not (w.isdigit() and len(w) == 1)
         and w.lower() not in REPLICATE_WORDS

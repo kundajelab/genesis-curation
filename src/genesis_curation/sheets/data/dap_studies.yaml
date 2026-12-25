@@ -266,6 +266,15 @@ studies:
     controls: '^GFP-'
     pairs:
       - {match: '^NLP6-(\d)$', control: 'GFP-\1'}
+  # Labels that name the vector or the lane instead of the protein (the study's title names it)
+  PRJNA942073:
+    species: Brassica_rapa
+    name: BcERF070 in pak-choi; the libraries are named after the vector pGBKT7
+    replace: [['^PGBKT7-', 'BcERF070-']]
+  PRJNA1296671:
+    species: Oryza_sativa
+    name: Dof23; the file names start with a lane code
+    replace: [['^L1LGH\d+_', ''], ['\.raw\.1\.fastq$', '']]
   # Soybean
   PRJNA796028:
     species: Glycine_max
