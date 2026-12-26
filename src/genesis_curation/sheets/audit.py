@@ -6,6 +6,8 @@ in) and reports what reading published labels study by study has shown to be oft
 - no untreated run: every kept run of a study is treated or uncertain, though most designs have
   a control (a misread control word, or a time zero);
 - uncertain genotype or treatment for a whole study;
+- RNA-seq whose reads look like genomic DNA: no strand and few on genes, in every run (some
+  resequencing studies are filed as RNA-Seq);
 - a reference label beside the sample's own text that names a mutant or construct;
 - one BioSample with several tissues;
 - one run kept in two sheets of a workflow (two species, or a copy);
@@ -21,12 +23,16 @@ import csv
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from pathlib import Path
+from statistics import median
 from typing import Any, NamedTuple
 
 from .classify import MUTANT, neutral_reporter_label
 from .tables import read_tsv, runs_in
 
 MIN_RUNS = 6  # smaller studies often have no control or one unlabelled group
+# Reads on genes, against the median run of the table: genomic DNA has about a fifth, and poor RNA
+# (ribosomal, degraded, laser-dissected) seldom less than a quarter in every run of a study.
+DNA_SHARE = 0.25
 SHEET, LOW, QC = "-curated.tsv", "-curated-low-replicate.tsv", "-curated.runs-qc.tsv"
 
 
@@ -37,6 +43,30 @@ class Finding(NamedTuple):
     check: str
     runs: int
     detail: str
+
+
+def gene_share(row: Mapping[str, str]) -> float | None:
+    value = row.get("gene_fraction", "")
+    return float(value) if value and value != "NA" else None
+
+
+def dna_like(species: str, workflow: str, rows: Iterable[Mapping[str, str]]) -> list[Finding]:
+    kept = [row for row in rows if row.get("in_sheet") == "yes"]
+    shares = [share for row in kept if (share := gene_share(row)) is not None]
+    if workflow != "rna-seq" or not shares:
+        return []
+    usual = median(shares)
+    studies: dict[str, list[Mapping[str, str]]] = defaultdict(list)
+    for row in kept:
+        if gene_share(row) is not None:
+            studies[row.get("study", "")].append(row)
+    check = "few reads on genes, no strand (genomic DNA?)"
+    return [
+        Finding(species, workflow, study, check, len(items), f"{high:.2f} on genes, {usual:.2f}")
+        for study, items in studies.items()
+        if all(row.get("strandedness") == "unstranded" for row in items)
+        and (high := max(gene_share(row) or 0.0 for row in items)) < DNA_SHARE * usual
+    ]
 
 
 def study_findings(species: str, workflow: str, rows: Iterable[Mapping[str, str]]) -> list[Finding]:
@@ -107,6 +137,7 @@ def audit(folder: Path) -> tuple[list[Finding], list[dict[str, Any]]]:
         qc = read_tsv(qc_path) if qc_path.exists() else []
         low = read_tsv(low_path) if low_path.exists() else None
         findings += study_findings(species, workflow, qc)
+        findings += dna_like(species, workflow, qc)
 
         here = (species, workflow)
         listed = sheet_runs(sheet)

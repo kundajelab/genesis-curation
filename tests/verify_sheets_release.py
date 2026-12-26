@@ -68,6 +68,28 @@ def tsv(path: Path, rows: list[dict[str, str]]) -> None:
     audit.write(path, rows[0], (r.values() for r in rows))
 
 
+def check_dna_like() -> None:
+    """Resequencing filed as RNA-Seq (soybean PRJNA910939): few reads on genes and no strand in
+    every run. Poor or stranded RNA, and a study with one good run, are not reported."""
+
+    def runs(study: str, shares: list[str], strandedness: str = "unstranded") -> list[dict]:
+        return [
+            row(f"{study}{i}", study=study, gene_fraction=share, strandedness=strandedness)
+            for i, share in enumerate(shares)
+        ]
+
+    rows = runs("RNA", ["0.88"] * 9) + runs("DNA", ["0.16", "0.19", "NA"])
+    rows += runs("RIBO", ["0.30", "0.25"]) + runs("ONE", ["0.16", "0.80"])
+    rows += runs("TAGS", ["0.10", "0.12"], "forward")
+    rows += [r | {"in_sheet": "no"} for r in runs("OUT", ["0.10", "0.12"])]
+    found = audit.dna_like("Glycine_max", "rna-seq", rows)
+    assert [(f.study, f.check, f.runs) for f in found] == [
+        ("DNA", "few reads on genes, no strand (genomic DNA?)", 2)
+    ], found
+    assert not audit.dna_like("Glycine_max", "atac-seq", rows)
+    print("PASS studies whose reads look like genomic DNA are reported")
+
+
 def check_audit() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -213,6 +235,7 @@ def check_breeding_lines() -> None:
 
 def main() -> None:
     check_relabel()
+    check_dna_like()
     check_audit()
     check_references()
     check_breeding_lines()
