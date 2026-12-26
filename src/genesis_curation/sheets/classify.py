@@ -946,6 +946,27 @@ def study_labels(folder: str) -> dict[str, dict[str, StudyLabel]]:
     return table
 
 
+@cache
+def _named_by_study() -> dict[str, dict[str, str]]:
+    """run -> {"tissue" or "genotype": name} of data/study_labels.tsv, whatever the species."""
+    table: dict[str, dict[str, str]] = {}
+    with (DATA / "study_labels.tsv").open(newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            for run in row["runs"].split():
+                table.setdefault(run, {})[row["field"]] = row["value"]
+    return table
+
+
+def shared_biosamples(rows: Iterable[Mapping[str, str]]) -> set[str]:
+    """BioSamples that stand for several samples: the study names more than one line or tissue
+    for the runs of one record (litchi SAMD01666224 holds 36 runs of two cultivars)."""
+    names: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for row in rows:
+        for field, value in _named_by_study().get(row.get("run", ""), {}).items():
+            names[(row.get("sample") or "").strip(), field].add(value)
+    return {sample for (sample, _), values in names.items() if sample and len(values) > 1}
+
+
 UNNAMED_LINE = frozenset({"not stated", "wild type, accession not stated"})
 
 
@@ -1774,6 +1795,7 @@ def filter_ecotypes(candidates: Iterable[Any], *, exclude: bool = True) -> int:
 
 def _biosample_signature(
     *,
+    run: str,
     genotype_class: str,
     genotype: str,
     genotype_text: str,
@@ -1782,7 +1804,9 @@ def _biosample_signature(
     treatment: str,
     treatment_canonical: str,
 ) -> tuple[tuple[str, ...], str, tuple[str, str]]:
-    """Comparable `(genotype, tissue, treatment)` signature for BioSample consistency."""
+    """Comparable `(genotype, tissue, treatment)` signature for BioSample consistency. A name
+    read in the study (data/study_labels.tsv) tells the runs of a record apart; it does not
+    contradict the record."""
     gcls = (genotype_class or genotype or "").strip()
     if gcls.startswith("reference"):
         geno_sig: tuple[str, ...] = ("reference",)
@@ -1806,7 +1830,10 @@ def _biosample_signature(
     else:
         tr_sig = (tr, can)
 
-    return (geno_sig, (tissue or "").strip().lower(), tr_sig)
+    named = _named_by_study().get(run, {})
+    if "genotype" in named:
+        geno_sig = ("",)
+    return (geno_sig, "" if "tissue" in named else (tissue or "").strip().lower(), tr_sig)
 
 
 _UNKNOWN_GENOTYPES = {"", "not stated", "uncertain (title suggests mutant)"}
@@ -1872,6 +1899,7 @@ def biosample_conflicts(rows: Iterable[Mapping[str, str]]) -> dict[str, list[str
             can = ""
         by_bs[bs].append(
             _biosample_signature(
+                run=row.get("run", ""),
                 genotype_class=row.get("genotype_class", ""),
                 genotype=row.get("genotype", ""),
                 genotype_text=row.get("genotype_text", ""),
@@ -1905,6 +1933,7 @@ def filter_conflicting_biosamples(
             continue
         by_bs[bs].append(
             _biosample_signature(
+                run=run.get("run_accession") or "",
                 genotype_class=getattr(item, "genotype_class", ""),
                 genotype=getattr(sample, "genotype", ""),
                 genotype_text=getattr(sample, "genotype_text", ""),

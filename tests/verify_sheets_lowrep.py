@@ -265,6 +265,28 @@ def check_units() -> None:
         "BS_TR": ["treatment"],
         "BS_TWO": ["genotype"],
     }, classify.biosample_conflicts(conflict_rows)
+    # One BioSample holds all 36 runs of a litchi study; its paper names two cultivars. The names
+    # tell the runs apart, so they are no conflict and each run counts as a sample.
+    ecotype = "other accession / cultivar"
+    placeholder = [
+        qc(run, run, "SAMD01666224", genotype_class=ecotype, genotype=ecotype, genotype_text=name)
+        for run, name in (
+            ("DRR776343", "Houxian"),
+            ("DRR776344", "Houxian"),
+            ("DRR776361", "Edanli"),
+        )
+    ]
+    assert classify.biosample_conflicts(placeholder) == {}
+    assert classify.shared_biosamples(placeholder) == {"SAMD01666224"}
+    assert classify.shared_biosamples(placeholder[:2]) == set()
+    kept, counts = lowrep.subset(
+        "rna-seq", sheet_of(placeholder), placeholder, limit=1, exclude_ecotypes=False
+    )
+    assert counts["samples"] == 3 and counts["kept_samples"] == len(kept) == 2, counts
+    # A treatment the records disagree on is still a conflict.
+    placeholder[0].update(treatment="treated", treatment_canonical="cold")
+    placeholder[1].update(treatment="control / untreated", treatment_canonical="control")
+    assert classify.biosample_conflicts(placeholder) == {"SAMD01666224": ["treatment"]}
     print("PASS units: a BioSample's runs are kept together and conflicting BioSamples excluded")
 
 

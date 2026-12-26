@@ -9,6 +9,8 @@ their order.
 What counts as one sample:
 - rna-seq, atac-seq, tss-seq: a BioSample (runs-qc `sample`); every row of a chosen BioSample is
   kept, since runs of one BioSample are the same library or sequencing of it, not replicates.
+  A BioSample that stands for several lines or tissues (`classify.shared_biosamples`) counts by
+  sheet row.
 - scatac-reads: a sheet row (one library).
 - dap-seq: an experiment (runs-qc `merge_group`: one TF in one study, replicates and re-sequenced
   runs together), so a cap never splits an experiment; a row where the runs-qc has none.
@@ -494,6 +496,7 @@ def subset(
     conflicts = (
         classify.biosample_conflicts(qc_by_run.values()) if workflow in BIOSAMPLE_WORKFLOWS else {}
     )
+    shared = classify.shared_biosamples(qc_by_run.values())
     groups: dict[tuple[str, ...], dict[str, list[dict[str, str]]]] = defaultdict(dict)
     group_unit_rows: dict[tuple[tuple[str, ...], str], list[str]] = defaultdict(list)
     controls: set[str] = set()
@@ -583,6 +586,8 @@ def subset(
                 continue
         group = group_of(workflow, qc[0], collapse=collapse_treatment)
         unit = unit_of(workflow, row["sample_id"], qc[0])
+        if unit in shared:
+            unit = row["sample_id"]
         groups[group].setdefault(unit, []).extend(qc)
         group_unit_rows[(group, unit)].append(row["sample_id"])
     gsize = species_genome_size(sheet) if genome_size is None else genome_size
