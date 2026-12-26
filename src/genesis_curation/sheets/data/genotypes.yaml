@@ -459,6 +459,58 @@ accessions:
     'the assembled plant': []
   Chamaecyparis_hodginsii:
     'the assembled plant': []
+  Chrysanthemum_indicum:
+    'the assembled plant': []
+  Camelina_sativa:
+    'DH55': []
+  Cannabis_sativa:
+    'CBDRx:18:580': []
+  Citrus_sinensis:
+    'Valencia sweet orange': []
+  Dendrobium_officinale:
+    'LS01': []
+  Eucalyptus_grandis:
+    'BRASUZ1': []
+  Ficus_carica:
+    'Green Peel': []
+  Gossypium_barbadense:
+    '3-79': []
+  Jasminum_sambac:
+    'Fuzhou single-petal': []
+  Lagerstroemia_indica:
+    'the assembled plant': []
+  Lonicera_macranthoides:
+    'the assembled plant': []
+  Lupinus_angustifolius:
+    'Tanjil': []
+  Medicago_sativa:
+    'Bolivia': []
+  Musa_acuminata:
+    'DH-Pahang': []
+  Musa_acuminata_AAA_Group:
+    'Baxijiao': []
+  Nymphaea_colorata:
+    'Beijing-Zhang1983': []
+  Phalaenopsis_equestris:
+    'the assembled plant': []
+  Prunus_persica:
+    'Lovell': []
+  Pyrus_pyrifolia:
+    'Cuiguan': []
+  Rhododendron_simsii:
+    'the assembled plant': []
+  Ricinus_communis:
+    'WT05': []
+  Rosa_roxburghii:
+    'Guinong No.5': []
+  Salvia_miltiorrhiza:
+    'Shanhuang': []
+  Scutellaria_baicalensis:
+    'the assembled plant': []
+  Tripterygium_wilfordii:
+    'XIE 37': []
+  Ziziphus_jujuba:
+    'Dongzao': []
 not_accessions: [SAGC]
 # not_genes: words that are also a gene symbol of some species but name no gene when they stand
 #   in a genotype field.
