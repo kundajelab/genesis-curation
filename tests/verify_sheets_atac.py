@@ -469,14 +469,14 @@ def check_build() -> None:
             "Solanum lycopersicum"
         )
         reasons = {r: row["reason_left_out"] for r, row in qc.items()}
-        kept = {"CRR145291", "CRR145292", "CRR145293", "SRR5748780", "SRR5748781"}
+        # CRR145290: FRiP 0.066 in a full run; the study's others have 0.056-0.062, so it stays.
+        kept = {"CRR145290", "CRR145291", "CRR145292", "CRR145293", "SRR5748780", "SRR5748781"}
         kept |= {"SRR5748782", "SRR8742450", "SRR8742451"}
         # Genotype labels runs: SRP308654 (other Sorghum lines) and an unstated genotype stay.
         kept |= {f"SRR138104{n}" for n in (44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59)}
         kept |= {"SRR37075961", "SRR9900001"}
         assert set(sheet.by_run) == kept, reasons
         expected = {
-            "CRR145290": "low FRiP in a full pipeline run (0.066)",
             "SRR8742452": "not bulk ATAC (title: Input)",
             "SRR27500249": "not bulk ATAC (title: sci-ATAC)",
             "SRR27704580": "not bulk ATAC (library_source GENOMIC SINGLE CELL)",
