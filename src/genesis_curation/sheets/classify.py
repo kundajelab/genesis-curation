@@ -925,7 +925,8 @@ def curated_stimuli(folder: str) -> dict[str, str]:
     for entry in data.get(folder) or []:
         if not (stimulus := entry.get("stimulus")):
             continue
-        if stimulus not in known:
+        parts = stimulus.split("+")
+        if not known.issuperset(parts) or (CURATED_CONTROL in parts and len(parts) > 1):
             raise ValueError(f"treatments.yaml: unknown stimulus {stimulus!r} ({entry['study']})")
         for key in entry.get("runs") or [entry["study"]]:
             table[key] = stimulus

@@ -2,7 +2,8 @@
 # in words the cached model answer and the patterns misread. These runs are kept, like every
 # treated sample (issue #13); the treatment is recorded in the runs-qc table's treatment columns
 # and in the curated metadata. Without `runs`, an entry applies to every run of the study. An
-# entry may name its `stimulus` (an id of treatment_ontology.yaml, or "other"), which is then the
+# entry may name its `stimulus` (an id of treatment_ontology.yaml, several in alphabetical order
+# joined by "+", or "other"), which is then the
 # run's `treatment_canonical` with `treatment_basis` "curated"; `stimulus: control` marks untreated
 # controls whose record states the study's treatment.
 Sorghum_bicolor:
@@ -250,6 +251,92 @@ Arabidopsis_thaliana:
     stimulus: insect_herbivory
     why: >-
       Butterfly eggs on the leaf; the study's untreated plants say "none".
+  - study: PRJNA1465850
+    runs: [SRR38566303, SRR38566311, SRR38566319, SRR38566327, SRR38566335, SRR38566343]
+    treatment: 'salt'
+    stimulus: salt
+    why: >-
+      Titles with "S"; the study text gives "salt+excess light+heat stress (i.e., S+EL+HS)".
+  - study: PRJNA1465850
+    runs: [SRR38566306, SRR38566314, SRR38566322, SRR38566330, SRR38566338, SRR38566346]
+    treatment: 'excess light'
+    stimulus: high_light
+    why: >-
+      Titles with "EL"; the study text gives "salt+excess light+heat stress (i.e.,
+      S+EL+HS)".
+  - study: PRJNA1465850
+    runs: [SRR38566305, SRR38566313, SRR38566321, SRR38566329, SRR38566337, SRR38566345]
+    treatment: 'heat stress'
+    stimulus: heat
+    why: >-
+      Titles with "HS"; the study text gives "salt+excess light+heat stress (i.e.,
+      S+EL+HS)".
+  - study: PRJNA1465850
+    runs: [SRR38566302, SRR38566310, SRR38566318, SRR38566326, SRR38566334, SRR38566342]
+    treatment: 'salt + excess light'
+    stimulus: high_light+salt
+    why: >-
+      Titles with "S+EL"; the study text gives "salt+excess light+heat stress (i.e.,
+      S+EL+HS)".
+  - study: PRJNA1465850
+    runs: [SRR38566301, SRR38566309, SRR38566317, SRR38566325, SRR38566333, SRR38566341]
+    treatment: 'salt + heat stress'
+    stimulus: heat+salt
+    why: >-
+      Titles with "S+HS"; the study text gives "salt+excess light+heat stress (i.e.,
+      S+EL+HS)".
+  - study: PRJNA1465850
+    runs: [SRR38566304, SRR38566312, SRR38566320, SRR38566328, SRR38566336, SRR38566344]
+    treatment: 'excess light + heat stress'
+    stimulus: heat+high_light
+    why: >-
+      Titles with "EL+HS"; the study text gives "salt+excess light+heat stress (i.e.,
+      S+EL+HS)".
+  - study: PRJNA1465850
+    runs: [SRR38566300, SRR38566308, SRR38566316, SRR38566324, SRR38566332, SRR38566340]
+    treatment: 'salt + excess light + heat stress'
+    stimulus: heat+high_light+salt
+    why: >-
+      Titles with "S+EL+HS"; the study text gives "salt+excess light+heat stress (i.e.,
+      S+EL+HS)".
+  - study: PRJNA1214420
+    runs: [SRR32087939, SRR32087940, SRR32087941]
+    treatment: none (mock)
+    stimulus: control
+    why: >-
+      Samples Mock1 to Mock3 of a whitefly experiment, whose name every record carries.
+  - study: PRJNA1214420
+    runs: [SRR32087936, SRR32087937, SRR32087938]
+    treatment: whitefly (Bemisia tabaci)
+    stimulus: insect_herbivory
+    why: >-
+      Samples Whitefly1 to Whitefly3; the study compares them with mock plants.
+  - study: PRJEB34958
+    runs: [ERR3604603, ERR3604604, ERR3604605, ERR3604612, ERR3604613, ERR3604614]
+    treatment: none (untreated)
+    stimulus: control
+    why: >-
+      Titles col_unt and gh_unt; the study text: "Untreated samples are also included".
+  - study: PRJNA318918
+    runs: [SRR3403539, SRR3403540, SRR3403541, SRR3403548, SRR3403549, SRR3403550]
+    treatment: none (T0)
+    stimulus: control
+    why: >-
+      Titles with T0: before the temperature shift of the 4 h and 8 h samples.
+  - study: PRJNA318918
+    runs: [SRR3403542, SRR3403543, SRR3403544, SRR3403545, SRR3403546, SRR3403547,
+           SRR3403551, SRR3403552, SRR3403553, SRR3403554, SRR3403555, SRR3403556]
+    treatment: shift from high to moderate temperature
+    stimulus: other
+    why: >-
+      The plants are moved from high to moderate temperature, which switches on the immune
+      receptor RPS4; it is no heat treatment.
+  - study: PRJNA153297
+    runs: [SRR441558]
+    treatment: none (0 Gy)
+    stimulus: control
+    why: >-
+      Title "0Gy γ-irradiation/1.5h recovery"; the other sample gets 100 Gy.
 Arabidopsis_lyrata:
   - study: PRJEB60014
     runs: [ERR10903433, ERR10903434, ERR10903435, ERR10903436, ERR10903437]
@@ -265,6 +352,16 @@ Glycine_max:
     why: >-
       Samples Ocr00, day 0 of callus induction; the treatment field says wounding for every
       sample.
+  - study: PRJNA1577249
+    runs: [SRR42301564, SRR42301565, SRR42301568, SRR42301579, SRR42301590, SRR42301593,
+           SRR42301594, SRR42301595, SRR42301596, SRR42301597, SRR42301598, SRR42301599,
+           SRR42301600, SRR42301601, SRR42301602, SRR42301603, SRR42301604, SRR42301605,
+           SRR42301612, SRR42301623, SRR42301632, SRR42301633, SRR42301634, SRR42301635]
+    treatment: 0 mM NaCl
+    stimulus: control
+    why: >-
+      Titles with "0 mM NaCl"; the growth protocol of every sample lists all three salt
+      levels.
 Cucumis_sativus:
   - study: PRJNA1414160
     runs: [SRR37043793, SRR37043794, SRR37043796, SRR37043797]

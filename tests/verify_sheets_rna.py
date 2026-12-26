@@ -829,7 +829,8 @@ def check_assays() -> None:
     assert classify.curated_treatment("Oryza_sativa", run(run_accession="DRR1")) == ""
     for folder, entries in yaml.safe_load((DATA / "treatments.yaml").read_text()).items():
         assert all(e.get("why") and e.get("treatment") for e in entries), folder
-        assert all(e.get("stimulus", "other") in known for e in entries), folder
+        stimuli = [e.get("stimulus", "other").split("+") for e in entries]
+        assert all(known.issuperset(s) and s == sorted(set(s)) for s in stimuli), folder
     # Titles that only suggest a treatment are settled in data/study_treatments.tsv.
     with (DATA / "study_treatments.tsv").open(newline="") as handle:
         settled = list(csv.DictReader(handle, delimiter="\t"))
@@ -868,6 +869,59 @@ def check_assays() -> None:
     # Time zero of that series is starved but not resupplied yet.
     zero = run(run_accession="DRR737566", study_accession="PRJDB36269")
     assert classify.curated_stimulus("Oryza_sativa", zero) == "nitrogen_deficiency"
+    # What the words of these records say is not what the sample got: EL is excess light, "0 mM
+    # NaCl" stands beside a protocol with every dose, Mock is in a whitefly study, and a shift
+    # down to moderate temperature is no heat.
+    for folder, study, accession, told_treatment, expected in (
+        ("Arabidopsis_thaliana", "PRJNA1465850", "SRR38566306", "EL", ("treated", "high_light")),
+        (
+            "Arabidopsis_thaliana",
+            "PRJNA1465850",
+            "SRR38566300",
+            "S+EL+HS",
+            ("treated", "heat+high_light+salt"),
+        ),
+        (
+            "Arabidopsis_thaliana",
+            "PRJNA1214420",
+            "SRR32087941",
+            "",
+            ("control / untreated", "control"),
+        ),
+        (
+            "Arabidopsis_thaliana",
+            "PRJNA1214420",
+            "SRR32087936",
+            "",
+            ("treated", "insect_herbivory"),
+        ),
+        (
+            "Arabidopsis_thaliana",
+            "PRJNA318918",
+            "SRR3403542",
+            "temperature shift",
+            ("treated", "other"),
+        ),
+        (
+            "Glycine_max",
+            "PRJNA1577249",
+            "SRR42301635",
+            "0 mM NaCl (control) | 0, 75 or 150 mM NaCl",
+            ("control / untreated", "control"),
+        ),
+    ):
+        told = run(run_accession=accession, study_accession=study)
+        attributes = {"treatment": told_treatment} if told_treatment else {}
+        named = classify.classify_sample(
+            species.load(folder), Sample("SAMN4", attributes=attributes), told
+        )
+        assert (named.treatment, named.treatment_canonical) == expected, (accession, named)
+    # "avrrps4 carrying" is the bacterium that infects Col-0 plants (PRJEB34958, title col_kv_4h).
+    told = run(run_accession="ERR3604600", study_accession="PRJEB34958", sample_title="col_kv_4h")
+    infected = Sample("SAMEA1", title="col_kv_4h", attributes={"genotype": "avrrps4 carrying"})
+    named = classify.classify_sample(species.load("Arabidopsis_thaliana"), infected, told)
+    assert "Col-0" in named.genotype_text and "avrrps4" not in named.genotype_text, named
+    assert named.genotype.startswith("reference"), named
     # Pearl millet PRJNA926343 writes "heat" for its 25 C controls too; its 42 C runs stay treated.
     heat = Sample("SAMN3", attributes={"treatment": "heat"})
     millet = species.load("Pennisetum_glaucum")

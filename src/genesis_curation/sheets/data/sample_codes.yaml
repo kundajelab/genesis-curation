@@ -165,6 +165,11 @@ Vicia_faba:
     - {match: '^230-5-', cultivar: Wonjam1-ho}
     - {match: '^43-2-', cultivar: PI 271634}
 Arabidopsis_thaliana:
+  # Wild type Col-0 and the gh mutant (sard1 cbp60g), infiltrated with bacteria carrying AvrRps4
+  # (a4) or its KRVY mutant (kv): "avrrps4 carrying" is the bacterium, not the plant.
+  PRJEB34958:
+    - {match: '^col_', genotype: Col-0, instead: true}
+    - {match: '^gh_', genotype: sard1 cbp60g, instead: true}
   # Experiment titles "Col-0 in 0.1 mM SA and 0.33 mM JA": a dilution series of both hormones.
   PRJNA1232845:
     - {match: ' in (mock|Untreatment|0 mM SA and 0 mM JA)$', treatment: mock, instead: true}
