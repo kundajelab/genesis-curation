@@ -993,6 +993,21 @@ def check_assays() -> None:
             {},
             ("treated", "darkness"),
         ),
+        # MF is Monilinia fructicola and CT the untreated fruit, by the experiment titles.
+        (
+            "Prunus_persica",
+            "PRJNA1035538",
+            "MF_12_replicate 1",
+            {"treatment": "MF_12_replicate 1"},
+            ("treated", "fungal_pathogen:monilinia"),
+        ),
+        (
+            "Prunus_persica",
+            "PRJNA1040451",
+            "CT_24_replicate 2",
+            {"treatment": "CT_24_replicate 2"},
+            ("control / untreated", "control"),
+        ),
         # A title that says control stands when the treatment field holds only a time.
         (
             "Glycine_max",

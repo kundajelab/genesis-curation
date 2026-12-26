@@ -378,3 +378,20 @@ Brassica_napus:
   PRJNA1392483:
     - {match: ' treated by submergence', treatment: submergence for 24 h, instead: true}
     - {match: ' control-bio rep', treatment: untreated, instead: true}
+Prunus_persica:
+  # Experiment titles: "Monilinia fructicola 12 h", "chitosan Monilinia fructicola 12 h",
+  # "chitosan 48 h"; CT are the "non-treated and non-inoculated fruits".
+  PRJNA1035538:
+    - {match: '^MF_(\d+)_rep', treatment: 'Monilinia fructicola infection, \1 h', instead: true}
+    - {match: '^MF_CHI_(\d+)_rep', treatment: 'chitosan and Monilinia fructicola infection, \1 h', instead: true}
+    - {match: '^CHI_(\d+)_rep', treatment: 'chitosan, \1 h', instead: true}
+    - {match: '^CT_\d+_rep', treatment: control, instead: true}
+  # "B. amyloliquefaciens Monilinia fructicola 48 h" for MF_SER (Serenade, strain QST 713).
+  PRJNA1040451:
+    - {match: '^MF_(\d+)_rep', treatment: 'Monilinia fructicola infection, \1 h', instead: true}
+    - {match: '^MF_SER_(\d+)_rep', treatment: 'Bacillus amyloliquefaciens and Monilinia fructicola infection, \1 h', instead: true}
+    - {match: '^CT_\d+_rep', treatment: control, instead: true}
+  # Peach gummosis caused by Lasiodiplodia theobromae, which the titles call JMB.
+  PRJNA687321:
+    - {match: '^JMB_([1-9]\d*)h_', treatment: 'Lasiodiplodia theobromae infection, \1 h', instead: true}
+    - {match: '^ET_JMB_([1-9]\d*)h_', treatment: 'ethylene and Lasiodiplodia theobromae infection, \1 h', instead: true}

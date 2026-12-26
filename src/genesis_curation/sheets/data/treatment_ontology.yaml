@@ -608,6 +608,10 @@ terms:
         - '\bv\.?\s*dahliae\b'
       colletotrichum:
         - '\bcolletotrichum\b'
+      monilinia:
+        - '\bmonilinia\b'
+      lasiodiplodia:
+        - '\blasiodiplodia\b'
       powdery_mildew:
         - '\bpowdery[- ]?mildew\b'
         - '\b(?:golovinomyces|erysiphe|blumeria)\b'
