@@ -165,6 +165,14 @@ Vicia_faba:
     - {match: '^230-5-', cultivar: Wonjam1-ho}
     - {match: '^43-2-', cultivar: PI 271634}
 Arabidopsis_thaliana:
+  # Spaceflight study: Flight or Ground control, each grown in the light or in the dark.
+  PRJNA1069768:
+    - {match: '^Flight, .*, Light,', treatment: 'spaceflight, ambient light', instead: true}
+    - {match: '^Ground control, .*, Dark,', treatment: 'darkness', instead: true}
+    - {match: '^Ground control, .*, Light,', treatment: untreated, instead: true}
+  # Titles cold_0d and cold_20d: day 0 is before the cold, as ABA_0h is before the ABA.
+  PRJNA494179:
+    - {match: '^cold_0d_', treatment: untreated, instead: true}
   # BL is brassinolide in both studies, not blue light.
   PRJNA745576:
     - {match: '^BL_(\d+)h_', treatment: 'brassinolide, \1 h', instead: true}

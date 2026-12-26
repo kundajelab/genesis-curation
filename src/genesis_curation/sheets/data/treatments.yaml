@@ -345,6 +345,13 @@ Arabidopsis_thaliana:
       Titles BL_Kyn_12h_1 and so on; the study is on auxin and brassinosteroids, so BL is
       brassinolide (its records' "BL" reads as blue light), and kynurenine blocks auxin
       synthesis.
+  - study: PRJNA1069768
+    runs: [SRR27746016, SRR27746018, SRR27746020, SRR27746022, SRR27746023, SRR27746024,
+           SRR27746015, SRR27746017, SRR27746019]
+    treatment: spaceflight, grown in darkness
+    stimulus: darkness+microgravity_spaceflight
+    why: >-
+      Sample names Flight, Col-0, Dark; the ground controls of the same study are filed by their own names.
 Arabidopsis_lyrata:
   - study: PRJEB60014
     runs: [ERR10903433, ERR10903434, ERR10903435, ERR10903436, ERR10903437]

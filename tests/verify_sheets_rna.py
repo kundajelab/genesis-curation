@@ -974,6 +974,21 @@ def check_assays() -> None:
             {"treatment": "C"},
             ("control / untreated", "control"),
         ),
+        # Day 0 is before the cold; the dark ground samples of a spaceflight study did not fly.
+        (
+            "Arabidopsis_thaliana",
+            "PRJNA494179",
+            "cold_0d_poly(A)+ rep2",
+            {"treatment": "0 day post cold treatment"},
+            ("control / untreated", "control"),
+        ),
+        (
+            "Arabidopsis_thaliana",
+            "PRJNA1069768",
+            "Ground control, Ws, Dark, bio rep1",
+            {},
+            ("treated", "darkness"),
+        ),
         # A title that says control stands when the treatment field holds only a time.
         (
             "Glycine_max",
