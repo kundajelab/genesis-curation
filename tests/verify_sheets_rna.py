@@ -1869,6 +1869,7 @@ def check_excluded_runs() -> None:
     # Resequencing and amplicon libraries filed as RNA-Seq; root sections of an "Exome" study stay.
     soybean = rna.exceptions(species.load("Glycine_max"))
     assert all("genomic DNA" in soybean[run] for run in ("SRR22721217", "SRR32083376"))
+    assert "genomic DNA" in rna.exceptions(species.load("Cucumis_sativus"))["SRR17072985"]
     assert "genomic DNA" in rice["SRR20338067"] and "amplicons" in rice["SRR24489042"]
     sections = rna.exceptions(species.load("Arabidopsis_thaliana"))["SRR7538958"]
     assert sections.startswith("genotype: "), sections

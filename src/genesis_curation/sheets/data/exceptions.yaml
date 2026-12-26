@@ -1138,6 +1138,13 @@ rna-seq:
       why: >-
         Study 'Calculate gene editing efficiency by next-generation sequencing', library
         '14_genes_UTR_NGS': amplicons of 14 edited genes (2026-12-26).
+    - study: PRJNA1480165
+      runs: [SRR39239576, SRR39239577]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Titled 'Transcriptome of Pusa Basmati 1 treated with biogenic selenium nanoparticles at
+        anthesis', filed as RNA-Seq. The reads are genomic DNA: at most 18% of them on genes, no
+        strand, 0.012 introns crossed per 100 mapped bases (RNA-seq: 0.2 to 0.4) (2026-12-26).
   Zea_mays:
     - study: PRJNA1039754
       runs: [SRR26804886, SRR26804887, SRR26804888, SRR26804893]
@@ -1573,6 +1580,103 @@ rna-seq:
         reads are genomic DNA: at most 0.009 introns crossed per 100 mapped bases in 6 aligned
         samples (RNA-seq of the species: about 0.3), less than a fifth of the reads on genes, no
         strand (2026-12-26).
+    - study: PRJDB43374
+      runs: [DRR1204776, DRR1204777]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Study 'Bulked Gmeny resequencing and RNA seq', filed as RNA-Seq. The reads are genomic
+        DNA: at most 18% of them on genes, no strand, 0.003 introns crossed per 100 mapped bases
+        (RNA-seq: 0.2 to 0.4) (2026-12-26).
+  Malus_domestica:
+    - study: PRJNA480110
+      runs: [SRR7495307, SRR7495308]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Study 'chilling and dormancy release in apple', filed as RNA-Seq. The reads are genomic
+        DNA: at most 13% of them on genes, no strand, 0.003 introns crossed per 100 mapped bases
+        (RNA-seq: 0.2 to 0.4) (2026-12-26).
+  Brassica_juncea:
+    - study: PRJNA1022584
+      runs: [SRR26236612, SRR26236613, SRR26236614, SRR26236615]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Titled 'RAN seq of Brassica juncea seed', seed colour bulks, filed as RNA-Seq. The reads
+        are genomic DNA: at most 16% of them on genes, no strand, 0.006 introns crossed per 100
+        mapped bases (RNA-seq: 0.2 to 0.4) (2026-12-26).
+  Carica_papaya:
+    - study: PRJNA886645
+      runs: [SRR21786404]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Titled 'Papaya RNAseq sequencing', filed as RNA-Seq. The reads are genomic DNA: at most
+        13% of them on genes, no strand, 0.004 introns crossed per 100 mapped bases (RNA-seq:
+        0.2 to 0.4) (2026-12-26).
+  Prunus_persica:
+    - study: PRJNA967151
+      runs: [SRR24424970, SRR24424971]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Study 'Prunus persica fruit transcriptome sequencing', filed as RNA-Seq. The reads are
+        genomic DNA: at most 23% of them on genes, no strand, 0.005 introns crossed per 100
+        mapped bases (RNA-seq: 0.2 to 0.4) (2026-12-26).
+  Cucumis_sativus:
+    - study: PRJNA784783
+      runs: [SRR17072985, SRR17072986, SRR17072987, SRR17072988, SRR17072989, SRR17072990]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Study 'Transcriptome analysis of short internodes in cucumber', filed as RNA-Seq. The
+        reads are genomic DNA: at most 18% of them on genes, no strand, 0.005 introns crossed
+        per 100 mapped bases (RNA-seq: 0.2 to 0.4) (2026-12-26).
+  Brassica_oleracea:
+    - study: PRJNA777727
+      runs: [SRR16767412]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Study 'The complete mitochondrial genome sequence of Brassica oleracea L. var. italica
+        Planch', filed as RNA-Seq. The reads are genomic DNA: at most 17% of them on genes, no
+        strand, 0.009 introns crossed per 100 mapped bases (RNA-seq: 0.2 to 0.4) (2026-12-26).
+  Solanum_tuberosum:
+    - study: PRJNA1344471
+      runs: [SRR35773380, SRR35773381, SRR35773382, SRR35773383, SRR35773384, SRR35773385,
+        SRR35773386, SRR35773387, SRR35773388, SRR35773389, SRR35773390, SRR35773391,
+        SRR35773392, SRR35773393, SRR35773394, SRR35774415, SRR35774417, SRR35774418,
+        SRR35774419, SRR35774420, SRR35774421, SRR35774422, SRR35774423]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        26 lines named by code, about 13 Gb each, no title that says RNA, filed as RNA-Seq. The
+        reads are genomic DNA: at most 12% of them on genes, no strand, 0.010 introns crossed
+        per 100 mapped bases (RNA-seq: 0.2 to 0.4) (2026-12-26).
+    - study: PRJDB13325
+      runs: [DRR402768]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Study of the PVY resistance gene Rychc, whose other four runs are WGS, filed as RNA-Seq.
+        The reads are genomic DNA: at most 10% of them on genes, no strand, 0.017 introns
+        crossed per 100 mapped bases (RNA-seq: 0.2 to 0.4) (2026-12-26).
+  Betula_platyphylla:
+    - study: PRJNA1294165
+      runs: [SRR34628938, SRR34628939, SRR34628940, SRR34628941]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Study 'SI in Birch', library 'Flower', filed as RNA-Seq. The reads are genomic DNA: at
+        most 12% of them on genes, no strand, 0.011 introns crossed per 100 mapped bases (RNA-
+        seq: 0.2 to 0.4) (2026-12-26).
+  Cucurbita_maxima:
+    - study: PRJNA763025
+      runs: [SRR15882915]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Study 'The Complete chloroplast genome sequence of the Cucurbita Maxima Duch.', filed as
+        RNA-Seq. The reads are genomic DNA: at most 19% of them on genes, no strand
+        (2026-12-26).
+    - study: PRJNA777713
+      runs: [SRR16767245]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Study 'The Complete mitochondrial genome sequence of the Cucurbita Maxima Duch.', filed
+        as RNA-Seq. The reads are genomic DNA: at most 21% of them on genes, no strand
+        (2026-12-26).
+
 atac-seq:
   Triticum_aestivum:
     - study: CRA003731
