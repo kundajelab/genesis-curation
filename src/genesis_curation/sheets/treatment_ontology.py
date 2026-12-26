@@ -174,6 +174,10 @@ GENERIC_TOKEN = re.compile(
     r"zt\d+|min(?:ute)?s?|h(?:our|r)?s?|hpi|dpi|d(?:ay)?s?|w(?:eek)?s?)$",
     re.I,
 )
+# Only a time ("12 hours"); "24 hpi" is not one: it says that the plant was inoculated.
+TIME_ONLY = re.compile(
+    r"\d+(?:\.\d+)? ?(?:min(?:ute)?s?|h(?:(?:ou)?rs?)?|d(?:ays?)?|w(?:eeks?)?)", re.I
+)
 TITLE_PREFIX = re.compile(r"^(?:title:\s*|title lacks[^|]*\|?\s*)", re.I)
 NON_WORD_SPLIT = re.compile(r"[\s,;:|/\-()]+")
 
@@ -671,11 +675,12 @@ def normalized() -> dict[str, tuple[str, tuple[str, ...]]]:
             rows[row["text"]] = (row["kind"], slugs)
     # "title lacks the control marker ... | <text>" and "title: 24h | <text>" were read for what
     # <text> says: their answer is also <text>'s ("HNT" alone tells a reader nothing), unless it
-    # has a telling one of its own or they disagree.
+    # has a telling one of its own or they disagree. A bare time inherits nothing: "12 hours" behind
+    # "title: treated" is a treated sample, and in another study a control.
     behind: dict[str, set[tuple[str, tuple[str, ...]]]] = {}
     for text, answer in rows.items():
         own = TITLE_NOTE.sub("", text, count=1)
-        if own and own != text:
+        if own and own != text and not TIME_ONLY.fullmatch(own):
             behind.setdefault(own, set()).add(answer)
     for own, answers in behind.items():
         if len(answers) == 1 and rows.get(own, (KIND_NONE, ()))[0] == KIND_NONE:

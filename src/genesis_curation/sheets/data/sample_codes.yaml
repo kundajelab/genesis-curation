@@ -165,6 +165,13 @@ Vicia_faba:
     - {match: '^230-5-', cultivar: Wonjam1-ho}
     - {match: '^43-2-', cultivar: PI 271634}
 Arabidopsis_thaliana:
+  # Wild plants sampled where they grew, none of them treated: "naturally occurring plants in
+  # their native habitats", "wild populations [...] across 60 natural sites". The review had
+  # called some of them controls and left others open.
+  PRJEB89549:
+    - {match: '^', treatment: natural field conditions, instead: true}
+  PRJEB109258:
+    - {match: '^', treatment: natural field conditions, instead: true}
   # Wild type Col-0 and the gh mutant (sard1 cbp60g), infiltrated with bacteria carrying AvrRps4
   # (a4) or its KRVY mutant (kv): "avrrps4 carrying" is the bacterium, not the plant.
   PRJEB34958:
@@ -330,3 +337,8 @@ Vitis_vinifera:
   PRJNA1223384:
     - {match: ' tissue from Pixie, biological replicate', treatment: none, instead: true}
     - {match: '(?<!non-)exposed to smoke', treatment: smoke exposure}
+Brassica_napus:
+  # The protocol describes both groups of the study; the titles tell them apart.
+  PRJNA1392483:
+    - {match: ' treated by submergence', treatment: submergence for 24 h, instead: true}
+    - {match: ' control-bio rep', treatment: untreated, instead: true}

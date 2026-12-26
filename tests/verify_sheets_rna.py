@@ -916,6 +916,42 @@ def check_assays() -> None:
             species.load(folder), Sample("SAMN4", attributes=attributes), told
         )
         assert (named.treatment, named.treatment_canonical) == expected, (accession, named)
+    # A protocol that describes both groups says nothing about one sample; its title does
+    # (rapeseed PRJNA1392483). Wild plants of a field study are no controls (PRJEB89549).
+    both = (
+        "The young seedlings were divided into two groups: the control group cultivated under "
+        "normal conditions and the treatment group submerged in water for 24 hours"
+    )
+    for folder, study, title, attributes, expected in (
+        (
+            "Brassica_napus",
+            "PRJNA1392483",
+            "Resistant rapeseed treated by submergence-bio rep 3",
+            {"treatment": both},
+            ("treated", "hypoxia_flooding"),
+        ),
+        (
+            "Brassica_napus",
+            "PRJNA1392483",
+            "Resistant rapeseed control-bio rep 3",
+            {"treatment": both},
+            ("control / untreated", "control"),
+        ),
+        ("Arabidopsis_thaliana", "PRJEB89549", "C166", {}, ("other condition", "other")),
+        # A title that says control stands when the treatment field holds only a time.
+        (
+            "Glycine_max",
+            "PRJNA478017",
+            "12 Hours Rag1 Control",
+            {"treatment": "12 Hours"},
+            ("control / untreated", "control"),
+        ),
+    ):
+        told = run(run_accession="SRR1", study_accession=study, sample_title=title)
+        sample = Sample("SAMN5", title=title, attributes=attributes)
+        named = classify.classify_sample(species.load(folder), sample, told)
+        named = classify.StudyTitles(species.load(folder), [told]).record(named, told)
+        assert (named.treatment, named.treatment_canonical) == expected, (title, named)
     # "avrrps4 carrying" is the bacterium that infects Col-0 plants (PRJEB34958, title col_kv_4h).
     told = run(run_accession="ERR3604600", study_accession="PRJEB34958", sample_title="col_kv_4h")
     infected = Sample("SAMEA1", title="col_kv_4h", attributes={"genotype": "avrrps4 carrying"})
