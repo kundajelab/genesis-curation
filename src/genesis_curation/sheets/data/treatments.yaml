@@ -337,6 +337,14 @@ Arabidopsis_thaliana:
     stimulus: control
     why: >-
       Title "0Gy γ-irradiation/1.5h recovery"; the other sample gets 100 Gy.
+  - study: PRJNA745576
+    runs: [SRR15100988, SRR15100989, SRR15100990, SRR15100991, SRR15100992, SRR15100993]
+    treatment: brassinolide and kynurenine
+    stimulus: brassinosteroid+chemical_inhibitor
+    why: >-
+      Titles BL_Kyn_12h_1 and so on; the study is on auxin and brassinosteroids, so BL is
+      brassinolide (its records' "BL" reads as blue light), and kynurenine blocks auxin
+      synthesis.
 Arabidopsis_lyrata:
   - study: PRJEB60014
     runs: [ERR10903433, ERR10903434, ERR10903435, ERR10903436, ERR10903437]
@@ -391,3 +399,17 @@ Fragaria_x_ananassa:
     stimulus: control
     why: >-
       Titles with CK: the uninoculated controls of the Fusarium series.
+Phaseolus_vulgaris:
+  - study: PRJNA851063
+    runs: [SRR19764019, SRR19764021, SRR19764022, SRR19764026, SRR19764027, SRR19764028]
+    treatment: none (no treatment, or water)
+    stimulus: control
+    why: >-
+      Titles No-treatment and 4h-Water: before the inoculation, which the samples of 24 h
+      and 36 h name.
+  - study: PRJNA851063
+    runs: [SRR19764023, SRR19764024, SRR19764025]
+    treatment: NAD
+    stimulus: other
+    why: >-
+      Titles 4h-NAD: before the inoculation, which the samples of 24 h and 36 h name.

@@ -165,6 +165,16 @@ Vicia_faba:
     - {match: '^230-5-', cultivar: Wonjam1-ho}
     - {match: '^43-2-', cultivar: PI 271634}
 Arabidopsis_thaliana:
+  # BL is brassinolide in both studies, not blue light.
+  PRJNA745576:
+    - {match: '^BL_(\d+)h_', treatment: 'brassinolide, \1 h', instead: true}
+  PRJNA615658:
+    - {match: '^BL_(\d+(?:min|hr))_', treatment: 'brassinolide, \1', instead: true}
+  # Titles "10 m_C_B" and "10 m_HBR_C": C are the controls of every time point.
+  PRJNA817005:
+    - {match: '_C_[A-Z]$', treatment: untreated, instead: true}
+    - {match: '^(\d+) ?m_HBR_', treatment: 'high light, blue and red (HBR), \1 min', instead: true}
+    - {match: '^(\d+) ?h_HBR_', treatment: 'high light, blue and red (HBR), \1 h', instead: true}
   # Wild plants sampled where they grew, none of them treated: "naturally occurring plants in
   # their native habitats", "wild populations [...] across 60 natural sites". The review had
   # called some of them controls and left others open.
@@ -252,6 +262,13 @@ Oryza_sativa:
   CRA003251:
     - {runs: [CRR190728, CRR608922], cultivar: Da Gang Zhan, genotype: '', instead: true}
 Zea_mays:
+  # CLA is the corn leaf aphid; the 0 h plants had none yet.
+  PRJNA661336:
+    - {match: '-0h-CLA', treatment: untreated, instead: true}
+    - {match: '-24h-CLA', treatment: 'corn leaf aphid infestation, 24 h', instead: true}
+  # F.g is Fusarium graminearum (titles A08_12H_1; CT are the mock controls).
+  PRJNA721468:
+    - {match: '_(\d+)H_', treatment: 'infected by Fusarium graminearum, \1 h', instead: true}
   # "RNA-Seq of IBM-RIL backcross hybrids": the titles are genotype, replicate and plate position.
   PRJNA923128:
     - {match: '^', treatment: none, instead: true}
@@ -333,6 +350,17 @@ Brachypodium_distachyon:
     - {match: 'Bd21-3, Mutant, (M\d+),', genotype: 'mutant line \1', cultivar: Bd21-3, treatment: none, instead: true}
     - {match: 'Bd21-3, Control, ', cultivar: Bd21-3, treatment: none, instead: true}
 Vitis_vinifera:
+  # Titles C0d_R11 and T1d_R11, C11_R1 and H11_R1, C21_R1 and A33_R1: C are the controls.
+  PRJNA589347:
+    - {match: '^C\d+d_', treatment: control, instead: true}
+  PRJNA541089:
+    - {match: '^C\d+_R', treatment: control, instead: true}
+  PRJNA542248:
+    - {match: '^C\d+_R', treatment: control, instead: true}
+  # The treatment field says "electrical conductivity" for every sample.
+  PRJEB44658:
+    - {match: ', control (?:leaf|berry)', treatment: control, instead: true}
+    - {match: ', salinity treated ', treatment: salinity treatment, instead: true}
   # A tissue atlas of Pixie beside a smoke experiment; only the smoke titles name an exposure.
   PRJNA1223384:
     - {match: ' tissue from Pixie, biological replicate', treatment: none, instead: true}

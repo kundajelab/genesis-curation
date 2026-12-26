@@ -938,6 +938,42 @@ def check_assays() -> None:
             ("control / untreated", "control"),
         ),
         ("Arabidopsis_thaliana", "PRJEB89549", "C166", {}, ("other condition", "other")),
+        # Codes: BL is brassinolide, not blue light; CLA the corn leaf aphid; C a control.
+        (
+            "Arabidopsis_thaliana",
+            "PRJNA615658",
+            "BL_8hr_2",
+            {"treatment": "BL"},
+            ("treated", "brassinosteroid"),
+        ),
+        (
+            "Arabidopsis_thaliana",
+            "PRJNA817005",
+            "10 m_C_B",
+            {"treatment": "C"},
+            ("control / untreated", "control"),
+        ),
+        (
+            "Zea_mays",
+            "PRJNA661336",
+            "Mp708-0h-CLA-R3",
+            {"treatment": "CLA"},
+            ("control / untreated", "control"),
+        ),
+        (
+            "Zea_mays",
+            "PRJNA661336",
+            "Mp708-24h-CLA-R2",
+            {"treatment": "CLA"},
+            ("treated", "insect_herbivory"),
+        ),
+        (
+            "Vitis_vinifera",
+            "PRJNA541089",
+            "C11_R1",
+            {"treatment": "C"},
+            ("control / untreated", "control"),
+        ),
         # A title that says control stands when the treatment field holds only a time.
         (
             "Glycine_max",
