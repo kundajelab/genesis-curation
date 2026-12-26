@@ -1676,6 +1676,14 @@ rna-seq:
         Study 'The Complete mitochondrial genome sequence of the Cucurbita Maxima Duch.', filed
         as RNA-Seq. The reads are genomic DNA: at most 21% of them on genes, no strand
         (2026-12-26).
+  Camptotheca_acuminata:
+    - study: PRJEB21674
+      runs: [ERR2040479]
+      reason: "not RNA-seq (genomic DNA)"
+      why: >-
+        Library XONJ of '1000 Plant (1KP) Transcriptomes'. The reads are genomic DNA: 18% of them on
+        genes, no strand, 0.002 introns crossed per 100 mapped bases (RNA-seq: 0.2 to 0.4)
+        (2026-12-26).
 
 atac-seq:
   Triticum_aestivum:

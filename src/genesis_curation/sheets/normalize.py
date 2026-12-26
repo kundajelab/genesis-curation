@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import datetime
+import re
 from collections.abc import Callable, Iterable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -302,6 +303,10 @@ def merge_treatments(
     return list(rows.values())
 
 
+# A line code named with its study (classify.line_name): read there already.
+STUDY_LINE = re.compile(r" \((?:PRJ[A-Z]+|[SED]RP)\d+\)$")
+
+
 def unresolved_genotypes(species: str, rows: Iterable[Mapping[str, str]]) -> list[str]:
     """The genotype texts of kept runs-qc rows that no accession or gene table places, as cache
     keys, most frequent first."""
@@ -310,6 +315,8 @@ def unresolved_genotypes(species: str, rows: Iterable[Mapping[str, str]]) -> lis
         full = row.get("genotype_text") or ""
         text = genotype_terms.text_key(full)
         if row.get("in_sheet") != "yes" or not text or genotype_terms.match(species, full).basis:
+            continue
+        if STUDY_LINE.search(full):
             continue
         counts[text] = counts.get(text, 0) + 1
     return sorted(counts, key=lambda text: (-counts[text], text))

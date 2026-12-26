@@ -271,6 +271,7 @@ placed it. For each field (tissue, then source, stage and titles) the builder tr
 | `model` | the cached model answer for the field value (`genesis sheets normalize`) | its PO term |
 | `pattern` | a tissue pattern in `classify.py` | the class's term |
 | `review` | the metadata review (`--adjudicate`) | the class's term |
+| `study` | the study's paper or sample table (`data/study_labels.tsv`), when the record names no tissue | the PO term, or the class's |
 | `age` | a whole plant or no tissue, at most 14 days old: a seedling | seedling |
 
 The class's term is the anchor PO term of the sheet class (leaf `PO:0025034`, shoot system
@@ -437,6 +438,7 @@ Some decisions cannot be made from archive metadata or reads. They live in data 
 | `exceptions.yaml` | Runs to leave out of RNA or ATAC sheets, or a curated genotype label, with a reason |
 | `treatments.yaml` | Treatments stated only in a study description, recorded in runs-qc (treated samples are kept) |
 | `study_treatments.tsv` | Runs whose title only suggested a treatment, settled on the study's records: control, or the treatment by name, with the words that say so |
+| `study_labels.tsv` | Tissue, line or mutant name of runs whose archive records give none, read in the paper, a sample table or the study's own sample names, with the words that say so. A code is written with its study ("48 (PRJNA…)"), so equal codes of two studies stay two lines |
 | `tss.yaml` | TSS method or exclusion for studies the archive describes wrongly |
 | `dap_studies.yaml` | DAP studies whose libraries and controls need explicit pairing rules |
 | `scatac.yaml` | scATAC libraries to merge, mark as duplicates or exclude |

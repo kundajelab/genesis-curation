@@ -34,9 +34,11 @@ from genesis_curation.sheets import (
     connect,
     files,
     genotype_terms,
+    normalize,
     probes,
     rna,
     species,
+    tissue_terms,
     treatment_ontology,
     writers,
 )
@@ -851,6 +853,7 @@ def check_assays() -> None:
         coded = classify.classify_sample(species.load(folder), Sample("S", title=title), told)
         coded = classify.StudyTitles(species.load(folder), others).record(coded, told)
         assert (coded.treatment, coded.treatment_canonical) == expected, coded
+    check_study_labels()
     # A stimulus the cached model answer misread ("Non-Pi stress" as no stress, rice
     # PRJNA1067651) is named in data/treatments.yaml, with its evidence.
     starved = run(run_accession="SRR27683499", study_accession="PRJNA1067651")
@@ -1839,6 +1842,56 @@ def check_genotype_label() -> None:
     print("PASS genotype labels runs; curated genotype exceptions name a known class")
 
 
+def check_study_labels() -> None:
+    """data/study_labels.tsv names a tissue, line or mutant only where the record gives none."""
+    with (DATA / "study_labels.tsv").open(newline="") as handle:
+        rows = list(csv.DictReader(handle, delimiter="\t"))
+    fields = Counter((r["species"], r["field"], name) for r in rows for name in r["runs"].split())
+    assert max(fields.values()) == 1, [key for key, n in fields.items() if n > 1][:5]
+    assert all(r["value"] and r["evidence"] for r in rows)
+    kinds = {"tissue": set(tissue_terms.CLASSES), "genotype": {"line", "mutant"}}
+    assert all(r["class"] in kinds[r["field"]] for r in rows)
+    # The paper names the background of a whole study; its knock-outs stay mutants.
+    named = {
+        name: r["class"] for r in rows if r["study"] == "PRJNA1378113" for name in r["runs"].split()
+    }
+    assert (named["SRR36379507"], named["SRR36379508"]) == ("mutant", "line")
+    table = {
+        "SRR1": {"genotype": classify.StudyLabel("line", "48")},
+        "SRR2": {"genotype": classify.StudyLabel("line", "Nipponbare")},
+        "SRR3": {"genotype": classify.StudyLabel("mutant", "mhz5")},
+        "SRR4": {"tissue": classify.StudyLabel("leaf", "flag leaves")},
+        "SRR5": {"genotype": classify.StudyLabel("line", "Dongjin")},
+    }
+
+    def label(accession: str, title: str = "", **attributes: str) -> classify.SampleClass:
+        sample = Sample("S", title=title, attributes=attributes)
+        made = run(run_accession=accession, study_accession="PRJNA1", sample_title=title)
+        return classify.classify_sample(species.load("Oryza_sativa"), sample, made)
+
+    with mock.patch.object(classify, "study_labels", lambda folder: table):
+        code = label("SRR1")
+        assert (code.genotype, code.genotype_text) == (classify.ECOTYPE_CLASS, "48 (PRJNA1)"), code
+        assert label("SRR2").genotype == "reference (Nipponbare)"
+        assert label("SRR3").genotype == "mutant / transgenic"
+        # An unnamed mutant gets its name; a line the record states stays.
+        unnamed = label("SRR3", genotype="mutant")
+        assert unnamed.genotype_text.split(" | ") == ["mhz5", "mutant"], unnamed
+        assert label("SRR1", cultivar="Kitaake").genotype_text == "Kitaake"
+        assert label("SRR5").genotype_text == "Dongjin"
+        leaf = label("SRR4")
+        assert (leaf.tissue, leaf.tissue_text, leaf.tissue_basis) == (
+            "leaf",
+            "flag leaves",
+            "study",
+        )
+        assert leaf.tissue_po.startswith("PO:"), leaf
+        assert label("SRR4", tissue="root").tissue == "root"
+    text = {"in_sheet": "yes", "genotype_text": "48 (PRJNA1)"}
+    assert normalize.unresolved_genotypes("Oryza_sativa", [text]) == []
+    print("PASS labels read in a study's paper fill only what the record leaves out")
+
+
 def check_excluded_runs() -> None:
     """Runs left out by hand: each once per species and assay, with its evidence."""
     data = yaml.safe_load((DATA / "exceptions.yaml").read_text())
@@ -1870,6 +1923,7 @@ def check_excluded_runs() -> None:
     soybean = rna.exceptions(species.load("Glycine_max"))
     assert all("genomic DNA" in soybean[run] for run in ("SRR22721217", "SRR32083376"))
     assert "genomic DNA" in rna.exceptions(species.load("Cucumis_sativus"))["SRR17072985"]
+    assert "genomic DNA" in rna.exceptions(species.load("Camptotheca_acuminata"))["ERR2040479"]
     assert "genomic DNA" in rice["SRR20338067"] and "amplicons" in rice["SRR24489042"]
     sections = rna.exceptions(species.load("Arabidopsis_thaliana"))["SRR7538958"]
     assert sections.startswith("genotype: "), sections

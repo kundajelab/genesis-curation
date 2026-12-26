@@ -809,13 +809,30 @@ def classify_sample(
         treatment = "treated"
     elif treatment == "treated" and not treatment_text and canon.canonical:
         treatment_text = treatment_ontology.describe(canon)
+    tissue_text = next((s for s in sources if s), "")
+    named = study_labels(species.folder).get(run.get("run_accession", ""), {})
+    if (found := named.get("tissue")) and tissue == "not stated":
+        tissue, tissue_text, tissue_basis = found.kind, found.value, tissue_terms.BASIS_STUDY
+        close, term = tissue_terms.term_match(found.value)
+        tissue_po = term if close == found.kind else tissue_terms.CLASS_PO[found.kind]
+    found = named.get("genotype")
+    if found and found.kind == "mutant" and genotype == "mutant / transgenic":
+        genotype_text = joined(found.value, genotype_text)[:200]  # the record names no gene
+    elif found and genotype in UNNAMED_LINE:
+        genotype_text = line_name(species.folder, run.get("study_accession", ""), found.value)
+        if found.kind == "mutant":
+            genotype = "mutant / transgenic"
+        elif species.reference.search(found.value):
+            genotype = f"reference ({species.reference_genotype})"
+        else:
+            genotype = ECOTYPE_CLASS
     return SampleClass(
         genotype=genotype,
         treatment=treatment,
         tissue=tissue,
         genotype_text=genotype_text,
         treatment_text=treatment_text[:200],
-        tissue_text=next((s for s in sources if s), "")[:200],
+        tissue_text=tissue_text[:200],
         tissue_po=tissue_po,
         tissue_basis=tissue_basis,
         treatment_canonical=canon.canonical,
@@ -905,6 +922,40 @@ def study_treatments(folder: str) -> dict[str, str]:
     with (DATA / "study_treatments.tsv").open(newline="") as handle:
         rows = [r for r in csv.DictReader(handle, delimiter="\t") if r["species"] == folder]
     return {run: row["treatment"] for row in rows for run in row["runs"].split()}
+
+
+class StudyLabel(NamedTuple):
+    """A tissue or line of data/study_labels.tsv: its class and its name in the source's words."""
+
+    kind: str
+    value: str
+
+
+@cache
+def study_labels(folder: str) -> dict[str, dict[str, StudyLabel]]:
+    """data/study_labels.tsv for one species: run -> {"tissue" or "genotype": label}. The archive
+    records of these runs name no tissue or no line; the paper, a sample table or the study's
+    own sample names do, and the table quotes them. A label never replaces what a record says."""
+    table: dict[str, dict[str, StudyLabel]] = {}
+    with (DATA / "study_labels.tsv").open(newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            if row["species"] == folder:
+                label = StudyLabel(row["class"], row["value"])
+                for run in row["runs"].split():
+                    table.setdefault(run, {})[row["field"]] = label
+    return table
+
+
+UNNAMED_LINE = frozenset({"not stated", "wild type, accession not stated"})
+
+
+def line_name(folder: str, study: str, value: str) -> str:
+    """A line's name for the genotype text. A code (48, L443, V3) means a line only within its
+    study, so the study is written beside it: line 48 of two studies is not one line."""
+    code = any(c.isdigit() for c in value) or len(value) <= 3
+    if not study or not code or genotype_terms.accession(folder, value)[0]:
+        return value
+    return f"{value} ({study})"
 
 
 def curated_treatment(folder: str, run: Run) -> str:

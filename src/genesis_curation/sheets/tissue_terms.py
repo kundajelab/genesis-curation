@@ -60,6 +60,7 @@ BASIS_ONTOLOGY = "ontology"  # a Plant Ontology name or synonym, or a curated wo
 BASIS_MODEL = "model"  # the cached model answer for the field value
 BASIS_PATTERN = "pattern"  # a tissue pattern in classify.py (until the text is normalized)
 BASIS_POOL = "pool"  # a field naming roots with above-ground organs: whole plant
+BASIS_STUDY = "study"  # read in the study's paper or sample table (data/study_labels.tsv)
 SEEDLING_MAX_DAYS = 14
 
 # Moss and liverwort bodies (protonema, chloronema, thallus): never seedlings, however young.
