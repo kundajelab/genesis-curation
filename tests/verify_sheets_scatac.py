@@ -208,6 +208,9 @@ def check_decisions() -> None:
     assert chosen.studies["SRP474955"] == {"genotype": "BTx623"}
     assert scatac.decisions(AT).studies["SRP273727"] == {"treatment": "untreated"}
     # Read lengths of a 10x multiome library, but the barcodes of a 10x ATAC one read in 24 cycles.
+    potato = scatac.decisions(species.load("Solanum_tuberosum")).exclude
+    assert set(potato) == {"SRX23987427", "SRX23987428", "SRX23987435", "SRX23987436"}
+    assert all("test sequencing" in reason for reason in potato.values())
     adapter = scatac.decisions(species.load("Rhynchospora_tenuis")).exclude
     assert set(adapter) == {"ERX17131902", "ERX17131903"}, adapter
     assert all("24 cycles" in reason for reason in adapter.values()), adapter

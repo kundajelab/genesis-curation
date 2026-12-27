@@ -34,6 +34,16 @@ Rhynchospora_tenuis:
         GTGTAGAT. Of 2,000 barcodes of ERR17741381 and ERR17741382, 93% and 92% are in the 10x
         ATAC list (737K-cratac-v1) when read from the first base, and none in the multiome
         list. The workflow takes a 16-base read for 10x ATAC and stopped on both.
+Solanum_tuberosum:
+  exclude:
+    - experiments: [SRX23987427, SRX23987428, SRX23987435, SRX23987436]
+      reason: >-
+        shallow test sequencing with an extra index read: barcodes not found by the workflow
+      why: >-
+        Four MiSeq runs (instrument M00830) of SRP331826 with 888 to 6.2 million read pairs. An
+        8-base sample index comes before the three reads (8, 50, 24, 49 bases), and the workflow
+        found no listed barcodes in them. The study's four NovaSeq libraries (50, 24, 49 bases,
+        236 to 273 million read pairs) stay.
 Sorghum_bicolor:
   studies:
     SRP474955:
