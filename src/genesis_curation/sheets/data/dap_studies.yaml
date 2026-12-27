@@ -590,3 +590,11 @@ studies:
     genotype: Ningjing 7  # "genomic DNA of NJ7 endosperm"; "(myb4)" in one record is the protein
   PRJNA1415903:
     genotype: Coker 312  # the paper's only cultivar; one record says 313, counting up
+  PRJNA1452768:
+    genotype: Nipponbare  # GEO: "Oryza sativa ssp. japonica cv. Nipponbare"
+  PRJNA1069353:
+    genotype: anantha (S100)  # titles "anantha inflorescence gDNA"; S100 is its background
+  PRJDB39408:
+    genotype: Population I progeny No. 114  # the paper: Arapahoe x Ebony Embers
+  PRJNA838617:
+    genotype: S. tuberosum Group Andigena 7540  # the paper's methods

@@ -658,7 +658,7 @@ terms:
     patterns:
       - '\b(?:aphid|myzus|caterpillar|pieris|spodoptera|plutella|manduca|helicoverpa)\b'
       - '\b(?:whitefly|bemisia|thrips|spider[- ]?mite|tetranychus|planthopper|nilaparvata)\b'
-      - '\b(?:nematode|heterodera|meloidogyne)\b'
+      - '\b(?:nematodes?|heterodera|meloidogyne|(?-i:SCN))\b'
       - '\b(?:herbivor\w*|insect[- ]?(?:infest\w*|feeding|attack))\b'
 
   - id: parasitic_plant

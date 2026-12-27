@@ -506,6 +506,8 @@ class SampleClass:
     treatment_dose: str = ""
     treatment_timepoint: str = ""
     peak_effect: str = ""
+    # The genotype was corrected in data/study_labels.tsv: no title raises a doubt about it.
+    genotype_settled: bool = False
 
 
 _SENTENCE_BREAK = re.compile(r"[a-z]{2,}\.\s+[A-Z]")
@@ -709,12 +711,18 @@ def classify_sample(
     )
 
     treatment_text = joined(
-        a.get("treatment"),
-        a.get("stimulus"),
-        a.get("stress"),
-        a.get("condition"),
-        a.get("experimental_factor"),
-        run.get("experimental_factor"),
+        *(
+            value
+            for value in (
+                a.get("treatment"),
+                a.get("stimulus"),
+                a.get("stress"),
+                a.get("condition"),
+                a.get("experimental_factor"),
+                run.get("experimental_factor"),
+            )
+            if value and not NOT_A_TREATMENT.fullmatch(value)
+        )
     )
     # A growth protocol or stage can state a treatment that the treatment field denies
     # ("treatment: No treatment", "growth_protocol: Phosphorous deficit"; "dev_stage: 4 days
@@ -763,15 +771,17 @@ def classify_sample(
     ]
     tissue, tissue_po, tissue_basis = tissue_match(sources, species.folder)
     curated = curated_treatment(species.folder, run)
-    settled = (
-        "" if curated else study_treatments(species.folder).get(run.get("run_accession", ""), "")
+    settled, settled_stimulus = (
+        ("", "")
+        if curated
+        else study_treatments(species.folder).get(run.get("run_accession", ""), ("", ""))
     )
     if curated:
         treatment = "treated"
         treatment_text = joined(curated, treatment_text)
     elif settled == CURATED_CONTROL:
         treatment = "control / untreated"
-    elif settled:
+    elif settled and settled != NO_TREATMENT:
         treatment, treatment_text, treatment_fallback = "treated", settled, ""
     canon = treatment_ontology.canonicalize(
         treatment,
@@ -779,7 +789,7 @@ def classify_sample(
         fallback_text=treatment_fallback,
         study_text=run.get("study_title", ""),
     )
-    stimulus = curated_stimulus(species.folder, run) if curated else ""
+    stimulus = curated_stimulus(species.folder, run) if curated else settled_stimulus
     if CURATED_CONTROL in (stimulus, settled):
         # The record states the study's treatment for its controls too ("heat" at 25 C).
         treatment = "control / untreated"
@@ -789,7 +799,7 @@ def classify_sample(
     elif stimulus:
         # Named with the evidence: the cached model answer or the patterns misread the text
         # ("Non-Pi stress" as no stress, "28C" growth conditions as heat).
-        alone = treatment_ontology.by_patterns("treated", curated)
+        alone = treatment_ontology.by_patterns("treated", curated or settled)
         canon = replace(
             canon,
             canonical=stimulus,
@@ -798,7 +808,7 @@ def classify_sample(
             is_control=False,
             basis=treatment_ontology.BASIS_CURATED,
         )
-    if codes.get("treatment") == ("", True):
+    if codes.get("treatment") == ("", True) or settled == NO_TREATMENT:
         # What the record calls a treatment is none; nothing else may read one into it.
         treatment = "not stated"
         canon = treatment_ontology.CanonicalTreatment("", basis=treatment_ontology.BASIS_CURATED)
@@ -809,19 +819,30 @@ def classify_sample(
         treatment = "treated"
     elif treatment == "treated" and not treatment_text and canon.canonical:
         treatment_text = treatment_ontology.describe(canon)
+    elif treatment == "not stated" and canon.canonical:
+        # A pattern found the stimulus in a title. Read study by study, two in three such runs
+        # were treated, one in five were the controls, and the rest compared no treatment.
+        treatment = UNCERTAIN_TREATMENT
     tissue_text = next((s for s in sources if s), "")
     named = study_labels(species.folder).get(run.get("run_accession", ""), {})
-    if (found := named.get("tissue")) and tissue == "not stated":
+    if (found := named.get("tissue")) and (found.instead or tissue == "not stated"):
         tissue, tissue_text, tissue_basis = found.kind, found.value, tissue_terms.BASIS_STUDY
         close, term = tissue_terms.term_match(found.value)
         tissue_po = term if close == found.kind else tissue_terms.CLASS_PO[found.kind]
     found = named.get("genotype")
-    if found and found.kind == "mutant" and genotype == "mutant / transgenic":
+    settled_line = bool(found and found.instead)
+    if found and not found.instead and found.kind == "mutant" and genotype == "mutant / transgenic":
         genotype_text = joined(found.value, genotype_text)[:200]  # the record names no gene
-    elif found and genotype in UNNAMED_LINE:
-        genotype_text = line_name(species.folder, run.get("study_accession", ""), found.value)
+    elif found and (found.instead or genotype in UNNAMED_LINE):
+        genotype_text = (
+            found.value
+            if found.instead
+            else line_name(species.folder, run.get("study_accession", ""), found.value)
+        )
         if found.kind == "mutant":
             genotype = "mutant / transgenic"
+        elif found.kind == "not stated":
+            genotype, genotype_text = "not stated", ""
         elif species.reference.search(found.value):
             genotype = f"reference ({species.reference_genotype})"
         else:
@@ -839,6 +860,7 @@ def classify_sample(
         treatment_basis=canon.basis,
         treatment_dose=canon.dose,
         treatment_timepoint=canon.timepoint,
+        genotype_settled=settled_line,
     )
 
 
@@ -850,6 +872,12 @@ class SampleCode(NamedTuple):
     instead: bool
     values: dict[str, str]
 
+
+# What some records write in the treatment field instead of one: the replicate or the assay.
+NOT_A_TREATMENT = re.compile(
+    r"\W*(?:(?:bio(?:logical)?\W*)?rep(?:licate|eat)?s?\W*\d+|atac(?:\W?seq)?|rna\W?seq|tde1|tn5)\W*",
+    re.I,
+)
 
 # Fields that say the same as another, cleared with it.
 SAME_FIELD = {"tissue": ("tissue_type", "cell type", "cell_type", "source_name")}
@@ -901,6 +929,7 @@ def sample_codes(folder: str, sample: Sample, run: Run) -> dict[str, tuple[str, 
 
 # In data/treatments.yaml: the runs are the study's untreated controls, whatever their text says.
 CURATED_CONTROL = "control"
+NO_TREATMENT = "none"  # the study compares no treatment for these runs
 
 
 @cache
@@ -915,13 +944,15 @@ def curated_treatments(folder: str) -> dict[str, str]:
 
 
 @cache
-def study_treatments(folder: str) -> dict[str, str]:
-    """data/study_treatments.tsv for one species: run -> "control", or its treatment by name.
-    These runs' titles suggested a treatment without naming it; each was settled on the study's
-    records, whose words the table quotes."""
+def study_treatments(folder: str) -> dict[str, tuple[str, str]]:
+    """data/study_treatments.tsv for one species: run -> (treatment, stimulus). The treatment is
+    "control", "none" where the study compares no treatment, or its name; the stimulus is its
+    ontology term, empty where the name is read as any other text. The records of these runs
+    leave their treatment open or name the study's for its controls too; each was settled on
+    the whole study, whose words the table quotes."""
     with (DATA / "study_treatments.tsv").open(newline="") as handle:
         rows = [r for r in csv.DictReader(handle, delimiter="\t") if r["species"] == folder]
-    return {run: row["treatment"] for row in rows for run in row["runs"].split()}
+    return {run: (row["treatment"], row["stimulus"]) for row in rows for run in row["runs"].split()}
 
 
 class StudyLabel(NamedTuple):
@@ -929,18 +960,21 @@ class StudyLabel(NamedTuple):
 
     kind: str
     value: str
+    instead: bool = False
 
 
 @cache
 def study_labels(folder: str) -> dict[str, dict[str, StudyLabel]]:
     """data/study_labels.tsv for one species: run -> {"tissue" or "genotype": label}. The archive
     records of these runs name no tissue or no line; the paper, a sample table or the study's
-    own sample names do, and the table quotes them. A label never replaces what a record says."""
+    own sample names do, and the table quotes them. A label replaces what a record says only
+    when `instead` is yes: the record contradicts its own title or the paper (a tissue field
+    that says leaf for "45min_root_N_Rep3", a cultivar field that holds the sample's code)."""
     table: dict[str, dict[str, StudyLabel]] = {}
     with (DATA / "study_labels.tsv").open(newline="") as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
             if row["species"] == folder:
-                label = StudyLabel(row["class"], row["value"])
+                label = StudyLabel(row["class"], row["value"], row["instead"] == "yes")
                 for run in row["runs"].split():
                     table.setdefault(run, {})[row["field"]] = label
     return table
@@ -1081,6 +1115,8 @@ def genotype_label(
         return "", ""
     if not is_reference(value):
         return value.genotype, value.genotype_text
+    if value.genotype_settled:
+        return "reference", ""
     reporter = neutral_reporter_label(value.genotype_text)
     if reporter:
         return "reference", f"neutral reporter line ({reporter})"
@@ -1426,6 +1462,14 @@ def classify_tissue(sources: Sequence[str], species: str = "") -> str:
     return tissue_match(sources, species)[0]
 
 
+# "Shoots of two-week-old seedlings" is a shoot: the seedling is the plant it was cut from.
+SEEDLING_ORGAN = re.compile(
+    r"^\W*(?:whole )?(shoot|root|lea(?=f|ves))\w*(?: tissues?)? (?:of|from) [^|,;&]*\bseedlings?\b"
+    r"(?![^|]* and )",
+    re.I,
+)
+
+
 def tissue_match(sources: Sequence[str], species: str = "") -> tuple[str, str, str]:
     """Tissue class, Plant Ontology term and basis from prioritized metadata sources (tissue,
     source, stage, titles).
@@ -1463,6 +1507,9 @@ def _source_tissue(sources: Sequence[str], species: str) -> tuple[str, str, str]
     for idx, raw in enumerate(sources):
         if not raw:
             continue
+        if idx < 2 and (part := SEEDLING_ORGAN.match(raw)):
+            name = "leaf" if part.group(1).lower().startswith("lea") else part.group(1).lower()
+            return name, tissue_terms.CLASS_PO[name], tissue_terms.BASIS_PATTERN
         source = GENERIC_TISSUE_BOILERPLATE.sub(" ", raw).strip()
         if not source:
             continue

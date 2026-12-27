@@ -491,7 +491,8 @@ def check_build() -> None:
         assert qc["SRR13810444"]["processed_earlier"] == "SRP308654"
         assert qc["SRR13810444"]["genotype"] == "other accession / cultivar"
         assert qc["SRR13810444"]["genotype_class"] == "other accession / cultivar"
-        assert qc["SRR37075961"]["genotype_class"] == "not stated"
+        # Its record names only the species; the paper names BTx623 (data/study_labels.tsv).
+        assert qc["SRR37075961"]["genotype_class"] == "reference"
         assert qc["SRR5748780"]["genotype_class"] == "reference"
         writers.validate("atac-seq", sheet.rows)
         # A rebuild reads the cache only.

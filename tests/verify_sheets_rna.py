@@ -843,6 +843,38 @@ def check_assays() -> None:
     accessions = [(row["species"], name) for row in settled for name in row["runs"].split()]
     assert len(set(accessions)) == len(accessions) > 12_000
     assert all(row["treatment"] and row["evidence"] for row in settled)  # some runs name no study
+    named = [row["stimulus"].split("+") for row in settled if row["stimulus"]]
+    assert all(known >= {part.split(":")[0] for part in s} and s == sorted(set(s)) for s in named)
+    plain = [row for row in settled if row["treatment"] in ("control", classify.NO_TREATMENT)]
+    assert not any(row["stimulus"] for row in plain)
+    # A study decision names the stimulus itself, or says that nothing was compared.
+    told = {
+        "SRR1": ("INA, 24 h", "salicylic_acid"),
+        "SRR2": (classify.NO_TREATMENT, ""),
+        "SRR3": (classify.CURATED_CONTROL, ""),
+    }
+    with mock.patch.object(classify, "study_treatments", lambda folder: told):
+        for accession, expected in (
+            ("SRR1", ("treated", "salicylic_acid", "24 h")),
+            ("SRR2", ("not stated", "", "")),
+            ("SRR3", ("control / untreated", "control", "")),
+            ("SRR4", ("uncertain (title suggests treatment)", "grafting", "")),
+        ):
+            titled = run(run_accession=accession, study_accession="PRJX", sample_title="grafted 1")
+            hot = Sample("S", title="grafted 1")
+            found = classify.classify_sample(species.load("Oryza_sativa"), hot, titled)
+            found = classify.StudyTitles(species.load("Oryza_sativa"), [titled]).record(
+                found, titled
+            )
+            got = (found.treatment, found.treatment_canonical, found.treatment_timepoint)
+            assert got == expected, (accession, got)
+    # The treatment field of some records holds the replicate or the assay.
+    for text in ("rep 2", "Biological replicate 3", "ATAC", "TDE1"):
+        plain_field = Sample("S", attributes={"treatment": text})
+        found = classify.classify_sample(
+            species.load("Oryza_sativa"), plain_field, run(run_accession="SRR9")
+        )
+        assert (found.treatment, found.treatment_text) == ("not stated", ""), found
     assert not [a for f, a in accessions if a in classify.curated_treatments(f)]
     for folder, accession, title, expected in (
         ("Arabidopsis_thaliana", "SRR26319254", "seedlings", ("treated", "selection_marker")),
@@ -1921,13 +1953,14 @@ def check_genotype_label() -> None:
 
 
 def check_study_labels() -> None:
-    """data/study_labels.tsv names a tissue, line or mutant only where the record gives none."""
+    """data/study_labels.tsv names a tissue, line or mutant where the record gives none, and
+    replaces a wrong one where it says so (`instead`)."""
     with (DATA / "study_labels.tsv").open(newline="") as handle:
         rows = list(csv.DictReader(handle, delimiter="\t"))
     fields = Counter((r["species"], r["field"], name) for r in rows for name in r["runs"].split())
     assert max(fields.values()) == 1, [key for key, n in fields.items() if n > 1][:5]
     assert all(r["value"] and r["evidence"] for r in rows)
-    kinds = {"tissue": set(tissue_terms.CLASSES), "genotype": {"line", "mutant"}}
+    kinds = {"tissue": set(tissue_terms.CLASSES), "genotype": {"line", "mutant", "not stated"}}
     assert all(r["class"] in kinds[r["field"]] for r in rows)
     # The paper names the background of a whole study; its knock-outs stay mutants.
     named = {
@@ -1940,6 +1973,12 @@ def check_study_labels() -> None:
         "SRR3": {"genotype": classify.StudyLabel("mutant", "mhz5")},
         "SRR4": {"tissue": classify.StudyLabel("leaf", "flag leaves")},
         "SRR5": {"genotype": classify.StudyLabel("line", "Dongjin")},
+        "SRR6": {
+            "genotype": classify.StudyLabel("mutant", "ppr34", instead=True),
+            "tissue": classify.StudyLabel("root", "root", instead=True),
+        },
+        "SRR7": {"genotype": classify.StudyLabel("line", "Nipponbare", instead=True)},
+        "SRR8": {"genotype": classify.StudyLabel("not stated", "not stated", instead=True)},
     }
 
     def label(accession: str, title: str = "", **attributes: str) -> classify.SampleClass:
@@ -1965,9 +2004,17 @@ def check_study_labels() -> None:
         )
         assert leaf.tissue_po.startswith("PO:"), leaf
         assert label("SRR4", tissue="root").tissue == "root"
+        # With `instead` the label stands in place of what the record says.
+        leaf = label("SRR6", tissue="leaf", cultivar="34DT_3")
+        assert (leaf.tissue, leaf.tissue_basis) == ("root", "study"), leaf
+        assert (leaf.genotype, leaf.genotype_text) == ("mutant / transgenic", "ppr34"), leaf
+        settled = label("SRR7", cultivar="Q34", genotype="mutant")
+        assert classify.genotype_label(settled, "", ("title: mutant",)) == ("reference", "")
+        unknown = label("SRR8", cultivar="BR-1")
+        assert (unknown.genotype, unknown.genotype_text) == ("not stated", ""), unknown
     text = {"in_sheet": "yes", "genotype_text": "48 (PRJNA1)"}
     assert normalize.unresolved_genotypes("Oryza_sativa", [text]) == []
-    print("PASS labels read in a study's paper fill only what the record leaves out")
+    print("PASS labels read in a study's paper; a record's own stays unless it is wrong")
 
 
 def check_excluded_runs() -> None:
