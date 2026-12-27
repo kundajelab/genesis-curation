@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections.abc import Sequence
 from functools import cache
 from pathlib import Path
@@ -95,6 +96,18 @@ def write_sheet(
     write_tsv(path, header(workflow), ordered(workflow, rows, runs_qc))
 
 
+def genotype_text(genotype_class: str, genotype: str) -> str:
+    """The `genotype` column beside its class. A record can name the reference line for a run
+    whose class is another one (a mutant in it, or a title that suggests one): the column then
+    says so, and never calls that run "reference"."""
+    line = re.fullmatch(r"reference \((.+)\)", genotype)
+    if not line or not genotype_class or genotype_class.startswith("reference"):
+        return genotype
+    if genotype_class == "mutant / transgenic":
+        return f"{genotype_class} (background {line[1]})"
+    return f"{genotype_class.split(' (')[0]} (the record says {line[1]})"
+
+
 def write_runs_qc(path: Path, rows: Sequence[dict[str, str]]) -> None:
     """One row per candidate run. Every left-out run has exactly one reason; kept runs none."""
     for row in rows:
@@ -103,5 +116,11 @@ def write_runs_qc(path: Path, rows: Sequence[dict[str, str]]) -> None:
             raise ValueError(
                 f"{row['run']}: in_sheet={row['in_sheet']} with reason {row['reason_left_out']!r}"
             )
+    rows = [
+        row | {"genotype": genotype_text(row.get("genotype_class", ""), row["genotype"])}
+        if row.get("genotype")
+        else row
+        for row in rows
+    ]
     extra = [k for k in (rows[0] if rows else {}) if k not in QC_LEADING]
     write_tsv(path, [*QC_LEADING, *extra], sorted(rows, key=lambda row: row["run"]))

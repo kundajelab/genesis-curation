@@ -470,6 +470,7 @@ studies:
   PRJNA1417159:
     species: Oryza_sativa
     name: OsGTL1
+    genotype: Nipponbare  # "DNA was extracted from two-week-old seedlings of ... Nipponbare"
     described: true
   PRJNA1537511:
     species: Glycine_max
@@ -573,3 +574,14 @@ studies:
     name: GPC6
     # Both GPC6 libraries are treatments; the third is DNA of the same endosperm without GPC6.
     controls: '^NIP endosperm'
+  # The DNA's line, from the study's description or its records.
+  PRJNA1372404:
+    genotype: Zhonghua 11  # "performed using ZH11 plants genomic DNA"
+  PRJDB43806:
+    genotype: Col-0  # "DNA was extrated from Col-0 and sonicated to 100-500 bp"
+  PRJNA1400583:
+    genotype: Col-0  # GSM9444361 to GSM9444363: "Wild-type (Col-0)"
+  PRJNA864049:
+    genotype: Ailsa Craig  # GSM6422806, GSM6422807: source name
+  PRJNA1067104:
+    genotype: Cavendish  # BioSample cultivar; the field ENA serves describes the fruit

@@ -461,7 +461,7 @@ POLYSOME_ABBREV = re.compile(L + r"poly" + R, re.I)
 # boundary allows digits ("input1"); "gDNA" is often glued to a sample name ("Col0_WTgDNA").
 ATAC_ASSAY = re.compile(
     r"(?<![a-z0-9])(input|gdna|genomic dna|naked dna|purified dna|tn5 (only|control)|"
-    r"chip|cut&(run|tag)|cut ?and ?(run|tag)|mnase|dnase|faire|moa-?seq|hi-?c|bs-?seq|bisulfite|"
+    r"chip|cut[ _-]?(&|and|n)?[ _-]?(run|tag)|mnase|dnase|faire|moa-?seq|hi-?c|bs-?seq|bisulfite|"
     r"rna-?seq|sc-?atac|snatac|sci-?atac|single[- ]?(cell|nucle)|spatial[- ]?atac|visium|"
     r"stereo-?seq|slide-?seq|10x|plate ?\d|ribo|nanopore|long[- ]read)(?![a-z])",
     re.I,

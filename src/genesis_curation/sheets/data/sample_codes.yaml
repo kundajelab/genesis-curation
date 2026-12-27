@@ -165,6 +165,18 @@ Vicia_faba:
     - {match: '^230-5-', cultivar: Wonjam1-ho}
     - {match: '^43-2-', cultivar: PI 271634}
 Arabidopsis_thaliana:
+  # ATAC-seq and RNA-seq of the phr1 phl2 double mutant (PMC8379931, Data Availability); the
+  # records name only its Col-0 background, the libraries are "mut_...".
+  PRJNA722035:
+    - {genotype: phr1 phl2 double mutant, instead: true}
+  PRJNA722477:
+    - {genotype: phr1 phl2 double mutant, instead: true}
+  # "whole 2 days after germination (DAG) planta": young seedlings, not seeds.
+  PRJDB5793:
+    - {match: '^2 days after germination', tissue: seedling, instead: true}
+  # Single-nucleus ATAC of roots and of shoots; the shoot records say "seedling shoot".
+  PRJNA1464623:
+    - {match: '_shoot\d', tissue: shoot, instead: true}
   # Spaceflight study: Flight or Ground control, each grown in the light or in the dark.
   PRJNA1069768:
     - {match: '^Flight, .*, Light,', treatment: 'spaceflight, ambient light', instead: true}

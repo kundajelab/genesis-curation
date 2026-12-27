@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlparse
 
 from helpers import rejects
 
-from genesis_curation.sheets import dap, lowrep, pairing, probes, species
+from genesis_curation.sheets import classify, dap, lowrep, pairing, probes, species
 from genesis_curation.sheets.archives import Archive, Sample
 from genesis_curation.sheets.pairing import Catalog, Library, StudyRule
 from genesis_curation.sheets.tables import load_runs_qc, load_sheet, read_tsv
@@ -146,14 +146,25 @@ def check_wording() -> None:
     assert dap.assay_reason(run, strategies) == ""  # an instrument name is not an assay
     run = {"experiment_title": "NAC103-GFP, input, rep1", "library_strategy": "ChIP-Seq"}
     assert dap.assay_reason(run, strategies) == "not DAP-seq (ChIP-Seq)"
+    for name in ("Cuttag", "CUT&Tag", "cut-and-run", "CUTnRUN"):
+        run = {"experiment_title": f"{name} run of IgG in fruit", "library_strategy": "OTHER"}
+        assert dap.assay_reason(run, strategies) == f"not DAP-seq ({name})", name
+        assert classify.ATAC_ASSAY.search(f"{name} run of IgG in fruit"), name
+    run = {"experiment_title": "DAP-seq of cut stems, run 2", "library_strategy": "OTHER"}
+    assert dap.assay_reason(run, strategies) == ""
     # genomic DNA from another cultivar is not the reference genotype (rice ZH11, Kitaake)
     rule = StudyRule("PRJNA1")
     assert dap.genotype(OS, rule, {"cultivar": "Zhonghua 11"}) == "Zhonghua 11"
     assert dap.genotype(OS, rule, {"cultivar": "Nipponbare"}) == "Nipponbare"
     assert dap.genotype(OS, rule, {"cultivar": "missing"}) == "unknown"
-    for filler in ("mising", "Oryza sativa", "japonica", "not applicable", "N/A"):
+    for filler in (
+        *("mising", "Oryza sativa", "japonica", "not applicable", "N/A", "wild type"),
+        *("Oryza sativa L. spp. japonica", "Oryza sativa L.", "inbred line"),
+    ):
         assert dap.genotype(OS, rule, {"cultivar": filler}) == "unknown", filler
     assert dap.genotype(OS, rule, {"ecotype": "missing", "cultivar": "China 45"}) == "China 45"
+    named = "Oryza sativa L. cv. Kitaake"  # the species' name and a line
+    assert dap.genotype(OS, rule, {"cultivar": named}) == named
     assert dap.genotype_class("zmros1ab mutant", "B73") == "mutant / transgenic"
     print("PASS DAP wording and other assays")
 

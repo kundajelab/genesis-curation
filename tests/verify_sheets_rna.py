@@ -923,6 +923,43 @@ def check_assays() -> None:
             species.load(folder), Sample("SAMN4", attributes=attributes), told
         )
         assert (named.treatment, named.treatment_canonical) == expected, (accession, named)
+    # One arm of an experiment is the control of the other, whatever the study's title says;
+    # the phr1 phl2 records name only the mutant's background (label audit, 2026-12-27).
+    mutant = "mutant / transgenic"
+    for folder, study, accession, title, record, expected in (
+        *(
+            ("Arabidopsis_thaliana", study, accession, title, {"ecotype": "Col-0"}, expected)
+            for study, accession, title, expected in (
+                ("PRJNA722035", "SRR14240558", "aplus_1_2", (mutant, "control")),
+                ("PRJNA722477", "SRR14252990", "mutP3", (mutant, "control")),
+                ("PRJNA717818", "SRR14085644", "a1_3", ("reference (Col-0)", "control")),
+                ("PRJNA846134", "SRR19592003", "wild type in darkness 3", (None, "control")),
+                ("PRJDB35587", "DRR703329", "Col-0 Dark CAGE-seq", (None, "control")),
+                ("SRP199385", "SRR9117196", "s14_TSS-Seq_hen2_RT_rep1", (None, "control")),
+            )
+        ),
+        ("Sorghum_bicolor", "PRJNA1046450", "SRR26989938", "timepoint 12h", {}, (None, "other")),
+        ("Oryza_sativa", "PRJNA1046450", "SRR26989986", "timepoint 12h", {}, (None, "other")),
+    ):
+        named = classify.classify_sample(
+            species.load(folder),
+            Sample("SAMN5", title=title, attributes=record),
+            run(run_accession=accession, study_accession=study, sample_title=title),
+        )
+        assert named.treatment_canonical == expected[1], (accession, named)
+        assert expected[0] in (None, named.genotype), (accession, named)
+        assert (named.treatment == "control / untreated") == (expected[1] == "control"), named
+    for study, title, record, tissue in (
+        ("PRJDB5793", "2 days after germination planta", {"tissue": "seed"}, "seedling"),
+        ("PRJNA1464623", "snATAC_Athaliana_shoot2", {"tissue": "seedling"}, "shoot"),
+        ("PRJNA1464623", "snATAC_Athaliana_root2", {"tissue": "root"}, "root"),
+    ):
+        named = classify.classify_sample(
+            species.load("Arabidopsis_thaliana"),
+            Sample("SAMN6", title=title, attributes=record),
+            run(study_accession=study, sample_title=title),
+        )
+        assert named.tissue == tissue, (study, title, named)
     # A protocol that describes both groups says nothing about one sample; its title does
     # (rapeseed PRJNA1392483). Wild plants of a field study are no controls (PRJEB89549).
     both = (
@@ -1325,6 +1362,29 @@ def check_writers() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         bad = [{"run": "SRR1", "in_sheet": "no", "reason_left_out": ""}]
         rejects(lambda: writers.write_runs_qc(Path(tmp) / "qc.tsv", bad), "in_sheet=no")
+        # The genotype column never calls a run "reference" that its class does not.
+        uncertain = "uncertain (title suggests mutant)"
+        classes = {
+            "SRR1": ("reference", "reference (Col-0)", "reference (Col-0)"),
+            "SRR2": (
+                "mutant / transgenic",
+                "reference (Col-0)",
+                "mutant / transgenic (background Col-0)",
+            ),
+            "SRR3": (uncertain, "reference (Col-0)", "uncertain (the record says Col-0)"),
+            "SRR4": (uncertain, uncertain, uncertain),
+            "SRR5": ("reference", "wild type, accession not stated", None),
+            "SRR6": ("", "reference (Col-0)", "reference (Col-0)"),
+        }
+        kept = {"in_sheet": "yes", "reason_left_out": "", "study": "P", "sample_id": "s"}
+        rows = [
+            kept | {"run": name, "genotype_class": label, "genotype": text}
+            for name, (label, text, _) in classes.items()
+        ]
+        writers.write_runs_qc(Path(tmp) / "qc.tsv", rows)
+        for name, row in load_runs_qc(Path(tmp) / "qc.tsv").items():
+            assert row["genotype"] == (classes[name][2] or classes[name][1]), (name, row)
+            assert row["genotype_class"] == classes[name][0], (name, row)
     print("PASS vendored schemas match SOURCE.json; header, schema and runs-qc invariants")
 
 

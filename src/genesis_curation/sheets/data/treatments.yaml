@@ -7,6 +7,17 @@
 # run's `treatment_canonical` with `treatment_basis` "curated"; `stimulus: control` marks untreated
 # controls whose record states the study's treatment.
 Sorghum_bicolor:
+  - study: PRJNA1046450
+    runs: [SRR26989938, SRR26989939, SRR26989950, SRR26989951, SRR26989952, SRR26989953,
+           SRR26989961, SRR26989962, SRR26989963, SRR26989964, SRR26989991, SRR26989992,
+           SRR26989998, SRR26990003, SRR26990004, SRR26990005, SRR26990006, SRR26990028,
+           SRR26990051, SRR26990055]
+    treatment: light after growth in the dark, 12 h
+    stimulus: other
+    why: >-
+      GSE248919: "seedlings grown on soil were exposed to light and harvested at different time
+      points during de-etiolation". The 12 h libraries were in the light, not in the dark; 0 h is
+      their control.
   - study: PRJNA1173527
     runs: [SRR31020447]
     treatment: plasma activated water
@@ -14,6 +25,15 @@ Sorghum_bicolor:
       Sample PAW100, study "Plasma Activated Water (PAW)-treated Sorghum seedlings"; the
       study's other run is its control. Found by the model review of 2026-11-19.
 Oryza_sativa:
+  - study: PRJNA1046450
+    runs: [SRR26989934, SRR26989935, SRR26989936, SRR26989937, SRR26989944, SRR26989945,
+           SRR26989986, SRR26989987, SRR26989993, SRR26989994, SRR26989995, SRR26989996,
+           SRR26989997, SRR26990041, SRR26990046, SRR26990047, SRR26990048, SRR26990049,
+           SRR26990053]
+    treatment: light after growth in the dark, 12 h
+    stimulus: other
+    why: >-
+      The rice half of GSE248919, a de-etiolation series: 12 h is in the light, 0 h its control.
   - study: PRJDB36269
     runs: [DRR737566, DRR737579]
     treatment: nitrogen deprivation, before the resupply (0 min)
@@ -176,6 +196,48 @@ Physcomitrium_patens:
       Gametophores in medium with zeocin beside medium without it: a DNA-damage treatment, which
       the saved answers read as selection of transformants.
 Arabidopsis_thaliana:
+  - study: PRJNA722035
+    runs: [SRR14240558, SRR14240559]
+    treatment: none (1 mM phosphate, +P)
+    stimulus: control
+    why: >-
+      Libraries mut_plusP1 and mut_plusP2; the paper (PNAS 2021, PMC8379931): "under sufficient
+      (1,000 uM, +P) and limiting (10 uM, -P) Pi conditions". The study title names the
+      deficiency for both arms.
+  - study: PRJNA722477
+    runs: [SRR14252990, SRR14252991, SRR14252992]
+    treatment: none (1 mM phosphate, +P)
+    stimulus: control
+    why: >-
+      Aliases plusP1_mut to plusP3_mut: the RNA-seq of the same paper (PMC8379931).
+  - study: PRJNA717818
+    runs: [SRR14085644, SRR14085645]
+    treatment: none (1 mM phosphate, +P)
+    stimulus: control
+    why: >-
+      Aliases ATACplusP1 and ATACplusP2: the wild type of the same paper (PMC8379931).
+  - study: SRP199385
+    runs: [SRR9117196, SRR9117197, SRR9117198, SRR9117199, SRR9117200, SRR9117201, SRR9117202,
+           SRR9117203]
+    treatment: none (grown at 22 C)
+    stimulus: control
+    why: >-
+      GSM3814858 and GSM3814859, TSS-seq of hen2-2: "treatment: grown at 22 C". The cold in the
+      series text is the 4 C arm of its other libraries.
+  - study: PRJNA846134
+    runs: [SRR19591997, SRR19591998, SRR19591999, SRR19592003, SRR19592006, SRR19592007]
+    treatment: none (darkness, the baseline of the blue light)
+    stimulus: control
+    why: >-
+      "CAGE-seq of wild type and cry1cry2 mutant under blue light": the dark libraries are what
+      the blue light is compared with, as in PRJDB35587.
+  - study: PRJDB35587
+    runs: [DRR703329, DRR703331]
+    treatment: none (darkness, the baseline of the blue light)
+    stimulus: control
+    why: >-
+      "blue light-induced changes in alternative transcription start site (TSS) selection";
+      Col-0 Dark and cry1cry2 Dark beside 3 h of blue light.
   - study: PRJNA1495289
     runs: [SRR39623924, SRR39623925, SRR39623926, SRR39623927, SRR39623928, SRR39623942,
            SRR39623943, SRR39623944, SRR39623945, SRR39623946]

@@ -71,7 +71,8 @@ OTHER_ASSAY = re.compile(
     r"(?<![a-z])chip(?![a-z])|"
     r"(?<![a-z0-9])(?!(?:amp|seq)?dap[-_ ]?seq|(?:hi|next|mi|nova|i|bgi|dnb)seq)"
     r"[a-z0-9]*[a-z][a-z0-9]*[-_ ]?seq"
-    r"(?![a-z])|(?<![a-z])mrna|(?<![a-z])atac|bisulfite|wgbs|cut ?& ?(run|tag)|"
+    r"(?![a-z])|(?<![a-z])mrna|(?<![a-z])atac|bisulfite|wgbs|"
+    r"(?<![a-z])cut[ _-]?(?:&|and|n)?[ _-]?(?:run|tag)(?![a-z])|"
     r"(?<![a-z])hi-?c(?![a-z])|small rna|(?<![a-z0-9])me-?rip|(?<![a-z0-9])m6a(?![a-z0-9])",
     re.I,
 )
@@ -221,13 +222,28 @@ def assay_reason(
 
 
 # A cultivar or ecotype field that names no plant line.
-NO_LINE = re.compile(r"(?i)miss?ing|not (applica\w+|collected|provided)|n/?a$|china$")
+NO_LINE = re.compile(
+    r"(?i)miss?ing|not (applica\w+|collected|provided)|n/?a$|china$|inbred line$|undamaged"
+)
+# What may follow the species' name without naming a line: its author and a subspecies.
+NAME_ONLY = re.compile(
+    r"(\s+(L|Georgi|Mill|Linn)\b\.?)?(\s+(ssp|spp|subsp|subspecies)\.?\s+\w+)?\s*$", re.I
+)
 
 
 def common_names(species: Species) -> set[str]:
     """The species' own names, which submitters put in the cultivar field ("Zea mays", "Apple")."""
     name = species.folder.replace("_", " ").lower()
     return {name, *(word.lower() for word in COMMON_NAMES.get(species.folder, ()))}
+
+
+def names_no_line(species: Species, value: str) -> bool:
+    """Whether a cultivar or ecotype field is empty, a filler, or only the species' own name."""
+    name = species.folder.replace("_", " ")
+    alone = value.lower().startswith(name.lower()) and NAME_ONLY.match(value, len(name))
+    return bool(
+        not value or NO_LINE.match(value) or value.lower() in common_names(species) or alone
+    )
 
 
 # BioSample attributes that name the line, most specific first.
@@ -251,7 +267,7 @@ def genotype(species: Species, rule: StudyRule, run: Run) -> str:
         return rule.genotype
     for key in ("ecotype", "cultivar", "strain", "variety"):
         value = run.get(key, "").strip()
-        if not value or NO_LINE.match(value) or value.lower() in common_names(species):
+        if names_no_line(species, value) or value.lower() in ("wild type", "wild-type"):
             continue
         return species.reference_genotype if species.reference.search(value) else value
     return "unknown"
@@ -267,7 +283,7 @@ def line_from_samples(species: Species, archive: Archive, items: Iterable[Candid
         attributes = sample.attributes if sample else {}
         for name in SAMPLE_LINES:
             value = attributes.get(name, "").strip()
-            if not value or NO_LINE.match(value) or value.lower() in common_names(species):
+            if names_no_line(species, value):
                 continue
             if classify.states_wild_type(value) or len(value) > 60:
                 continue  # "wild type" names no line
