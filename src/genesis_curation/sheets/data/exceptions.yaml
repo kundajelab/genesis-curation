@@ -1339,6 +1339,14 @@ rna-seq:
       why: >-
         "Micro-Tom mitochondrial RNA-seq": RNA of isolated mitochondria (2026-12-22).
   Triticum_aestivum:
+    - study: PRJNA595999
+      runs: [SRR10717610, SRR10717611, SRR10717612, SRR10717613, SRR10717614, SRR10717615,
+        SRR10717616, SRR10717617, SRR10717618, SRR10717619, SRR10717620, SRR10717621,
+        SRR10717622, SRR10717623, SRR10717624, SRR10717625, SRR10717626, SRR10717627]
+      reason: another species (durum wheat)
+      why: >-
+        Filed under Triticum aestivum, but the paper (PMC7572394) compares durum lines: Ben and
+        E.25.10, a descendant of durum line E.25 (2026-12-27).
     - study: PRJNA608801
       runs: [SRR11210485, SRR11210486, SRR11210487, SRR11210488, SRR11210489, SRR11210490,
         SRR11210491, SRR11210493, SRR11210494, SRR11210495, SRR11210496, SRR11210497,
@@ -1419,6 +1427,13 @@ rna-seq:
         in three sea barley accessions' and the experiment titles and sample aliases name H155, H620
         and H759, six runs each (2026-12-24).
   Glycine_max:
+    - study: PRJNA428294
+      runs: [SRR6476555, SRR6476580, SRR6476592, SRR6476593, SRR6476595, SRR6476596, SRR6476597,
+        SRR6476606, SRR6476608, SRR6476609]
+      reason: another species (Glycine soja)
+      why: >-
+        Filed under Glycine max; the cultivar field reads "G.soja" and the paper lists the
+        plants as wild soybean (PMC6330456) (2026-12-27).
     - study: PRJNA910939
       runs: [SRR22721203, SRR22721204, SRR22721205, SRR22721206, SRR22721207, SRR22721208,
         SRR22721209, SRR22721210, SRR22721211, SRR22721212, SRR22721213, SRR22721214,
@@ -1596,6 +1611,15 @@ rna-seq:
         DNA: at most 18% of them on genes, no strand, 0.003 introns crossed per 100 mapped bases
         (RNA-seq: 0.2 to 0.4) (2026-12-26).
   Malus_domestica:
+    - study: PRJNA708147
+      runs: [SRR13923235, SRR13923236, SRR13923237, SRR13923238, SRR13923239, SRR13923240,
+        SRR13923241, SRR13923242, SRR13923243, SRR13923244, SRR13923245, SRR13923246,
+        SRR13923247, SRR13923248, SRR13923249, SRR13923250, SRR13923251, SRR13923252,
+        SRR13923253, SRR13923254, SRR13923255, SRR13923256, SRR13923257, SRR13923258]
+      reason: another species (Malus sieversii and Malus hupehensis)
+      why: >-
+        Filed under Malus domestica; the cultivar field reads "M.sieversii(Led.) Roem" or
+        "M.hupehensis(Pamp.) Rehd" (2026-12-27).
     - study: PRJNA480110
       runs: [SRR7495307, SRR7495308]
       reason: "not RNA-seq (genomic DNA)"
@@ -1700,7 +1724,23 @@ rna-seq:
         Library XONJ of '1000 Plant (1KP) Transcriptomes'. The reads are genomic DNA: 18% of them on
         genes, no strand, 0.002 introns crossed per 100 mapped bases (RNA-seq: 0.2 to 0.4)
         (2026-12-26).
-
+  Camellia_sinensis:
+    - study: PRJNA869892
+      runs: [SRR21159637, SRR21159645, SRR21159646, SRR21159647, SRR21159648, SRR21159649,
+        SRR21159650, SRR21159651, SRR21159652]
+      reason: another species (Camellia taliensis)
+      why: >-
+        Filed under Camellia sinensis; samples TT-50, TT-100 and TT-400 are trees of Camellia
+        taliensis in the paper (PMC10019279) (2026-12-27).
+  Populus_trichocarpa:
+    - study: PRJNA895183
+      runs: [SRR22071605, SRR22071606, SRR22071607, SRR22071608, SRR22071609, SRR22071610,
+        SRR22071611, SRR22071612, SRR22071613, SRR22071614, SRR22071615, SRR22071616,
+        SRR22071617, SRR22071618, SRR22071619, SRR22071620, SRR22071621, SRR22071622]
+      reason: another species (Populus tomentosa)
+      why: >-
+        Filed under Populus trichocarpa; the plants are "P. tomentosa Carr. (clone 741)" in the
+        paper (PMC10030372) (2026-12-27).
 atac-seq:
   Nicotiana_tabacum:
     - study: PRJNA1101083

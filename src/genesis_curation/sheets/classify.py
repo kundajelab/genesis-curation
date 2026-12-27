@@ -983,8 +983,13 @@ def study_labels(folder: str) -> dict[str, dict[str, StudyLabel]]:
 
 @cache
 def _named_by_study() -> dict[str, dict[str, str]]:
-    """run -> {"tissue" or "genotype": name} of data/study_labels.tsv, whatever the species."""
+    """run -> {"tissue", "genotype" or "treatment": name} of data/study_labels.tsv and
+    data/study_treatments.tsv, whatever the species."""
     table: dict[str, dict[str, str]] = {}
+    with (DATA / "study_treatments.tsv").open(newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            for run in row["runs"].split():
+                table.setdefault(run, {})["treatment"] = row["treatment"]
     with (DATA / "study_labels.tsv").open(newline="") as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
             for run in row["runs"].split():
@@ -993,8 +998,9 @@ def _named_by_study() -> dict[str, dict[str, str]]:
 
 
 def shared_biosamples(rows: Iterable[Mapping[str, str]]) -> set[str]:
-    """BioSamples that stand for several samples: the study names more than one line or tissue
-    for the runs of one record (litchi SAMD01666224 holds 36 runs of two cultivars)."""
+    """BioSamples that stand for several samples: the study names more than one line, tissue
+    or treatment for the runs of one record (litchi SAMD01666224 holds 36 runs of two cultivars,
+    melon SAMN02837591 runs with and without iron)."""
     names: dict[tuple[str, str], set[str]] = defaultdict(set)
     for row in rows:
         for field, value in _named_by_study().get(row.get("run", ""), {}).items():
@@ -1855,8 +1861,8 @@ def _biosample_signature(
     treatment_canonical: str,
 ) -> tuple[tuple[str, ...], str, tuple[str, str]]:
     """Comparable `(genotype, tissue, treatment)` signature for BioSample consistency. A name
-    read in the study (data/study_labels.tsv) tells the runs of a record apart; it does not
-    contradict the record."""
+    read in the study (data/study_labels.tsv, data/study_treatments.tsv) tells the runs of a
+    record apart; it does not contradict the record."""
     gcls = (genotype_class or genotype or "").strip()
     if gcls.startswith("reference"):
         geno_sig: tuple[str, ...] = ("reference",)
@@ -1883,6 +1889,8 @@ def _biosample_signature(
     named = _named_by_study().get(run, {})
     if "genotype" in named:
         geno_sig = ("",)
+    if "treatment" in named:
+        tr_sig = ("", "")
     return (geno_sig, "" if "tissue" in named else (tissue or "").strip().lower(), tr_sig)
 
 

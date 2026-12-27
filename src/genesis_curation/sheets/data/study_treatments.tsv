@@ -1596,6 +1596,7 @@ Brachypodium_distachyon	PRJNA664705	Pseudomonas fluorescens SBW25 inoculation	be
 Brachypodium_distachyon	PRJNA664705	iron deprivation (no Fe) + Pseudomonas fluorescens SBW25 inoculation	beneficial_microbe+iron_deficiency	high	"""Bdistachyon_+Pf_-Fe""; ""sterile vs inoculated with and without Fe amendment"""	SRR12682228 SRR12682229 SRR12682230 SRR12682231 SRR12682232
 Brachypodium_distachyon	PRJNA665644	control		high	CRISPR-edited GF14h mutant replicate 3	SRR12711892 SRR12711893 SRR12711894
 Brachypodium_distachyon	PRJNA681783	control		high	Total RNA from microdissected Vascular Bundles at 3 different stages are compared together.	SRR13172451 SRR13172452 SRR13172453 SRR13172454 SRR13172455 SRR13172456 SRR13172457 SRR13172458 SRR13172459
+Brachypodium_hybridum	PRJNA660287	cold priming, 4 cycles of diurnal freezing, no further stress	cold	high	Primed to cold-stress in diurnal-freezing for 4 cycles, non-stressed, replicate 1	SRR12549323 SRR12549324
 Brassica_juncea	PRJEB110406	Sclerotinia sclerotiorum, 24 h	fungal_pathogen:sclerotinia	high	pool inoculated with Sclerotinia sclerotiorum isolate; 24 hours post-inoculation, alongside control	ERR17424277 ERR17424279
 Brassica_juncea	PRJNA1101097	preharvest selenium with MF | 9 d		high	Illumina NovaSeq 6000 sequencing: 9 d MF+Se-3	SRR28903344 SRR28903345 SRR28903346
 Brassica_juncea	PRJNA1101097	preharvest selenium | 9 d		high	Illumina NovaSeq 6000 sequencing: 9 d Se-3	SRR28903347 SRR28903348 SRR28903349

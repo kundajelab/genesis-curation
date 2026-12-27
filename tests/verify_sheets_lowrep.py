@@ -287,6 +287,22 @@ def check_units() -> None:
     placeholder[0].update(treatment="treated", treatment_canonical="cold")
     placeholder[1].update(treatment="control / untreated", treatment_canonical="control")
     assert classify.biosample_conflicts(placeholder) == {"SAMD01666224": ["treatment"]}
+    # One BioSample holds 28 runs of a melon study, with and without iron. Read run by run, the
+    # treatments tell the runs apart as the names of lines do.
+    settled = [
+        qc(
+            "SRR1342450",
+            "M",
+            "BS_MELON",
+            treatment="treated",
+            treatment_canonical="iron_deficiency",
+        ),
+        qc("SRR1342454", "M", "BS_MELON", treatment="control / untreated"),
+    ]
+    assert classify.biosample_conflicts(settled) == {}
+    assert classify.shared_biosamples(settled) == {"BS_MELON"}
+    unsettled = [{**row, "run": f"SRR{i}"} for i, row in enumerate(settled, 1)]
+    assert classify.biosample_conflicts(unsettled) == {"BS_MELON": ["treatment"]}
     print("PASS units: a BioSample's runs are kept together and conflicting BioSamples excluded")
 
 
