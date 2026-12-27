@@ -1694,6 +1694,13 @@ rna-seq:
         (2026-12-26).
 
 atac-seq:
+  Nicotiana_tabacum:
+    - study: PRJNA1101083
+      runs: [SRR28711207, SRR28711208]
+      reason: another species (Nicotiana benthamiana)
+      why: >-
+        The archive says N. tabacum, but the paper used N. benthamiana seed and genome ("reads were
+        aligned to the Nicotiana_benthamiana genome"); 9% of the reads map to N. tabacum.
   Arabidopsis_thaliana:
     - study: PRJNA727303
       runs: [SRR14420340, SRR20184262]

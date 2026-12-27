@@ -2495,6 +2495,11 @@ def check_time_zero() -> None:
     for text in treated:
         found = treatment_ontology.canonicalize("treated", text)
         assert not found.is_control and found.basis == model, (text, found)
+    # Microbes killed by heat are a microbe treatment, not heat.
+    for text in ("heat-killed SynCom33", "heat inactivated Pseudomonas", "heat-killed cells"):
+        assert "heat" not in treatment_ontology.by_patterns("treated", text).canonical, text
+    for text in ("heat stress", "heat shock", "heat-treated"):
+        assert treatment_ontology.by_patterns("treated", text).canonical == "heat", text
     for text in ("avrRpm1 4h", "10 h of 0.0 h light", "10d NaCl"):
         assert not treatment_ontology.time_zero(text), text
     # The library names of PRJEB25079 name line, elicitor and minutes; its other fields do not.
