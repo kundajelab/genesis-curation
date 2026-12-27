@@ -42,7 +42,7 @@ import yaml
 
 from . import adjudicate as adjudication
 from . import classify, files, genotype_terms, processed, treatment_ontology, writers
-from .archives import Archive, Run, Sample, organism, unlisted_runs
+from .archives import Archive, Run, Sample, organism, study_name, unlisted_runs
 from .measure import atac as checks
 from .species import DATA, Species
 from .tabs import tab_rows
@@ -585,7 +585,7 @@ def sheet_rows(
         qc.append(
             {
                 "run": run["run_accession"],
-                "study": run["study_accession"],
+                "study": study_name(run),
                 "sample_id": item.sample_id,
                 "in_sheet": "no" if item.reason else "yes",
                 "reason_left_out": item.reason,

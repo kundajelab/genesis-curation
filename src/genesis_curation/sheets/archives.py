@@ -93,6 +93,11 @@ def organisms() -> dict[str, str]:
         return {row["run"]: row["organism"] for row in csv.DictReader(handle, delimiter="\t")}
 
 
+def study_name(run: Run) -> str:
+    """The study to print: its BioProject, or the SRA study of an old run that has no BioProject."""
+    return run.get("study_accession") or run.get("secondary_study_accession") or ""
+
+
 def organism(run: Run) -> str:
     """The run's organism for the runs-qc column (a label: no filter or id reads it)."""
     return run.get("scientific_name") or organisms().get(run.get("run_accession", ""), "")

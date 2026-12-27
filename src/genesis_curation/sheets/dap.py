@@ -36,7 +36,7 @@ from urllib.parse import urlencode
 from ..web.mining_sources import ENA as PORTAL
 from . import adjudicate as adjudication
 from . import classify, files, pairing, probes, processed, writers
-from .archives import RUN_FIELDS, Archive, Run, organism, parse_tsv, unlisted_runs
+from .archives import RUN_FIELDS, Archive, Run, organism, parse_tsv, study_name, unlisted_runs
 from .pairing import Library, StudyRule, Unit
 from .species import Species
 from .tables import read_tsv, runs_in
@@ -672,7 +672,7 @@ def runs_qc(candidates: Iterable[Candidate], reference: str) -> list[dict[str, s
         rows.append(
             {
                 "run": item.accession,
-                "study": run["study_accession"],
+                "study": study_name(run),
                 "sample_id": "" if item.reason else item.sample_id,
                 "in_sheet": "no" if item.reason else "yes",
                 "reason_left_out": item.reason,

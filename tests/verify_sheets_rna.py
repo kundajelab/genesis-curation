@@ -1647,6 +1647,24 @@ def check_build() -> None:
         assert row["sample_id"].startswith("PRJDB3784_shoot_SAMD") and row["reference_fasta"] == (
             "Athaliana_447_TAIR10.fa.gz"
         )
+        # An old run without a BioProject: the SRA study is printed, the sample keeps its name.
+        ena = [line.split("\t") for line in (FIXTURES / "ena-runs.tsv").read_text().splitlines()]
+        srp = next(x[2] for x in ena if x[0] == "SRR29139257")
+
+        def without_bioproject(url: str, data: bytes | None) -> str:
+            text = fixture_fetch(url, data)
+            lines = [line.split("\t") for line in text.splitlines()]
+            if url.endswith("/search"):
+                lines = [[x[0], "", *x[2:]] if x[0] == "SRR29139257" else x for x in lines]
+                text = "\n".join("\t".join(x) for x in lines) + "\n"
+            return text
+
+        other = Archive(root / "old", fetcher=without_bioproject)
+        rna.build(AT, other, root / "out-old", options, log=lambda _: None)
+        old_qc = load_runs_qc(root / "out-old" / "rna-seq.runs-qc.tsv")
+        assert srp.startswith("SRP") and old_qc["SRR29139257"]["study"] == srp
+        assert old_qc["SRR29139257"]["sample_id"].startswith("SAMN")
+        assert old_qc["DRR031752"]["study"] == "PRJDB3784"
         # A rebuild reads the cache only.
         offline = Archive(root / "cache", offline=True)
         rna.build(AT, offline, root / "again", options, log=lambda _: None)
