@@ -708,6 +708,21 @@ def _from_model(primary: str, answer: tuple[str, tuple[str, ...]]) -> CanonicalT
     return CanonicalTreatment("+".join(parts) or "other", dose, timepoint, basis=BASIS_MODEL)
 
 
+# Time zero of these is not before the stimulus: the plants are already stressed or treated.
+STILL_TREATED = re.compile(
+    r"recover|re-?hydrat|re-?water|re-?suppl|releas|reached|elevated|pre-?treat|post[- ](?:heat|"
+    r"cold|stress)|after (?:heat|cold|stress)|\bthen\b|\bfollowed\b",
+    re.I,
+)
+
+
+def time_zero(text: str) -> bool:
+    """Whether a treatment text is the baseline sampled when the treatment starts ("0 h with
+    Guy11", "cordycepin 0 h"): its only time is zero and nothing came before."""
+    timepoint, zero = normalize_timepoint(_clean_for_match(text))
+    return zero and not timepoint and not STILL_TREATED.search(text)
+
+
 def canonicalize(
     treatment: str,
     text: str = "",
@@ -720,7 +735,8 @@ def canonicalize(
     patterns still may: a treatment it gives no slug takes one the patterns read in the text,
     sample title or study title; a text it finds no condition in keeps a control the patterns
     read there (routine growth such as "16h light, 8h dark, 20C", "plusMg"), and otherwise only
-    the sample and study titles are read."""
+    the sample and study titles are read. The model names the stimulus of a time-zero sample too,
+    but that sample is the baseline (`time_zero`)."""
     primary = text.strip()
     answer = normalized().get(text_key(primary)) if primary else None
     rules = partial(by_patterns, treatment, fallback_text=fallback_text, study_text=study_text)
@@ -732,6 +748,8 @@ def canonicalize(
             found = rules("")
     else:
         found = _from_model(primary, answer)
+        if "+" not in found.canonical and time_zero(primary):
+            return CanonicalTreatment("control", "", "", is_control=True, basis=BASIS_PATTERN)
         if found.canonical == "other":
             named = rules(text)
             if named.canonical not in ("", "other", "control"):

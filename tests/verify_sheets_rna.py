@@ -2429,6 +2429,41 @@ def check_normalize_cache() -> None:
     print("PASS normalize: unplaced texts once, cached by species, read by builds, limit")
 
 
+def check_time_zero() -> None:
+    """A sample taken when the treatment starts is the baseline, also when the model names the
+    treatment of its text; not after a recovery, or beside another treatment."""
+    model = treatment_ontology.BASIS_MODEL
+    baseline = ("0 min with heat stress", "cordycepin 0 h", "+Pst DC3000 0 hpi", "0h with Guy11")
+    treated = (
+        "Recovery 0 h post heat stress",
+        "0 hour after post rehydration",
+        "freezing stress at -4 C; sampled 0 h after the chamber reached -4 C",
+        "Elevated [CO2] and 0 min of drought stress (control)-Biological replicate 1",
+        "TuYV-0h aphids",
+    )
+    for text in baseline:
+        found = treatment_ontology.canonicalize("treated", text)
+        assert (found.canonical, found.is_control) == ("control", True), (text, found)
+        assert treatment_ontology.time_zero(text), text
+    for text in treated:
+        found = treatment_ontology.canonicalize("treated", text)
+        assert not found.is_control and found.basis == model, (text, found)
+    for text in ("avrRpm1 4h", "10 h of 0.0 h light", "10d NaCl"):
+        assert not treatment_ontology.time_zero(text), text
+    # The library names of PRJEB25079 name line, elicitor and minutes; its other fields do not.
+    for accession, expected in (
+        ("ERR2316554", ("control / untreated", "control")),  # Col_mock_5
+        ("ERR2314545", ("treated", "pamp_elicitor")),  # Col_nlp20_30
+    ):
+        found = classify.classify_sample(
+            species.load("Arabidopsis_thaliana"),
+            Sample("SAMEA1", title="Time course transcriptomics study", attributes={}),
+            run(run_accession=accession, study_accession="PRJEB25079"),
+        )
+        assert (found.treatment, found.treatment_canonical) == expected, (accession, found)
+    print("PASS time zero: the baseline of a treatment is a control")
+
+
 def check_treatment_normalizer() -> None:
     """Issue #50: treatment texts go to the model once, cached by text; builds take the cached
     kind and stimuli before the treatment patterns, and parse dose and timepoint as before."""
@@ -2780,6 +2815,7 @@ def main() -> None:
     check_tissue_terms()
     check_normalize_cache()
     check_tissue_ontology()
+    check_time_zero()
     check_treatment_normalizer()
     check_unnamed_mutants()
     check_released_ids()

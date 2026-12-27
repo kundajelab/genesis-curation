@@ -574,6 +574,7 @@ studies:
     name: GPC6
     # Both GPC6 libraries are treatments; the third is DNA of the same endosperm without GPC6.
     controls: '^NIP endosperm'
+    genotype: Nipponbare  # the control's record: "NIP endosperm at 10 days after flowering"
   # The DNA's line, from the study's description or its records.
   PRJNA1372404:
     genotype: Zhonghua 11  # "performed using ZH11 plants genomic DNA"
@@ -585,3 +586,7 @@ studies:
     genotype: Ailsa Craig  # GSM6422806, GSM6422807: source name
   PRJNA1067104:
     genotype: Cavendish  # BioSample cultivar; the field ENA serves describes the fruit
+  PRJNA1457311:
+    genotype: Ningjing 7  # "genomic DNA of NJ7 endosperm"; "(myb4)" in one record is the protein
+  PRJNA1415903:
+    genotype: Coker 312  # the paper's only cultivar; one record says 313, counting up
