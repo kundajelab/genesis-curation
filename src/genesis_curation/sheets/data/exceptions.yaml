@@ -1684,6 +1684,14 @@ rna-seq:
         Study 'The Complete mitochondrial genome sequence of the Cucurbita Maxima Duch.', filed
         as RNA-Seq. The reads are genomic DNA: at most 21% of them on genes, no strand
         (2026-12-26).
+  Brassica_napus:
+    - study: PRJEB129098
+      runs: [ERR18073250, ERR18073251, ERR18073252]
+      reason: "not standard RNA-seq (double-stranded RNA)"
+      why: >-
+        Libraries '17_L1_dsRNA_enrichment', '6_L1_dsRNA_enrichment' and '16_L1_dsRNA_enrichment':
+        enriched for double-stranded RNA to find viruses. The '_dsRNA_depletion' libraries of the
+        same study stay (2026-12-27).
   Camptotheca_acuminata:
     - study: PRJEB21674
       runs: [ERR2040479]

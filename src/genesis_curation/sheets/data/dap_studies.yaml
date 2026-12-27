@@ -594,7 +594,7 @@ studies:
   PRJNA1452768:
     genotype: Nipponbare  # GEO: "Oryza sativa ssp. japonica cv. Nipponbare"
   PRJNA1069353:
-    genotype: anantha (S100)  # titles "anantha inflorescence gDNA"; S100 is its background
+    genotype: anantha (S100, an mutant)  # titles "anantha inflorescence gDNA"; S100 is its background
   PRJNA1473525:
     genotype: Guinong 5  # BioSample cultivar; "wild type" is its ecotype field
   PRJDB39408:

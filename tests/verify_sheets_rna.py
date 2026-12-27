@@ -729,6 +729,16 @@ def check_assays() -> None:
         assert classify.assay_flag(run(experiment_title=title)) == "", title
     assert classify.assay_flag(run(sample_title="chromatin-bound RNA")).endswith("fraction)")
     assert classify.assay_flag(run(sample_title="chromatin rep2 RNA-seq")).endswith("fraction)")
+    # Rice PRJNA766175; A. thaliana PRJNA245920.
+    for title, label in (
+        ("RNA-seq (Repeat 1) of chromatin enriched RNAs of rice shoots.", "subcellular fraction"),
+        ("Intermediate sized RNA-seq (Repeat 2) of total RNAs of rice shoots.", "small RNA"),
+        ("dcl 234 nrpd1 dsRNAseq rep1", "double-stranded RNA"),
+        ("17_L1_dsRNA_enrichment", "double-stranded RNA"),
+    ):
+        assert classify.assay_flag(run(experiment_title=title)).endswith(f"({label})"), title
+    for title in ("RNA-seq (Repeat 1) of total RNAs of rice shoots.", "leaf, dsRNA spray, rep1"):
+        assert classify.assay_flag(run(experiment_title=title)) == "", title
     assert classify.usable(run(instrument_platform="OXFORD_NANOPORE")).startswith("not short")
     assert classify.usable(run(library_selection="size fractionation")).startswith("small RNA")
 
@@ -743,6 +753,18 @@ def check_assays() -> None:
     plain = classify.SampleClass("reference (Col-0)", "not stated", "leaf")
     assert rule.record(plain, study[1]).treatment_text == "title: heat"
     assert rule.record(plain, study[0]) == plain
+    # "Non-Stress" is no stress and "un-treated" no treatment (cotton PRJNA1180205, PRJNA1516114).
+    for calm, stressed in (
+        ("Root Non-Stress 48H_R1_Gb4", "Root Drought-Stress 48H_R1_Gb4"),
+        ("Col-0 no stress", "Col-0 salt stress"),
+        ("un-treated ovules", "JA-treated ovules"),
+    ):
+        pair = [run(sample_title=calm), run(sample_title=stressed)]
+        two = classify.StudyTitles(AT, pair)
+        assert two.treatment(pair[0]) == "", calm
+        assert two.record(plain, pair[1]).treatment == "treated", stressed
+    primed = [run(sample_title="no-stress primed rep1"), run(sample_title="control rep1")]
+    assert classify.StudyTitles(AT, primed).treatment(primed[0])
     cases = classify.StudyTitles(
         AT, [run(sample_title="Col-0,control,rep1"), run(sample_title="Col-0,case,rep1")]
     )

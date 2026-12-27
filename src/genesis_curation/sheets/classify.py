@@ -437,14 +437,15 @@ ASSAYS: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"trap|trap-?seq|translatome|(?:hf[-_ ]?)?rpl18[-_ ]ip", "translatome"),
         (r"nascent|gro-?seq|pro-?seq|net-?seq", "nascent RNA"),
         (r"dms|structure-?seq|icshape", "RNA structure"),
-        (r"small ?rna|srna|mirna", "small RNA"),
+        (r"small ?rna|srna|mirna|intermediate[- ]sized? rna(?:-?seq)?", "small RNA"),
+        (r"ds-?rna[-_ ]*(?:enrich\w*|seq)", "double-stranded RNA"),
         (r"delta-?seq", "DeLTa-seq"),
         (r"chip", "ChIP"),
         (r"iso-?seq|nanopore|direct rna", "long-read"),
         (r"circ-?rna|rnase r", "circular RNA"),
         (
             r"nuclear rna|nuclei|nucleus|nucleoplasm\w*|cytosol\w*|"
-            r"chromatin[-_ ]*(bound|associated|attached|fraction\w*|rna|rep\w*)",
+            r"chromatin[-_ ]*(bound|associated|attached|enriched|fraction\w*|rna|rep\w*)",
             "subcellular fraction",
         ),
     )
@@ -1277,7 +1278,8 @@ def title_label(run: Run) -> str:
 
 
 TITLE_CONTROL = re.compile(
-    r"(?:(?<![a-z])(control|cont|ctrl|ck\d*|mock|untreated|normal|(?:day ?0+|t0+)(?!\d))|"
+    r"(?:(?<![a-z])(control|cont|ctrl|ck\d*|mock|un-?treated|normal|"
+    r"(?:no|non|un)[-_ ]?stress(?:ed)?(?![-_ ]prim)|(?:day ?0+|t0+)(?!\d))|"
     r"(?<![a-z0-9.])0+ ?(h|d|w|min|hr|day))"  # time zero, not the end of "10d" or "0.0 h"
     r"(?![a-z])",
     re.I,
@@ -1290,7 +1292,8 @@ TITLE_UNINFECTED = re.compile(
     re.I,
 )
 TITLE_TREATMENT = re.compile(
-    r"(?<![a-z])(heat|cold|drought|salt|nacl|aba|mej?a|lethal|recovery|stress|treat\w*|"
+    r"(?<![a-z])(heat|cold|drought|salt|nacl|aba|mej?a|lethal|recovery|"
+    r"(?<!no[-_ ])(?<!non[-_ ])(?<!un-)stress|(?<!un-)treat\w*|"
     r"infect\w*|case|\d+ ?(h|hr|hpi|dpi|min))(?![a-z])",
     re.I,
 )
