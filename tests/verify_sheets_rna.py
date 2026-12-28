@@ -49,6 +49,7 @@ from genesis_curation.sheets.tables import load_runs_qc, load_sheet
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "sheets-rna"
 AT = species.load("Arabidopsis_thaliana")
+LINE_KINDS = ("line", "other line", "mutant", "not stated")
 SB = species.load("Sorghum_bicolor")
 ZM = species.load("Zea_mays")
 
@@ -391,6 +392,21 @@ def check_classes() -> None:
     ):
         got = classify.classify_sample(AT, Sample("S", attributes=attrs), run()).genotype
         assert got == expected_line, (attrs, got)
+    # That field gives the background of a mutant named only in the description or in
+    # data/study_labels.tsv (the second run): both names stay.
+    for description, accession, expected_line, expected_text in (
+        ("met1 mutant", "ERR0", "mutant / transgenic", "met1 | Est-1"),
+        ("wildtype", "ERR0", "other accession / cultivar", "Est-1"),
+        ("Inflorescence, control.", "ERR15326962", "mutant / transgenic", "CS72900"),
+    ):
+        value = classify.classify_sample(
+            AT,
+            Sample("S", description=description, attributes={LINEAGE: "Est-1"}),
+            run(run_accession=accession, study_accession="PRJEB83417"),
+        )
+        assert value.genotype == expected_line, (description, value.genotype)
+        assert value.genotype_text.startswith(expected_text), value.genotype_text
+        assert "Est-1" in value.genotype_text, value.genotype_text
     for name, text in (("Zea_mays", "KO679Y"), ("Brassica_oleracea", "OX-heart 923")):
         value = classify.classify_sample(
             species.load(name), Sample("S", attributes={"cultivar": text}), run()
@@ -1988,7 +2004,7 @@ def check_study_labels() -> None:
     fields = Counter((r["species"], r["field"], name) for r in rows for name in r["runs"].split())
     assert max(fields.values()) == 1, [key for key, n in fields.items() if n > 1][:5]
     assert all(r["value"] and r["evidence"] for r in rows)
-    kinds = {"tissue": set(tissue_terms.CLASSES), "genotype": {"line", "mutant", "not stated"}}
+    kinds = {"tissue": set(tissue_terms.CLASSES), "genotype": set(LINE_KINDS)}
     assert all(r["class"] in kinds[r["field"]] for r in rows)
     # The paper names the background of a whole study; its knock-outs stay mutants.
     named = {
@@ -2007,6 +2023,7 @@ def check_study_labels() -> None:
         },
         "SRR7": {"genotype": classify.StudyLabel("line", "Nipponbare", instead=True)},
         "SRR8": {"genotype": classify.StudyLabel("not stated", "not stated", instead=True)},
+        "SRR9": {"genotype": classify.StudyLabel("other line", "Nipponbare x Kasalath")},
     }
 
     def label(accession: str, title: str = "", **attributes: str) -> classify.SampleClass:
@@ -2018,6 +2035,7 @@ def check_study_labels() -> None:
         code = label("SRR1")
         assert (code.genotype, code.genotype_text) == (classify.ECOTYPE_CLASS, "48 (PRJNA1)"), code
         assert label("SRR2").genotype == "reference (Nipponbare)"
+        assert label("SRR9").genotype == classify.ECOTYPE_CLASS  # another parent's DNA
         assert label("SRR3").genotype == "mutant / transgenic"
         # An unnamed mutant gets its name; a line the record states stays.
         unnamed = label("SRR3", genotype="mutant")

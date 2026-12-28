@@ -13,6 +13,25 @@ rna-seq:
         runs of PRJNA544493 (SRR9114816-19, 32-35, 48-51: equal read counts). Of about 3,700
         reads of two runs, 2,400-2,700 match only the tomato genome and 30-41 only pepper
         (2026-12-27).
+    - study: PRJNA704710
+      runs: [SRR13780445, SRR13780446, SRR13780447, SRR13780448, SRR13780449, SRR13780450,
+        SRR13780451, SRR13780452, SRR13780453, SRR13780454, SRR13780455, SRR13780456,
+        SRR13780457, SRR13780458, SRR13780459, SRR13780460, SRR13780461, SRR13780462,
+        SRR13780463, SRR13780464, SRR13780465, SRR13780466, SRR13780467, SRR13780468]
+      reason: mixture of two species (pepper and tomato)
+      why: >-
+        Titled "heterograft"; copies of the runs of PRJNA544493 below (equal read counts).
+    - study: PRJNA544493
+      runs: [SRR9114824, SRR9114825, SRR9114826, SRR9114827, SRR9114828, SRR9114829,
+        SRR9114830, SRR9114831, SRR9114840, SRR9114841, SRR9114842, SRR9114843, SRR9114844,
+        SRR9114845, SRR9114846, SRR9114847, SRR9114856, SRR9114857, SRR9114858, SRR9114859,
+        SRR9114860, SRR9114861, SRR9114862, SRR9114863, SRR9114867, SRR9114868, SRR9114869,
+        SRR9114870, SRR9114871, SRR9114872, SRR9114873]
+      reason: mixture of two species (pepper and tomato)
+      why: >-
+        Graft junctions of pepper and tomato (the copies in PRJNA704710 are titled "heterograft";
+        the runs of the last time point have no copy). Of the reads that match only one of the two
+        genomes, 18-81% are tomato; in the pepper self grafts, which stay, 0-2% (2026-12-27).
   Lagenaria_siceraria:
     - study: PRJNA553072
       runs: [SRR9701515, SRR9701516, SRR9701517, SRR9701518, SRR9701525, SRR9701526, SRR9701527,

@@ -588,8 +588,13 @@ def classify_sample(
         a.get("cultivar"),
         run.get("ecotype"),
         run.get("cultivar"),
-    ) or lineage_name(a)
+    )
+    lineage = "" if accession_source else lineage_name(a)
+    accession_source = accession_source or lineage
     genotype_text = joined(mutant_source, accession_source)
+    # ENA's lineage field gives the background: a mutant is then named by the title or the
+    # description only ("met1 mutant", PRJEB53354), or by data/study_labels.tsv.
+    background_only = bool(lineage) and not mutant_source
     mutant_check = GENOTYPE_CONTROL_FOR.sub("", mutant_source).strip(" ()|")
     clean_genotype_text = joined(
         *(
@@ -673,7 +678,7 @@ def classify_sample(
         desc_geno_scope
         and (WILD_TYPE.search(desc_geno_scope) or species.reference.search(desc_geno_scope))
     )
-    desc_mutant = not genotype_text and (
+    desc_mutant = (not genotype_text or background_only) and (
         bool(MUTANT.search(desc_geno_scope))
         or (not own_wt_or_ref and bool(MUTANT.search(experiment_desc)))
     )
@@ -709,10 +714,10 @@ def classify_sample(
     if genotype == ECOTYPE_CLASS and genotype_terms.names_mutant(species.folder, genotype_text):
         genotype = "mutant / transgenic"
 
-    if genotype == "mutant / transgenic" and not genotype_text:
+    if genotype == "mutant / transgenic" and (not genotype_text or background_only):
         inferred_mut = extract_named_mutant_from_text(desc_geno_scope)
         if inferred_mut:
-            genotype_text = inferred_mut
+            genotype_text = joined(inferred_mut, genotype_text)
 
     genotype_text = joined(genotype_text, isolate and f"isolate: {isolate}")[:200]
     genotype = stated_genotype_class(
@@ -842,17 +847,22 @@ def classify_sample(
     settled_line = bool(found and found.instead)
     if found and not found.instead and found.kind == "mutant" and genotype == "mutant / transgenic":
         genotype_text = joined(found.value, genotype_text)[:200]  # the record names no gene
-    elif found and (found.instead or genotype in UNNAMED_LINE):
+    elif found and (
+        found.instead or genotype in UNNAMED_LINE or (found.kind == "mutant" and background_only)
+    ):
         genotype_text = (
             found.value
             if found.instead
-            else line_name(species.folder, run.get("study_accession", ""), found.value)
+            else joined(
+                line_name(species.folder, run.get("study_accession", ""), found.value),
+                lineage if background_only else "",
+            )[:200]
         )
         if found.kind == "mutant":
             genotype = "mutant / transgenic"
         elif found.kind == "not stated":
             genotype, genotype_text = "not stated", ""
-        elif species.reference.search(found.value):
+        elif found.kind != "other line" and species.reference.search(found.value):
             genotype = f"reference ({species.reference_genotype})"
         else:
             genotype = ECOTYPE_CLASS
@@ -978,7 +988,9 @@ def study_labels(folder: str) -> dict[str, dict[str, StudyLabel]]:
     records of these runs name no tissue or no line; the paper, a sample table or the study's
     own sample names do, and the table quotes them. A label replaces what a record says only
     when `instead` is yes: the record contradicts its own title or the paper (a tissue field
-    that says leaf for "45min_root_N_Rep3", a cultivar field that holds the sample's code)."""
+    that says leaf for "45min_root_N_Rep3", a cultivar field that holds the sample's code).
+    A line with another parent's DNA is an "other line", also when its name holds the
+    reference's ("B73-QTL", "Col-0 × Tsu-1")."""
     table: dict[str, dict[str, StudyLabel]] = {}
     with (DATA / "study_labels.tsv").open(newline="") as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
