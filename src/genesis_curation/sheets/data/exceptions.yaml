@@ -3,6 +3,16 @@
 # even when a later rule would also leave the run out), except a reason "genotype: <class>
 # (...)", which keeps the run and sets its genotype label (classify.genotype_label).
 rna-seq:
+  Capsicum_annuum:
+    - study: PRJNA704710
+      runs: [SRR13780433, SRR13780434, SRR13780435, SRR13780436, SRR13780437, SRR13780438,
+        SRR13780439, SRR13780440, SRR13780441, SRR13780442, SRR13780443, SRR13780444]
+      reason: another species (tomato)
+      why: >-
+        Filed under Capsicum annuum, titled "tomato self graft"; the same libraries as the tomato
+        runs of PRJNA544493 (SRR9114816-19, 32-35, 48-51: equal read counts). Of about 3,700
+        reads of two runs, 2,400-2,700 match only the tomato genome and 30-41 only pepper
+        (2026-12-27).
   Lagenaria_siceraria:
     - study: PRJNA553072
       runs: [SRR9701515, SRR9701516, SRR9701517, SRR9701518, SRR9701525, SRR9701526, SRR9701527,
