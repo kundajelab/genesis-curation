@@ -370,6 +370,7 @@ def check_classes() -> None:
     )
     # A line name in the isolate or genotype field, glued to digits or underscores, beside a field
     # that gives only the background; accessions and cultivars that look alike stay what they are.
+    LINEAGE = classify.LINEAGE_FIELD
     for attrs, expected_line in (
         ({"cultivar": "Col-0", "isolate": "OE5_3"}, "mutant / transgenic"),
         ({"cultivar": "Col-0", "isolate": "atac_oe_2"}, "mutant / transgenic"),
@@ -382,6 +383,11 @@ def check_classes() -> None:
         ({"ecotype": "Col-0", "isolate": "atac_wt_2"}, "reference (Col-0)"),
         ({"ecotype": "Col-0", "isolate": "NAC-KO_WT"}, "reference (Col-0)"),
         ({"ecotype": "Ko-2"}, "other accession / cultivar"),
+        # ENA's own field for a line, read when no other field names one (PRJEB54034).
+        ({"genotype": "wildtype", LINEAGE: "Com-1"}, "other accession / cultivar"),
+        ({"genotype": "met1 mutant", LINEAGE: "Com-1"}, "mutant / transgenic"),
+        ({LINEAGE: "Accession Col-0"}, "reference (Col-0)"),
+        ({"ecotype": "Col-0", LINEAGE: "Com-1"}, "reference (Col-0)"),
     ):
         got = classify.classify_sample(AT, Sample("S", attributes=attrs), run()).genotype
         assert got == expected_line, (attrs, got)

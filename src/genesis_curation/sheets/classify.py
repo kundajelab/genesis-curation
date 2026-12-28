@@ -276,6 +276,8 @@ _WORD_BEFORE_MUTANT = re.compile(
 # "control for KO", "Wild type (control for lsm4 mutant)": wild-type control of a mutant
 # experiment (never "under the control of <promoter>").
 GENOTYPE_CONTROL_FOR = re.compile(r"\(?\bcontrols?\s+for\b[^|)]*\)?", re.I)
+LINEAGE_FIELD = "subspecific genetic lineage name"
+LINEAGE_RANK = re.compile(r"^(?:accession|ecotype|cultivar|variety|inbred line)\s+(?=\S)", re.I)
 OTHER_GENOTYPE = re.compile(r"natural|ecotype|accession|cultivar|landrace", re.I)
 CROSS = re.compile(r"\bx\b|×|\w\*\w|crossed|\bf1\b|hybrid", re.I)
 GERMPLASM = re.compile(r"(?<![a-z])pi ?\d{5,6}\b", re.I)
@@ -546,6 +548,12 @@ def usable(run: Run) -> str:
     return ""
 
 
+def lineage_name(attributes: Mapping[str, str]) -> str:
+    """The line in ENA's own field for one ("subspecific genetic lineage name"), without the rank
+    some records repeat in it ("Accession Col-0"). For 1,034 samples no other field names it."""
+    return LINEAGE_RANK.sub("", attributes.get(LINEAGE_FIELD, "").strip())
+
+
 def classify_sample(
     species: Species,
     sample: Sample,
@@ -580,7 +588,7 @@ def classify_sample(
         a.get("cultivar"),
         run.get("ecotype"),
         run.get("cultivar"),
-    )
+    ) or lineage_name(a)
     genotype_text = joined(mutant_source, accession_source)
     mutant_check = GENOTYPE_CONTROL_FOR.sub("", mutant_source).strip(" ()|")
     clean_genotype_text = joined(

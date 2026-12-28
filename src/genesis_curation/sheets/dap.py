@@ -247,7 +247,16 @@ def names_no_line(species: Species, value: str) -> bool:
 
 
 # BioSample attributes that name the line, most specific first.
-SAMPLE_LINES = ("cultivar", "ecotype", "accession", "strain", "variety", "background", "genotype")
+SAMPLE_LINES = (
+    "cultivar",
+    "ecotype",
+    "accession",
+    "strain",
+    "variety",
+    classify.LINEAGE_FIELD,
+    "background",
+    "genotype",
+)
 COMMON_NAMES = {
     "Malus_domestica": ("apple",),
     "Solanum_tuberosum": ("potato",),
