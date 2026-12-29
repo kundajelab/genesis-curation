@@ -186,6 +186,8 @@ def check_assays() -> None:
         ("Triticum_aestivum", "wheat leaf, heat 38C", "treated"),
         ("Vicia_faba", "Vicia faba flower transcriptome data", "not stated"),
         ("Vicia_faba", "Vicia faba leaf ABA 2h", "treated"),
+        ("Brassica_oleracea", "Brassica oleracea var. botrytis curd", "not stated"),
+        ("Brassica_oleracea", "cabbage leaf Botrytis cinerea 24h", "treated"),
         ("Vitis_vinifera", "Cabernet Sauvignon berry", "not stated"),
         ("Vitis_vinifera", "Sauvignon berry UV-C", "treated"),
         ("Brachypodium_distachyon", "leaf sheath", "not stated"),

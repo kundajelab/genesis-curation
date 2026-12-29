@@ -1750,7 +1750,7 @@ def check_build() -> None:
             "DRR031752\tunstranded\t20000\t0.499\t0.975\n"
             "SRR8294703\tforward\t20000\t0.948\t0.9\n"
             "SRR29139257\treverse\t20000\t0.030\t0.9\n"
-            "SRR17332297\ttoo_few_reads\t20000\t0.5\t0.01\n"
+            "SRR99332297\ttoo_few_reads\t20000\t0.5\t0.01\n"
         )
         archive = Archive(root / "cache", fetcher=fixture_fetch)
         options = rna.Options(
@@ -1773,7 +1773,7 @@ def check_build() -> None:
             "SRR26414733": "not standard RNA-seq (IP)",
             "SRR28843394": "not standard RNA-seq (polysome)",
             "SRR10742663": "not standard RNA-seq (IP)",
-            "SRR17332297": "too few reads on genes",
+            "SRR99332297": "too few reads on genes",
             "DRR031755": "strandedness not measured",
         }
         for accession, reason in expected.items():
@@ -2024,6 +2024,8 @@ def check_study_labels() -> None:
         "SRR7": {"genotype": classify.StudyLabel("line", "Nipponbare", instead=True)},
         "SRR8": {"genotype": classify.StudyLabel("not stated", "not stated", instead=True)},
         "SRR9": {"genotype": classify.StudyLabel("other line", "Nipponbare x Kasalath")},
+        "SRR10": {"genotype": classify.StudyLabel("line", "48", instead=True)},
+        "SRR11": {"genotype": classify.StudyLabel("not stated", "wild type", instead=True)},
     }
 
     def label(accession: str, title: str = "", **attributes: str) -> classify.SampleClass:
@@ -2058,6 +2060,10 @@ def check_study_labels() -> None:
         assert classify.genotype_label(settled, "", ("title: mutant",)) == ("reference", "")
         unknown = label("SRR8", cultivar="BR-1")
         assert (unknown.genotype, unknown.genotype_text) == ("not stated", ""), unknown
+        # A code stays tied to its study; a wild type without a name is no accession.
+        assert label("SRR10", cultivar="leaf 3").genotype_text == "48 (PRJNA1)"
+        wild = label("SRR11", cultivar="WT-5")
+        assert (wild.genotype, wild.genotype_text) == ("wild type, accession not stated", "")
     text = {"in_sheet": "yes", "genotype_text": "48 (PRJNA1)"}
     assert normalize.unresolved_genotypes("Oryza_sativa", [text]) == []
     print("PASS labels read in a study's paper; a record's own stays unless it is wrong")
@@ -2078,6 +2084,9 @@ def check_excluded_runs() -> None:
     maize = rna.exceptions(species.load("Zea_mays"))
     # An egg cell among bulk libraries, a duplicate submission, a wild tomato, polysomes.
     assert "single-cell" in rice["DRR398256"], rice["DRR398256"]
+    # Single nuclei whose titles do not say so, found in the study's paper.
+    thaliana = rna.exceptions(species.load("Arabidopsis_thaliana"))
+    assert "single-cell" in thaliana["SRR17332297"], thaliana["SRR17332297"]
     assert rice["SRR12772286"].startswith("duplicate submission")
     studies = {
         entry["study"]: entry

@@ -589,7 +589,8 @@ terms:
       - '\b(?:blast|blight|wilt|rot|smut|mildew|rust)[- ]?(?:infect\w*|inocul\w*|fung\w*)?\b'
     subterms:
       botrytis_cinerea:
-        - '\bbotrytis(?:[- ]?cinerea)?\b'
+        # not cauliflower, Brassica oleracea var. botrytis
+        - '(?<!var\. )(?<!oleracea )\bbotrytis(?:[- ]?cinerea)?\b'
         - '\bb\.?\s*cinerea\b'
       sclerotinia:
         - '\bsclerotinia(?:[- ]?sclerotiorum)?\b'

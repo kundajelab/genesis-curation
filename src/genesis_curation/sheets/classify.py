@@ -303,10 +303,12 @@ PROTOCOL_TREATED = re.compile(
     re.I,
 )
 # The look-behinds keep words that only contain a treatment out: wheat, sheath, Vicia faba, GABA,
-# Sauvignon, juvenile, blight, basalt, BnaA02, polyethylene, cyclodextrin, the AACC genome.
+# Sauvignon, juvenile, blight, basalt, BnaA02, polyethylene, cyclodextrin, the AACC genome, and
+# cauliflower (Brassica oleracea var. botrytis).
 TREATED = re.compile(
     r"stress|drought|(?<!ba)salt|nacl|cold|(?<![sw])heat|hypoxia|flood|osmotic|mannitol|pathogen|infect|infest|"
-    r"pseudomonas|botrytis|fungal|virus|aphid|insect|elicitor|flg22|chitin|(?<![fg])aba\b|abscisic|"
+    r"pseudomonas|(?<!var\. )(?<!oleracea )botrytis|fungal|virus|aphid|insect|"
+    r"elicitor|flg22|chitin|(?<![fg])aba\b|abscisic|"
     r"auxin|iaa|(?<!b)naa|cytokinin|gibberell|ga3|(?<!poly)ethylene|(?<!a)acc\b(?!\.)|jasmon|meja|salicyl|brassino|"
     r"treat|inhibitor|(?<!in)(?<!cyclo)dex|estradiol|herbicide|cadmium|metal|nitrogen|phosphate|deficien|deficit|"
     r"(?<!b)(?<!de)light|dark|(?<!sa)(?<!j)(?<!s)(?<!sh)uv(?!r\d)|ozone|wound|deprivation|limitation|"
@@ -321,7 +323,8 @@ DOUBLED_PARENT = re.compile(r"colchicine[- ](?:treated|doubled|induced)", re.I)
 # (callus- and shoot-inducing media, explants), 2,4-D and infection time courses.
 ATAC_TREATED = re.compile(
     r"stress|drought|(?<!ba)salt|nacl|cold|(?<![sw])heat|hypoxia|flood|osmotic|mannitol|pathogen|infect|infest|"
-    r"pseudomonas|botrytis|fungal|virus|aphid|insect|elicitor|flg22|chitin|(?<![fg])aba\b|abscisic|"
+    r"pseudomonas|(?<!var\. )(?<!oleracea )botrytis|fungal|virus|aphid|insect|"
+    r"elicitor|flg22|chitin|(?<![fg])aba\b|abscisic|"
     r"auxin|iaa|(?<!b)naa|\b2,?4-?d\b|cytokinin|gibberell|ga3|(?<!poly)ethylene|(?<!a)acc\b(?!\.)|jasmon|meja|salicyl|"
     r"brassino|treat|inhibitor|\bdex\b|dexamethasone|estradiol|herbicide|cadmium|metal|nitrogen|"
     r"phosphate|deficien|deficit|submerg|waterlog|(?<!sa)(?<!j)(?<!s)(?<!sh)uv(?!r\d)|ozone|wound|"
@@ -850,18 +853,17 @@ def classify_sample(
     elif found and (
         found.instead or genotype in UNNAMED_LINE or (found.kind == "mutant" and background_only)
     ):
-        genotype_text = (
-            found.value
-            if found.instead
-            else joined(
-                line_name(species.folder, run.get("study_accession", ""), found.value),
-                lineage if background_only else "",
-            )[:200]
-        )
+        name = found.value
+        if not (found.instead and found.kind == "mutant"):
+            name = line_name(species.folder, run.get("study_accession", ""), name)
+        keep = lineage if background_only and not found.instead else ""
+        genotype_text = joined(name, keep)[:200]
         if found.kind == "mutant":
             genotype = "mutant / transgenic"
         elif found.kind == "not stated":
-            genotype, genotype_text = "not stated", ""
+            wild = WILD_TYPE.search(found.value)
+            genotype = "wild type, accession not stated" if wild else "not stated"
+            genotype_text = ""
         elif found.kind != "other line" and species.reference.search(found.value):
             genotype = f"reference ({species.reference_genotype})"
         else:
