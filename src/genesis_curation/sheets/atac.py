@@ -18,7 +18,8 @@ Reasons are checked in this order; the first that applies is recorded:
     fraction under 0.05, organelle fraction over 0.95, or TSS enrichment under 1.5 (genomic
     DNA and input controls score 0.97-1.16);
  7. another copy of a kept run: every measurement of the first 200,000 pairs is the same
-    (same_reads). The run with the most reads stays, then the lowest accession.
+    (same_reads), or the read and base counts are (same_counts). The run with the most reads
+    stays, then the lowest accession.
 Genotype labels runs and does not leave them out (classify.genotype_label): mutants, other
 accessions and genotypes nobody states are kept, and so are treated samples (issue #13). A
 reference sample whose within-study title rules (classify.StudyTitles), titles or alias
@@ -366,13 +367,42 @@ def same_reads(kept: list[Candidate]) -> dict[str, str]:
         if all(checks.number(value or "NA") is not None for value in values):
             groups[values].append(item)
     copies = {}
-    for group in groups.values():
+    for group in [*groups.values(), *same_counts(kept)]:
         first, *others = sorted(
-            group,
+            (c for c in group if c.run["run_accession"] not in copies),
             key=lambda c: (-int(c.run.get("read_count") or 0), c.run["run_accession"]),
         )
         copies |= {c.run["run_accession"]: first.run["run_accession"] for c in others}
     return copies | mirrored(kept, copies)
+
+
+def same_counts(kept: list[Candidate]) -> list[list[Candidate]]:
+    """Runs with the same number of reads and bases whose measurements agree wherever both have
+    one: older measurements miss columns, so `same_reads` cannot compare them (A. thaliana
+    PRJNA597758 was submitted twice, PRJNA889573 again as PRJNA1061528). Round counts and small
+    files can agree by chance, and so can counts alone."""
+    groups: dict[tuple[int, int], list[Candidate]] = defaultdict(list)
+    for item in kept:
+        reads, bases = (int(item.run.get(name) or 0) for name in ("read_count", "base_count"))
+        if reads >= 1_000_000 and reads % 1000 and bases:
+            groups[reads, bases].append(item)
+
+    def values(item: Candidate) -> dict[str, float]:
+        found = {n: checks.number(getattr(item.metrics, n, "") or "NA") for n in METRIC_COLUMNS}
+        return {name: value for name, value in found.items() if value is not None}
+
+    def agree(one: Candidate, two: Candidate) -> bool:
+        a, b = values(one), values(two)
+        shared = a.keys() & b.keys()
+        return {"mapped_fraction", "tss_enrichment"} <= shared and all(
+            a[name] == b[name] for name in shared
+        )
+
+    return [
+        [first, *same]
+        for first, *others in groups.values()
+        if (same := [item for item in others if agree(first, item)])
+    ]
 
 
 def number(run: str) -> int:

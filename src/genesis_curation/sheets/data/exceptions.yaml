@@ -1790,6 +1790,19 @@ atac-seq:
       reason: protoplasts, not a tissue
       why: >-
         GEO GSM5509920: "Protoplasts were isolated from 4-week-old wild type Arabidopsis plants".
+    - study: PRJNA597758
+      runs: [SRR12873873]
+      reason: pool of other runs (SRR10768879, SRR10768880)
+      why: >-
+        Its 30,412,293 reads and its bases are exactly the sum of the two runs, which the study
+        submitted first as replicates 2 and 3; both are kept (2026-12-29).
+  Pyrus_x_bretschneideri:
+    - study: CRA015363
+      runs: [CRR1082544]
+      reason: pool of other runs (CRR1082543, CRR1082545)
+      why: >-
+        "ZG-3" is no third replicate: its 95,027,106 read pairs and its bases are exactly the sum
+        of ZG and ZG-2 (DDBJ copies DRR1175340-42) (2026-12-29).
   Triticum_aestivum:
     - study: CRA003731
       runs: [CRR343634, CRR343635]

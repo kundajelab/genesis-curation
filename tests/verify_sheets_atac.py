@@ -613,6 +613,22 @@ def check_copies() -> None:
     assert atac.same_reads(runs[::-1]) == expected
     print("PASS copies: the same reads under several accessions stay once")
 
+    # Older measurements miss columns: equal reads and bases settle it where the rest agrees.
+    def counted(accession: str, reads: str, **values: str) -> atac.Candidate:
+        item = kept(accession, reads, median_fragment="NA", **values)
+        item.run["base_count"] = "300"
+        return item
+
+    old = [
+        counted("SRR11", "16688709"),
+        counted("SRR21", "16688709"),
+        counted("SRR31", "16688709", tss_enrichment="9.99"),  # equal by chance, another library
+        counted("SRR12", "20000000"),  # a round number says nothing
+        counted("SRR22", "20000000"),
+    ]
+    assert atac.same_reads(old) == {"SRR21": "SRR11"}
+    print("PASS copies: equal read and base counts, for measurements with missing columns")
+
     # A GSA study mirrored at DDBJ: two runs are proven copies, a third got fewer reads from GSA.
     def of(study: str, accession: str, reads: str, **values: str) -> atac.Candidate:
         item = kept(accession, reads, **values)
