@@ -921,7 +921,8 @@ def check_assays() -> None:
         assert (found.treatment, found.treatment_text) == ("not stated", ""), found
     assert not [a for f, a in accessions if a in classify.curated_treatments(f)]
     for folder, accession, title, expected in (
-        ("Arabidopsis_thaliana", "SRR26319254", "seedlings", ("treated", "selection_marker")),
+        # Doxycycline stops translation in mitochondria here; it selects no transgenic plants.
+        ("Arabidopsis_thaliana", "SRR26319254", "seedlings", ("treated", "chemical_inhibitor")),
         ("Arabidopsis_thaliana", "SRR13344615", "Bur-0", ("control / untreated", "control")),
     ):
         told = run(run_accession=accession, study_accession="PRJX", sample_title=title)
