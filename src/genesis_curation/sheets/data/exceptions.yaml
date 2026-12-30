@@ -3,6 +3,67 @@
 # even when a later rule would also leave the run out), except a reason "genotype: <class>
 # (...)", which keeps the run and sets its genotype label (classify.genotype_label).
 rna-seq:
+  Citrus_hindsii:
+    - study: PRJNA1116257
+      runs: [SRR29196304, SRR29196305, SRR29196306, SRR29196317, SRR29196322, SRR29196323]
+      reason: "another species (Citrus sinensis)"
+      why: >-
+        blood orange-bagging2_1 | blood orange-3_1 | Plant sample from Citrus hindsii | sweet
+        orange | C. sinensis (2026-12-29).
+  Pennisetum_glaucum:
+    - study: PRJNA521421
+      runs: [SRR8549304, SRR8549305, SRR8549306, SRR8549307, SRR8549308, SRR8549309, SRR8549310,
+        SRR8549311, SRR8549312, SRR8549313, SRR8549314, SRR8549315, SRR8549316, SRR8549317,
+        SRR8549318, SRR8549319, SRR8549320, SRR8549321]
+      reason: "another species (Cenchrus americanus x Cenchrus purpureus (king grass))"
+      why: >-
+        The king grass (Pennisetum americanum × P. purpureum) cultivar “Bangde NO.1” |
+        PRJNA521421 (2026-12-29).
+  Populus_tomentosa:
+    - study: PRJNA561914
+      runs: [SRR10351506, SRR10351507, SRR10351508, SRR10351509, SRR10351510, SRR10351511,
+        SRR10351512, SRR10351513, SRR10351514, SRR10351515, SRR10351516, SRR10351517,
+        SRR10351518, SRR10351519, SRR10351520, SRR10351521, SRR10351522, SRR10351523]
+      reason: "another species (hybrid poplar 741 (P. alba x (P. davidiana x P. simonii) x P. tomentosa))"
+      why: >-
+        Populus alba x (P. davidiana x P. simonii x P. tomentosa) | Populus tomentosa hybrid
+        poplar 741 (2026-12-29).
+  Dendrobium_huoshanense:
+    - study: PRJNA1491142
+      runs: [SRR39500744, SRR39500745, SRR39500746, SRR39500747, SRR39500758, SRR39500759]
+      reason: "another species (Dendrobium moniliforme)"
+      why: >-
+        PRJNA1491142 | DML | D. moniliforme leaf | DMS | D. moniliforme stem | DML3 | DMS1
+        (2026-12-29).
+    - study: PRJNA1491142
+      runs: [SRR39500752, SRR39500753, SRR39500754, SRR39500755, SRR39500756, SRR39500757]
+      reason: "another species (Dendrobium officinale)"
+      why: >-
+        PRJNA1491142 | DOL | D. officinale | leaf | DOS | D. officinale | stem | DOS3 | DOL1
+        (2026-12-29).
+  Saccharum_officinarum:
+    - study: PRJNA873207
+      runs: [SRR21281738, SRR21281739, SRR21281740, SRR21281741, SRR21281743, SRR21281744,
+        SRR21281745, SRR21281746, SRR21281747, SRR21281748, SRR21281749, SRR21281750]
+      reason: "another species (Saccharum spontaneum)"
+      why: >-
+        flowers were collected from "Ledong2", one of variety of Saccharum spontaneum | roots
+        were collected from "Ledong2", one of variety of Saccharum spontaneum (2026-12-29).
+    - study: PRJNA1051631
+      runs: [SRR27232040, SRR27232042, SRR27232043]
+      reason: "another species (Saccharum spontaneum)"
+      why: >-
+        RNA-seq of Saccharum spontaneum | S.spon-S1-3-T | fertile S. spontaneum accession SES208
+        (2026-12-29).
+  Dendrobium_officinale:
+    - study: PRJNA1366085
+      runs: [SRR37295264, SRR37295265, SRR37295266, SRR37295267, SRR37295268, SRR37295269,
+        SRR37295270, SRR37295271, SRR37295272, SRR37295273, SRR37295274, SRR37295275,
+        SRR37295276, SRR37295277, SRR37295278, SRR37295279, SRR37295280, SRR37295281]
+      reason: "another species (Dendrobium hybrid (Sonia Earsakul))"
+      why: >-
+        Dendrobium Sonia 'Earsakul' (a commercial hybrid) | The sequenced reads were mapped to
+        the Dendrobium catenatum reference genome | PRJNA1366085 (2026-12-29).
   Nicotiana_benthamiana:
     - study: PRJNA382582
       runs: [SRR5444342, SRR5444343, SRR5444344, SRR5444345, SRR5444346, SRR5444347, SRR5444348,
@@ -11,6 +72,15 @@ rna-seq:
       why: >-
         Immunopurification of ribosome-mRNA complexes (2026-12-29).
   Hordeum_vulgare:
+    - study: PRJNA768999
+      runs: [SRR14887094, SRR14887101, SRR14887131, SRR14887142, SRR14887146, SRR14887147,
+        SRR14887148, SRR14887150, SRR14887151, SRR14887152, SRR14887153, SRR14887154,
+        SRR14887163, SRR14887164, SRR14887165, SRR14887166, SRR14887167, SRR14887168,
+        SRR14887169, SRR14887170, SRR14887175]
+      reason: "not standard RNA-seq (captured genes)"
+      why: >-
+        R-gene SeqCap | CDNA library construction,sequence capturing and sequencing were done at
+        Liverpool Genomics Center,UK. (2026-12-29).
     - study: PRJNA740109
       runs: [SRR14887093, SRR14887095, SRR14887096, SRR14887097, SRR14887098, SRR14887099,
         SRR14887100, SRR14887102, SRR14887103, SRR14887104, SRR14887105, SRR14887106,
@@ -34,6 +104,15 @@ rna-seq:
         WT Capsicum baccatum at 0 hour after 0 mM NaCl | LCBN3T1 | LCBN2T1 | LCBN1T1 | Plant
         sample from Capsicum chinense (2026-12-29).
   Arachis_hypogaea:
+    - study: PRJNA1398534
+      runs: [SRR36684012, SRR36684013, SRR36684014, SRR36684015, SRR36684016, SRR36684017,
+        SRR36684027, SRR36684036, SRR36684037, SRR36684039, SRR36684040, SRR36684041,
+        SRR36684042, SRR36684043, SRR36684044, SRR36684045, SRR36684046, SRR36684047,
+        SRR36684048]
+      reason: "another species (Arachis hoehnei)"
+      why: >-
+        Arachis hoehnei genome sequencing and peanut resequencing data | RNA-seq data of A.
+        hoehnei | web-blotch RNA-seq data of A. hoehnei (2026-12-29).
     - study: PRJNA1259747
       runs: [SRR29012049, SRR29012050, SRR29012051, SRR29012067]
       reason: "another species (Arachis ipaensis)"
@@ -129,6 +208,97 @@ rna-seq:
         RNA was extracted from six banana samples | A tag library was then constructed using
         DGE. | For Tag Profiling, the Nla III Sample Prep kit (2026-12-29).
   Vitis_vinifera:
+    - study: PRJNA205096
+      runs: [SRR866906]
+      reason: "another species (Cissus microcarpa)"
+      why: >-
+        BGI-Wen3 | Cissus microcarpa | 03 | 8.47 | 8470701720 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866907]
+      reason: "another species (Parthenocissus vitacea)"
+      why: >-
+        BGI-Wen4 | Parthenocissus vitacea | 04 | 7.21 | 7206810480 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866908]
+      reason: "another species (Rhoicissus digitata)"
+      why: >-
+        BGI-Wen5 | Rhoicissus digitata | 05 | 7.42 | 7416412020 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866910]
+      reason: "another species (Leea guineensis)"
+      why: >-
+        BGI-Wen9 | Leea guineensis | 09 | 8.35 | 8353262880 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866911]
+      reason: "another species (Cayratia japonica)"
+      why: >-
+        BGI-Wen10 | Cayratia japonica | 10 | 7.93 | 7927098660 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866912]
+      reason: "another species (Cissus tuberosa)"
+      why: >-
+        BGI-Wen11 | Cissus tuberosa | 11 | 7.09 | 7091332740 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866913]
+      reason: "another species (Tetrastigma lawsonii)"
+      why: >-
+        BGI-Wen12 | Tetrastigma lawsonii | 12 | 8.32 | 8315111880 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866915]
+      reason: "another species (Vitis rotundifolia)"
+      why: >-
+        BGI-Wen19 | Vitis rotundifolia | 19 | 7.37 | 7367905980 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866916]
+      reason: "another species (Vitis tiliifolia)"
+      why: >-
+        BGI-Wen24 | Vitis tiliifolia | 24 | 8.26 | 8263811340 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866917]
+      reason: "another species (Pterisanthes eriopoda)"
+      why: >-
+        BGI-Wen26 | Pterisanthes eriopoda | 26 | 8.46 | 8463139920 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866918]
+      reason: "another species (Nothocissus spicifera)"
+      why: >-
+        BGI-Wen27 | Nothocissus spicifera | 27 | 8.25 | 8251636860 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866919]
+      reason: "another species (Cyphostemma sandersonii)"
+      why: >-
+        BGI-Wen40 | Cyphostemma sandersonii | 40 | 6.19 | 6191363520 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866920]
+      reason: "another species (Ampelocissus elegans)"
+      why: >-
+        BGI-Wen41 | Ampelocissus elegans | 41 | 6.27 | 6268203900 (2026-12-29).
+    - study: PRJNA205096
+      runs: [SRR866909, SRR866914]
+      reason: "another species (Ampelopsis (arborea or cordata))"
+      why: >-
+        BGI-Wen8 | 8008878960 | BGI-Wen13 | 7931806920 | Ampelopsis arborea | 08 | 7.93 |
+        Ampelopsis cordata | 13 | 8.01 (2026-12-29).
+    - study: PRJNA1227580
+      runs: [SRR32510877, SRR32510885, SRR32510886, SRR32510887, SRR32510888, SRR32510889,
+        SRR32510890, SRR32510891, SRR32510892]
+      reason: "another species (Vitis amurensis)"
+      why: >-
+        Grape ACID Jinhuanghou Shuangyou | ShuM-1 | ShuY-3 | ShuV-3 | 7 V. amurensis (Beiguolan
+        (BGL), Beiguohong (BGH), Zuoshanyi (ZSY), Zuoshaner (ZSE), Shuanghong (SH), Shuangyou
+        (SY), Shuangfeng (SF)) (2026-12-29).
+    - study: PRJNA754784
+      runs: [SRR15462094, SRR15462095, SRR15462096, SRR15462097, SRR15462098, SRR15462099,
+        SRR15462103, SRR15462104, SRR15462105]
+      reason: "another species (Vitis berlandieri x Vitis riparia (Kober 5BB))"
+      why: >-
+        Vitis rootstocks'Kober 5BB' | Kober 5BB (V. berlandieri x V. riparia) (2026-12-29).
+    - study: PRJNA1068036
+      runs: [SRR27709646, SRR27709647, SRR27709648, SRR27709649, SRR27709651, SRR27709652,
+        SRR27709653, SRR27709654, SRR27709655, SRR27709656, SRR27709657, SRR27709658]
+      reason: "another species (Vitis riparia x Vitis rupestris (Couderc 3309))"
+      why: >-
+        Couderc 3309 (V. riparia x V. rupestris) | 3309C_T4-3 | root (2026-12-29).
     - study: PRJEB55563
       runs: [ERR13303969, ERR13303970, ERR13303971, ERR13303972, ERR13303973, ERR13303974,
         ERR13303975, ERR13303976, ERR13303977, ERR13303978, ERR13303979, ERR13303980,
@@ -234,6 +404,12 @@ rna-seq:
         we characterized Arabidopsis thaliana (Ler) epigenomes and transcriptomes; RNA-seq for
         PP24_3 (2026-12-29).
   Gossypium_hirsutum:
+    - study: PRJDB38468
+      runs: [DRR844429, DRR844430, DRR844431, DRR844432, DRR844433, DRR844434, DRR844435,
+        DRR844436, DRR844437]
+      reason: "another species (Gossypium barbadense)"
+      why: >-
+        Hai7124 | Gossypium hirsutum TM-1 and Gossypium barbadense Hai7124 (2026-12-29).
     - study: PRJNA433615
       runs: [SRR10282196]
       reason: "another species (Gossypium barbadense)"
@@ -253,6 +429,13 @@ rna-seq:
         RNA seq of G. barbadense: adult leaf tissue 2pm; ShortDayLeaf2_Pima_replicate3;
         ShortDayLeaf2_K101_replicate3 (2026-12-29).
   Setaria_italica:
+    - study: PRJNA622604
+      runs: [SRR11472830, SRR11472831, SRR11472832, SRR11472833, SRR11472834, SRR11472835,
+        SRR11472836, SRR11472845, SRR11472846]
+      reason: "another species (Setaria viridis)"
+      why: >-
+        Setaria viridis | Setaria viridis Svir14-3 | Setaria viridis and Setaria italic Yugu1
+        (2026-12-29).
     - study: PRJNA768345
       runs: [SRR34514721, SRR34514722, SRR34514723, SRR34514724, SRR34514725, SRR34514726,
         SRR34514727, SRR34514728, SRR34514729, SRR34514731, SRR34514732, SRR34514733,
@@ -310,6 +493,27 @@ rna-seq:
         The cold-sensitive indica rice variety ce253(253) | SRR11248793 | SRR11248822 |
         253-12h-1 | indica (2026-12-29).
   Citrus_sinensis:
+    - study: PRJDB39296
+      runs: [DRR853889, DRR853890, DRR853891, DRR853892, DRR853893, DRR853894]
+      reason: "another species (Citrus junos)"
+      why: >-
+        Tip-1 | Base-1 | thorn base of Ziyang Xiangcheng | “Ziyang Xiangcheng” (Citrus junos)
+        (2026-12-29).
+    - study: PRJDB39296
+      runs: [DRR853895, DRR853896, DRR853897, DRR853898, DRR853899, DRR853900, DRR853901,
+        DRR853902, DRR853903, DRR853904, DRR853905, DRR853906]
+      reason: "another species (Citrus sinensis x Poncirus trifoliata)"
+      why: >-
+        sst1, nst1 snd1 mutants compared to Carrizo citrange WT | Carrizo citrange (Citrus
+        sinensis “Washington” navel orange × Poncirus trifoliata) (2026-12-29).
+    - study: PRJDB38783
+      runs: [DRR848294, DRR848295, DRR848296, DRR848297, DRR848298, DRR848299, DRR848300,
+        DRR848301, DRR848302, DRR848303, DRR848304, DRR848305, DRR848306, DRR848307, DRR848308,
+        DRR848309, DRR848310]
+      reason: "another species (Citrus maxima (pomelo))"
+      why: >-
+        The acid-free pomelo (WS) | Gao Ban pomelo (GB) | 'Wu Suan (WS)' pomelo (Citrus grandis)
+        | moderate-acid variety 'Gao Ban (GB)' (2026-12-29).
     - study: PRJNA839431
       runs: [SRR19277059, SRR19277060, SRR19277061, SRR19277062, SRR19277063, SRR19277064,
         SRR19277065, SRR19277066, SRR19277067, SRR19277068, SRR19277069, SRR19277070,
@@ -393,6 +597,118 @@ rna-seq:
         Watermelon grafted on bottle gourd: the samples "xigua" (watermelon) and "ch-xshang" (the
         scion, upper part of the graft) are watermelon; "chang" and "ch-xxia" are bottle gourd.
   Arabidopsis_thaliana:
+    - study: PRJNA680602
+      runs: [SRR13128979, SRR13128980, SRR13128981, SRR13128982, SRR13128983, SRR13128984,
+        SRR13128985, SRR13128986, SRR13128987, SRR13128988, SRR13128989, SRR13128990]
+      reason: "not standard RNA-seq (NAD-capped RNA)"
+      why: >-
+        CuAAC-NAD reaction | NAD capped transcripts profiled by CuAAC-NAD-seq and SPAAC-NAD-seq
+        in Arabidopsis (2026-12-29).
+    - study: PRJNA1189285
+      runs: [SRR31516911, SRR31516912, SRR31516913, SRR31516914, SRR31516915, SRR31516916,
+        SRR31516917, SRR31516918, SRR31516919, SRR31516920, SRR31516921, SRR31516922,
+        SRR31516923, SRR31516924, SRR31516925, SRR31516926, SRR31516927, SRR31516928]
+      reason: "not standard RNA-seq (degradome)"
+      why: >-
+        5'Pseq data from Col0, xrn4 and DXO1(E394A/D396A) mutants | 5Pseq Library (2026-12-29).
+    - study: PRJNA899541
+      runs: [SRR22232992, SRR22232993, SRR22232994, SRR22232995, SRR22232996, SRR22232997,
+        SRR22233004, SRR22233005]
+      reason: "not standard RNA-seq (m6A IP)"
+      why: >-
+        m6A sequencing | m6A-seqvir_4h_2_IP | m6A-seqCol-0_0h_1_IP (2026-12-29).
+    - study: PRJEB44359
+      runs: [ERR6389827, ERR6389828, ERR6389829, ERR6389830, ERR6389831, ERR6389832, ERR6389833,
+        ERR6389834, ERR6389835, ERR6389836, ERR6389837, ERR6389838, ERR6389839, ERR6389840,
+        ERR6389841, ERR6389842, ERR6389843, ERR6389844, ERR6391597, ERR6394684]
+      reason: "not standard RNA-seq (HyperTRIBE, edited RNA)"
+      why: >-
+        ECT2 HyperTRIBE in shoot apices | ECT3 HyperTRIBE in roots | ECT2-FLAG-ADAR
+        (2026-12-29).
+    - study: PRJNA1345690
+      runs: [SRR35798246, SRR35798247, SRR35798248, SRR35798249, SRR35798252, SRR35798253,
+        SRR35798254, SRR35798261, SRR35798262, SRR35798263]
+      reason: "not standard RNA-seq (IP of double-stranded RNA)"
+      why: >-
+        deltaGT1_IP_II | dsRIP-Seq on the same lines using the monoclonal antibody J2
+        (2026-12-29).
+    - study: PRJNA1126653
+      runs: [SRR29490278, SRR29490279, SRR29490280, SRR29490281, SRR29490282, SRR29490283,
+        SRR29490284, SRR29490285, SRR29490286, SRR29490301, SRR29490302, SRR29490303,
+        SRR29490304, SRR29490305, SRR29490306, SRR29490307, SRR29490308]
+      reason: "not standard RNA-seq (3' end)"
+      why: >-
+        We have produced 3'RACEseq libraries | uridylating AFB2 and MYB33 5'cleavage fragments |
+        txt files of the end extremities from each transcript (2026-12-29).
+    - study: PRJNA1498144
+      runs: [SRR39738217, SRR39738218, SRR39738219, SRR39738220, SRR39738221, SRR39738222,
+        SRR39738223, SRR39738224, SRR39738225, SRR39738226, SRR39738227, SRR39738228,
+        SRR39738229, SRR39738230, SRR39738231, SRR39738232, SRR39738233, SRR39738234,
+        SRR39738235, SRR39738236, SRR39738237, SRR39738238, SRR39738239, SRR39738240]
+      reason: "not standard RNA-seq (translatome)"
+      why: >-
+        Polysome profiling of the translatome | Polysome-bound mRNA RNA was extracted | mRNA-Seq
+        (Strand-Specific) (2026-12-29).
+    - study: PRJNA978101
+      runs: [SRR25255665, SRR25255666, SRR25255667, SRR25255669, SRR25255670, SRR25255671,
+        SRR25255673, SRR25255674, SRR25255676, SRR25255678, SRR25255680, SRR25255682]
+      reason: "not standard RNA-seq (subcellular fraction)"
+      why: >-
+        CB-RNAseq (chromatin-bound RNA, CB RNA) | CB-RNAseq-dm-rep3 | CB-RNAseq-cdkc2-2-rep3
+        (2026-12-29).
+    - study: PRJNA795486
+      runs: [SRR17487781, SRR17487782, SRR17487784, SRR17487785]
+      reason: "not standard RNA-seq (degradome)"
+      why: >-
+        RNA degradome analysis (ATH1036-41; ATH1082-87) | RNA-seq analysis (ATH1046-57) |
+        ATH1083 | ATH1087 (2026-12-29).
+    - study: PRJNA808636
+      runs: [SRR18095128, SRR18095129, SRR18095130, SRR18095139]
+      reason: "not standard RNA-seq (circular RNA)"
+      why: >-
+        circle RNA, Circ_7W2 | circle RNA, Circ_7B1 | circle RNA, miRNA and mRNA (2026-12-29).
+    - study: PRJEB56577
+      runs: [ERR10387779, ERR10387780, ERR10387781, ERR10387782, ERR10387783, ERR10387784,
+        ERR10387785, ERR10387786, ERR10387787, ERR10387788]
+      reason: "not standard RNA-seq (HyperTRIBE, edited RNA)"
+      why: >-
+        HyperTRIBE experiment for detection in-vivo binding of ECT2 to viral RNAs. | FLAG-ADAR
+        (2026-12-29).
+    - study: PRJNA1076161
+      runs: [SRR27956955, SRR27956963, SRR27956964, SRR27956965, SRR27956966, SRR27956967]
+      reason: "not standard RNA-seq (captured genes)"
+      why: >-
+        Col0_rep1_enriched (2026-12-29).
+    - study: PRJNA1199954
+      runs: [SRR31769091, SRR31769092, SRR31769093, SRR31769094, SRR31769106, SRR31769107]
+      reason: "not standard RNA-seq (circular RNA)"
+      why: >-
+        lariats-seq in Col-0 and dbr1-2 | Col-0_lariats_R3 | dbr1-2_lariats_R1 (2026-12-29).
+    - study: PRJNA1153751
+      runs: [SRR30465475, SRR30465476, SRR30465477, SRR30465478, SRR30465479, SRR30465480,
+        SRR30465481, SRR30465486, SRR30465495, SRR30465496, SRR30465497, SRR30465498]
+      reason: "not standard RNA-seq (translatome)"
+      why: >-
+        PRJNA1153751 | Ribosome nascent chain complex sequencing (RNC‐seq) | RNCseq of
+        Arabidopsis seeds during hydropriming (2026-12-29).
+    - study: PRJNA1185437
+      runs: [SRR31511481, SRR31511482, SRR31511483, SRR31511484, SRR31511485, SRR31511486,
+        SRR31511487, SRR31511488, SRR31511489, SRR31511490, SRR31511491, SRR31511492,
+        SRR31511493, SRR31511494, SRR31511495, SRR31511496, SRR31511497, SRR31511498]
+      reason: "not standard RNA-seq (degradome)"
+      why: >-
+        5'Pseq data from Col0, xrn4 and fry1 mutants | 5Pseq library (2026-12-29).
+    - study: PRJNA254505
+      runs: [SRR1508371, SRR1508372, SRR1508375, SRR1508376, SRR1508379, SRR1508380, SRR1508383,
+        SRR1508384]
+      reason: "not standard RNA-seq (m6A IP)"
+      why: >-
+        Can-0-IP1 | Hen-16-IP2 | m6A-targeted antibody | m6A-seq in two accessions (2026-12-29).
+    - study: PRJNA196840
+      runs: [SRR825609, SRR825610, SRR825611]
+      reason: "not standard RNA-seq (reads of several samples mixed)"
+      why: >-
+        Reads that no barcode assigned: water and flg22 samples together. (2026-12-29).
     - study: PRJNA1200608
       runs: [SRR31776587, SRR31776588, SRR31776589, SRR31776590, SRR31776591, SRR31776592,
         SRR31776593, SRR31776594, SRR31776603, SRR31776604, SRR31776605, SRR31776606,
@@ -1496,6 +1812,20 @@ rna-seq:
         endosperm" (reciprocal crosses); the study's BTx623 runs stay. Found by the model
         review of 2026-11-19.
   Oryza_sativa:
+    - study: PRJNA1238828
+      runs: [SRR32788710, SRR32788711, SRR32788713, SRR32788714, SRR32788715, SRR32788716]
+      reason: "another species (Oryza nivara)"
+      why: >-
+        Onivara_Cu_excess_Rep2 | PB1_Cu_excess_Rep2 | GSE292472 | wild (Oryza nivara) and
+        cultivated rice lines (2026-12-29).
+    - study: PRJNA545418
+      runs: [SRR9158193, SRR9158194, SRR9158195, SRR9158196, SRR9158197, SRR9158198, SRR9158199,
+        SRR9158200, SRR9158202, SRR9158203, SRR9158204, SRR9158205, SRR9158206, SRR9158207,
+        SRR9158208, SRR9158209, SRR9158210]
+      reason: "not standard RNA-seq (circular RNA)"
+      why: >-
+        circRNA-seq library preparation. Total RNA was depleted for ribosomal RNAs using the
+        RiboMinus kit. | expression of circRNA (2026-12-29).
     - study: PRJNA428294
       runs: [SRR6476527, SRR6476528, SRR6476529, SRR6476530, SRR6476531, SRR6476532, SRR6476533,
         SRR6476534, SRR6476538, SRR6476539]
@@ -2004,6 +2334,26 @@ rna-seq:
         "Allele-specific RNA-seq of single pollen precursors": single cells picked by hand, CEL-
         Seq2 libraries (2026-12-22).
   Solanum_lycopersicum:
+    - study: PRJNA1467382
+      runs: [SRR39718782, SRR39718802, SRR39718803]
+      reason: "another species (Solanum pimpinellifolium)"
+      why: >-
+        LA2093R1 | LA2093R2 | LA2093R3 | Solanum pimpinellifolium cultivar:LA2093 Genome
+        sequencing and assembly (2026-12-29).
+    - study: PRJNA173345
+      runs: [SRR546102, SRR546103, SRR546104, SRR546105, SRR546106, SRR546107, SRR546108,
+        SRR546109, SRR546110, SRR546111, SRR546112, SRR546113, SRR546114, SRR546115, SRR546116,
+        SRR546117]
+      reason: "another species (Solanum pimpinellifolium)"
+      why: >-
+        three miR167 transgenic lines and the wild type LA1589 | in the background of LA1589 |
+        S. pimpinellifolium accession LA1589 was transformed with plasmid pB7WG2-MIR167a |
+        against the cultivated tomato (2026-12-29).
+    - study: PRJNA80157
+      runs: [SRR346633, SRR346634, SRR346635, SRR346636]
+      reason: "not standard RNA-seq (5' or 3' ends)"
+      why: >-
+        Libraries of 5' or 3' transcript ends. (2026-12-29).
     - study: PRJNA798612
       runs: [SRR18107546, SRR18107581, SRR18107582, SRR18107583, SRR18107584, SRR18107585,
         SRR18107586, SRR18107587, SRR18107588, SRR18107589, SRR18107590]
@@ -2100,6 +2450,39 @@ rna-seq:
       why: >-
         "Micro-Tom mitochondrial RNA-seq": RNA of isolated mitochondria (2026-12-22).
   Triticum_aestivum:
+    - study: PRJDB31488
+      runs: [DRR736791, DRR736792, DRR736793, DRR736794, DRR736795, DRR736796, DRR736797,
+        DRR736798, DRR736799, DRR736800, DRR736801, DRR736802, DRR736803, DRR736804, DRR736805]
+      reason: "another species (Triticum dicoccoides)"
+      why: >-
+        from wild emmer | IW170WT | M1189 | MX1 | Plant sample from Triticum dicoccoides |
+        IW170WT and Mutants (2026-12-29).
+    - study: PRJNA769973
+      runs: [SRR16308473, SRR16308474, SRR16308475, SRR16308477, SRR16308478, SRR16308479,
+        SRR16308480, SRR16308481, SRR16308482, SRR16308483, SRR16308484, SRR16308486,
+        SRR16308487, SRR16308489, SRR16308490, SRR16308491, SRR16308492, SRR16308493,
+        SRR16308494, SRR16308502, SRR16308504, SRR16308505, SRR16308506]
+      reason: "not standard RNA-seq (3' end)"
+      why: >-
+        Wheat PAT-seq | Transcriptome data of wheat leaf and root under drought stress
+        (2026-12-29).
+    - study: PRJNA477934
+      runs: [SRR7431531, SRR7431533]
+      reason: "another species (tetraploid wheat (JIN8))"
+      why: >-
+        JIN8_rep1 | JIN8_rep2 | tetraploid wheat (2026-12-29).
+    - study: PRJNA939846
+      runs: [SRR23703256, SRR23703257, SRR23703342]
+      reason: "another species (Triticum turgidum subsp. durum)"
+      why: >-
+        RNA_AABB7_rep2 | T. turgidum ssp. durum, AABB#7 | PRJNA939846 (2026-12-29).
+    - study: PRJNA939846
+      runs: [SRR23703332, SRR23703333, SRR23703335, SRR23703336, SRR23703337, SRR23703338,
+        SRR23703339, SRR23703340, SRR23703341]
+      reason: "another species (Aegilops tauschii)"
+      why: >-
+        RNA_DD10_rep3 | RNA_DD11_rep3 | RNA_DD12_rep3 | Ae. tauschii, DD#10, DD#11, and DD#12 |
+        PRJNA939846 (2026-12-29).
     - study: PRJNA595999
       runs: [SRR10717610, SRR10717611, SRR10717612, SRR10717613, SRR10717614, SRR10717615,
         SRR10717616, SRR10717617, SRR10717618, SRR10717619, SRR10717620, SRR10717621,
@@ -2188,6 +2571,13 @@ rna-seq:
         in three sea barley accessions' and the experiment titles and sample aliases name H155, H620
         and H759, six runs each (2026-12-24).
   Glycine_max:
+    - study: PRJNA1284746
+      runs: [SRR34317091, SRR34317095, SRR34317096, SRR34317097, SRR34317098, SRR34317100,
+        SRR34317105, SRR34317106, SRR34317107, SRR34317111, SRR34317112]
+      reason: "not standard RNA-seq (translatome)"
+      why: >-
+        N+WR rep1 PAR | PRJNA1284746 | TOTAL: Total RNA. PAR: polysome associated RNA.
+        (2026-12-29).
     - study: PRJNA432760
       runs: [SRR6796795, SRR6796796, SRR6796811, SRR6796812, SRR6796823, SRR6796835, SRR6796842,
         SRR6796886, SRR6796887]
@@ -2431,6 +2821,13 @@ rna-seq:
         13% of them on genes, no strand, 0.004 introns crossed per 100 mapped bases (RNA-seq:
         0.2 to 0.4) (2026-12-26).
   Prunus_persica:
+    - study: PRJEB94283
+      runs: [ERR15678507, ERR15678508, ERR15678509, ERR15678510, ERR15678511, ERR15678512,
+        ERR15678513, ERR15678514, ERR15678515]
+      reason: "another species (Prunus persica x Prunus dulcis)"
+      why: >-
+        F1 Hybrid T1 | F1 Hybrid T2 | F1 Hybrid T3 | peach, almond, and their interspecific F1
+        hybrid (2026-12-29).
     - study: PRJNA967151
       runs: [SRR24424970, SRR24424971]
       reason: "not RNA-seq (genomic DNA)"
@@ -2439,6 +2836,12 @@ rna-seq:
         genomic DNA: at most 23% of them on genes, no strand, 0.005 introns crossed per 100
         mapped bases (RNA-seq: 0.2 to 0.4) (2026-12-26).
   Cucumis_sativus:
+    - study: PRJNA483118
+      runs: [SRR7609888, SRR7609889, SRR7609893, SRR7609894, SRR7609902, SRR7609903]
+      reason: "another species (Cucumis hytivus)"
+      why: >-
+        Cucumis hytivus | Chyt 10 1 | Chyt 4 3 | allotetraploid cucumber and two parents
+        (2026-12-29).
     - study: PRJNA784783
       runs: [SRR17072985, SRR17072986, SRR17072987, SRR17072988, SRR17072989, SRR17072990]
       reason: "not RNA-seq (genomic DNA)"
@@ -2447,6 +2850,14 @@ rna-seq:
         reads are genomic DNA: at most 18% of them on genes, no strand, 0.005 introns crossed
         per 100 mapped bases (RNA-seq: 0.2 to 0.4) (2026-12-26).
   Brassica_oleracea:
+    - study: SRP280329
+      runs: [SRR12603801, SRR12603802, SRR12603803, SRR12603804, SRR12603805, SRR12603806,
+        SRR12603807, SRR12603808, SRR12603809, SRR12603810, SRR12603811, SRR12603812,
+        SRR12603813, SRR12603814, SRR12603815, SRR12603816, SRR12603817, SRR12603818]
+      reason: "another species (Xanthomonas campestris pv. campestris)"
+      why: >-
+        Bacteria reisolated from cauliflower hydathodes | Xanthomonas campestris pv. campestris
+        8004 (2026-12-29).
     - study: PRJNA777727
       runs: [SRR16767412]
       reason: "not RNA-seq (genomic DNA)"
@@ -2455,6 +2866,12 @@ rna-seq:
         Planch', filed as RNA-Seq. The reads are genomic DNA: at most 17% of them on genes, no
         strand, 0.009 introns crossed per 100 mapped bases (RNA-seq: 0.2 to 0.4) (2026-12-26).
   Solanum_tuberosum:
+    - study: PRJEB64683
+      runs: [ERR12252872]
+      reason: "not standard RNA-seq (captured genes)"
+      why: >-
+        24hrs_DM_R2_RenSeq_PenSeq | The cDNA synthesized from RNA was used for enrichments.
+        (2026-12-29).
     - study: PRJNA1344471
       runs: [SRR35773380, SRR35773381, SRR35773382, SRR35773383, SRR35773384, SRR35773385,
         SRR35773386, SRR35773387, SRR35773388, SRR35773389, SRR35773390, SRR35773391,
@@ -2537,6 +2954,22 @@ rna-seq:
         Filed under Camellia sinensis; samples TT-50, TT-100 and TT-400 are trees of Camellia
         taliensis in the paper (PMC10019279) (2026-12-27).
   Populus_trichocarpa:
+    - study: PRJNA471819
+      runs: [SRR8474554, SRR8474555, SRR8474556, SRR8474557, SRR8474558, SRR8474559, SRR8474560,
+        SRR8474561, SRR8474562, SRR8474563, SRR8474564, SRR8474565, SRR8474566, SRR8474567,
+        SRR8474568, SRR8474569, SRR8474570, SRR8474571]
+      reason: "another species (Populus deltoides x Populus euramericana (Nanlin895))"
+      why: >-
+        Populus deltoides × P. euramericana cv ‘Nanlin895’ was grown in a phytotron |
+        PRJNA471819 | Nanlin895 (2026-12-29).
+    - study: PRJNA398322
+      runs: [SRR5933781, SRR5933782, SRR5933783, SRR5933784, SRR5933785, SRR5933786, SRR5933787,
+        SRR5933788, SRR5933789, SRR5933790, SRR5933791, SRR5933792, SRR5933793, SRR5933794,
+        SRR5933795, SRR5933796, SRR5933797, SRR5933798, SRR5933799, SRR5933800, SRR5933801]
+      reason: "another species (Populus tomentosa)"
+      why: >-
+        Exogenous GABA on salt-treated poplar (Populus tomentosa) | 0 mM GABA in Populus
+        tomentosa seeding (2026-12-29).
     - study: PRJNA615765
       runs: [SRR11445637, SRR11445638, SRR11445639]
       reason: "not standard RNA-seq (3' end)"
@@ -2552,6 +2985,12 @@ rna-seq:
         Filed under Populus trichocarpa; the plants are "P. tomentosa Carr. (clone 741)" in the
         paper (PMC10030372) (2026-12-27).
 atac-seq:
+  Brassica_napus:
+    - study: PRJNA951906
+      runs: [SRR24061237]
+      reason: "duplicate submission of SRR17036603 (same reads)"
+      why: >-
+        Same first reads, read count and base count as SRR17036603. (2026-12-29).
   Nicotiana_tabacum:
     - study: PRJNA1101083
       runs: [SRR28711207, SRR28711208]
